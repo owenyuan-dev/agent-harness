@@ -69,7 +69,7 @@
 
 ## 三、任务系统（可选插件）
 
-任务系统统一走 `dev-task`，provider 契约见 `.agents/workflows/task-ops.md`。Jira 用户安装插件：`node init-template.mjs <target> --plugin=jira`，安装后 `dev-task` 自动路由到 `dev-jira`。完整 Jira 手册在 `docs/archive/jira/team-usage-jira.md`；未接入任务系统的项目保持 `provider: none`。
+任务系统统一走 `dev-task`，provider 契约见 `.agents/workflows/task-ops.md`。Jira 用户安装 `--plugin=jira`，GitHub 用户安装 `--plugin=github-issues`；安装后 `dev-task` 自动路由到对应入口。完整 Jira 手册在 `docs/archive/jira/team-usage-jira.md`；未接入任务系统的项目保持 `provider: none`。
 
 ## 四、常用 Prompt 模板
 
