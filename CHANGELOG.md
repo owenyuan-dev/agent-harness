@@ -30,6 +30,7 @@
 - `init-template.mjs`：新增 `.agents/plans/{active,archive,retrospectives,tasks}` 骨架生成，与 planning-rules 对齐
 - `stop-validate.mjs`：收尾提示补充校验档位（L0 / L1 / L2a / R / L2b）与运行时验证要求
 - 新增 `check-neutrality.mjs` 通用性门禁（扫描 `shared/` 与根文档），接入 `npm run check` 与 CI
+- `frontend-admin-react` preset 标为 `installable: false`：`--preset` 明确报错并列出可安装项，`--list-presets` 标注"未实现·不可安装"，消除"选了却装不上"的误导（admin-antd-pro 仍为阶段 3 项）
 - **代码层配置化**：新增 `shared/presets/flavor-patterns.json` + `lib/stack-patterns.mjs`，`post-edit-check.mjs` / `scan-project.mjs` 的框架判定标识符全部改为从 flavor 配置注入；无 profile 时中性降级。验证：uni-app 配置触发 4 条规则，React 配置零误报
 - **11 个超长 skill 拆分 references**（api-skill 418→132、workflow-orchestration 359→129、uniapp 406→95、dev-delivery-lifecycle 775→67 等），主文件保留红线与指针；`check-skill-spec` 只对 >200 行告警，薄 skill 按设计允许
 - `shared/hooks/validation-checklist.md`：新增 **R 审查档**（审本次改动而非重跑全仓）+ 运行时验证与记忆召回联动
