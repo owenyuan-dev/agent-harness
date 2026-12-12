@@ -57,11 +57,37 @@
 - 新发现（留待批次 2）：`shared/rules`、`shared/hooks`、`shared/templates` 仍有具体项目路径示例（`src/store/`、`docs/guide/`、`config/sub-packages.ts` 等），生成项目靠 `.agents/.scaffold` 降级为 warning。中性化这些示例属于批次 2「平台差异表去重」范畴。
 
 ## 批次 2：结构性精简（目标 -40%）
-- Skill 入口合并（正文保留 references）：88 → ≤35
-- 根文档 11 → 8；`TEAM_USAGE`/`CHECKLIST` 并入，`DIFF-EXAMPLES`/`AUDIT` 归档
-- `.spec-workflow`、3 个 enhancement、`STRUCTURE.md` 归档
-- 平台差异表去重；重复长句 166 → ≤40
-- 验收：Markdown ≤16k；`shared/skills` ≤7k
+- [ ] Skill 入口合并（正文保留 references）：88 → ≤35
+- [x] 根文档 11 → 8；`CHECKLIST` 移入 `docs/`，`DIFF-EXAMPLES` / `AUDIT` 归档
+- [x] `.spec-workflow`、3 个 enhancement、`STRUCTURE.md` 归档
+- [ ] 平台差异表去重；重复长句 166 → ≤40
+- 验收：Markdown ≤16k（当前 26.0k，已归档 1.8k）；`shared/skills` ≤7k（当前 10.2k）
+
+### 批次 2 进展（2026-12-12）
+- 根文档已收敛：README / QUICKSTART / AGENTS / TEAM_USAGE / CONTRIBUTING / SECURITY / CODE_OF_CONDUCT / CHANGELOG。
+- 归档目录：`docs/archive/spec-workflow/`、`docs/archive/enhancements/{schema-rendering,theme-color-system,monitoring}/`、`docs/archive/{STRUCTURE,DIFF-EXAMPLES,AUDIT-AND-ROADMAP-2026}.md`。
+- 剩余体积集中在 `flavors/uni-app`（6.9k 行）与 `shared/skills`（10.2k 行）；不合并入口无法达到 16k。
+
+### Skill 入口合并候选（待确认后执行）
+> 原则：保留正文到 `references/`，只合并触发入口与路由；`dev-*` 命令入口保持不变，避免破坏 18 个用户可见工作流。
+
+| 新入口 | 合并来源（core） | 预估条目 |
+|:--|:--|:--|
+| `engineering-skill` | engineering-philosophy / reusable-abstraction / codebase-design / component | 4 → 1 |
+| `product-skill` | product-discovery / grilling / domain-modeling | 3 → 1 |
+| `agent-orchestration-skill` | workflow-orchestration / context-economy / subagent-patterns / handoff | 4 → 1 |
+| `review-skill` | review / code-review | 2 → 1 |
+| `testing-skill` | testing / test-impact / quality-gates / browser-qa | 4 → 1 |
+| `stability-skill` | security / resilience-observability / performance | 3 → 1 |
+| `design-skill` | design-taste / design-analysis / interaction-craft / ui-verification / ui-redesign | 5 → 1 |
+| `git-skill` | git-commit / git-mr / git-test-reset / git-release-merge | 4 → 1 |
+| `release-skill` | release / pre-release-review | 2 → 1 |
+| `delivery-gates-skill` | pre-development-review / pre-test-check / post-development-retrospective | 3 → 1 |
+| `tooling-skill` | project-bootstrap / env-debug / mcp-tools | 3 → 1 |
+| `governance-skill` | memory / architecture-audit / migration / scheduled-audit | 4 → 1 |
+| `api-skill` | 保留独立（跨栈契约入口） | 1 |
+
+core：41 → 13；flavor：28 → 约 13（每个 flavor 1–3 个入口）。若 35 指“非 dev-* 入口”，13 + 13 = 26 可达标；若含 18 个 `dev-*`，则总数为 44，需另行决定是否合并命令入口。
 
 ## 批次 3：2026 定位与 DX
 - README 重写：AGENTS.md 原生 + Agent Skills 标准 + 门禁 + 记忆
