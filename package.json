@@ -11,6 +11,7 @@
     "check:hygiene": "node check-open-source-hygiene.mjs",
     "check:skills": "node check-skill-spec.mjs",
     "check:neutrality": "node check-neutrality.mjs",
+    "ai:roi": "node shared/scripts/ai-roi-report.mjs",
     "check": "npm run check:adapters && npm run check:hygiene && npm run check:skills && npm run check:neutrality"
   },
   "keywords": [

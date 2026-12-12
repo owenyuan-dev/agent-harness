@@ -10,6 +10,10 @@
 - `check-skill-spec.mjs`：frontmatter 三件套硬校验 + 行数软提醒，接入 `npm run check` 与 CI
 - 真 skill（core + flavor，共 63 个）补齐 `name` / `description` / `applicable_flavors`
 
+### Added（团队级度量）
+- `shared/scripts/ai-roi-report.mjs`：从 `git log` + 事件日志聚合高价值指标——**一次通过率**（返工提交/AI 提交）、**交付周期缩短率**（同任务首末提交差，支持 `--baseline` 上月对比）、**门禁拦截率**（block/触发），附口径与局限声明；明确不用代码行数 / Token 指标
+- `ai:roi` 命令（母仓 + 目标项目 snippet）；月度复盘模板改为以 ROI 报告为主、`ai:metrics` 为补充
+
 ### Added（DX 门面）
 - `examples/demo.mjs`：零依赖 30 秒 demo，生成最小工程 → 接入 harness（`--setup` 派生四工具入口）→ 跑 adapter / 契约门禁 → 输出可复制起点
 - `examples/README.md` + 根 README 演示入口
