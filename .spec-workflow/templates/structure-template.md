@@ -3,7 +3,7 @@
 ## Directory Organization
 
 ```
-[Define your project's directory structure. Examples below - ad<PKG_MANAGER> to your project type]
+[Define your project's directory structure. Examples below - adapt to your project type]
 
 Example for a library/package:
 project-root/
