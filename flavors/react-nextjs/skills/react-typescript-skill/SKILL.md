@@ -34,6 +34,7 @@ metadata:
 - **禁止在组件函数体内动态定义子组件**：`function Parent() { function Child() { ... } }` 会导致每次父渲染都卸载并重建 `Child` DOM 与状态。
 - **列表 `key` 红线**：动态增删/排序列表严禁用 `index` 作 `key`，必须使用稳定业务唯一键。
 - **异常隔离**：富文本/Markdown/PDF/动态图表等第三方重渲染区域必须包裹局部 `ErrorBoundary`，防止单张卡片异常导致整页白屏。
+- **Monorepo 混用 Next.js 与 Vite SPA 边界**：若同仓同时包含 Next.js 应用与纯 Vite React SPA（如管理后台），严禁在纯 Vite SPA 中误写 `'use client'`、`'use server'` 或导入 `next/*` 模块。
 
 ## 4. 自检清单（输出前核对）
 - [ ] 新增的每一个 `useEffect` 是否确实在同步**外部系统**（DOM/订阅/网络），而非同步内部 state？

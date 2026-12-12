@@ -70,12 +70,13 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 
 | Flavor | 覆盖 |
 | :--- | :--- |
-| `react-nextjs` | React 19 / Next.js 16 App Router、TanStack Query、Zustand、严格 TS |
-| `backend-node` | Fastify 5 / NestJS、BullMQ、TypeScript |
-| `database` | PostgreSQL / MySQL / pgvector、Redis Lua 与队列 |
-| `fullstack` | 契约同步、双 Token 鉴权、SSE 流式 AI、全栈测试 |
+| `react-nextjs` | React 19 / Next.js 16 App Router、Vite SPA 边界、TanStack Query、Zustand、严格 TS |
+| `vue-admin` | Vue 3.5 / Naive UI 中后台、Pinia、Alova、Shadow DOM 可嵌入挂件 |
+| `backend-node` | Fastify 5 / NestJS、Drizzle / Prisma、BullMQ、Stripe Webhook 幂等 |
+| `database` | PostgreSQL / MySQL / pgvector、Drizzle / Prisma 迁移、Redis Lua 与队列 |
+| `fullstack` | 契约同步、双 Token 鉴权、SSE 流式 AI（AI SDK / LangGraph）、全栈测试 |
 
-`backend-python`（FastAPI / LangGraph / MCP）与 `backend-java`（Spring Boot 3）保留可安装。
+`backend-python`（FastAPI / Hybrid RAG / FastMCP / LangGraph HITL / Eval）与 `backend-java`（Spring Boot 3 / WebFlux）保留可安装。
 旧版 `uni-app`、`admin-naive`、`vue-base` 及历史归档保留在 Git 标签 `archive/v1-legacy`，找回方式见 [docs/MIGRATION-2026.md](./docs/MIGRATION-2026.md)。
 
 ## 确定性门禁与硬传感器

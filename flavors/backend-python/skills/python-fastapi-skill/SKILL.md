@@ -30,5 +30,10 @@ metadata:
 3. **Text2SQL 纵深防御**：LLM 生成的 SQL 必须经过 `sqlglot` AST 只读与表名白名单校验 + 强制注入 `tenant_id` 与 `LIMIT` 上限 + **使用数据库层仅具 `SELECT` 权限的只读角色连接执行**，双重锁死注入风险。
 4. **安全比对**：Webhook / API Key 鉴权比对一律使用 `hmac.compare_digest`，防时序攻击。
 
-## 4. 测试门禁（Pytest）
+## 4. 测试与评测门禁（Pytest + Eval）
 - 使用 `pytest` + `pytest-asyncio` + `httpx.AsyncClient(transport=ASGITransport(app=app))` 编写接口测试；外部付费 LLM / OSS 调用在单测中通过依赖注入协议（`Protocol`）替换为确定性 Fake，确保 CI 毫秒级离线可跑。
+- 涉及检索策略、切块、Prompt 或 Agent 路由改动时，必须同步回归评测集（详见 `references/ai-rag-mcp-eval.md`）。
+
+## 参考
+
+- `references/ai-rag-mcp-eval.md` — Hybrid RAG 租户隔离、FastMCP Server 规范、LangGraph HITL 与评测驱动开发。

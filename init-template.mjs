@@ -25,6 +25,7 @@ const RUN_SETUP = ARGS.includes('--setup');
 const FORCE_HOOKS = ARGS.includes('--hooks');
 const NO_HOOKS = ARGS.includes('--no-hooks');
 const ENABLE_GIT_HOOKS = ARGS.includes('--git-hooks');
+const PRUNE_LEGACY = ARGS.includes('--prune-legacy');
 const FLAVOR_ARG = ARGS.find(a => a.startsWith('--flavor='))?.slice('--flavor='.length);
 const ENH_ARG = ARGS.find(a => a.startsWith('--enhancement='))?.slice('--enhancement='.length);
 const PLUGIN_ARG = ARGS.find(a => a.startsWith('--plugin='))?.slice('--plugin='.length);
@@ -65,12 +66,26 @@ const FULL_ONLY_SCRIPTS = new Set([
 ]);
 
 const FLAVOR_OPTIONS = [
-  { key: '1', name: 'react-nextjs', desc: 'React 19 + Next.js 16（App Router + TanStack Query + Zustand）' },
-  { key: '2', name: 'backend-node', desc: 'Node.js 服务端（Fastify 5 / NestJS + TypeScript + BullMQ）' },
-  { key: '3', name: 'backend-python', desc: 'Python 服务端（FastAPI Async + LangGraph / MCP / Text2SQL）' },
-  { key: '4', name: 'backend-java', desc: 'Java 企业服务端（Java 21 + Spring Boot 3.x 微服务/网关）' },
-  { key: '5', name: 'database', desc: '数据库与缓存（PostgreSQL/MySQL/pgvector + Redis Lua/队列）' },
-  { key: '6', name: 'fullstack', desc: '全栈跨端协同（契约先行 + 双Token防越权 + SSE流式AI协议）' },
+  { key: '1', name: 'react-nextjs', desc: 'React 19 + Next.js 16 / Vite SPA（App Router + TanStack Query + Zustand）' },
+  { key: '2', name: 'vue-admin', desc: 'Vue 3.5 + Naive UI 中后台与 Shadow DOM 可嵌入挂件（Pinia + Alova）' },
+  { key: '3', name: 'backend-node', desc: 'Node.js 服务端（Fastify 5 / NestJS + Drizzle/Prisma + BullMQ）' },
+  { key: '4', name: 'backend-python', desc: 'Python 服务端（FastAPI Async + LangGraph / Hybrid RAG / MCP / Text2SQL）' },
+  { key: '5', name: 'backend-java', desc: 'Java 企业服务端（Java 21 + Spring Boot 3.x / WebFlux 微服务与网关）' },
+  { key: '6', name: 'database', desc: '数据库与缓存（PostgreSQL/MySQL/pgvector + Drizzle/Prisma + Redis）' },
+  { key: '7', name: 'fullstack', desc: '全栈跨端协同（契约先行 + 双Token防越权 + SSE流式AI协议）' },
+];
+
+const LEGACY_WORKFLOW_FILES = [
+  'development.md', 'bugfix.md', 'refactor.md', 'pr-review.md',
+  'release.md', 'task-ops.md', 'frontend-delivery-flow.md',
+];
+
+const LEGACY_SKILL_DIRS = [
+  'core', 'dev-code-review', 'dev-pr-review', 'dev-pre-development-review',
+  'dev-pre-test-check', 'dev-pre-release-review', 'dev-post-development-retrospective',
+  'dev-ponytail', 'dev-product-discovery', 'dev-requirement-breakdown',
+  'dev-delivery-lifecycle', 'dev-test-impact', 'dev-qa-verify',
+  'dev-jira-task', 'dev-jira-submit-test',
 ];
 
 const ENHANCEMENT_OPTIONS = [
@@ -278,23 +293,78 @@ function collectDynamicStackSkills(flavors, plugins) {
   return lines.join('\n');
 }
 
+function isNonNodeRoot() {
+  const hasPkg = fs.existsSync(path.join(TARGET, 'package.json'));
+  const hasOther = fs.existsSync(path.join(TARGET, 'pyproject.toml')) || fs.existsSync(path.join(TARGET, 'pom.xml'));
+  return !hasPkg && hasOther;
+}
+
+function replaceBlock(doc, startMarker, endMarker, body) {
+  const startIdx = doc.indexOf(startMarker);
+  const endIdx = doc.indexOf(endMarker);
+  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) return doc;
+  return doc.slice(0, startIdx + startMarker.length) + '\n' + body + '\n' + doc.slice(endIdx);
+}
+
 function renderAgentsMd(flavors, plugins) {
-  const template = fs.readFileSync(path.join(ROOT, 'shared', 'AGENTS.md'), 'utf-8');
-  const dynamicBlock = collectDynamicStackSkills(flavors, plugins);
-  const startMarker = '<!-- STACK_SKILLS_START -->';
-  const endMarker = '<!-- STACK_SKILLS_END -->';
-  const startIdx = template.indexOf(startMarker);
-  const endIdx = template.indexOf(endMarker);
-  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
-    return template;
+  let out = fs.readFileSync(path.join(ROOT, 'shared', 'AGENTS.md'), 'utf-8');
+  out = replaceBlock(out, '<!-- STACK_SKILLS_START -->', '<!-- STACK_SKILLS_END -->', collectDynamicStackSkills(flavors, plugins));
+  if (isNonNodeRoot()) {
+    const nodeCmds = [
+      '```bash',
+      'node scripts/ai-hooks/setup-adapters.mjs   # 按 stack-profile.json 的 tools 按需派生工具入口（加 --sync-memory 镜像记忆）',
+      'node scripts/ai-hooks/sync-adapters.mjs    # 校验 Adapter 一致性',
+      'node scripts/check-ai-rules.mjs            # 校验规则防漂移',
+      'node scripts/ai-roi-report.mjs             # 生成团队级 AI 效能 ROI 报告',
+      '```',
+    ].join('\n');
+    out = replaceBlock(out, '<!-- GOV_COMMANDS_START -->', '<!-- GOV_COMMANDS_END -->', nodeCmds);
   }
-  return (
-    template.slice(0, startIdx + startMarker.length)
-    + '\n'
-    + dynamicBlock
-    + '\n'
-    + template.slice(endIdx)
-  );
+  return out;
+}
+
+function pruneLegacyAssets() {
+  console.log('【--prune-legacy 清理旧版四层模板残留（保留 project / memory / changes / 插件）】');
+  let removed = 0;
+  const rmTarget = (rel) => {
+    const abs = path.join(TARGET, rel);
+    if (!fs.existsSync(abs)) return;
+    console.log(`  清理旧资产: ${rel}`);
+    if (!DRY_RUN) fs.rmSync(abs, { recursive: true, force: true });
+    removed++;
+  };
+
+  for (const dir of ['.agents/rules', '.agents/hooks', '.agents/plans']) {
+    rmTarget(dir);
+  }
+
+  for (const wf of LEGACY_WORKFLOW_FILES) {
+    rmTarget(path.join('.agents/workflows', wf));
+  }
+  const wfDir = path.join(TARGET, '.agents', 'workflows');
+  if (!DRY_RUN && fs.existsSync(wfDir) && fs.readdirSync(wfDir).length === 0) {
+    fs.rmSync(wfDir, { recursive: true, force: true });
+  }
+
+  for (const skillDir of LEGACY_SKILL_DIRS) {
+    rmTarget(path.join('.agents/skills', skillDir));
+  }
+
+  // 清理旧版扁平 .agents/skills/*-skill.md（保留 README.md 与所有目录化 Skill）
+  const skillsRoot = path.join(TARGET, '.agents', 'skills');
+  if (fs.existsSync(skillsRoot)) {
+    for (const entry of fs.readdirSync(skillsRoot, { withFileTypes: true })) {
+      if (entry.isFile() && entry.name.endsWith('.md') && entry.name !== 'README.md') {
+        rmTarget(path.join('.agents/skills', entry.name));
+      }
+    }
+  }
+
+  rmTarget('scripts/check-privacy-docs.mjs');
+
+  if (removed === 0) {
+    console.log('  无旧版残留需要清理。');
+  }
 }
 
 function copyShared(profile, tools, flavors, plugins) {
@@ -824,6 +894,7 @@ async function main() {
     return;
   }
 
+  if (PRUNE_LEGACY) pruneLegacyAssets();
   copyShared(profile, tools, flavors, plugins);
   for (const f of flavors) copyFlavor(f, profile, tools);
   for (const e of enhancements) copyEnhancement(e);
@@ -835,6 +906,10 @@ async function main() {
   writeTemplateVersion(flavors, enhancements, plugins, meta, { profile, tools });
   writeScaffoldMarker();
   mergePackageJson(flavors, enhancements);
+
+  if (UPGRADE && fs.existsSync(path.join(TARGET, '.agents', 'project', 'project-overview.md'))) {
+    console.log('\n  ℹ 检测到旧版 `.agents/project/project-overview.md`：已安全保留。建议将有效事实整合到新 4 份文件（overview.md / conventions.md / testing-env.md / task-system.md）后再清理旧 project 骨架文件。');
+  }
 
   if (!DRY_RUN && (RUN_SETUP || (!YES && await askYes('\n立即运行 setup-adapters 生成各端入口?')))) {
     try {

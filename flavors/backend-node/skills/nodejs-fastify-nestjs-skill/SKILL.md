@@ -17,8 +17,8 @@ metadata:
 
 ## 2. 清晰三层职责与反过度设计
 
-- **Route / Controller 层**：仅负责 HTTP 协议适配、Zod / TypeBox / DTO 入参与响应 Schema 校验、从鉴权上下文提取 `userId / tenantId`、映射 HTTP 状态码；**严禁在此层直接写 `prisma.xxx` 或复杂业务分支**。
-- **Service 层**：纯粹领域逻辑与事务编排（`prisma.$transaction`），不依赖 `FastifyRequest / FastifyReply` 对象，便于 CLI / BullMQ Worker / 单元测试直接复用。
+- **Route / Controller 层**：仅负责 HTTP 协议适配、Zod / TypeBox / DTO 入参与响应 Schema 校验、从鉴权上下文提取 `userId / tenantId`、映射 HTTP 状态码；**严禁在此层直接写 ORM 查询（`db.select` / `prisma.xxx`）或复杂业务分支**。
+- **Service 层**：纯粹领域逻辑与事务编排（`db.transaction` / `prisma.$transaction`），不依赖 `FastifyRequest / FastifyReply` 对象，便于 CLI / BullMQ Worker / 单元测试直接复用。
 - **Repository / Data 层**（复杂查询时抽离）：封装原生 SQL、分页游标与多租户强制过滤条件（`where: { tenantId }`）。
 - **反过度设计**：在 Fastify 生态优先采用原生 `fastify-plugin` 模块化装配或显式构造函数传参（便于 `buildApp()` + `app.inject()` 零端口极速测试），勿为简单 CRUD 强套重型反射装饰器容器。
 
@@ -29,9 +29,9 @@ metadata:
    - 每个请求生成或透传 `x-request-id`，日志上下文自动携带 `{ reqId, userId, tenantId, latencyMs }`。
 2. **数据库与外部调用超时预算**：
    - 调外部 HTTP / LLM 接口必须传 `AbortSignal.timeout(ms)`；
-   - `prisma.$transaction(fn, { maxWait: 3000, timeout: 8000 })` 严禁在数据库事务块内发起慢速外部 RPC / LLM 请求（会耗尽连接池引发雪崩！）。
+   - `db.transaction` / `prisma.$transaction(fn, { maxWait: 3000, timeout: 8000 })` 严禁在数据库事务块内发起慢速外部 RPC / LLM 请求（会耗尽连接池引发雪崩！）；Drizzle 迁移仅通过 `drizzle-kit generate` 入库，严禁生产直跑 `db:push`。
 3. **SIGTERM / SIGINT 优雅停机（Graceful Shutdown）**：
-   - 监听 `SIGTERM` → 先 `await app.close()` 拒收新流量并排空进行中请求 → `await worker.close()` 等待当前消费 Job 落盘 → 最后关闭 Prisma 与 Redis 连接退出，保障容器滚动发布零丢单。
+   - 监听 `SIGTERM` → 先 `await app.close()` 拒收新流量并排空进行中请求 → `await worker.close()` 等待当前消费 Job 落盘 → 最后关闭数据库连接池（Drizzle/pg/Prisma）与 Redis 连接退出，保障容器滚动发布零丢单。
 
 ## 参考
 

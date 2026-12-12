@@ -7,11 +7,12 @@
 | 分类 | Flavor 目录 | 适用项目形态 | 核心包含 Skills |
 | :--- | :--- | :--- | :--- |
 | **前端 · React** | [`react-nextjs/`](./react-nextjs/) | React 19 + Next.js 16 App Router | `react-typescript-skill` / `nextjs-app-router-skill` / `react-state-query-skill` |
-| **后端 · Node** | [`backend-node/`](./backend-node/) | Node.js ≥20 (Fastify 5 / NestJS + TS) | `nodejs-fastify-nestjs-skill` |
+| **前端 · Vue 中后台** | [`vue-admin/`](./vue-admin/) | Vue 3.5 + Naive UI + Pinia + Shadow DOM 挂件 | `vue3-typescript-skill` / `naive-ui-admin-skill` |
+| **后端 · Node** | [`backend-node/`](./backend-node/) | Node.js ≥20 (Fastify 5 / NestJS + Drizzle/Prisma + BullMQ) | `nodejs-fastify-nestjs-skill` |
 | **数据与队列** | [`database/`](./database/) | PostgreSQL / MySQL / pgvector + Redis | `relational-sql-migration-skill` / `redis-cache-queue-skill` |
 | **全栈协同** | [`fullstack/`](./fullstack/) | 跨前后端 Monorepo 或全栈联调交付 | `contract-sync-skill` / `fullstack-contract-delivery-skill` / `fullstack-auth-security-skill` / `fullstack-streaming-ai-skill` / `fullstack-testing-skill` |
 
-**扩展栈**：`backend-python`、`backend-java` 保留可安装；`uni-app`、`admin-naive`、`vue-base` 已归档至 Git 标签 `archive/v1-legacy`，需要时按 [docs/MIGRATION-2026.md](../docs/MIGRATION-2026.md) 检出接入。
+**扩展栈**：`backend-python`、`backend-java` 保留可安装；旧版 `uni-app`、`admin-naive`、`vue-base` 已归档至 Git 标签 `archive/v1-legacy`，需要时按 [docs/MIGRATION-2026.md](../docs/MIGRATION-2026.md) 检出接入。
 
 ---
 

@@ -158,3 +158,56 @@ test('--plugin=jira and --upgrade preserve project facts, memory, changes, plugi
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('--prune-legacy removes obsolete v0.2 dirs/flat skills while preserving project facts and plugin workflows', () => {
+  const dir = makeTmpDir('prune');
+  try {
+    fs.mkdirSync(path.join(dir, '.agents', 'rules'), { recursive: true });
+    fs.mkdirSync(path.join(dir, '.agents', 'hooks'), { recursive: true });
+    fs.mkdirSync(path.join(dir, '.agents', 'plans', 'active'), { recursive: true });
+    fs.mkdirSync(path.join(dir, '.agents', 'workflows'), { recursive: true });
+    fs.mkdirSync(path.join(dir, '.agents', 'skills', 'core', 'api-skill'), { recursive: true });
+    fs.mkdirSync(path.join(dir, '.agents', 'skills', 'dev-code-review'), { recursive: true });
+    fs.mkdirSync(path.join(dir, '.agents', 'project'), { recursive: true });
+    fs.writeFileSync(path.join(dir, '.agents', 'workflows', 'development.md'), '# old');
+    fs.writeFileSync(path.join(dir, '.agents', 'workflows', 'jira-ops.md'), '# plugin workflow');
+    fs.writeFileSync(path.join(dir, '.agents', 'skills', 'old-flat-skill.md'), '# flat');
+    fs.writeFileSync(path.join(dir, '.agents', 'project', 'project-overview.md'), '# real project facts');
+
+    const res = runInit(dir, ['--preset=frontend-web', '--upgrade', '--prune-legacy', '--yes']);
+    assert.equal(res.status, 0, res.stderr);
+
+    assert.equal(fs.existsSync(path.join(dir, '.agents', 'rules')), false);
+    assert.equal(fs.existsSync(path.join(dir, '.agents', 'hooks')), false);
+    assert.equal(fs.existsSync(path.join(dir, '.agents', 'plans')), false);
+    assert.equal(fs.existsSync(path.join(dir, '.agents', 'skills', 'core')), false);
+    assert.equal(fs.existsSync(path.join(dir, '.agents', 'skills', 'dev-code-review')), false);
+    assert.equal(fs.existsSync(path.join(dir, '.agents', 'skills', 'old-flat-skill.md')), false);
+    assert.equal(fs.existsSync(path.join(dir, '.agents', 'workflows', 'development.md')), false);
+
+    // Must preserve plugin workflow and user's old project-overview.md
+    assert.equal(fs.existsSync(path.join(dir, '.agents', 'workflows', 'jira-ops.md')), true);
+    assert.match(fs.readFileSync(path.join(dir, '.agents', 'project', 'project-overview.md'), 'utf-8'), /real project facts/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('non-Node root (pyproject.toml) renders direct node commands in AGENTS.md and supports vue-admin + python + java', () => {
+  const dir = makeTmpDir('pyroot');
+  try {
+    fs.writeFileSync(path.join(dir, 'pyproject.toml'), '[project]\nname = "demo-py"\n');
+    const res = runInit(dir, ['--flavor=vue-admin,backend-python,backend-java,database,fullstack', '--yes', '--setup']);
+    assert.equal(res.status, 0, res.stderr);
+
+    assert.equal(fs.existsSync(path.join(dir, 'package.json')), false, 'should not create fake package.json in Python root');
+    const agentsMd = fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf-8');
+    assert.match(agentsMd, /node scripts\/ai-hooks\/setup-adapters\.mjs/);
+    assert.match(agentsMd, /\.agents\/skills\/vue3-typescript-skill\/SKILL\.md/);
+    assert.match(agentsMd, /\.agents\/skills\/naive-ui-admin-skill\/SKILL\.md/);
+    assert.match(agentsMd, /\.agents\/skills\/python-fastapi-skill\/SKILL\.md/);
+    assert.match(agentsMd, /\.agents\/skills\/java-springboot-skill\/SKILL\.md/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
