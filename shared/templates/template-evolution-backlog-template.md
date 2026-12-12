@@ -27,7 +27,7 @@
 | 类型 | 落点 |
 | --- | --- |
 | 可复用代码模式 | 对应 flavor skill 的 `references/` |
-| 通用流程 / 门禁 | `shared/workflows/` 或 `shared/rules/` |
+| 通用流程 / 门禁 | `shared/skills/` 或 `shared/scripts/ai-hooks/` |
 | 可选重型能力 | `plugins/` 或 `enhancements/` |
 | 项目事实 | `.agents/project/`（不回流模板） |
 

@@ -2,8 +2,9 @@
 /**
  * check-presets.mjs — preset 矩阵与 flavor / plugin 一致性校验
  *
- * 校验：id 唯一、projectType/clientForm 合法、installable preset 引用的 flavor 必须存在且未归档、
- * archived preset 必须不可安装、可选 plugins 必须存在。
+ * 校验：id 唯一、projectType/clientForm 合法、installable preset 引用的 flavor 必须存在、
+ * archived preset 必须 installable:false（对应 flavor 保留于 git tag archive/v1-legacy）、
+ * 可选 plugins 必须存在。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,9 +14,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'shared', 'presets', 'project-types.json'), 'utf-8'));
 const flavorDirs = new Set(fs.readdirSync(path.join(ROOT, 'flavors'), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name));
-const archivedFlavors = new Set(fs.existsSync(path.join(ROOT, 'docs', 'archive', 'flavors'))
-  ? fs.readdirSync(path.join(ROOT, 'docs', 'archive', 'flavors'), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name)
-  : []);
+const ARCHIVED_FLAVORS = new Set(['uni-app', 'admin-naive', 'vue-base']);
 const pluginDirs = new Set(fs.existsSync(path.join(ROOT, 'plugins'))
   ? fs.readdirSync(path.join(ROOT, 'plugins'), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name)
   : []);
@@ -34,7 +33,7 @@ for (const p of doc.presets) {
   if (!Array.isArray(p.stackFlavors) || p.stackFlavors.length === 0) errors.push(`${at}: stackFlavors 为空`);
   for (const f of flavors) {
     if (flavorDirs.has(f)) continue;
-    if (archivedFlavors.has(f)) {
+    if (ARCHIVED_FLAVORS.has(f)) {
       if (p.installable !== false) errors.push(`${at}: 引用已归档 flavor ${f}，必须 installable:false`);
       if (p.archived !== true) errors.push(`${at}: 引用已归档 flavor ${f}，应标记 archived:true`);
       continue;

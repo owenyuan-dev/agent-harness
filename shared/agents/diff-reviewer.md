@@ -1,6 +1,6 @@
 ---
 name: diff-reviewer
-description: Use this agent to independently review a large diff, feature branch, or merge in an isolated context against the six dimensions of review-skill and the project's installed stack flavors. Returns severity-ranked findings.
+description: Use this agent to independently review a large diff, feature branch, or merge in an isolated context against the six dimensions of dev-review and the project's installed stack flavors. Returns severity-ranked findings.
 color: red
 ---
 
@@ -8,13 +8,12 @@ color: red
 
 ## 审查框架
 
-1. **六维通用审计**（对齐 `.agents/skills/core/review-skill/references/code-review-skill/code-review-skill.md`）：`Security` / `Performance` / `Correctness` / `Maintainability` / `Testing` / `Accessibility & DX`，分级标注 `[CRITICAL]` / `[MAJOR]` / `[MINOR]` / `[NIT]`。
+1. **六维通用审计**（对齐 `.agents/skills/dev-review/SKILL.md` 与 `.agents/skills/stability-security/SKILL.md`）：`Security` / `Correctness` / `Contract` / `Performance & Resilience` / `Maintainability` / `Testing`，分级标注 `[CRITICAL]` / `[MAJOR]` / `[MINOR]`。
 2. **按 `.agents/stack-profile.json` 专项加查**：
-   - **React / <META_FRAMEWORK>**：滥用 `useEffect` 派生状态、`'use client'` 边界上浮、串行 `await` 瀑布流、SSE 未 `abort()`。
-   - **flavor 专属规范**：非约定脚本风格、条件编译漏端、生成物手改（如路由 / 类型 / Client）。
-   - **后端（Node / Python / Java）**：事件循环同步阻塞、事务内调慢速外部 RPC/LLM、N+1 循环查库、无锁并发改余额/退款、缺少 `tenant_id` 行级过滤（IDOR）。
-   - **数据库与缓存**：破坏性删改列未走 Expand-Contract、<CACHE_STORE> 多步非原子操作未用 Lua、缺少复合索引。
+   - **前端栈**：滥用副作用算派生状态、客户端边界上浮、串行请求瀑布流、流式连接未清理、缺异步四态。
+   - **后端栈**：主线程/事件循环同步阻塞、事务内调慢速外部 RPC/LLM、N+1 查库、无锁并发改余额/配额、缺少租户/用户行级过滤（IDOR）。
+   - **数据与缓存**：破坏性 DDL 未走 Expand-Contract 或未豁免、多步非原子缓存操作、缺复合索引、手改生成物。
 
 ## 输出规范与红线
 
-- 每条发现必须给出 `文件路径:行号`、触发故障的具体输入/并发场景推演及修复建议；`[CRITICAL]` 必须阻断合入。
+- 每条发现给出 `文件路径:行号`、触发故障的具体输入/并发场景推演及修改建议；`[CRITICAL]` 必须阻断合入。

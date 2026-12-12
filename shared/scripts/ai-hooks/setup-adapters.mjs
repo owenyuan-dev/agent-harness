@@ -1,20 +1,18 @@
 #!/usr/bin/env node
 /**
- * setup-adapters.mjs — 从 .agents 单一源生成多工具 adapter（Claude / CodeBuddy / Trae）
+ * setup-adapters.mjs — 从 .agents 单一源按需派生多工具入口（ADAPTER_REGISTRY 架构）
  *
- * 生成目标：
- *   .agents/skills/dev-*          -> .claude/skills/ + .codebuddy/skills/ + .trae/skills/
- *   .agents/skills/<单个 Skill>   -> 同上（凡目录内直接含 SKILL.md 即视为可派生 Skill）
- *   .agents/agents/*.md           -> .claude/agents/ + .codebuddy/agents/ + .trae/agents/（增量同步）
- *   .agents/memory/               -> Claude 私有 memory 路径（仅在 --sync-memory 时镜像）
+ * 工具选择优先级：CLI `--tools=claude,codex,codebuddy,trae` > `.agents/stack-profile.json` 的 `tools` > 默认 `['claude']`。
+ * - `claude` / `codebuddy` / `trae`：将 `.agents/skills/<name>/SKILL.md` 与 `.agents/agents/*.md` 增量同步到对应工具目录（自动清理已移除的旧技能）。
+ * - `codex`：原生直接读取根 `AGENTS.md` + `.agents/skills/`，无需复制副本。
+ * - `memory` 镜像默认 opt-in，需显式传入 `--sync-memory`。
  *
- * 用法：
- *   node scripts/ai-hooks/setup-adapters.mjs
- *   node scripts/ai-hooks/setup-adapters.mjs --sync-memory
+ * 扩展点：未来接入 Cursor / GitHub Copilot 时只需在 ADAPTER_REGISTRY 注册一条配置即可。
  */
-import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { homedir } from 'node:os';
+import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -29,15 +27,56 @@ const AGENTS_SOURCE_DIR = existsSync(join(ROOT, '.agents', 'agents'))
   ? join(ROOT, '.agents', 'agents')
   : join(ROOT, 'agents');
 
-const CLAUDE_SKILLS_DIR = join(ROOT, '.claude', 'skills');
-const CODEBUDDY_SKILLS_DIR = join(ROOT, '.codebuddy', 'skills');
-const TRAE_SKILLS_DIR = join(ROOT, '.trae', 'skills');
-
-const CLAUDE_AGENTS_DIR = join(ROOT, '.claude', 'agents');
-const CODEBUDDY_AGENTS_DIR = join(ROOT, '.codebuddy', 'agents');
-const TRAE_AGENTS_DIR = join(ROOT, '.trae', 'agents');
+export const ADAPTER_REGISTRY = {
+  claude: {
+    label: 'Claude',
+    native: false,
+    skillsDir: root => join(root, '.claude', 'skills'),
+    agentsDir: root => join(root, '.claude', 'agents'),
+  },
+  codex: {
+    label: 'Codex',
+    native: true, // 原生读取 AGENTS.md + .agents/skills/
+    skillsDir: null,
+    agentsDir: null,
+  },
+  codebuddy: {
+    label: 'CodeBuddy',
+    native: false,
+    skillsDir: root => join(root, '.codebuddy', 'skills'),
+    agentsDir: root => join(root, '.codebuddy', 'agents'),
+  },
+  trae: {
+    label: 'Trae',
+    native: false,
+    skillsDir: root => join(root, '.trae', 'skills'),
+    agentsDir: root => join(root, '.trae', 'agents'),
+  },
+};
 
 const SYNC_MEMORY = process.argv.includes('--sync-memory');
+const TOOLS_ARG = process.argv.find(a => a.startsWith('--tools='))?.slice('--tools='.length);
+
+function resolveTools() {
+  if (TOOLS_ARG) {
+    const requested = TOOLS_ARG.split(',').map(s => s.trim()).filter(Boolean);
+    const invalid = requested.filter(t => !(t in ADAPTER_REGISTRY));
+    if (invalid.length) {
+      throw new Error(`未知工具: ${invalid.join(', ')}（支持: ${Object.keys(ADAPTER_REGISTRY).join(', ')}）`);
+    }
+    return requested;
+  }
+  const profilePath = join(ROOT, '.agents', 'stack-profile.json');
+  if (existsSync(profilePath)) {
+    try {
+      const profile = JSON.parse(readFileSync(profilePath, 'utf-8'));
+      if (Array.isArray(profile.tools) && profile.tools.length > 0) {
+        return profile.tools.filter(t => t in ADAPTER_REGISTRY);
+      }
+    } catch { /* ignore invalid json */ }
+  }
+  return ['claude'];
+}
 
 async function safeRm(target, maxRetries = 3, delayMs = 200) {
   for (let i = 0; i < maxRetries; i++) {
@@ -85,7 +124,17 @@ function syncMemoryToClaude() {
   }
 }
 
-function syncAgents() {
+function listSourceSkills() {
+  if (!existsSync(SOURCE_DIR)) {
+    throw new Error(`source skills dir not found: ${SOURCE_DIR}`);
+  }
+  return readdirSync(SOURCE_DIR, { withFileTypes: true })
+    .filter(e => e.isDirectory() && existsSync(join(SOURCE_DIR, e.name, 'SKILL.md')))
+    .map(e => e.name)
+    .sort();
+}
+
+function syncAgents(tools) {
   if (!existsSync(AGENTS_SOURCE_DIR)) return;
   const sourceFiles = readdirSync(AGENTS_SOURCE_DIR, { withFileTypes: true })
     .filter(e => e.isFile() && e.name.endsWith('.md'))
@@ -93,71 +142,68 @@ function syncAgents() {
   if (sourceFiles.length === 0) return;
 
   const sourceSet = new Set(sourceFiles);
-  const targets = [
-    { label: 'Claude', dir: CLAUDE_AGENTS_DIR },
-    { label: 'CodeBuddy', dir: CODEBUDDY_AGENTS_DIR },
-    { label: 'Trae', dir: TRAE_AGENTS_DIR },
-  ];
-
-  for (const t of targets) {
-    mkdirSync(t.dir, { recursive: true });
-    for (const file of readdirSync(t.dir)) {
+  for (const toolKey of tools) {
+    const cfg = ADAPTER_REGISTRY[toolKey];
+    if (cfg.native || !cfg.agentsDir) continue;
+    const dir = cfg.agentsDir(ROOT);
+    mkdirSync(dir, { recursive: true });
+    for (const file of readdirSync(dir)) {
       if (file.endsWith('.md') && !sourceSet.has(file)) {
-        rmSync(join(t.dir, file), { force: true });
+        rmSync(join(dir, file), { force: true });
       }
     }
     for (const file of sourceFiles) {
-      cpSync(join(AGENTS_SOURCE_DIR, file), join(t.dir, file));
+      cpSync(join(AGENTS_SOURCE_DIR, file), join(dir, file));
     }
-    console.log(`Agents 镜像(${t.label}): ${sourceFiles.length} 个`);
+    console.log(`Agents 镜像(${cfg.label}): ${sourceFiles.length} 个`);
   }
-}
-
-function listSourceAdapters() {
-  if (!existsSync(SOURCE_DIR)) {
-    throw new Error(`source skills dir not found: ${SOURCE_DIR}`);
-  }
-  const devAdapters = readdirSync(SOURCE_DIR, { withFileTypes: true })
-    .filter(e => e.isDirectory() && e.name.startsWith('dev-'))
-    .map(e => e.name)
-    .sort();
-  // 单个 Skill 包：目录内直接含 SKILL.md（命名空间目录如 core/ 不在此列）
-  const singleSkills = readdirSync(SOURCE_DIR, { withFileTypes: true })
-    .filter(e => e.isDirectory() && !e.name.startsWith('dev-') && existsSync(join(SOURCE_DIR, e.name, 'SKILL.md')))
-    .map(e => e.name)
-    .sort();
-  return [...new Set([...devAdapters, ...singleSkills])];
 }
 
 async function main() {
-  const adapters = listSourceAdapters();
-  if (adapters.length === 0) {
-    throw new Error('no dev-* adapters found under .agents/skills');
+  const tools = resolveTools();
+  const skills = listSourceSkills();
+  if (skills.length === 0) {
+    throw new Error('no AAIF skills (<name>/SKILL.md) found under .agents/skills');
   }
+  const skillSet = new Set(skills);
 
-  const targets = [
-    { label: 'Claude', dir: CLAUDE_SKILLS_DIR },
-    { label: 'CodeBuddy', dir: CODEBUDDY_SKILLS_DIR },
-    { label: 'Trae', dir: TRAE_SKILLS_DIR },
-  ];
-
-  for (const targetRoot of targets) {
-    mkdirSync(targetRoot.dir, { recursive: true });
-    for (const adapter of adapters) {
-      const source = join(SOURCE_DIR, adapter);
-      const target = join(targetRoot.dir, adapter);
+  for (const toolKey of tools) {
+    const cfg = ADAPTER_REGISTRY[toolKey];
+    if (cfg.native || !cfg.skillsDir) {
+      console.log(`Skills(${cfg.label}): 原生读取 .agents/skills/（免复制）`);
+      continue;
+    }
+    const dir = cfg.skillsDir(ROOT);
+    mkdirSync(dir, { recursive: true });
+    for (const existing of readdirSync(dir, { withFileTypes: true })) {
+      if (existing.isDirectory() && !skillSet.has(existing.name)) {
+        await safeRm(join(dir, existing.name));
+      }
+    }
+    for (const skill of skills) {
+      const source = join(SOURCE_DIR, skill);
+      const target = join(dir, skill);
       await safeRm(target);
       cpSync(source, target, { recursive: true });
     }
+    console.log(`Skills 镜像(${cfg.label}): ${skills.length} 个一级 Skill`);
   }
 
-  console.log(`=== Adapter 生成完成（共 ${adapters.length} 个 dev-* / 单包技能）===`);
-  syncAgents();
-  if (SYNC_MEMORY) {
+  console.log(`=== Adapter 生成完成（tools: ${tools.join(', ')}，共 ${skills.length} 个 AAIF Skill）===`);
+  syncAgents(tools);
+
+  if (SYNC_MEMORY && tools.includes('claude')) {
     syncMemoryToClaude();
+  } else if (SYNC_MEMORY) {
+    console.log('Memory 镜像跳过：未启用 claude 工具');
   } else {
     console.log('Memory 未镜像（默认 opt-in；需要时加 --sync-memory）');
   }
 }
 
-main();
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().catch(err => {
+    console.error(err.message || err);
+    process.exit(1);
+  });
+}

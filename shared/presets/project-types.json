@@ -90,7 +90,7 @@
       ],
       "maturity": "reference",
       "recommended": false,
-      "note": "对应 flavor 已归档（docs/archive/flavors/），首版不随模板安装；需要时从归档目录手动接入。",
+      "note": "对应 flavor 已归档（git tag archive/v1-legacy），首版不随模板安装；需要时从该标签检出接入。",
       "installable": false,
       "archived": true
     },
@@ -107,7 +107,7 @@
       ],
       "maturity": "reference",
       "recommended": false,
-      "note": "对应 flavor 已归档（docs/archive/flavors/），首版不随模板安装；需要时从归档目录手动接入。",
+      "note": "对应 flavor 已归档（git tag archive/v1-legacy），首版不随模板安装；需要时从该标签检出接入。",
       "installable": false,
       "archived": true
     },
@@ -124,7 +124,7 @@
       ],
       "maturity": "reference",
       "recommended": false,
-      "note": "对应 flavor 已归档（docs/archive/flavors/），首版不随模板安装；需要时从归档目录手动接入。",
+      "note": "对应 flavor 已归档（git tag archive/v1-legacy），首版不随模板安装；需要时从该标签检出接入。",
       "installable": false,
       "archived": true
     },
@@ -216,7 +216,7 @@
       ],
       "maturity": "reference",
       "recommended": false,
-      "note": "对应 flavor 已归档（docs/archive/flavors/），首版不随模板安装；需要时从归档目录手动接入。",
+      "note": "对应 flavor 已归档（git tag archive/v1-legacy），首版不随模板安装；需要时从该标签检出接入。",
       "installable": false,
       "archived": true
     },
@@ -236,7 +236,7 @@
       ],
       "maturity": "reference",
       "recommended": false,
-      "note": "对应 flavor 已归档（docs/archive/flavors/），首版不随模板安装；需要时从归档目录手动接入。",
+      "note": "对应 flavor 已归档（git tag archive/v1-legacy），首版不随模板安装；需要时从该标签检出接入。",
       "installable": false,
       "archived": true
     },

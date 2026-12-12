@@ -7,7 +7,7 @@ description: "TypeScript 全栈 Monorepo（Fastify 5 + Drizzle + Next.js 16 + Vi
 
 # Full-Stack TypeScript 自动化测试实战指南
 
-本 Skill 为 `core/testing-skill/SKILL.md` 与 `core/testing-skill/references/browser-qa-skill/browser-qa-skill.md` 在 TypeScript 全栈 Monorepo 中的具体技术栈落地方案。
+本 Skill 为 `.agents/skills/testing-qa/SKILL.md` 与 `.agents/skills/testing-qa/references/browser-qa.md` 在 TypeScript 全栈 Monorepo 中的具体技术栈落地方案。
 
 ## 1. 四层测试工具栈对照
 

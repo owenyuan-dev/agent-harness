@@ -4,35 +4,26 @@ alwaysApply: true
 
 # CodeBuddy 项目规则入口
 
-> `.agents/` 是团队 AI 工作流和项目规则的唯一维护源。CodeBuddy 只做入口路由，不复制 workflow 正文。
-> CodeBuddy 可直接使用 `.codebuddy/skills/dev-*` 项目 skill 入口；这些入口由 `.agents/skills/dev-*` 生成，不手改。
+> 根 `AGENTS.md` 与 `.agents/` 是团队 AI 工程底座的唯一权威源。CodeBuddy 仅做入口路由，不复制规则正文。
+> `.codebuddy/skills/*` 由 `npm run ai:setup-adapters` 从 `.agents/skills/` 派生，禁止手改。
 
-## AI Workflow Router
+## AI Workflow Router（9 个正交 `dev-*` Skills）
 
-开始任何任务前，先按任务类型选择 `dev-*` 工作流，再读取内部 workflow 和必读 skills。
-
-| 任务类型 | 团队使用入口 | 内部 Workflow | 必读 Skill |
-|----------|----------|----------|-----------|
-| 开发（新功能 / PRD / 新页面 / 新组件 / 接口 / 需求分析） | `dev-development` | `.agents/workflows/development.md` | workflow-orchestration, <FRAMEWORK>, <FRAMEWORK>, api（+ 对象对应 skill） |
-| Bug 修复 | `dev-bugfix` | `.agents/workflows/bugfix.md` | review, testing（+ 问题对应 skill） |
-| 重构 / 优化（结构优化 / 性能优化 / 包体优化 / 流程优化） | `dev-refactor` | `.agents/workflows/refactor.md` | <FRAMEWORK>, review, testing（+ 对象对应 skill） |
-| 代码评审 / 提交前审查 / PR Review | `dev-pr-review` | `.agents/workflows/pr-review.md` | review, testing（+ diff 对应 skill） |
-| 发布 | `dev-release` | `.agents/workflows/release.md` | release, testing, git-mr, env-debug, monitoring |
-
-## CodeBuddy 用法示例
-
-```text
-请使用 dev-development 工作流，基于 <UI_FRAMEWORK> + <FRAMEWORK> + <HTTP_LIB> 开发：...
-```
+| 任务类型 | Skill 入口 | 定位 |
+| :--- | :--- | :--- |
+| 产品调研 / 盘问 / 需求拆解 | `.agents/skills/dev-discover/SKILL.md` | `product` / `grill` / `breakdown` |
+| 新功能 / 页面 / 接口 / 全栈切片 | `.agents/skills/dev-development/SKILL.md` | 契约先行 + 实跑验证 + 自审 |
+| Bug 定位与最小修复 | `.agents/skills/dev-bugfix/SKILL.md` | 复现 → 根因 → 最小修复 → 回归 |
+| 行为不变重构 / 性能优化 | `.agents/skills/dev-refactor/SKILL.md` | 锁基线 → 小步演进 → 数据对比 |
+| 代码自审 / PR 独立审查 | `.agents/skills/dev-review/SKILL.md` | `self` / `pr` 六维审计 |
+| 影响面分析 / 浏览器联调验收 | `.agents/skills/dev-test/SKILL.md` | `impact` / `verify` |
+| 研发四阶段门禁 | `.agents/skills/dev-gate/SKILL.md` | `dor` / `dod` / `release` / `retro` |
+| 发版与上线检查 | `.agents/skills/dev-release/SKILL.md` | 门禁 → 构建冒烟 → 合并打标 |
+| 任务系统操作 | `.agents/skills/dev-task/SKILL.md` | Provider 契约入口 |
 
 ## 执行约束
 
-- 先识别任务类型，再读取对应 `.agents/workflows/*.md`、`.agents/skills/core/*.md`、`.agents/rules/*.md` 和 `.agents/project/*.md`。
-- 项目 rules 入口：`.agents/rules/README.md`、`.agents/rules/project-rules.md`。
-- 项目上下文入口：`.agents/project/README.md`、`.agents/project/project-overview.md`、`.agents/project/folder-structure.md`。
-- Core skills 入口：`.agents/skills/README.md`。
-- 技术栈对齐：<HTTP_LIB>(<HTTP_LAYER>) + `src/api`、`src/hooks`、`src/store`(<STORE_LAYER>)、`src/typings`(+`src/types` 自动生成)、<UI_LIB>（目录与模块划分按所选 flavor README / `.agents/project/folder-structure.md`）。
-- 禁止自封装 request 绕过 <HTTP_LAYER>；禁止页面直写原生请求；目录命名以 folder-structure 登记为准，勿混用。
-- 不手改生成文件：完整清单见 `.agents/rules/generated-files-rules.md`。
-- 高风险链路（登录/支付/订单/钱包/优惠券/权限/全局 request/store）标记 High Risk + 人工复核。
-- 产出含：Summary / Changed Files / Platform Risks / Tests / Validation / Human Review Focus。
+- 先读 `AGENTS.md`、`.agents/project/overview.md`、`.agents/project/conventions.md` 与 `.agents/memory/MEMORY.md`，再按任务加载对应领域与已装 Flavor Skill。
+- 确定性红线禁越：严禁明文密钥入库、严禁手改生成物、严禁未带 `-- allow-destructive` 豁免的破坏性 DDL。
+- 高风险链路（认证/权限/支付/配额/多租户/迁移/全局配置）必读 `.agents/skills/stability-security/SKILL.md` 并标明 High Risk。
+- 交付五项齐全：Summary / Changed Files / Risks & Compatibility / Tests & Validation / Human Review Focus。

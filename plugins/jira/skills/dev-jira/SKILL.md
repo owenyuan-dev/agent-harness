@@ -25,7 +25,7 @@ metadata:
 
 ## submit 流程
 
-1. 前置不可跳：`dev-pre-test-check` 判 Go，且 `git-test-reset` 已完成。
+1. 前置不可跳：`dev-gate`（`dod` 模式）判 Go，且测试分支基线已确认。
 2. `selftest-report TASK-XXXX --run-checks` → 用户补人工判定后发布。
 3. `submit-test TASK-XXXX --dry-run` 预演 → 确认 → 正式流转 → 群通知文案交用户发送。
 
@@ -33,5 +33,5 @@ metadata:
 
 - 状态写入必须用户明确确认；工时建议只建议不写入。
 - 未改 Jira 状态 = 未提测；dry-run 必先行。
-- 质量判定归 `dev-pre-test-check`，Git 操作归 `git-skill`，本入口不越界代做。
+- 质量判定归 `dev-gate`，Git 操作归 `git-delivery`，本入口不越界代做。
 - MCP 未注册 / CLI 未安装时按 jira-ops §5 降级，不臆造状态。

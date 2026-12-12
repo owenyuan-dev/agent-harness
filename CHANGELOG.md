@@ -2,6 +2,23 @@
 
 本文件记录 `ai-template` 母仓自身的版本变化。格式参考 [Keep a Changelog](https://keepachangelog.com/)，版本遵循 [SemVer](https://semver.org/)。
 
+## [0.3.0] - 2026-12-12
+
+### Changed（2026 AAIF 原生正交架构升级）
+- **打破四层套娃 → AAIF 双层正交**：移除重复的 `shared/rules/`、`shared/workflows/`、`shared/hooks/` 与 `shared/skills/core/` 二级嵌套，所有 Skill 统一一级平铺到 `shared/skills/<name>/SKILL.md`（原生兼容 AAIF / Claude Code / Codex / OpenCode 自动发现），`references/` 严格单层扁平。
+- **命令与领域能力收敛**：
+  - `dev-*` 工作流从 16 收敛为 **9 个正交命令**（`dev-discover` / `dev-development` / `dev-bugfix` / `dev-refactor` / `dev-review` / `dev-test` / `dev-gate` / `dev-release` / `dev-task`）。
+  - 通用领域 Skill 从 13 收敛为 **6 个高密度自包含包**（`engineering-craft` / `stability-security` / `testing-qa` / `design-craft` / `git-delivery` / `memory-governance`）。
+  - `shared/project/` 11 → **4 份高维护率事实源**（`overview.md` / `conventions.md` / `testing-env.md` / `task-system.md`）；`shared/templates/` 18 → 精简高频模板；`shared/plans/` 升级为轻量 Spec 变更目录 `shared/changes/`。
+- **动态渲染根 `AGENTS.md`**：`init-template.mjs` 按实装 Flavors / Plugins 动态填充 `<!-- STACK_SKILLS_START --> ... <!-- STACK_SKILLS_END -->` 精确路径，彻底清零占位符断链与错名引用。
+- **仓库本体减重**：创建 Git 标签 `archive/v1-legacy` 完整留底历史归档，从 `main` 移除 138 文件 / 15.6k 行的 `docs/archive/`，更新 `docs/MIGRATION-2026.md` 找回指南。
+
+### Added（Executable Harness 硬传感器 + 按需装配 + 零依赖单测）
+- **双级确定性硬门禁**：`post-edit-check.mjs` 与 `scan-sensitive.mjs` 共用 `lib/sensitive-patterns.mjs`，对 4 类红线（明文密钥、手改生成物、未带 `-- allow-destructive` 豁免的破坏性 DDL、`--strict-contract` 契约漂移）执行 `exit 2` 硬阻断；普通质量提示保持 `exit 0` 软告警（支持 `--warn-only` 降级）。
+- **按需装配与开箱接线**：`init-template.mjs` 新增 `--profile=minimal|standard|full`、`--tools=claude,codex,codebuddy,trae`（默认仅 `claude`，基于 `ADAPTER_REGISTRY` 按需派生并预留 Cursor/Copilot 扩展点）、默认无损合并 `.claude/settings.json` Hooks（支持 `--hooks` / `--no-hooks`）及可选 `--git-hooks`（`.githooks/pre-commit`）。
+- **强化母仓校验门禁**：`check-skill-spec.mjs` 硬拦截二级嵌套与 `references/` 套娃；`check-links.mjs` 新增 `AGENTS.md` / `SKILL.md` 技能名路由校验；`sync-adapters.mjs` 全面对齐一级 AAIF Skill 与 `stack-profile.json` 配置工具。
+- **零依赖自动化单测**：新增 `tests/*.test.mjs`（Node 20+ 原生 `node:test`，13 项用例覆盖三档初始化、动态 `AGENTS.md`、无损 Hooks 合并、多工具按需派生、升级保留、硬阻断 Hooks 与契约同步），接入 `npm test` 与 GitHub Actions CI。
+
 ## [Unreleased]
 
 ### Changed（2026 结构精简）

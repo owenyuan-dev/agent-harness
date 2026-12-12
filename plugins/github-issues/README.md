@@ -1,6 +1,6 @@
 # GitHub Issues 插件（可选）
 
-> 任务系统 provider 之一。默认不安装；通用契约见 `shared/workflows/task-ops.md`。
+> 任务系统 provider 之一。默认不安装；通用契约见 `shared/skills/dev-task/SKILL.md`。
 
 ## 安装
 

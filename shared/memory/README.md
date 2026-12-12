@@ -45,12 +45,12 @@ metadata:
 
 **本项目 memory 真源 = `.agents/memory/`，写入请写这里，勿写 `~/.claude/...`。**
 
-1. AI 评估某事实值得沉淀（见 `.agents/skills/core/governance-skill/references/memory-skill/memory-skill.md` 的「何时存」判据）。
+1. AI 评估某事实值得沉淀（见 `.agents/skills/memory-governance/SKILL.md` §3 的「何时存」判据）。
 2. 用 Write 工具写到 `.agents/memory/<slug>.md`。
 3. 在 `MEMORY.md` 追加一行索引：`- [标题](<slug>.md) — hook`。
 4. 运行 `pnpm ai:setup-adapters -- --sync-memory` 把真源正向同步到 Claude 私有路径，recall 才能读到。
 
-> Claude Code 的 harness 默认指令指向私有路径，本目录 + `governance-skill/references/memory-skill/memory-skill.md` + 根 `AGENTS.md` 共同**覆盖**该默认：写真源，再同步。
+> Claude Code 的 harness 默认指令指向私有路径，本目录 + `.agents/skills/memory-governance/SKILL.md` + 根 `AGENTS.md` 共同**覆盖**该默认：写真源，再同步。
 
 ## 与 Claude Code 私有路径的关系
 
@@ -86,10 +86,9 @@ metadata:
 
 | 目录 | 定位 | 与 memory 的区别 |
 | --- | --- | --- |
-| `.agents/plans/` | 任务执行计划 | 临时、任务完归档；memory 是长期事实、跨任务召回 |
-| `.agents/sdd/` | 需求变更规格 | 结构化设计契约；memory 是碎片踩坑/决策 |
+| `.agents/changes/` | 轻量 Spec 变更 | 临时、任务完归档；memory 是长期事实、跨任务召回 |
 | `.agents/project/` | 编码前必读事实源 | 权威、结构化、主动读；memory 是隐性、被动召回 |
 | `AGENTS.md`（根/模块） | 项目规范权威源 | 规范；memory 是 AI 工作记忆（git log 看不出的 why） |
 | handoff（OS temp） | 单次会话交接 | 不进仓、一次性；memory 进 git、跨会话 |
 
-写入/维护规范见 `.agents/skills/core/governance-skill/references/memory-skill/memory-skill.md`。
+写入/维护规范见 `.agents/skills/memory-governance/SKILL.md`。

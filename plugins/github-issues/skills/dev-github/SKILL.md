@@ -8,7 +8,7 @@ metadata:
 # GitHub Issues（命令入口 · provider = github-issues）
 
 > 前置：`.agents/project/task-system.md` 中 `provider: github-issues` 且配置 `repo: <OWNER>/<REPO>`。
-> 契约与降级规则见 `.agents/workflows/task-ops.md`。
+> 契约与降级规则见 `.agents/skills/dev-task/SKILL.md`。
 
 ## 模式
 
@@ -25,5 +25,5 @@ metadata:
 
 1. 写操作先展示将要执行的命令与字段变化，用户确认后执行。
 2. 标签幂等：先 `gh issue view` 查当前标签，避免重复添加/残留旧状态。
-3. 提测前确认 `dev-pre-test-check` 已判 Go；质量判定不由本入口代做。
+3. 提测前确认 `dev-gate`（`dod` 模式）已判 Go；质量判定不由本入口代做。
 4. `gh` 未登录、repo 无权限或网络失败时停止，输出人工操作清单，禁止编造状态。

@@ -58,7 +58,7 @@ pnpm check:contract -- --scope <side>
 
 - 后端契约变更以后端 MR diff 为准（MR 必含 catalog / ts / contract.d.ts diff）。
 - 契约缺口（后端无对应端点/字段）：走缺口台账登记，**不在前端补假类型硬凑**。
-- 改动命中契约层时，测试档位不可降级（见 `validation-checklist.md` 的不可降级例外）。
+- 改动命中契约层时，测试档位不可降级（见 `.agents/skills/testing-qa/SKILL.md` 的不可降级例外）。
 
 ## §6 四态 diff 与硬门禁
 
@@ -78,4 +78,4 @@ pnpm check:contract -- --scope <side>
 - 契约副本**禁手改**（重放比对 + MANIFEST sha256 双拦）；改字段/加状态 → 去后端真源改 → 重跑 sync。
 - 同步器的上游格式修补（幂等空转 + 计数告警）：修补统计骤增 = 后端格式变了，先复核再升级规则。
 - `catalog/*.md` / `detail.md` 不落前端副本（体积大、消费频次低，直读后端仓）。
-- 生成物手改被 hooks / CI 硬阻断（见 `generated-files-rules.md`）。
+- 生成物手改被 hooks / CI 硬阻断（生成物清单见 `.agents/project/conventions.md`）。
