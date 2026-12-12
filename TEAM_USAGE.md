@@ -34,12 +34,12 @@
 | ④ 提测 | 前端开发 | 处理中 → 提测 | `dev-pre-test-check`（gate 判 Go）→ `git-test-reset` → `dev-jira-submit-test`（dry-run 先行） | 自测报告 + 提测说明（环境/账号/回归点）+ Jira 转「提测」+ 群通知文案 |
 | ⑤ 冒烟测试 + 设计师 UI 验收 | 前端开发 / 设计师 | 提测 | vitest 自动化 · `ui-verification` 配合 UI 走查；问题转 ⑥ | 冒烟部署通过 + UI 验收通过（UI 缺陷记 Jira） |
 | ⑥ 修复 Bug | 前端开发 | 修复中 → 提测 | `dev-bugfix` → 复审 + 回归 → `dev-jira-submit-test` 转回测试 | 修复 + 自测（含关联场景）+ 修复说明 |
-| ⑦ 验收与上线（+ 复盘） | 前端经理 / 产品 | 提测 → 已完成/关闭 | `dev-release`（商店类串 `dev-app-review`，仅 uni-app flavor）；迭代复盘 `dev-post-development-retrospective` | 验收记录 + 发布报告 + 复盘沉淀 |
+| ⑦ 验收与上线（+ 复盘） | 发布负责人 / 产品 | 提测 → 已完成/关闭 | `dev-release`（商店类串 `dev-app-review`，仅 uni-app flavor）；迭代复盘 `dev-post-development-retrospective` | 验收记录 + 发布报告 + 复盘沉淀 |
 
 三条贯穿全程的纪律（红线细则见「八」）：
 
 1. **状态先行**：`start` 是领取任务后的第一个动作，分支随后建（分支命名按团队规范 `feature/项目-模块-简述-Jira号`；子任务级细则见 `.agents/skills/dev-delivery-lifecycle/references/git_workflow.md`）。
-2. **提交号纪律**：commit message 任务号前置（如 `SAAS-XXXX-NN feat(order): ...`），工时建议与夜间归档都靠它匹配。
+2. **提交号纪律**：commit message 任务号前置（如 `TASK-XXXX-NN feat(order): ...`），工时建议与夜间归档都靠它匹配。
 3. **每日工时**：每天更新 Jira 剩余工时 / 已花工时；阻塞立即切「暂停」并 @ 相关人，不拖 deadline。
 
 ---
@@ -109,12 +109,12 @@ python "$JIRA_WORKFLOW/run.py" <command> [args]
 | 流程阶段 | 敲 | 产出 |
 | ---- | ---- | ---- |
 | ① 拆分补建 | `create --project <KEY> --parent <KEY> --summary "【前端】... 模块" --estimate 4h`（强制校验标题前缀 + 0.5~8h + 必填预估；批量拆分走 `dev-requirement-breakdown`） | 开发/自测子任务 |
-| ② 领取任务 | `wip`（WIP 检查，处理中 ≤2）→ `start SAAS-XXXX-NN`（未指派自动指派本人；子任务+主任务一起切「处理中」） | 状态就位 + WIP 无告警 |
-| ③ 开发每日 | `worklog SAAS-XXXX-NN --time 2h --comment "..."`；忘了记？`worklog-suggest`（只建议不写入，确认后逐条执行） | 工时真实反映进度 |
-| ③ 阻塞 | `transition SAAS-XXXX-NN --to 暂停 --comment "阻塞原因，@xxx"` + 同步前端经理 | 状态暂停 + 备注 |
-| ④ 提测前置 | `selftest-report SAAS-XXXX --run-checks`（Jira 子任务完成度 + Git 提交 + lint/type-check/test 实测；人工补判定后 `--comment` 发布 Jira 评论） | 自测报告 |
-| ④ 提测流转 | `submit-test SAAS-XXXX --dry-run` 预演 → 确认无误去 `--dry-run` 正式执行（子任务关单 + Checklist 评论 + 主任务提测说明 + 转「提测」+ 群通知文案，四步自动完成） | Jira「提测」+ 群通知文案 |
-| ④ 仅说明 | `submit-note SAAS-XXXX --comment`（不动状态） | 提测说明评论 |
+| ② 领取任务 | `wip`（WIP 检查，处理中 ≤2）→ `start TASK-XXXX-NN`（未指派自动指派本人；子任务+主任务一起切「处理中」） | 状态就位 + WIP 无告警 |
+| ③ 开发每日 | `worklog TASK-XXXX-NN --time 2h --comment "..."`；忘了记？`worklog-suggest`（只建议不写入，确认后逐条执行） | 工时真实反映进度 |
+| ③ 阻塞 | `transition TASK-XXXX-NN --to 暂停 --comment "阻塞原因，@xxx"` + 同步发布负责人 | 状态暂停 + 备注 |
+| ④ 提测前置 | `selftest-report TASK-XXXX --run-checks`（Jira 子任务完成度 + Git 提交 + lint/type-check/test 实测；人工补判定后 `--comment` 发布 Jira 评论） | 自测报告 |
+| ④ 提测流转 | `submit-test TASK-XXXX --dry-run` 预演 → 确认无误去 `--dry-run` 正式执行（子任务关单 + Checklist 评论 + 主任务提测说明 + 转「提测」+ 群通知文案，四步自动完成） | Jira「提测」+ 群通知文案 |
+| ④ 仅说明 | `submit-note TASK-XXXX --comment`（不动状态） | 提测说明评论 |
 | ⑥ 修 Bug | `transition <BUG-KEY> --to 修复中` → 修复自测 → `submit-test <BUG-KEY>` 转回「提测」 | 状态流转 + 修复说明 |
 | ⑦ 验收关单 | `close-task <KEY>`（验收记录评论 + 转完成态；未完成子任务不代关） | 验收记录 |
 | 每日例程 | `morning-brief` + `team-report`（晨会）；`daily-report` + `worklog-suggest` + `nightly-review`（收尾） | 晨报 / 团队日报 / 夜间归档（个人全局需求，无 dev-* 入口，CLI 直用） |
@@ -172,7 +172,7 @@ pip install --user -e ~/tools/jira-workflow
 CodeBuddy 一行命令（用户级，路径按本机实际）：
 
 ```bash
-codebuddy mcp add --scope user jira-workflow -- python D:\jiutian\ai-template\packages\jira-workflow\run.py mcp-serve
+codebuddy mcp add --scope user jira-workflow -- python <JIRA_CLI_PATH> mcp-serve
 ```
 
 ### 3.6 运行位置拆分
@@ -186,28 +186,28 @@ codebuddy mcp add --scope user jira-workflow -- python D:\jiutian\ai-template\pa
 
 ### 3.7 一个任务的完整生命周期（实战，8 步）
 
-以需求 `SAAS-6497` 为例（真机走通记录，图文版见工具仓库 `USAGE_GUIDE.md`）：
+以需求 `TASK-6497` 为例（真机走通记录，图文版见工具仓库 `USAGE_GUIDE.md`）：
 
 ```bash
 # ① 建开发子任务 + 自测子任务（校验前缀/0.5~8h/经办人缺省=本人）
-python -m jira_workflow create --project SAAS --parent SAAS-6497 \
+python -m jira_workflow create --project TASK --parent TASK-6497 \
     --summary "【前端】xxx开发 工作流模块" --estimate 4h
-python -m jira_workflow create --project SAAS --parent SAAS-6497 --type 测试子任务 \
+python -m jira_workflow create --project TASK --parent TASK-6497 --type 测试子任务 \
     --summary "【前端】xxx自测 工作流模块" --estimate 1h
 # ② WIP 检查 + 领取（start 子任务会连同主任务一起切「处理中」）
-python -m jira_workflow wip && python -m jira_workflow start SAAS-XXXX-NN
+python -m jira_workflow wip && python -m jira_workflow start TASK-XXXX-NN
 # ③ 开发中：记工时 / 阻塞标记
-python -m jira_workflow worklog SAAS-XXXX-NN --time 3h --comment "..."
+python -m jira_workflow worklog TASK-XXXX-NN --time 3h --comment "..."
 # ④ 提测前：自测报告（业务项目内先过 /dev-pre-test-check 判 Go + git-test-reset）
-python -m jira_workflow selftest-report SAAS-6497 --run-checks
+python -m jira_workflow selftest-report TASK-6497 --run-checks
 # ⑤ 提测：dry-run 预演 → 正式执行
-python -m jira_workflow submit-test SAAS-6497 --dry-run
-python -m jira_workflow submit-test SAAS-6497 \
+python -m jira_workflow submit-test TASK-6497 --dry-run
+python -m jira_workflow submit-test TASK-6497 \
   --env "test 环境/分支" --account "test01/pwd/租户A" \
   --changes "本次改了什么" --impact "影响范围" --regression "重点回归点" --tester "测试同学姓名"
 # ⑥ 修 Bug：transition --to 修复中 → 修复自测 → submit-test <BUG-KEY>
-# ⑦ 验收关单：close-task SAAS-6497
-# ⑧ 仅发说明不动状态：submit-note SAAS-6497 --comment
+# ⑦ 验收关单：close-task TASK-6497
+# ⑧ 仅发说明不动状态：submit-note TASK-6497 --comment
 ```
 
 终态：主任务「提测」，开发/自测子任务「已完成」；群通知文案复制发群（@测试负责人，网页端评论补 @）。
@@ -292,15 +292,15 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 
 ```text
 请使用 dev-jira-task 工作流：
-领取任务 SAAS-XXXX-NN（先做 WIP 检查，确认后 start 切处理中）
-/ 查我的任务 / 记工时 SAAS-XXXX-NN 3h「做了什么」（或给我今天的工时补记建议）
-/ SAAS-XXXX-NN 阻塞了，切暂停并备注「原因，@相关人」
+领取任务 TASK-XXXX-NN（先做 WIP 检查，确认后 start 切处理中）
+/ 查我的任务 / 记工时 TASK-XXXX-NN 3h「做了什么」（或给我今天的工时补记建议）
+/ TASK-XXXX-NN 阻塞了，切暂停并备注「原因，@相关人」
 ```
 
 ### Jira 提测流转
 
 ```text
-请使用 dev-jira-submit-test 工作流提测 SAAS-XXXX：
+请使用 dev-jira-submit-test 工作流提测 TASK-XXXX：
 先出 /dev-pre-test-check 判定（须 Go），生成自测报告（--run-checks），
 再 submit-test --dry-run 预演给我确认，确认后正式执行并给群通知文案。
 提测说明补充：环境 xxx / 账号 xxx / 变更 xxx / 影响范围 xxx / 回归点 xxx。
@@ -358,7 +358,7 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 1. 🚫 **未自测直接提测**（自测未过 = 禁止提测）。
 2. 🚫 **未通过代码评审合并代码**（提交前跑 `dev-code-review`）。
 3. 🚫 **不更新工时、不登记已花工时**（每日更新）。
-4. 🚫 **阻塞不反馈，拖到 deadline 才说**（立即切「暂停」+ @ 相关人 + 同步前端经理；24h 内上报）。
+4. 🚫 **阻塞不反馈，拖到 deadline 才说**（立即切「暂停」+ @ 相关人 + 同步发布负责人；24h 内上报）。
 5. 🚫 **无法复现直接关 Bug**（主动找提测人沟通：录屏/打日志）。
 
 ### 提测红线
@@ -406,7 +406,7 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 | Adapter 一致性校验 | `pnpm check:adapters` |
 | Memory 反向回流 / 一致性校验 | `pnpm ai:memory-pull` / `pnpm ai:memory-check` |
 | AI 度量月报 | `pnpm ai:metrics` |
-| 生成任务号前置的标准提交信息 | `pnpm commit:helper --task SAAS-XXXX-NN`（dev-delivery-lifecycle 脚本） |
+| 生成任务号前置的标准提交信息 | `pnpm commit:helper --task TASK-XXXX-NN`（dev-delivery-lifecycle 脚本） |
 | 提交规范扫描 / 流程执行报告 | `pnpm commit:tracker scan --count 100`（检测提交是否带任务号） |
 
 ---
@@ -415,7 +415,7 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 
 本手册是**模板包级**文档，init 不自动拷贝（内含团队级事实，占位符化易漂移）。接入模板后建议：
 
-1. 整体拷贝到目标项目根：`cp packages/ai-template/TEAM_USAGE.md <目标项目>/TEAM_USAGE.md`。
+1. 整体拷贝到目标项目根：`cp TEAM_USAGE.md <目标项目>/TEAM_USAGE.md`。
 2. 按项目实际裁剪：
    - 占位符替换：`<API_DOC_SITE>`（Apifox site）、`<HTTP_LIB>` / `<HTTP_LAYER>` / `<GEN_FILES>`（与项目 CHECKLIST.md 一致）。
    - 纯 admin-naive 项目：删除 `dev-app-review` 行与 uni-app 专属内容（`pages.config.ts` 等）。

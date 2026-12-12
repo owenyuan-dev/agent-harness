@@ -1,13 +1,15 @@
 {
   "name": "ai-template",
   "version": "0.2.0",
-  "description": "多技术栈 AI 团队协作工程底座（Vue3/uni-app/React/Next.js + Node/Python/Java + PostgreSQL/Redis + 全栈协同）",
+  "description": "Multi-Stack AI Engineering Harness Generator — 一份 AGENTS.md 派生 Claude Code / Codex / CodeBuddy / Trae 入口，可组合 flavor、零运行时依赖",
   "type": "module",
   "private": true,
   "scripts": {
     "init": "node init-template.mjs",
     "check:adapters": "node shared/scripts/ai-hooks/sync-adapters.mjs",
-    "ai:setup-adapters": "node shared/scripts/ai-hooks/setup-adapters.mjs"
+    "ai:setup-adapters": "node shared/scripts/ai-hooks/setup-adapters.mjs",
+    "check:hygiene": "node check-open-source-hygiene.mjs",
+    "check": "npm run check:adapters && npm run check:hygiene"
   },
   "keywords": [
     "ai",

@@ -34,10 +34,10 @@
 | 项目 | 标识/主色 | 协议域名 | privacyDoc 配置 | 营业执照 | 提审待办 |
 |------|----------|---------|----------------|---------|---------|
 | 悦享界 saas | green | ua.xzwoxh.cn | ❌ 未配 | 待核实 | 配 privacyDoc + 主体资质 + ICP |
-| 追伴 zhuiban | green | agre.oss.zhuiban.cloud | ❌ 未配 | 待核实 | 配 privacyDoc + 主体资质（生产与 saas 复用，凭证独立化待跟进） |
-| 千悦集 qianyueji | orange | ysxy.hnsywl.top | ✅ 已配 | ✅ 海南时韵网络科技 | ICP 号核实 + 食品类目核实（**唯一已就绪**） |
-| 苗元集 miaoyuanji | blue | ysxy.hnsywl.top（与 qianyueji 同域） | ❌ 未配 | 待核实 | 配 privacyDoc + 主体资质 |
-| 本草食方 bcsf | 金 #D3B17D | bcsf.oss.hnsywl.top（@TODO 替换） | ❌ 未配 | 待核实（service.phone 已配） | **食品/健康类目资质核实**（食方涉食品/保健，可能需食品经营许可 + 保健食品备案）+ privacyDoc |
+| <PROJECT_B> <PROJECT_B> | green | agre.oss.<PROJECT_B>.cloud | ❌ 未配 | 待核实 | 配 privacyDoc + 主体资质（生产与 saas 复用，凭证独立化待跟进） |
+| 千悦集 <PROJECT_A> | orange | ysxy.<DOMAIN> | ✅ 已配 | ✅ 海南时韵网络科技 | ICP 号核实 + 食品类目核实（**唯一已就绪**） |
+| 苗元集 miaoyuanji | blue | ysxy.<DOMAIN>（与 <PROJECT_A> 同域） | ❌ 未配 | 待核实 | 配 privacyDoc + 主体资质 |
+| 本草食方 bcsf | 金 #D3B17D | bcsf.oss.<DOMAIN>（@TODO 替换） | ❌ 未配 | 待核实（service.phone 已配） | **食品/健康类目资质核实**（食方涉食品/保健，可能需食品经营许可 + 保健食品备案）+ privacyDoc |
 
 > **关键判定**：
 > - 5 项目均为**电商直播**，依法规**不需《网络文化经营许可证》**（《网络表演》许可适用于秀场/娱乐直播，电商直播不属网络表演——依据北京市文旅局通知及穿山甲平台说明）。

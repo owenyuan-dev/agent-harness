@@ -74,7 +74,7 @@ freedom: medium
 
 **必须提供**:
 ```text
-Jira需求地址: https://jira.example.com/browse/SAAS-XXXX
+Jira需求地址: https://jira.example.com/browse/TASK-XXXX
 ```
 
 **可选信息**（至少提供一个，优先级从高到低）:
@@ -102,8 +102,8 @@ Jira需求地址: https://jira.example.com/browse/SAAS-XXXX
 
 **调用方式**:
 ```
-# MCP（推荐）：mcp__jira-workflow__issue_info(key="SAAS-XXXX")
-# CLI 降级：python -m jira_workflow issue-info SAAS-XXXX
+# MCP（推荐）：mcp__jira-workflow__issue_info(key="TASK-XXXX")
+# CLI 降级：python -m jira_workflow issue-info TASK-XXXX
 ```
 
 #### 1.3 解析原型/需求内容
@@ -112,7 +112,7 @@ Jira需求地址: https://jira.example.com/browse/SAAS-XXXX
 
 ##### 🌐 方式 A：playwright-mcp-server 浏览器抓取（⭐ 内网原型首选）
 
-**适用场景**：原型地址为内网 HTTP 地址（如 `http://172.16.10.52:8080/...`），`web_fetch` 因强制 HTTPS 升级会失败，**必须使用 `playwright-mcp-server` MCP 工具**通过真实浏览器访问。
+**适用场景**：原型地址为内网 HTTP 地址（如 `http://<INTERNAL_HOST>:8080/...`），`web_fetch` 因强制 HTTPS 升级会失败，**必须使用 `playwright-mcp-server` MCP 工具**通过真实浏览器访问。
 
 > 完整操作手册（6 步标准抓取流程 + Axure iframe 提取要点 + 多页遍历）见 👉 [references/prototype_fetch_guide.md](references/prototype_fetch_guide.md)
 
@@ -261,18 +261,18 @@ content = extract_requirement_content(jira_url, jira_token)
 **按模块拆分原则**:
 
 ```
-父需求 SAAS-XXXX: [需求标题]
+父需求 TASK-XXXX: [需求标题]
 ├── 前端任务
-│   ├── SAAS-XXXX-01: 页面A开发（UI + 交互）
-│   ├── SAAS-XXXX-02: 页面B开发（UI + 交互）
-│   ├── SAAS-XXXX-03: API对接（接口调用 + 数据处理）
-│   └── SAAS-XXXX-04: 状态管理（Store/Hook）
+│   ├── TASK-XXXX-01: 页面A开发（UI + 交互）
+│   ├── TASK-XXXX-02: 页面B开发（UI + 交互）
+│   ├── TASK-XXXX-03: API对接（接口调用 + 数据处理）
+│   └── TASK-XXXX-04: 状态管理（Store/Hook）
 ├── 后端任务（如需）
-│   ├── SAAS-XXXX-05: 接口A实现
-│   └── SAAS-XXXX-06: 接口B实现
+│   ├── TASK-XXXX-05: 接口A实现
+│   └── TASK-XXXX-06: 接口B实现
 └── 自测任务
-    ├── SAAS-XXXX-07: 功能自测（前端）
-    └── SAAS-XXXX-08: 联调自测（前后端）
+    ├── TASK-XXXX-07: 功能自测（前端）
+    └── TASK-XXXX-08: 联调自测（前后端）
 ```
 
 **工时预估标准**（单一来源，不在此双写数值）：👉 [`../dev-requirement-breakdown/references/estimation_standards.md`](../dev-requirement-breakdown/references/estimation_standards.md)（难度评级 × AI 系数，条目级 0.5~8h，含自测子任务预估）
@@ -284,9 +284,9 @@ content = extract_requirement_content(jira_url, jira_token)
 **通道 A（默认）：jira-workflow `create`**（单条/少量任务，自带 0.5~8h 校验、必填预估、自测子任务类型）：
 
 ```bash
-python -m jira_workflow create --project SAAS --parent SAAS-XXXX \
+python -m jira_workflow create --project TASK --parent TASK-XXXX \
   --summary "【前端】页面A开发（UI + 交互）" --estimate 2h
-python -m jira_workflow create --project SAAS --parent SAAS-XXXX \
+python -m jira_workflow create --project TASK --parent TASK-XXXX \
   --type 测试子任务 --summary "【前端】功能自测" --estimate 1h
 ```
 
@@ -294,13 +294,13 @@ python -m jira_workflow create --project SAAS --parent SAAS-XXXX \
 
 ```bash
 python .agents/skills/dev-delivery-lifecycle/scripts/create_delivery_tasks.py \
-  --parent SAAS-XXXX \
-  --tasks local/SAAS-XXXX_tasks.json \
+  --parent TASK-XXXX \
+  --tasks local/TASK-XXXX_tasks.json \
   --token $JIRA_TOKEN \
   --base-url $JIRA_BASE_URL
 ```
 
-> 📁 **文件输出约定**：任务配置 JSON（`local/SAAS-XXXX_tasks.json`）和交付报告（`local/delivery_report_SAAS-XXXX_YYYYMMDD_HHMMSS.md`）统一输出到项目根目录的 `local/` 目录，该目录已在 `.gitignore` 中配置（`/local/`），不会被 Git 提交。如项目中尚未创建该目录，脚本会自动创建。
+> 📁 **文件输出约定**：任务配置 JSON（`local/TASK-XXXX_tasks.json`）和交付报告（`local/delivery_report_TASK-XXXX_YYYYMMDD_HHMMSS.md`）统一输出到项目根目录的 `local/` 目录，该目录已在 `.gitignore` 中配置（`/local/`），不会被 Git 提交。如项目中尚未创建该目录，脚本会自动创建。
 
 **输出**: 子任务链接列表
 ```markdown
@@ -308,8 +308,8 @@ python .agents/skills/dev-delivery-lifecycle/scripts/create_delivery_tasks.py \
 
 | 任务Key | 任务名称 | 预估工时 | 负责人 | 链接 |
 |---------|---------|---------|--------|------|
-| SAAS-XXXX-01 | 订单列表页开发 | 2h | @dev1 | [查看](link) |
-| SAAS-XXXX-02 | 订单详情页开发 | 2.5h | @dev2 | [查看](link) |
+| TASK-XXXX-01 | 订单列表页开发 | 2h | @dev1 | [查看](link) |
+| TASK-XXXX-02 | 订单详情页开发 | 2.5h | @dev2 | [查看](link) |
 | ... | ... | ... | ... | ... |
 ```
 
@@ -329,8 +329,8 @@ python .agents/skills/dev-delivery-lifecycle/scripts/create_delivery_tasks.py \
 **校验步骤**（统一走 jira-workflow，通道约定见 `.agents/workflows/jira-ops.md` §1）：
 
 ```bash
-# 方式 1（推荐）：MCP —— mcp__jira-workflow__issue_info(key="SAAS-XXXX")，查看 fields.subtasks
-# 方式 2（降级）：CLI —— python -m jira_workflow issue-info SAAS-XXXX
+# 方式 1（推荐）：MCP —— mcp__jira-workflow__issue_info(key="TASK-XXXX")，查看 fields.subtasks
+# 方式 2（降级）：CLI —— python -m jira_workflow issue-info TASK-XXXX
 ```
 
 > 无子任务时输出「⛔ 请先执行 Phase 3 创建子任务后再编码」；已有子任务时列出 key + summary 供记录。
@@ -359,35 +359,35 @@ python .agents/skills/dev-delivery-lifecycle/scripts/create_delivery_tasks.py \
 # ✅ Step 1: 从对应迭代分支创建功能分支
 git checkout sprint/v1.2
 git pull origin sprint/v1.2
-git checkout -b feature/v1.2/SAAS-XXXX-NN-task-short-name
+git checkout -b feature/v1.2/TASK-XXXX-NN-task-short-name
 
-# 示例: 为子任务 SAAS-4902-01 创建分支
-git checkout -b feature/v1.2/SAAS-4902-01-order-list
+# 示例: 为子任务 TASK-4902-01 创建分支
+git checkout -b feature/v1.2/TASK-4902-01-order-list
 ```
 
 **分支命名规范**: `feature/vx.y/{父需求编号}-{子任务序号}-{简短描述}`
 
 | 子任务 | 分支名 | 说明 |
 |--------|--------|------|
-| SAAS-4902-01 | `feature/v1.2/SAAS-4902-01-order-list` | 订单列表页 |
-| SAAS-4902-02 | `feature/v1.2/SAAS-4902-02-order-detail` | 订单详情页 |
-| SAAS-4902-03 | `feature/v1.2/SAAS-4902-03-api-integration` | API对接 |
+| TASK-4902-01 | `feature/v1.2/TASK-4902-01-order-list` | 订单列表页 |
+| TASK-4902-02 | `feature/v1.2/TASK-4902-02-order-detail` | 订单详情页 |
+| TASK-4902-03 | `feature/v1.2/TASK-4902-03-api-integration` | API对接 |
 
 #### 4.1 Commit Message 规范（强制关联子任务）
 
 > 📋 **完整模板规范**：[references/commit_message_template.md](references/commit_message_template.md)
 >
-> **强制要求**：每次 Commit **必须**包含 Jira 子任务编号（`SAAS-XXXX`），无编号视为不合规。
+> **强制要求**：每次 Commit **必须**包含 Jira 子任务编号（`TASK-XXXX`），无编号视为不合规。
 
 所有提交**必须**包含 Jira 任务编号，使用标准化提交助手自动生成：
 
 ```bash
 # ✅ 推荐方式：使用提交助手（交互式）
-pnpm commit:helper --task SAAS-4902-01
+pnpm commit:helper --task TASK-4902-01
 
 # ✅ 命令行模式
 pnpm commit:helper \
-  --task SAAS-4902-01 \
+  --task TASK-4902-01 \
   --type feat \
   --scope order \
   "实现订单列表页UI和分页加载"
@@ -395,10 +395,10 @@ pnpm commit:helper \
 
 **生成的标准格式**（任务号前置，对齐 husky）:
 ```
-SAAS-4902-01 feat(order): 实现订单列表页UI和分页加载
+TASK-4902-01 feat(order): 实现订单列表页UI和分页加载
 
-关联父需求: SAAS-4902
-子任务: SAAS-4902-01
+关联父需求: TASK-4902
+子任务: TASK-4902-01
 ```
 
 **提交助手会自动**：
@@ -414,7 +414,7 @@ SAAS-4902-01 feat(order): 实现订单列表页UI和分页加载
 ```bash
 # 1. 从迭代分支创建特性分支
 git checkout sprint/v1.2 && git pull origin sprint/v1.2
-git checkout -b feature/v1.2/SAAS-XXXX-task-name
+git checkout -b feature/v1.2/TASK-XXXX-task-name
 
 # 2. 读取项目规则和工作流
 # （自动加载 dev-development skill）
@@ -567,7 +567,7 @@ pnpm build:app
 
 #### 6.1 生成交付报告
 
-> 📁 交付报告输出到 `local/delivery_report_SAAS-XXXX_YYYYMMDD_HHMMSS.md`（Git 忽略目录），`create_delivery_tasks.py` 脚本会自动生成；也可手动创建。
+> 📁 交付报告输出到 `local/delivery_report_TASK-XXXX_YYYYMMDD_HHMMSS.md`（Git 忽略目录），`create_delivery_tasks.py` 脚本会自动生成；也可手动创建。
 >
 > **报告模板**（基本信息 / 任务完成情况 / 质量指标 / 变更文件清单（高风险标记）/ 已知风险 / 人工自测指引 P0-P2 / 附件）：👉 [references/delivery_standards.md](references/delivery_standards.md)「交付报告模板」节。
 
@@ -597,9 +597,9 @@ pnpm build:app
 > **完整流程详见**: [references/git_workflow.md](references/git_workflow.md)（分支模型 / Commit / MR 模板 / 合并策略）与 [references/git_workflow_cheatsheet.md](references/git_workflow_cheatsheet.md)（日常快速参考）。此处仅列关键链路：
 
 ```text
-1. 提交：pnpm commit:helper --task SAAS-XXXX-NN（自动生成任务号前置的 Commit Message）
+1. 提交：pnpm commit:helper --task TASK-XXXX-NN（自动生成任务号前置的 Commit Message）
 2. 追踪：pnpm commit:tracker scan --count 100（Git log 合规性统计：合规率/开发者排名/不合规清单）
-3. 推送：git push -u origin feature/vx.y/SAAS-XXXX-NN-task-name
+3. 推送：git push -u origin feature/vx.y/TASK-XXXX-NN-task-name
 4. MR：标题 [{父需求编号}] {子任务名称} ({TASK_KEY})；描述含 Jira 链接/变更清单/质量结果/自测报告/CR 结果/高风险标记（模板见 git_workflow.md）
 5. 审查合并：Reviewer 确认（Jira 编号齐全/无 VAF 残留/技术栈合规/高风险已标记）→ Squash and Merge 到 sprint/*
 6. 清理：切回迭代分支 → 删除已合并功能分支 → 更新 Jira 子任务状态 Done/Closed
@@ -677,12 +677,12 @@ dev-delivery-lifecycle/
 ```text
 # 有原型（最常用）
 请使用 dev-delivery-lifecycle 完成需求交付：
-Jira地址: https://jira.example.com/browse/SAAS-4902
-原型地址: http://172.16.10.52:8080/xxx.html
+Jira地址: https://jira.example.com/browse/TASK-4902
+原型地址: http://<INTERNAL_HOST>:8080/xxx.html
 
 # 无原型（自动启用降级模式，功能点级拆分）
 请使用 dev-delivery-lifecycle 完成需求交付（无原型模式）：
-Jira地址: https://jira.example.com/browse/SAAS-5001
+Jira地址: https://jira.example.com/browse/TASK-5001
 
 # 可选附加输入：设计稿（figma）/ 接口文档（swagger）/ 优先级 / 截止日期 / 仅执行特定阶段（如 Phase 1-3、Phase 5）
 ```
@@ -745,7 +745,7 @@ A: 进入 Bug 修复循环（调用 dev-bugfix），修复后重新审查。
 
 ## 📊 成功案例参考
 
-**SAAS-4902 订单分配归属门店优化**（输入：Jira + 内网原型）：
+**TASK-4902 订单分配归属门店优化**（输入：Jira + 内网原型）：
 
 - Phase 1-2：提取 12 个功能点，发现 2 个需求闭环问题（缺取消分配确认、缺空状态处理）
 - Phase 3：拆分 9 开发任务 + 3 自测任务，共 19.5h

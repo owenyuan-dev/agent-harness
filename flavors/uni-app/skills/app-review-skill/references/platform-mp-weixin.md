@@ -72,7 +72,7 @@
 
 审查时核对：
 - `config/projects/{name}/index.ts` 的 `pages.review` 裁剪是否充分（entertainment/short-play 等审核高危页是否排除）。
-- ⚠️ JTLive 分包不可裁（含 IM SDK，裁了崩）。
+- ⚠️ <LIVE_MODULE> 分包不可裁（含 IM SDK，裁了崩）。
 - `--review` 产物 `reviewMode:!1`（false，仅裁页面不触发 isReviewMode）。
 
 ## 5. 包体与性能

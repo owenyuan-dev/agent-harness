@@ -9,7 +9,7 @@
 
 | 操作 | 首选 | 降级 |
 |------|------|------|
-| 查需求/子任务（Phase 1.2 / Phase 4 门禁） | MCP `mcp__jira-workflow__issue_info(key="SAAS-XXXX")` | CLI `python -m jira_workflow issue-info SAAS-XXXX` |
+| 查需求/子任务（Phase 1.2 / Phase 4 门禁） | MCP `mcp__jira-workflow__issue_info(key="TASK-XXXX")` | CLI `python -m jira_workflow issue-info TASK-XXXX` |
 | 建子任务（Phase 3.2 通道 A） | CLI `jira_workflow create`（0.5~8h 校验、必填预估） | — |
 | 建子任务（Phase 3.2 通道 B，存量） | `scripts/create_delivery_tasks.py` 批量 | — |
 | 状态流转 / 提测（Phase 6.2.1） | `/dev-jira-submit-test`（见 jira-ops.md §3.1） | — |
@@ -21,8 +21,8 @@
 主路径（SKILL.md 已列）：
 
 ```bash
-# MCP: mcp__jira-workflow__issue_info(key="SAAS-XXXX") → fields.subtasks
-# CLI: python -m jira_workflow issue-info SAAS-XXXX
+# MCP: mcp__jira-workflow__issue_info(key="TASK-XXXX") → fields.subtasks
+# CLI: python -m jira_workflow issue-info TASK-XXXX
 ```
 
 判断逻辑：subtasks 为空 → 「⛔ 无子任务，请先执行 Phase 3 创建子任务后再编码」；非空 → 列出 key + summary 记录备用。
@@ -37,7 +37,7 @@ Get-Content env/.jira.local | ForEach-Object {
     }
 }
 $h=@{Authorization="Bearer $env:JIRA_TOKEN"}
-$r=Invoke-RestMethod -Uri "$env:JIRA_BASE_URL/rest/api/2/issue/SAAS-XXXX?fields=subtasks,summary" -Headers $h
+$r=Invoke-RestMethod -Uri "$env:JIRA_BASE_URL/rest/api/2/issue/TASK-XXXX?fields=subtasks,summary" -Headers $h
 if ($r.fields.subtasks.Count -eq 0) {
   Write-Output "⛔ 无子任务，请先执行 Phase 3 创建子任务后再编码"
 } else {
@@ -52,13 +52,13 @@ if ($r.fields.subtasks.Count -eq 0) {
 
 ```bash
 python .agents/skills/dev-delivery-lifecycle/scripts/create_delivery_tasks.py \
-  --parent SAAS-XXXX \
-  --tasks local/SAAS-XXXX_tasks.json \
+  --parent TASK-XXXX \
+  --tasks local/TASK-XXXX_tasks.json \
   --token $JIRA_TOKEN \
   --base-url $JIRA_BASE_URL
 ```
 
-- 任务配置 JSON（`local/SAAS-XXXX_tasks.json`）与交付报告（`local/delivery_report_SAAS-XXXX_YYYYMMDD_HHMMSS.md`）统一输出到项目根 `local/` 目录（`.gitignore` 已配 `/local/`），目录不存在时自动创建。
+- 任务配置 JSON（`local/TASK-XXXX_tasks.json`）与交付报告（`local/delivery_report_TASK-XXXX_YYYYMMDD_HHMMSS.md`）统一输出到项目根 `local/` 目录（`.gitignore` 已配 `/local/`），目录不存在时自动创建。
 - 建单结果核对：`issue-info` 或 Jira 网页端确认子任务数量/工时/经办人；如脚本因网络超时误报失败但实际建单成功，删除重复任务用 `DELETE /rest/api/2/issue/{key}`（详见 `../dev-requirement-breakdown/SKILL.md` 注意事项）。
 
 ## 4. 与 jira-ops 的边界（不重复走两套）

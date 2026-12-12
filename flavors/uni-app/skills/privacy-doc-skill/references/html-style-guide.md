@@ -6,8 +6,8 @@
 
 ```
 config/templates/privacy/html-blueprint/
-├── privacy-policy.qianyueji.html   # 隐私政策样式蓝本
-└── user-agreement.qianyueji.html   # 用户协议样式蓝本
+├── privacy-policy.<PROJECT_A>.html   # 隐私政策样式蓝本
+└── user-agreement.<PROJECT_A>.html   # 用户协议样式蓝本
 ```
 
 两份蓝本已清洗掘金浏览器插件注入的垃圾 CSS（jj-flash-note / jjext-color），保留正文 + 干净样式。

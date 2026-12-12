@@ -18,11 +18,11 @@
 
 ```bash
 # 方式 1：init 时安装（仅 multi-project-config 可选）
-node packages/ai-template/init-template.mjs /path
+node init-template.mjs /path
 # → 对「装 multi-project-config?」回 y
 
 # 方式 2：手动复制（历史参考三包：schema-rendering / theme-color-system / monitoring）
-cp -r packages/ai-template/enhancements/theme-color-system/* /path/.agents/skills/  # 按需合并
+cp -r enhancements/theme-color-system/* /path/.agents/skills/  # 按需合并
 ```
 
 每包含：
@@ -32,8 +32,8 @@ cp -r packages/ai-template/enhancements/theme-color-system/* /path/.agents/skill
 
 ## 各包去项目特定要点
 
-### multi-project-config（原 saas-config）
-- **去**：saas/qianyueji 等项目名 → `<PROJECT_NAMES>`；易宝支付特定配置；configCache 具体 key。
+### multi-project-config（原 <multi-project-config>）
+- **去**：<PROJECT_A>/<PROJECT_A> 等项目名 → `<PROJECT_NAMES>`；<PAYMENT_PROVIDER>特定配置；configCache 具体 key。
 - **留**：多项目配置机制 / 构建期切换 / 缓存骨架 / 主题·域名·包名映射模板。
 
 ### schema-rendering（原 schema）⚠ 难度最高
@@ -47,7 +47,7 @@ cp -r packages/ai-template/enhancements/theme-color-system/* /path/.agents/skill
 - **拆适配段**：uni 段（--up-* 桥接）与 admin 段（NConfigProvider overrides）分开。
 
 ### monitoring（原 monitoring）
-- **去**：Aegis SDK；CLS 采集；直播埋点 watchReportService/customerOwnerId；具体路径。
+- **去**：Aegis SDK；CLS 采集；直播埋点 <BIZ_TRACK_SERVICE>/<BIZ_USER_ID>；具体路径。
 - **留**：三通道架构（错误 + 性能 + 业务埋点）+ 上报策略（采样/节流/离线/重试）+ 性能预算 + 埋点字段命名。
 - **占位**：`<ERROR_SDK>` / `<WEB_VITALS_LIB>` / `<BIZ_TRACK_SCHEMA>` / `<BIZ_USER_SCOPE>`。
 

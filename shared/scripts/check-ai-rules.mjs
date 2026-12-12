@@ -23,7 +23,6 @@ const PNPM_BUILTINS = new Set([
 const TARGETS = [
   'AGENTS.md',
   '.codebuddy/rules',
-  '.cursor/rules',
   '.agents/rules',
   '.agents/hooks',
   '.agents/workflows',
@@ -34,7 +33,6 @@ const TARGETS = [
 const ROOT_PREFIXES = [
   '.agents/',
   '.codebuddy/',
-  '.cursor/',
   '.claude/',
   '.trae/',
   'apps/',

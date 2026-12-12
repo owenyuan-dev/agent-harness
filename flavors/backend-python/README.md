@@ -4,4 +4,4 @@
 
 ## 包含资产
 - `skills/python-fastapi-skill.md`：`asyncio` 事件循环防阻塞、Pydantic v2 严格建模、异步数据库连接池、AI 流式断连止损与 Text2SQL/MCP 安全护栏、Pytest 异步测试。
-- `rules/backend-python-patterns.mdc`：Cursor / CodeBuddy `*.py` 自动挂载索引。
+- `rules/backend-python-patterns.mdc`：CodeBuddy `*.py` 自动挂载索引。

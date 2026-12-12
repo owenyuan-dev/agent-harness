@@ -10,13 +10,13 @@
  *
  * 使用方式：
  *   # 交互式模式（推荐）
- *   pnpm commit:helper --task SAAS-4902-01
+ *   pnpm commit:helper --task TASK-4902-01
  *
  *   # 指定参数模式
- *   pnpm commit:helper --task SAAS-4902-01 --type feat --scope order "实现订单列表页"
+ *   pnpm commit:helper --task TASK-4902-01 --type feat --scope order "实现订单列表页"
  *
  *   # 管道方式直接提交
- *   pnpm commit:helper --task SAAS-4902-01 "描述" | git commit -F -
+ *   pnpm commit:helper --task TASK-4902-01 "描述" | git commit -F -
  */
 
 import process, { stdin as input, stdout as output } from 'node:process';
@@ -40,7 +40,7 @@ const COMMIT_TYPES = {
   chore: '其他不修改源码或测试文件的变更',
 };
 
-/** Jira 任务编号正则（匹配如 SAAS-4902-01, PROJ-123 等） */
+/** Jira 任务编号正则（匹配如 TASK-4902-01, PROJ-123 等） */
 const JIRA_TASK_PATTERN = /^[A-Z]+-\d+(?:-\d+)?$/;
 
 // ============================================================
@@ -159,9 +159,9 @@ args.description = args._.join(' ');
 const HELP = `Jira 交付流程 - 标准化提交助手（生成带 Jira 编号的 Commit Message，任务号前置）
 
 示例:
-  pnpm commit:helper --task SAAS-4902-01                         # 交互式（推荐）
-  pnpm commit:helper --task SAAS-4902-01 --type fix --scope auth "修复登录token过期问题"
-  pnpm commit:helper --task SAAS-4902-01 "实现订单列表页" | git commit -F -
+  pnpm commit:helper --task TASK-4902-01                         # 交互式（推荐）
+  pnpm commit:helper --task TASK-4902-01 --type fix --scope auth "修复登录token过期问题"
+  pnpm commit:helper --task TASK-4902-01 "实现订单列表页" | git commit -F -
 
 统计功能请使用: pnpm commit:tracker scan / report`;
 
@@ -180,14 +180,14 @@ async function main() {
   // 必须提供 task_id
   if (!args.task) {
     console.error('❌ 使用提交助手时必须指定 --task 参数');
-    console.error('   示例: pnpm commit:helper --task SAAS-4902-01');
+    console.error('   示例: pnpm commit:helper --task TASK-4902-01');
     return 1;
   }
 
   // 验证 task_id 格式
   if (!validateTaskId(args.task)) {
     console.error(`❌ 错误的任务编号格式: ${args.task}`);
-    console.error('   正确格式示例: SAAS-4902-01, PROJ-123, TASK-456');
+    console.error('   正确格式示例: TASK-4902-01, PROJ-123, TASK-456');
     return 1;
   }
 

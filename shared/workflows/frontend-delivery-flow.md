@@ -4,7 +4,7 @@
 
 > 把团队 7 步前端交付流程与 `.agents` skills 精确对齐。**查「这步敲哪个命令」看 §1，查输入输出/操作看 §2，查缺口与易混边界看 §3，查 vitest 规范看 §4。**
 >
-> 非命令入口：本文档不定义 `dev-*`，执行仍走各 `dev-*` adapter → workflow / core skill。读者：前端开发、前端经理、AI。映射权威：`skills/README.md` 路由表。
+> 非命令入口：本文档不定义 `dev-*`，执行仍走各 `dev-*` adapter → workflow / core skill。读者：前端开发、发布负责人、AI。映射权威：`skills/README.md` 路由表。
 >
 > AI 约束：不启 dev server / 不跑真机（`no-dev-debug`）；冒烟验证用项目 vitest 自动化承担（§4），UI 审查前端用 `ui-verification-skill` 配合；业务决策、发布按键归人。
 
@@ -19,7 +19,7 @@
 | 步 | 主命令 | 产出 |
 |----|--------|------|
 | ① 需求评审与拆分 | `/dev-pre-development-review` · `/dev-requirement-breakdown` | 迭代文件夹 00-05 + Jira 子任务 + 工时 |
-| ② 领取任务 | `/dev-jira-task`（Jira 状态操作）+ 建分支 | 主/子任务切「处理中」+ 分支 `feature/vx.y/SAAS-XXXX-NN-desc` |
+| ② 领取任务 | `/dev-jira-task`（Jira 状态操作）+ 建分支 | 主/子任务切「处理中」+ 分支 `feature/vx.y/TASK-XXXX-NN-desc` |
 | ③ 开发 | `/dev-development` · `/dev-code-review` | 代码 + vitest + CR 报告 |
 | ④ 提测 | `/dev-pre-test-check` → `git-test-reset` → `/dev-jira-submit-test` | Go 判定 + test 分支 reset + 提测说明 + Jira 转「提测」 |
 | ⑤ 冒烟验证 + UI 审查 | vitest（§4）· `ui-verification` · `testing`（回归清单） | 自动化验证通过 + UI/回归清单 / Bug 转 ⑥ |
@@ -37,11 +37,11 @@
 
 ### ① 需求评审与任务拆分　`[AI:高]`
 - **敲**：`/dev-pre-development-review`（DoR 评审）→ `/dev-requirement-breakdown`（拆 Jira 子任务 + 工时）
-- **入→出**：PRD/需求文档 + 仓库 → 迭代文件夹（`00 摘要` / `01 文档评审` / `02 任务拆分` / `03 工时` / `04 风险` / `05 多端上架`）+ Jira 子任务 `local/SAAS-XXXX_tasks.json`
+- **入→出**：PRD/需求文档 + 仓库 → 迭代文件夹（`00 摘要` / `01 文档评审` / `02 任务拆分` / `03 工时` / `04 风险` / `05 多端上架`）+ Jira 子任务 `local/TASK-XXXX_tasks.json`
 - **做**：完整性 <7 分 AI 主动追问，别跳过；工时按 §3.3 双口径分流。负责人：产品 + 前端。
 
 ### ② 领取任务　`[AI:中]`
-- **敲**：`/dev-jira-task`（WIP 检查 → `start` 切处理中：子任务+主任务一起流转）+ 建分支 `feature/vx.y/SAAS-XXXX-NN-desc`。命令链与通道约定见 `jira-ops.md`。
+- **敲**：`/dev-jira-task`（WIP 检查 → `start` 切处理中：子任务+主任务一起流转）+ 建分支 `feature/vx.y/TASK-XXXX-NN-desc`。命令链与通道约定见 `jira-ops.md`。
 - **准入**：任务选择/经办人指派是人力决策；`dev-delivery-lifecycle` Phase 4 前置门禁校验「子任务 Done / 分支合规 / commit 带任务号」，不过禁编码。详见 §3.1。
 
 ### ③ 开发（代码 + vitest + CR）　`[AI:高]`
@@ -67,7 +67,7 @@
 ### ⑦ 验收与上线　`[AI:中]`
 - **敲**：`/dev-release`（端到端：`release-skill` 发布检查 → `pre-release-review` 上线 gate **分端 Go/Hold/No-Go/Kill** → 商店类串 `/dev-app-review`（uni-app flavor）→ `git-release-merge` 生产合并）
 - **入→出**：迭代文件夹 05 + 提测报告 + Bug 修复记录 + 上架材料（证书/版本号/隐私协议）→ 发布报告 + 分端 Go/Kill + 上架合规 + 生产合并
-- **做**：商店类（App/小程序/鸿蒙）必走 `app-review`，H5 跳过；gate 给 Kill 必须回炉；只做单段 gate 用 `/dev-pre-release-review`。AI 不替发布负责人按发布键、不填真实资质。负责人：前端经理 + 产品（验收）/ 前端（发布）。
+- **做**：商店类（App/小程序/鸿蒙）必走 `app-review`，H5 跳过；gate 给 Kill 必须回炉；只做单段 gate 用 `/dev-pre-release-review`。AI 不替发布负责人按发布键、不填真实资质。负责人：发布负责人 + 产品（验收）/ 前端（发布）。
 
 ### ⑦' 复盘　`[AI:中]`
 - **敲**：`/dev-post-development-retrospective`

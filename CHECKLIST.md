@@ -134,7 +134,7 @@ init 后 `.agents/project/` 是骨架占位（含源项目示例，已部分占�
 - [ ] `<ERROR_SDK>` — 错误监控 SDK（uni-app：Aegis / Sentry-capacitor；admin：Sentry）
 - [ ] `<WEB_VITALS_LIB>` — 性能指标库（admin：web-vitals；uni-app 多端需另选）
 - [ ] `<BIZ_TRACK_SCHEMA>` — 业务埋点事件协议（事件名 / 参数 / 触发时机）
-- [ ] `<BIZ_USER_SCOPE>` — 业务用户标识字段（如 customerOwnerId 的语义）
+- [ ] `<BIZ_USER_SCOPE>` — 业务用户标识字段（如 <BIZ_USER_ID> 的语义）
 - [ ] `<MONITOR_LAYER>` — 监控层路径（如 `src/utils/monitor/`）
 
 ---

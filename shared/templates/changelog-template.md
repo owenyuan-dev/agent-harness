@@ -7,7 +7,7 @@
 
 # Changelog
 
-> 项目：<saas / qianyueji / 全量>（见 `config/projects/`）
+> 项目：<saas / <PROJECT_A> / 全量>（见 `config/projects/`）
 
 ## [版本号] - YYYY-MM-DD
 

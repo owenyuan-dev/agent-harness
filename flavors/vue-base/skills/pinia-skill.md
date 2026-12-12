@@ -22,7 +22,7 @@ applicable_flavors: [<FRAMEWORK>, admin-naive]
 - 请求与接口类型 → `api-skill.md`
 - 组件 Props / Emits / Slots → `component-skill.md`
 - hooks 副作用编排与分页 → `composables-skill.md`
-- 多项目配置与租户隔离机制 → `saas-config-skill.md`
+- 多项目配置与租户隔离机制 → `<multi-project-config>-skill.md`
 
 ## 3. 本项目约定
 

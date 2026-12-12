@@ -34,10 +34,10 @@
 - [ ] `<ERROR_SDK>` — 错误监控 SDK 选型（uni/admin 不同）。
 - [ ] `<WEB_VITALS_LIB>` — 性能指标库（admin 用 web-vitals；uni 多端另选）。
 - [ ] `<BIZ_TRACK_SCHEMA>` — 业务埋点事件协议（事件名 / 参数 / 触发时机）。
-- [ ] `<BIZ_USER_SCOPE>` — 业务用户标识字段（如 userId / customerOwnerId 的语义）。
+- [ ] `<BIZ_USER_SCOPE>` — 业务用户标识字段（如 userId / <BIZ_USER_ID> 的语义）。
 - [ ] `<MONITOR_LAYER>` — 监控层路径（如 `src/utils/monitor/`）。
 - [ ] 上报策略参数（采样率 / 重试退避 / TTL / 批量上限）。
 
 ## 去项目特定要点
 
-已去除：Aegis SDK 调用（→ `<ERROR_SDK>`）、CLS 特定采集、直播埋点 `watchReportService`（→ `<BIZ_TRACK_LIVE>`）、`customerOwnerId` 项目语义（→ `<BIZ_USER_SCOPE>`）、具体路径。保留三通道架构 + 上报策略方法论 + 字段命名规范。
+已去除：Aegis SDK 调用（→ `<ERROR_SDK>`）、CLS 特定采集、直播埋点 `<BIZ_TRACK_SERVICE>`（→ `<BIZ_TRACK_LIVE>`）、`<BIZ_USER_ID>` 项目语义（→ `<BIZ_USER_SCOPE>`）、具体路径。保留三通道架构 + 上报策略方法论 + 字段命名规范。

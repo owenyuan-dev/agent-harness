@@ -168,7 +168,7 @@ UI 状态
 是否有重置逻辑
 ```
 
-### 7.4 `src/utils/monitor/**` / `src/services/track/**` / `src/api/track.ts`
+### 7.4 `src/utils/monitor/**` / `src/services/<biz-track>/**` / `src/api/track.ts`
 
 检查：
 

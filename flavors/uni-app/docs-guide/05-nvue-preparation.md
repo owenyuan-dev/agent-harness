@@ -37,12 +37,12 @@
 
 | 优先级 | 页面 | 理由 |
 |--------|------|------|
-| P0 | `JTLive/pages/live-room` | 直播全屏、多视频、多浮层，nvue 收益最高 |
+| P0 | `<LIVE_MODULE>/pages/live-room` | 直播全屏、多视频、多浮层，nvue 收益最高 |
 | P0 | `Life/pages/short-video-detail` | 垂直短视频流，已有硬件加速迹象 |
 | P0 | `Life/pages/short-display-detail` | 与短视频页同构，沉浸式滚动 |
-| P1 | `JTLive/pages/playback-room` | 回放全屏，复杂度接近直播 |
-| P1 | `JTLive/pages/course-room` | 课程房间，随直播体系评估 |
-| P1 | `JTLive/pages/live-coupon` | 边看边操作，浮层交互较多 |
+| P1 | `<LIVE_MODULE>/pages/playback-room` | 回放全屏，复杂度接近直播 |
+| P1 | `<LIVE_MODULE>/pages/course-room` | 课程房间，随直播体系评估 |
+| P1 | `<LIVE_MODULE>/pages/live-coupon` | 边看边操作，浮层交互较多 |
 | P2 | `Mall/pages/goods-detail` | 电商长详情，先做 `.vue` 性能治理 |
 | P2 | `pages/entertainment` | 普通 Tab + 列表，WebView 足够 |
 
@@ -90,7 +90,7 @@
 ## 5. 未来共存目录
 
 ```text
-src/subPackages/JTLive/pages/live-room/
+src/subPackages/<LIVE_MODULE>/pages/live-room/
   index.vue
   index.nvue
   types.ts

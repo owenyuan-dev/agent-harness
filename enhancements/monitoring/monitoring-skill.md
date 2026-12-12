@@ -8,14 +8,14 @@
 
 - `docs/guide/08-error-monitoring.md`
 - `src/utils/monitor/`
-- `src/services/track/`（埋点上报，原 `cls/` 已迁移并去 Cls 化）
+- `src/services/<biz-track>/`（埋点上报，原 `cls/` 已迁移并去 Cls 化）
 - `src/api/track.ts`
 
 ## 2. 适用场景
 
 - 新增或修改 <ERROR_SDK> 初始化、用户标识、错误上报。
 - 修改 `src/utils/monitor/**`。
-- 修改 `src/services/track/**`、直播埋点、曝光埋点、批量上报。
+- 修改 `src/services/<biz-track>/**`、直播埋点、曝光埋点、批量上报。
 - 修改 `src/api/track.ts` 或埋点 endpoint。
 - 接入全局错误捕获、未处理 Promise、API 错误监控。
 - Review 监控、日志、埋点相关 diff。
@@ -33,7 +33,7 @@
 
 ```text
 src/utils/monitor/      <ERROR_SDK> 前端监控：错误、API 错误、自定义事件
-src/services/track/     自有埋点（/api/dw/eventBatch）：直播、曝光、行为日志
+src/services/<biz-track>/     自有埋点（/api/dw/eventBatch）：直播、曝光、行为日志
 src/api/track.ts        自有埋点接口封装
 ```
 
@@ -53,7 +53,7 @@ src/api/track.ts        自有埋点接口封装
 - 登录 / 登出涉及用户标识时，应同步设置或清理 <ERROR_SDK> userId。
 - 修改 `src/http/alova.ts` 的上报逻辑属于 High Risk，需要 `review-skill.md` + `testing-skill.md`。
 
-## 5. 埋点规则（src/services/track/）
+## 5. 埋点规则（src/services/<biz-track>/）
 
 链路：`uploadLog` / `bufferLog` / `uploadLogsBatch`（通用）+ `live/index.ts`（直播事件）+ `live/exposure.ts`（直播广场曝光）。传输层 `client.ts` 的 `sendTrackEvents` 走 `/api/dw/eventBatch`，携带 `X-Token` 鉴权，单批上限 50 条（超量自动切片），失败必 reject 进入重试队列（指数退避 `[2,4,8,16,32]s`，最多 5 次）。
 
@@ -61,13 +61,13 @@ src/api/track.ts        自有埋点接口封装
 
 - **双队列持久化**：pending / retry 队列（`uni.setStorageSync`，TTL 24h，上限 200 条）；`sendAndRetry` 先持久化再发，避免 await 期间崩溃丢事件；`persistLogForRetry` 用于页面关闭兜底。
 - **上下文自动采集**（`context.ts`）：每条埋点合入 `trackDeviceId`（按项目隔离）/ `pagePath` / `platform` / `osName` / `appVersion` / `networkType` 等。
-- **eventSequence**：同一 `watchSessionId` 的事件序号，`leaveRoom` 后清理。
+- **eventSequence**：同一 `<BIZ_SESSION_ID>` 的事件序号，`leaveRoom` 后清理。
 - **直播埋点**（`live/index.ts`）：`setupLiveTracking()` 覆盖 `<BIZ_TRACK_LIVE>` 三大回调，注入 `TrackUploadAdapter`；`<BIZ_USER_SCOPE>` 异步获取，不阻塞 Core 激活会话，就绪后由 adapter 补齐。
 - **直播广场曝光**（`live/exposure.ts`）：`ExposureBatchReporter` 累计 ≥3 秒批量上报。
 
 规则：
 
-- 直播、曝光、心跳、点击商品等事件优先走 `src/services/track/live/` 既有约定。
+- 直播、曝光、心跳、点击商品等事件优先走 `src/services/<biz-track>/live/` 既有约定。
 - 埋点参数必须是可序列化、可脱敏的稳定字段。
 - 批量上报保留弱网重试、失败降级和防重复机制（已内置于 `index.ts`）。
 - 埋点接口失败不弹 toast，不影响主流程（`meta.toast=false` 静默）。
@@ -140,4 +140,4 @@ extra: route、platform、version、userId 等脱敏上下文
 - 禁止把业务行为埋点伪装成错误监控。
 - 禁止忽略 `APP-HARMONY` 兼容性。
 - 禁止修改全局错误 / request 上报链路而不标记 High Risk。
-- 禁止引用已废弃的 `src/services/cls/` 路径（已迁移到 `src/services/track/`）。
+- 禁止引用已废弃的 `src/services/cls/` 路径（已迁移到 `src/services/<biz-track>/`）。

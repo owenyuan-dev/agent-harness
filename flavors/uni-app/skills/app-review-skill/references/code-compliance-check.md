@@ -31,7 +31,7 @@
 | SDK | 来源 | 是否收集个人信息 | 须进隐私双清单 |
 |-----|------|----------------|---------------|
 | 腾讯云 IM (TIM/TUIKit) | `@tencentcloud/chat-uikit-uniapp ^2.5.5` | 是（账号/设备/消息） | ✅ 必须 |
-| 腾讯直播 roomkit/livecore | `@tencentcloud/roomkit-web-vue3 ^5.1.2` + 本地 livecore-core | 是（设备/网络） | ✅ 必须 |
+| 腾讯直播 roomkit/<LIVE_CORE> | `@tencentcloud/roomkit-web-vue3 ^5.1.2` + 本地 <LIVE_CORE>-core | 是（设备/网络） | ✅ 必须 |
 | **Aegis 前端监控** | `aegis-uniapp-sdk ^0.2.0` | 是（设备标识/日志/自定义事件） | ✅ 必须（**易漏**） |
 | 百度地图 | HBuilderX 原生模块 Maps/Geolocation | 是（位置/设备） | ✅ 必须 |
 | 微信开放平台 | uni_module `tt-wechat-pro` | 是（账号/设备） | ✅ 必须 |
@@ -51,7 +51,7 @@
 | 百度地图鸿蒙 | `appHarmony.sdkConfigs.baidu` | 是（位置/设备） | ✅ 必须 |
 | 鸿蒙微信分享/登录 | `appHarmony.modules.uni-share` / `uni-oauth.weixin` | 是（账号/设备） | ✅ 必须 |
 
-> ✅ **附录二已完整（2026-08-13 核查纠正）**：经验证 zhuiban/qianyueji/bcsf 三项目 `privacy-policy` 附录二均已含完整 15 项 SDK（框架 7 + 应用 5 + 鸿蒙 3，含 Aegis/易宝/华为/鸿蒙微信，`.md` 与 `.html` 一致）。memory 与本表早期「仅列 4」指**已废弃的独立 `third-party-sharing-list.md`**（2026-08-13 并入附录后删除）。本表补全框架/鸿蒙组 + `placeholder-spec §2` 派生源扩展，用于**防止未来重新生成时漏报**（非修复当前漏报）。审查核对：收集个人信息的 SDK 必须全列入双清单（漏报 = 164 号文第 2 类违规「未明示收集」）。
+> ✅ **附录二已完整（2026-08-13 核查纠正）**：经验证 <PROJECT_B>/<PROJECT_A>/bcsf 三项目 `privacy-policy` 附录二均已含完整 15 项 SDK（框架 7 + 应用 5 + 鸿蒙 3，含 Aegis/易宝/华为/鸿蒙微信，`.md` 与 `.html` 一致）。memory 与本表早期「仅列 4」指**已废弃的独立 `third-party-sharing-list.md`**（2026-08-13 并入附录后删除）。本表补全框架/鸿蒙组 + `placeholder-spec §2` 派生源扩展，用于**防止未来重新生成时漏报**（非修复当前漏报）。审查核对：收集个人信息的 SDK 必须全列入双清单（漏报 = 164 号文第 2 类违规「未明示收集」）。
 
 #### 项目实际隐私 API 调用基线（审查基准，2026-08-13 grep `src/`，排除 uni_modules）
 
@@ -114,7 +114,7 @@
 - 核实权限声明对应的 SDK 集成层是否真实需要（grep SDK 初始化 + 查 `APP_MODULES`）。
 - 准备「SDK 集成层必需」解释材料（市场审核问询时回复）。
 - 评估能否裁剪：SDK 模块实际未启用对应能力则移除权限声明（降最小必要）。
-- iOS `privacyDescription` 文案须说明「由 XX SDK 用于 YY」，非套话（参考 `config/projects/qianyueji/app.ts` 注释范式）。
+- iOS `privacyDescription` 文案须说明「由 XX SDK 用于 YY」，非套话（参考 `config/projects/<PROJECT_A>/app.ts` 注释范式）。
 
 ### 1.7 Android 敏感权限核查（2026-08-13 实证）
 
@@ -140,7 +140,7 @@
 | 隐私接口运行时授权 | `src/utils/wxPrivacy.ts` + PrivacyPopup（onNeedPrivacyAuthorization） | ✅ 已实现 |
 | 隐私同意流程 | App.vue + androidPrivacy.json（首次弹窗） | ✅ |
 | 权限申请触发点 | `permissionInterceptor.ts`（功能时拦截，非启动时） | ✅ 已实现 |
-| 收集项 vs collectionScopes | qianyueji 13 项 collectionScopes 覆盖实际 API | ✅ 已对齐 |
+| 收集项 vs collectionScopes | <PROJECT_A> 13 项 collectionScopes 覆盖实际 API | ✅ 已对齐 |
 | IM SDK 初始化时机 | 待核实（须确认在隐私同意后 init） | ⚠️ 需 code review |
 | 声明一致性（全量 API grep） | 待审计（privacy-doc 生成项 vs 实际 API 调用） | ⚠️ 需周期审计 |
 

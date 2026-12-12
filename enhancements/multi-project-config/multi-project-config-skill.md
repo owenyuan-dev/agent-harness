@@ -103,7 +103,7 @@ UNI_CUSTOM_SCRIPT > VITE_APP_THEME > env/.env.project > 默认 saas
 
 ## 6. 新增项目步骤（模式 B，7 步）
 
-1. 复制 `config/projects/saas/` 目录到 `config/projects/{name}/`（目录化：`index.ts` 聚合 + `app.ts` App 原生 + `assets/` 图标 + `schemas/` 页面 schema）。
+1. 复制 `config/projects/<PROJECT_A>/` 目录到 `config/projects/{name}/`（目录化：`index.ts` 聚合 + `app.ts` App 原生 + `assets/` 图标 + `schemas/` 页面 schema）。
 2. 修改 `index.ts` 的 `ProjectConfig` 字段（环境/主题/静态服务器/分包）与 `app.ts`（SDK/图标/权限）。
 3. 在 `config/index.ts` 的 `configCache: Record<ProjectName, ProjectConfig>` 注册（编译期守卫，缺/多 key 编译报错）+ `types.ts` 的 `ProjectName` 联合加新名。
 4. 在 `package.json` 增加 `dev:{name}`、`dev:{name}:mp`、`dev:{name}:app`。

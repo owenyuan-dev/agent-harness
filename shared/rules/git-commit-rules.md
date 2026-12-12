@@ -47,7 +47,7 @@
 - 核心模块：`schema`、`store`、`api`、`http`、`router`、`hooks`、`utils`、`components`、`services`、`config`、`tabbar`、`pages`
 - 模块：`<BUSINESS_DOMAINS>`、`<BUSINESS_DOMAINS>`、`<BUSINESS_DOMAINS>`、`<BUSINESS_DOMAINS>`、`<BUSINESS_DOMAINS>`、`<BUSINESS_DOMAINS>`
 - 基础设施：`build`（vite-plugins / scripts）、`theme`、`im`、`live`、`pay`、`track`
-- 多 scope 用逗号：`feat(qianyueji, schema, config)`（conventional 允许）
+- 多 scope 用逗号：`feat(<PROJECT_A>, schema, config)`（conventional 允许）
 
 > 新增模块时**无需**改 `.commitlintrc.cjs`；只需在本表补一行保持团队共识。
 

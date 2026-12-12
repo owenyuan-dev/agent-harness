@@ -1,6 +1,6 @@
 # 内网原型抓取操作手册（playwright-mcp-server）
 
-> **用途**：当原型地址为内网 HTTP 地址（如 `http://172.16.10.52:8080/...`），`web_fetch` 工具会自动将 HTTP 升级为 HTTPS 导致抓取失败，此时**必须**使用 `playwright-mcp-server` MCP 工具通过真实浏览器抓取原型内容。
+> **用途**：当原型地址为内网 HTTP 地址（如 `http://<INTERNAL_HOST>:8080/...`），`web_fetch` 工具会自动将 HTTP 升级为 HTTPS 导致抓取失败，此时**必须**使用 `playwright-mcp-server` MCP 工具通过真实浏览器抓取原型内容。
 >
 > **适用原型类型**：Axure RP、Figma（需登录）、墨刀、本地 HTML 等
 
@@ -61,7 +61,7 @@ mcp_call_tool({
   serverName: "playwright-mcp-server",
   toolName: "playwright_navigate",
   arguments: {
-    "url": "http://172.16.10.52:8080/SAAS/.../page.html",
+    "url": "http://<INTERNAL_HOST>:8080/SAAS/.../page.html",
     "waitUntil": "networkidle",
     "timeout": 30000
   }
@@ -210,7 +210,7 @@ mcp_call_tool({
   serverName: "playwright-mcp-server",
   toolName: "playwright_navigate",
   arguments: {
-    "url": "http://172.16.10.52:8080/.../#id=需求说明页id&p=需求说明&g=1",
+    "url": "http://<INTERNAL_HOST>:8080/.../#id=需求说明页id&p=需求说明&g=1",
     "waitUntil": "networkidle"
   }
 })
@@ -252,7 +252,7 @@ mcp_call_tool({
 mcp_get_tool_description({toolRequests: "[[...6个工具...]]"})
 
 # Step 1: 导航
-mcp_call_tool(playwright_navigate, {url: "http://172.16.10.52:8080/SAAS/.../#id=byc6n6&p=抽奖活动&g=1", waitUntil: "networkidle", timeout: 30000})
+mcp_call_tool(playwright_navigate, {url: "http://<INTERNAL_HOST>:8080/SAAS/.../#id=byc6n6&p=抽奖活动&g=1", waitUntil: "networkidle", timeout: 30000})
 
 # Step 2: 获取顶层文本（稀疏 → 判定为 Axure）
 mcp_call_tool(playwright_get_visible_text, {})
@@ -269,7 +269,7 @@ mcp_call_tool(playwright_evaluate, {script: "const f=document.getElementById('ma
 mcp_call_tool(playwright_screenshot, {name: "lottery_activity", fullPage: true, savePng: true})
 
 # Step 5: 遍历其他页面（需求说明页 g=1, APP端 g=3 等）
-mcp_call_tool(playwright_navigate, {url: "http://172.16.10.52:8080/.../#id=需求说明&p=需求说明&g=1"})
+mcp_call_tool(playwright_navigate, {url: "http://<INTERNAL_HOST>:8080/.../#id=需求说明&p=需求说明&g=1"})
 mcp_call_tool(playwright_evaluate, {script: "const f=document.getElementById('mainFrame');(f.contentDocument||f.contentWindow.document).body.innerText"})
 # ... 重复
 ```

@@ -6,7 +6,7 @@
 
 ## 为什么单独成目录
 
-`.agents/` 哲学是「单一事实源 + 多工具共享 + 进 git」。Claude Code 原生的 memory 默认写在用户家目录（`~/.claude/projects/<hash>/memory/`），**不进 git、Codex/Trae/CodeBuddy/Cursor 全部读不到**。这导致团队其他工具/成员重复踩坑，且 Claude 换机器即丢全部记忆。本目录把 memory 收编进仓库，让所有工具共享同一份。
+`.agents/` 哲学是「单一事实源 + 多工具共享 + 进 git」。Claude Code 原生的 memory 默认写在用户家目录（`~/.claude/projects/<hash>/memory/`），**不进 git、Codex/Trae/CodeBuddy 全部读不到**。这导致团队其他工具/成员重复踩坑，且 Claude 换机器即丢全部记忆。本目录把 memory 收编进仓库，让所有工具共享同一份。
 
 ## 目录结构
 
@@ -70,7 +70,7 @@ metadata:
 | --- | --- |
 | Claude Code | 同步镜像 + SessionStart 自动 recall `MEMORY.md` |
 | Codex | 直接读 `.agents/memory/`（任务相关时按需） |
-| Trae / CodeBuddy / Cursor | 直接读 `.agents/memory/` |
+| Trae / CodeBuddy | 直接读 `.agents/memory/` |
 
 非 Claude 工具没有自动 recall，靠任务相关时主动读 `MEMORY.md` 索引 → 按需读单条。
 

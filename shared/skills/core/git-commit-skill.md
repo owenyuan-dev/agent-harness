@@ -39,7 +39,7 @@ freedom: low
 
 | 字段 | 必填 | 说明 | 示例 |
 | --- | --- | --- | --- |
-| 任务号 | ❌ 推荐 | Jira 任务号，大写，`<KEY>-<数字>`。不带也能提交（warning 提醒） | `SAAS-4853` |
+| 任务号 | ❌ 推荐 | Jira 任务号，大写，`<KEY>-<数字>`。不带也能提交（warning 提醒） | `TASK-4853` |
 | type | ✅ | conventional commit 类型，单一、小写 | `feat` / `fix` / `refactor` |
 | scope | ❌ | 模块名（软指引） | `(mall)` / `(schema)` |
 | subject | ✅ | 简明描述，祈使句，无结尾句号 | `实现商品详情页` |
@@ -47,11 +47,11 @@ freedom: low
 两种格式均支持：
 
 ```text
-SAAS-4853 feat(mall): 新增骨架屏    ← 推荐（带任务号，Jira 自动归档）
+TASK-4853 feat(mall): 新增骨架屏    ← 推荐（带任务号，Jira 自动归档）
 feat(mall): 新增骨架屏              ← 允许（不带任务号，warning 提醒）
 ```
 
-多任务号用逗号分隔：`SAAS-4853,SAAS-4854 refactor: 统一重构`
+多任务号用逗号分隔：`TASK-4853,TASK-4854 refactor: 统一重构`
 
 完整 type 白名单和 scope 推荐见 `.agents/rules/git-commit-rules.md`。
 
@@ -61,8 +61,8 @@ feat(mall): 新增骨架屏              ← 允许（不带任务号，warning 
 
 生成 commit message 时，**推荐**带上 Jira 任务号（用于 Jira 自动归档和工时统计），但不强制：
 
-1. **从用户上下文获取**：用户在对话中提到的任务号（如"帮我提交 SAAS-4853 的改动"）。
-2. **从分支名推断**：分支命名 `<type>/<summary>-<issue>`（如 `feat/goods-detail-SAAS-4853` → `SAAS-4853`）。
+1. **从用户上下文获取**：用户在对话中提到的任务号（如"帮我提交 TASK-4853 的改动"）。
+2. **从分支名推断**：分支命名 `<type>/<summary>-<issue>`（如 `feat/goods-detail-TASK-4853` → `TASK-4853`）。
 3. **主动询问**：如果改动明确对应某个 Jira 任务但无法从上下文推断任务号，可主动询问。如果确实不对应 Jira 任务（如纯重构、chore），可不带任务号。
 
 > 任务号是推荐而非强制。不带任务号也能提交（commitlint 给 warning 但不阻断）。带任务号可被 Jira CLI 工具自动归档。
@@ -94,7 +94,7 @@ feat(mall): 新增骨架屏              ← 允许（不带任务号，warning 
 | 路径 | scope |
 | --- | --- |
 | `src/subPackages/Mall/**` | `Mall` |
-| `src/subPackages/JTLive/**` | `JTLive` |
+| `src/subPackages/<LIVE_MODULE>/**` | `<LIVE_MODULE>` |
 | `src/subPackages/Message/**` | `Message` |
 | `src/http/**`、`src/api/**` | `http` / `api` |
 | `src/store/**` | `store` |
@@ -105,7 +105,7 @@ feat(mall): 新增骨架屏              ← 允许（不带任务号，warning 
 | `docs/guide/**` | `guide` |
 | `scripts/**`、`vite.config.ts` | `build` |
 
-跨模块改动用逗号：`SAAS-4853 feat(qianyueji, schema, config): xxx`
+跨模块改动用逗号：`TASK-4853 feat(<PROJECT_A>, schema, config): xxx`
 
 ### 4.4 生成 subject
 
@@ -117,7 +117,7 @@ feat(mall): 新增骨架屏              ← 允许（不带任务号，warning 
 ### 4.5 生成 body（可选但推荐）
 
 ```text
-SAAS-4853 feat(mall): 新增商品详情页骨架屏
+TASK-4853 feat(mall): 新增商品详情页骨架屏
 
 - 商品详情页加载期间展示骨架屏，降低白屏感知
 - 复用 Skeleton 组件，按楼层粒度配置占位
@@ -154,10 +154,10 @@ commitlint 错误信息会指明违规规则：
 
 ```bash
 # 修改最近一次提交信息（代码不变，只改 message）
-git commit --amend -m "SAAS-4853 feat: 正确的描述"
+git commit --amend -m "TASK-4853 feat: 正确的描述"
 
 # 如果需要同时补充 body
-git commit --amend -m "SAAS-4853 feat(mall): 新增骨架屏" -m "- 降低白屏感知"
+git commit --amend -m "TASK-4853 feat(mall): 新增骨架屏" -m "- 降低白屏感知"
 
 # 修改更早的提交（交互式 rebase，谨慎使用）
 git rebase -i HEAD~3  # pick → reword
@@ -170,12 +170,12 @@ git rebase -i HEAD~3  # pick → reword
 一条提交涉及多个 Jira 任务时：
 
 ```text
-SAAS-4853,SAAS-4854 refactor(mall): 订单与售后流程统一重构
+TASK-4853,TASK-4854 refactor(mall): 订单与售后流程统一重构
 ```
 
 - 任务号逗号分隔，第一个任务号被 Jira CLI 工具用于主归档。
 - 所有任务号都会被识别并分别归档。
-- 逗号后可有可无空格（`SAAS-4853,SAAS-4854` 和 `SAAS-4853, SAAS-4854` 均可）。
+- 逗号后可有可无空格（`TASK-4853,TASK-4854` 和 `TASK-4853, TASK-4854` 均可）。
 
 ## 8. 例外情况（ignores）
 
@@ -184,7 +184,7 @@ SAAS-4853,SAAS-4854 refactor(mall): 订单与售后流程统一重构
 | 类型 | 匹配规则 | 示例 |
 | --- | --- | --- |
 | Merge commit | `defaultIgnores`，以 `Merge ` 开头 | `Merge branch 'feat/xxx' into dev` |
-| Revert commit | `defaultIgnores`，以 `Revert ` 开头 | `Revert "SAAS-4853 feat: xxx"` |
+| Revert commit | `defaultIgnores`，以 `Revert ` 开头 | `Revert "TASK-4853 feat: xxx"` |
 | changesets version | `ignores`，包含 `version packages` | `chore(release): version packages` |
 | RELEASING | `ignores`，以 `RELEASING:` 开头 | `RELEASING: v1.2.1` |
 
@@ -196,7 +196,7 @@ AI 生成 commit message 时的输出：
 
     ## Commit Message
 
-    SAAS-4853 feat(mall): 新增商品详情页骨架屏
+    TASK-4853 feat(mall): 新增商品详情页骨架屏
 
     ## 任务号来源
 
@@ -232,4 +232,4 @@ AI 生成 commit message 时的输出：
 - 禁止建议使用 `--no-verify` 绕过校验。
 - 禁止在 commit message 中使用 emoji。
 - 禁止把任务号放在 type 之后（必须在最前面）。
-- 禁止使用小写任务号（`saas-4853` 不被解析，需大写 `SAAS-4853`）。
+- 禁止使用小写任务号（`saas-4853` 不被解析，需大写 `TASK-4853`）。

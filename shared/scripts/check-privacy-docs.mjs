@@ -12,7 +12,7 @@
  *
  * 用法:
  *   node scripts/check-privacy-docs.mjs                  # 默认 --all，扫 local/privacy-docs/{project}/
- *   node scripts/check-privacy-docs.mjs qianyueji        # 只扫指定项目
+ *   node scripts/check-privacy-docs.mjs <PROJECT_A>        # 只扫指定项目
  *   node scripts/check-privacy-docs.mjs --all --dir ./custom/path
  *
  * 产物目录约定：local/privacy-docs/{project}/{privacy-policy|user-agreement}.{md,html}

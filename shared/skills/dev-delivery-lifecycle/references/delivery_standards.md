@@ -158,7 +158,7 @@ uni.request({ url: '/api/orders' }); // VAF残留
 # 需求交付报告
 
 ## 基本信息
-- **需求编号**: SAAS-XXXX
+- **需求编号**: TASK-XXXX
 - **需求标题**: [标题]
 - **交付日期**: YYYY-MM-DD
 - **开发者**: @name
@@ -179,8 +179,8 @@ uni.request({ url: '/api/orders' }); // VAF残留
 
 | 任务Key | 任务名称 | 预估工时 | 实际工时 | 状态 | 备注 |
 |---------|---------|---------|---------|------|------|
-| SAAS-XX-01 | xxx | 2h | 2h | Done | |
-| SAAS-XX-02 | xxx | 2.5h | 3h | Done | 超预估 |
+| TASK-XX-01 | xxx | 2h | 2h | Done | |
+| TASK-XX-02 | xxx | 2.5h | 3h | Done | 超预估 |
 
 ## 变更文件清单
 
@@ -231,7 +231,7 @@ uni.request({ url: '/api/orders' }); // VAF残留
 ```markdown
 # 人工自测指引
 
-**需求**: SAAS-XXXX [需求标题]
+**需求**: TASK-XXXX [需求标题]
 **版本**: v1.0.0
 **预计耗时**: 30分钟
 
@@ -368,13 +368,13 @@ pnpm build:production
 
 ## 交付报告模板（Phase 6.1 产出物）
 
-> 2026-08-15 从 SKILL.md 下沉（单一来源）。输出到 `local/delivery_report_SAAS-XXXX_YYYYMMDD_HHMMSS.md`（Git 忽略目录），`create_delivery_tasks.py` 可自动生成骨架，也可手动创建。
+> 2026-08-15 从 SKILL.md 下沉（单一来源）。输出到 `local/delivery_report_TASK-XXXX_YYYYMMDD_HHMMSS.md`（Git 忽略目录），`create_delivery_tasks.py` 可自动生成骨架，也可手动创建。
 
 ```markdown
 # 需求交付报告
 
 ## 基本信息
-- **需求编号**: SAAS-XXXX
+- **需求编号**: TASK-XXXX
 - **需求标题**: [标题]
 - **交付日期**: YYYY-MM-DD
 - **开发者**: @name
@@ -383,8 +383,8 @@ pnpm build:production
 
 | 任务Key | 任务名称 | 状态 | 实际工时 | 备注 |
 |---------|---------|------|---------|------|
-| SAAS-XXXX-01 | xxx | ✅ 已完成 | 2h | |
-| SAAS-XXXX-02 | xxx | ✅ 已完成 | 2.5h | |
+| TASK-XXXX-01 | xxx | ✅ 已完成 | 2h | |
+| TASK-XXXX-02 | xxx | ✅ 已完成 | 2.5h | |
 | ... | ... | ... | ... | ... |
 
 ## 质量指标

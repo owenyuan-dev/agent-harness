@@ -4,5 +4,5 @@
 
 ## 包含资产
 - `skills/nodejs-fastify-nestjs-skill.md`：事件循环防阻塞、三层架构解耦、Zod/TypeBox 契约校验、事务与连接池、BullMQ 异步 Worker 与 SIGTERM 优雅停机。
-- `rules/backend-node-patterns.mdc`：Cursor / CodeBuddy 后端目录自动挂载索引。
+- `rules/backend-node-patterns.mdc`：CodeBuddy 后端目录自动挂载索引。
 - `package.json.snippet`：服务端常用类型检查与测试脚本。

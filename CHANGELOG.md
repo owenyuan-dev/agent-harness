@@ -1,0 +1,25 @@
+# Changelog
+
+本文件记录 `ai-template` 母仓自身的版本变化。格式参考 [Keep a Changelog](https://keepachangelog.com/)，版本遵循 [SemVer](https://semver.org/)。
+
+## [0.2.0] - 2026-12-12
+
+### Added
+- `LICENSE`（MIT）、`CONTRIBUTING.md`、`SECURITY.md`、`CODE_OF_CONDUCT.md`、`CHANGELOG.md`
+- `check-open-source-hygiene.mjs` 开源脱敏硬门禁，配套的 `npm run check:hygiene` / `npm run check`
+- GitHub Actions CI：adapter 一致性 + 多栈 smoke init + 脱敏门禁
+
+### Changed
+- 对外工具清单统一为 **Claude Code / Codex / CodeBuddy / Trae**，取消 Cursor 入口分发
+- 叙事改为 **Multi-Stack Harness Generator**，明确 `AGENTS.md` 为唯一权威入口
+- 全仓脱敏：清理本地绝对路径、内部仓库/产品名、内部 Jira 前缀与业务字段，统一为 `<UPPER_SNAKE_CASE>` 占位符
+- `shared/.codebuddy-cursor-shared/` 重命名为 `shared/.codebuddy-shared/`
+- `enhancements/multi-project-config/` 下带内部项目名的 skill 文件重命名为通用名 `multi-project-config-skill.md`
+
+### Notes
+- 发布渠道：GitHub 优先；`package.json` 保留 `private: true` 以防误发 npm。
+- 首版内置 flavor：`react-nextjs`、`backend-node`、`database`、`fullstack`。
+
+## [0.1.0] - 2026-12-01
+
+- 初始公开快照：`shared/` 中性内核 + `flavors/` 多栈模块 + `enhancements/` 可选能力 + `init-template.mjs` 一键初始化。

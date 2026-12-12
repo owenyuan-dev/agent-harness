@@ -4,7 +4,7 @@ globs: src/router/**,src/layout/**,src/layouts/**,src/views/**,src/directives/**
 
 # 路由 / 布局 / 权限规则索引（admin-naive）
 
-`.agents/` 是唯一维护源。本文件只作为 CodeBuddy / Cursor 入口索引，不维护独立规范。
+`AGENTS.md` + `.agents/` 是唯一维护源。本文件只作为 CodeBuddy 入口索引，不维护独立规范。
 
 处理路由、布局、菜单、权限、列表页任务时必须读取：
 

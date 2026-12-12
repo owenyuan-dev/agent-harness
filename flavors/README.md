@@ -1,6 +1,6 @@
 # flavors/ — 多技术栈可组合场景层（前端 · 后端 · 数据库 · 全栈）
 
-> 在 [shared/](../shared/) 公共 SDLC 治理层之上，按目标仓库的技术栈自由**单选或多选叠加**专属 Skills、Cursor/CodeBuddy `.mdc` 路由规则与脚本片段。
+> 在 [shared/](../shared/) 公共 SDLC 治理层之上，按目标仓库的技术栈自由**单选或多选叠加**专属 Skills、CodeBuddy `.mdc` 路由规则与脚本片段。
 
 ## 一、 8 大可组合 Flavor 全景矩阵
 
@@ -21,7 +21,7 @@
 
 ```bash
 # 配方 1：Next.js 15 + Node Fastify 全栈 AI SaaS（如 Tutoro-AI v2）
-node init-template.mjs /path/to/tutoro-ai-v2 \
+node init-template.mjs /path/to/<app-name> \
   --flavor=react-nextjs,backend-node,database,fullstack --yes
 
 # 配方 2：Vue3 后台 + Python FastAPI AI 引擎 + Java 网关（如 kb-qa-rag / 企业 AI 平台）

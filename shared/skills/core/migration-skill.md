@@ -21,20 +21,20 @@ freedom: medium
 ### 3.1 现状盘点与契约定义
 
 - 明确**迁移前后契约**：被迁移物（模块 / 依赖 / 常量）暴露哪些接口 / 字段 / 行为，迁移后必须保持哪些不变。
-- 识别**自动生成 / 禁改**对象（如 `livecore-core`、`src/types/`）：只能通过上游契约消费，不直接改。
+- 识别**自动生成 / 禁改**对象（如 `<LIVE_CORE>-core`、`src/types/`）：只能通过上游契约消费，不直接改。
 - 建立**基线清单**：存量涉及的文件数、调用点、批次划分依据。
 
 ### 3.2 兼容层优先
 
 - 大规模迁移优先走**兼容层 / adapter**，而非一次性全量改写：
-  - 迁移埋点：`src/services/track/` 汇聚 + `IUploadAdapter` 契约，不改 `livecore-core`。
+  - 迁移埋点：`src/services/<biz-track>/` 汇聚 + `IUploadAdapter` 契约，不改 `<LIVE_CORE>-core`。
   - 迁移颜色：CSS 变量 + 组件 `v-bind(getPrimaryColor())` 兜底，`var(--color-*)` 守卫校验。
   - 迁移 git 规范：adapter / hook 统一收口，不散改。
 - 兼容层设计要点：**契约不变、调用方零改动或最小改动**，否则引入的回归风险会扩散到全部调用方。
 
 ### 3.3 灰度与分批
 
-- **分批次推进**（本项目实践）：按 主包 → 分包 → 公共组件 → 专项（Mall/Mine/JTLive）分批，每批**独立 commit**，可单独回滚。
+- **分批次推进**（本项目实践）：按 主包 → 分包 → 公共组件 → 专项（Mall/Mine/<LIVE_MODULE>）分批，每批**独立 commit**，可单独回滚。
 - 每批迁移后跑 `pnpm lint` + `pnpm type-check` + 关键路径验证，**批次内不混入无关改动**。
 - 高并发/长尾调用点（如埋点）用**静默 + 重试队列**降风险，失败不吞错。
 
@@ -65,7 +65,7 @@ freedom: medium
 ## Migration Checklist
 - [ ] 契约已定义（迁移前后哪些必须不变）
 - [ ] 兼容层 / adapter 方案已确认
-- [ ] 自动生成/禁改对象已识别（livecore-core、src/types 等）
+- [ ] 自动生成/禁改对象已识别（<LIVE_CORE>-core、src/types 等）
 - [ ] 分批次 + 每批独立 commit + 可回滚
 - [ ] 每批过 lint + type-check + 关键路径
 - [ ] 兜底 / 降级行为已明确

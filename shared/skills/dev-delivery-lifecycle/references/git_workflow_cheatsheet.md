@@ -12,26 +12,26 @@
 ```bash
 # 从最新release分支创建功能分支
 git checkout release/1.2.1 && git pull
-git checkout -b feature/SAAS-4902-01-order-list
+git checkout -b feature/TASK-4902-01-order-list
 
 # 开发...
 # 编写代码...
 
 # 提交（必须包含Jira编号！）
 git add .
-git commit -m "feat(order): SAAS-4902-01 实现订单列表页UI和分页
+git commit -m "feat(order): TASK-4902-01 实现订单列表页UI和分页
 
-📝 Jira: https://jira.example.com/browse/SAAS-4902-01"
+📝 Jira: https://jira.example.com/browse/TASK-4902-01"
 ```
 
 ### 2️⃣ 推送并创建MR
 
 ```bash
 # 推送到远程
-git push -u origin feature/SAAS-4902-01-order-list
+git push -u origin feature/TASK-4902-01-order-list
 
 # 在GitLab/GitHub创建Merge Request:
-# 标题: [SAAS-4902] 订单列表页开发 (SAAS-4902-01)
+# 标题: [TASK-4902] 订单列表页开发 (TASK-4902-01)
 ```
 
 ### 3️⃣ 合并后清理
@@ -41,8 +41,8 @@ git push -u origin feature/SAAS-4902-01-order-list
 git checkout release/1.2.1 && git pull
 
 # 删除已合并的功能分支
-git branch -d feature/SAAS-4902-01-order-list
-git push origin --delete feature/SAAS-4902-01-order-list
+git branch -d feature/TASK-4902-01-order-list
+git push origin --delete feature/TASK-4902-01-order-list
 ```
 
 ---
@@ -53,19 +53,19 @@ git push origin --delete feature/SAAS-4902-01-order-list
 
 ```bash
 # 新功能
-feat(order): SAAS-4902-01 实现订单列表页UI和分页加载
+feat(order): TASK-4902-01 实现订单列表页UI和分页加载
 
 # Bug修复
-fix(pay): SAAS-4902-05 修复支付金额精度丢失问题
+fix(pay): TASK-4902-05 修复支付金额精度丢失问题
 
 # 重构
-refactor(auth): SAAS-4902-08 重构Token续期逻辑
+refactor(auth): TASK-4902-08 重构Token续期逻辑
 
 # 样式调整
-style(ui): SAAS-4902-03 调整订单卡片间距和颜色
+style(ui): TASK-4902-03 调整订单卡片间距和颜色
 
 # 文档更新
-docs(readme): SAAS-4902 更新订单模块README
+docs(readme): TASK-4902 更新订单模块README
 ```
 
 ### ❌ 错误示例
@@ -79,7 +79,7 @@ fix bug
 update something
 
 # ❌ 缺少scope
-feat: SAAS-4902-01 order list page
+feat: TASK-4902-01 order list page
 ```
 
 ### 📋 Type 类型一览
@@ -109,10 +109,10 @@ feature/{PARENT_KEY}-{TASK_INDEX}-{short-name}
 
 | 子任务 | 分支名 |
 |--------|--------|
-| SAAS-4902-01 订单列表页 | `feature/SAAS-4902-01-order-list` |
-| SAAS-4902-02 订单详情页 | `feature/SAAS-4902-02-order-detail` |
-| SAAS-4902-03 API对接 | `feature/SAAS-4902-03-api-integration` |
-| SAAS-4902-05 支付Bug修复 | `fix/SAAS-4902-05-payment-bug` |
+| TASK-4902-01 订单列表页 | `feature/TASK-4902-01-order-list` |
+| TASK-4902-02 订单详情页 | `feature/TASK-4902-02-order-detail` |
+| TASK-4902-03 API对接 | `feature/TASK-4902-03-api-integration` |
+| TASK-4902-05 支付Bug修复 | `fix/TASK-4902-05-payment-bug` |
 
 ---
 
@@ -122,10 +122,10 @@ feature/{PARENT_KEY}-{TASK_INDEX}-{short-name}
 
 | 场景 | 示例 |
 |------|------|
-| 支付相关 | `fix(pay): SAAS-4902-05 修复支付回调\n\n⚠️ High Risk: 金融操作` |
-| 提现/钱包 | `feat(wallet): SAAS-4902-10 提现功能\n\n⚠️ High Risk: 金融操作` |
-| 全局请求层 | `refactor(http): SAAS-4902-08 alova优化\n\n⚠️ High Risk: 全局请求` |
-| 权限管理 | `feat(auth): SAAS-4902-12 角色管理\n\n⚠️ High Risk: 权限配置` |
+| 支付相关 | `fix(pay): TASK-4902-05 修复支付回调\n\n⚠️ High Risk: 金融操作` |
+| 提现/钱包 | `feat(wallet): TASK-4902-10 提现功能\n\n⚠️ High Risk: 金融操作` |
+| 全局请求层 | `refactor(http): TASK-4902-08 alova优化\n\n⚠️ High Risk: 全局请求` |
+| 权限管理 | `feat(auth): TASK-4902-12 角色管理\n\n⚠️ High Risk: 权限配置` |
 
 ---
 
@@ -138,10 +138,10 @@ feature/{PARENT_KEY}-{TASK_INDEX}-{short-name}
 git branch --show-current
 
 # 查看某个任务的所有commit
-git log --oneline --grep="SAAS-4902-01"
+git log --oneline --grep="TASK-4902-01"
 
 # 查看父需求下所有子任务的commit
-git log --oneline --grep="SAAS-4902"
+git log --oneline --grep="TASK-4902"
 
 # 同步最新代码
 git pull origin release/1.2.1
@@ -154,7 +154,7 @@ git pull origin release/1.2.1
 git checkout release/1.2.1 && git pull
 
 # 2. 切回功能分支rebase
-git checkout feature/SAAS-4902-01-order-list
+git checkout feature/TASK-4902-01-order-list
 git rebase release/1.2.1
 
 # 3. 解决冲突后继续
@@ -162,7 +162,7 @@ git add <conflicted-file>
 git rebase --continue
 
 # 4. 强制推送（仅自己的feature分支）
-git push --force-with-lease origin feature/SAAS-4902-01-order-list
+git push --force-with-lease origin feature/TASK-4902-01-order-list
 ```
 
 ### 撤销Commit
@@ -218,7 +218,7 @@ git commit --no-verify -m "message"
 ## 🔗 相关资源
 
 - **完整工作流文档**: [references/git_workflow.md](./git_workflow.md)
-- **标准化提交助手**: `pnpm commit:helper --task SAAS-XXXX-NN`
+- **标准化提交助手**: `pnpm commit:helper --task TASK-XXXX-NN`
 - **提交追踪工具**: `pnpm commit:tracker report`
 
 ---
@@ -229,14 +229,14 @@ git commit --no-verify -m "message"
 
 ```bash
 # 交互式（新手友好）
-pnpm commit:helper --task SAAS-4902-01
+pnpm commit:helper --task TASK-4902-01
 
 # 命令行模式
 pnpm commit:helper \
-  --task SAAS-4902-01 --type feat --scope order "实现订单列表页"
+  --task TASK-4902-01 --type feat --scope order "实现订单列表页"
 
 # 管道直接提交
-pnpm commit:helper --task SAAS-4902-01 "描述" | git commit -F -
+pnpm commit:helper --task TASK-4902-01 "描述" | git commit -F -
 ```
 
 ### 查看团队执行情况

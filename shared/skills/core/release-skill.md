@@ -22,7 +22,7 @@ applicable_flavors: [<FRAMEWORK>, admin-naive]
 
 - 日常 diff Review → `review-skill.md`
 - 环境联调与启动失败排查 → `env-debug-skill.md`
-- 多项目配置变更 → `saas-config-skill.md`
+- 多项目配置变更 → `<multi-project-config>-skill.md`
 
 ## 3. 本项目发布关注点
 

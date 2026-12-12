@@ -11,7 +11,7 @@ Jira Delivery Lifecycle - 批量创建交付任务脚本
 
 用法:
     python create_delivery_tasks.py \
-        --parent SAAS-XXXX \
+        --parent TASK-XXXX \
         --tasks tasks.json \
         --token $JIRA_TOKEN \
         --base-url https://jira.example.com
@@ -79,7 +79,7 @@ class JiraDeliveryTaskCreator:
         获取父需求详情
         
         Args:
-            issue_key: 需求编号 (如 SAAS-XXXX)
+            issue_key: 需求编号 (如 TASK-XXXX)
             
         Returns:
             需求详情字典
@@ -356,7 +356,7 @@ def main():
         epilog="""
 示例:
   python create_delivery_tasks.py \\
-      --parent SAAS-4902 \\
+      --parent TASK-4902 \\
       --tasks local/delivery_tasks.json \\
       --token your-jira-token \\
       --base-url https://jira.example.com
@@ -402,7 +402,7 @@ role 字段可选值: 前端 | 后端 | 全栈 | 设计 | 测试 | 其他
         """
     )
     
-    parser.add_argument('--parent', required=True, help='父需求编号 (如 SAAS-XXXX)')
+    parser.add_argument('--parent', required=True, help='父需求编号 (如 TASK-XXXX)')
     parser.add_argument('--tasks', required=True, help='任务配置JSON文件路径')
     parser.add_argument('--token', required=True, help='Jira Bearer Token (或使用环境变量 JIRA_TOKEN)')
     parser.add_argument('--base-url', required=True, help='Jira服务地址')

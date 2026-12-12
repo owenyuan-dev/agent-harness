@@ -33,7 +33,7 @@ src/style/_theme.scss              :root 定义 --color-* CSS 变量
 uno.config.ts                      text-primary / bg-page / text-accent 工具类
   + 页面 var(--color-*) / src/config/theme.ts 的 theme 对象（JS 读取）
 src/style/_tokens.scss             $ui-* SCSS 别名层（→ var(--color-*)/var(--up-*)，业务 SCSS 便利，dark 跟随）
-                                   命名空间 $ui-* 避开 JTLive $color-* 与 <UI_LIB> $u-*；禁用于 darken()/rgba() 颜色函数（值是 var() 非 hex）
+                                   命名空间 $ui-* 避开 <LIVE_MODULE> $color-* 与 <UI_LIB> $u-*；禁用于 darken()/rgba() 颜色函数（值是 var() 非 hex）
 ```
 
 同时 vite.config.ts 把解析后的扁平 `ThemePreset` 注入 `__RUNTIME_CONFIG__.theme`，供 `src/config/theme.ts` 的 `theme` 对象消费。
@@ -92,7 +92,7 @@ src/style/_tokens.scss             $ui-* SCSS 别名层（→ var(--color-*)/var
 
 1. **命名不匹配**：<UI_LIB> 实际 SCSS 变量是 `$u-primary`（无 `-type-`，`node_modules/<UI_LIB>/theme.scss:49`），无任何组件消费 `$u-type-*`，直接 `@import` 完全无效。
 2. **hex 覆盖破坏 dark**：`$u-primary` 默认值是 `var(--up-primary, ...)`；覆盖为 hex 会让组件 CSS 编译成 hex 字面量，旁路 `--up-*` 运行时变量，dark 切换失效。
-3. **hex 无法多项目**：构建期单值，saas/zhuiban/yangwei 主色不同，必须运行时注入。
+3. **hex 无法多项目**：构建期单值，<PROJECT_A>/<PROJECT_B>/<PROJECT_C> 主色不同，必须运行时注入。
 
 正确路径：`setConfig({color}) + --up-* 运行时体系`（当前架构）。
 
@@ -159,7 +159,7 @@ theme: {
 | `#eeeeee` | `--color-border-base` | `border-border-base` |
 | `#dcdfe6` | `--color-border-strong` | `border-strong` |
 | `#c0c4cc` | `--color-border-darker` | `border-darker` |
-| `<BRAND_COLOR>`（saas/zhuiban） | `--color-primary` | `text-primary` / `bg-primary` |
+| `<BRAND_COLOR>`（<PROJECT_A>/<PROJECT_B>） | `--color-primary` | `text-primary` / `bg-primary` |
 | `<BRAND_COLOR>`（价格/强调） | `--color-accent` | `text-accent` / `bg-accent` |
 | `rgba(0,0,0,0.4)`（蒙版） | `--color-bg-mask` | `bg-mask` |
 
@@ -168,7 +168,7 @@ theme: {
 - **主色优先 `var(--color-primary)`**（CSS 变量，性能好、可在 scss 用）；仅需 JS 动态计算时用 `v-bind(theme.primaryColor)`。
 - **功能性色保留**：设计稿特定渐变 / 装饰色（如 `linear-gradient(...,#ff6b81)`）不强迁，逐处判断。
 - **`#fff` 二义性**：逐个判断背景（→ `bg-card`）还是反色文字（→ `text-inverse`）。
-- **自动生成库禁改**：`src/subPackages/JTLive/livecore-core/`、`livecore-ui/`（见 `generated-files-rules.md`）。
+- **自动生成库禁改**：`src/subPackages/<LIVE_MODULE>/<LIVE_CORE>-core/`、`<LIVE_CORE>-ui/`（见 `generated-files-rules.md`）。
 - **<UI_LIB> 组件 `:color` props 保持**：在 P1（`$u-primary` 主题变量覆盖）落地前，组件仍靠 props 传主题色。
 
 ### 主色 alpha 派生（`rgba(37,199,165,0.x)` 形式）

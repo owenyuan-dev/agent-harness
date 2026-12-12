@@ -13,9 +13,9 @@ main (生产分支)
   │
   ├── release/1.2.x (发布分支)
   │     │
-  │     └── feature/SAAS-XXXX-01-order-list (功能分支 - 子任务01)
-  │     ├── feature/SAAS-XXXX-02-order-detail (功能分支 - 子任务02)
-  │     ├── feature/SAAS-XXXX-03-api-integration (功能分支 - 子任务03)
+  │     └── feature/TASK-XXXX-01-order-list (功能分支 - 子任务01)
+  │     ├── feature/TASK-XXXX-02-order-detail (功能分支 - 子任务02)
+  │     ├── feature/TASK-XXXX-03-api-integration (功能分支 - 子任务03)
   │     └── ...
   │
   └── develop (开发分支，如使用)
@@ -25,9 +25,9 @@ main (生产分支)
 
 | 分支类型 | 命名格式 | 示例 | 说明 |
 |---------|---------|------|------|
-| **功能分支** | `feature/{PARENT_KEY}-{TASK_INDEX}-{short-name}` | `feature/SAAS-4902-01-order-list` | 每个Jira子任务一个分支 |
-| **修复分支** | `fix/{PARENT_KEY}-{TASK_INDEX}-{short-name}` | `fix/SAAS-4902-05-payment-bug` | Bug修复任务 |
-| **热修复** | `hotfix/{PARENT_KEY}-{description}` | `hotfix/SAAS-4902-critical-fix` | 紧急生产修复 |
+| **功能分支** | `feature/{PARENT_KEY}-{TASK_INDEX}-{short-name}` | `feature/TASK-4902-01-order-list` | 每个Jira子任务一个分支 |
+| **修复分支** | `fix/{PARENT_KEY}-{TASK_INDEX}-{short-name}` | `fix/TASK-4902-05-payment-bug` | Bug修复任务 |
+| **热修复** | `hotfix/{PARENT_KEY}-{description}` | `hotfix/TASK-4902-critical-fix` | 紧急生产修复 |
 | **发布分支** | `release/{version}` | `release/1.2.1` | 版本发布 |
 
 ---
@@ -45,24 +45,24 @@ git pull origin release/1.2.1
 
 # 2. 创建子任务功能分支
 # 格式: feature/{父需求编号}-{子任务序号}-{简短描述}
-git checkout -b feature/SAAS-4902-01-order-list
+git checkout -b feature/TASK-4902-01-order-list
 
 # 3. 确认当前分支
 git branch --show-current
-# 输出: feature/SAAS-4902-01-order-list ✅
+# 输出: feature/TASK-4902-01-order-list ✅
 ```
 
-**示例**: SAAS-4902 需求拆分为9个子任务，需要创建9个分支：
+**示例**: TASK-4902 需求拆分为9个子任务，需要创建9个分支：
 
 ```bash
 # 子任务1: 订单列表页
-git checkout -b feature/SAAS-4902-01-order-list
+git checkout -b feature/TASK-4902-01-order-list
 
 # 子任务2: 订单详情页
-git checkout -b feature/SAAS-4902-02-order-detail
+git checkout -b feature/TASK-4902-02-order-detail
 
 # 子任务3: API对接
-git checkout -b feature/SAAS-4902-03-api-integration
+git checkout -b feature/TASK-4902-03-api-integration
 
 # ... 以此类推
 ```
@@ -116,24 +116,24 @@ Co-Authored-By: {author} <{email}>
 
 ```text
 # 新功能提交
-feat(order): SAAS-4902-01 实现订单列表页UI和基础交互
+feat(order): TASK-4902-01 实现订单列表页UI和基础交互
 
 - 完成订单列表页面布局
 - 实现分页加载和筛选功能
 - 对接订单列表API
 
-📝 Jira: https://jira.example.com/browse/SAAS-4902-01
+📝 Jira: https://jira.example.com/browse/TASK-4902-01
 
 Co-Authored-By: Zhang San <zhangsan@example.com>
 ```
 
 ```text
 # Bug修复提交
-fix(pay): SAAS-4902-05 修复支付金额计算精度丢失问题
+fix(pay): TASK-4902-05 修复支付金额计算精度丢失问题
 
 使用整数分计算避免浮点数精度丢失
 
-📝 Jira: https://jira.example.com/browse/SAAS-4902-05
+📝 Jira: https://jira.example.com/browse/TASK-4902-05
 
 ⚠️ High Risk: 涉及金融计算，需人工复核
 
@@ -142,11 +142,11 @@ Co-Authored-By: Li Si <lisi@example.com>
 
 ```text
 # 重构提交
-refactor(auth): SAAS-4902-08 重构Token续期逻辑
+refactor(auth): TASK-4902-08 重构Token续期逻辑
 
 提取renewTokenLock为独立函数，增加错误处理
 
-📝 Jira: https://jira.example.com/browse/SAAS-4902-08
+📝 Jira: https://jira.example.com/browse/TASK-4902-08
 
 ⚠️ High Risk: 全局请求层修改
 
@@ -166,7 +166,7 @@ fix bug
 update something
 
 # ❌ 缺少scope
-feat: SAAS-4902-01 order list page
+feat: TASK-4902-01 order list page
 ```
 
 ---
@@ -175,7 +175,7 @@ feat: SAAS-4902-01 order list page
 
 ```bash
 # 推送当前功能分支到远程
-git push -u origin feature/SAAS-4902-01-order-list
+git push -u origin feature/TASK-4902-01-order-list
 
 # 如果是首次推送，使用 -u 设置上游跟踪
 # 后续可直接 git push
@@ -195,9 +195,9 @@ git push -u origin feature/SAAS-4902-01-order-list
 
 **示例**:
 ```
-[SAAS-4902] 订单列表页开发 (SAAS-4902-01)
-[SAAS-4902] 订单详情页开发 (SAAS-4902-02)
-[SAAS-4902] 支付流程Bug修复 (SAAS-4902-05)
+[TASK-4902] 订单列表页开发 (TASK-4902-01)
+[TASK-4902] 订单详情页开发 (TASK-4902-02)
+[TASK-4902] 支付流程Bug修复 (TASK-4902-05)
 ```
 
 #### MR/PR 描述模板
@@ -205,8 +205,8 @@ git push -u origin feature/SAAS-4902-01-order-list
 ```markdown
 ## 📋 任务信息
 
-- **父需求**: [SAAS-XXXX](https://jira.example.com/browse/SAAS-XXXX)
-- **子任务**: [SAAS-XXXX-NN](https://jira.example.com/browse/SAAS-XXXX-NN)
+- **父需求**: [TASK-XXXX](https://jira.example.com/browse/TASK-XXXX)
+- **子任务**: [TASK-XXXX-NN](https://jira.example.com/browse/TASK-XXXX-NN)
 - **任务标题**: {任务名称}
 - **预估工时**: {Xh}
 - **实际工时**: {Xh}
@@ -314,8 +314,8 @@ Reviewers 在审查 MR/PR 时，需确认以下项目：
 ```bash
 # 方式1: 使用Git命令（Squash Merge）
 git checkout release/1.2.1
-git merge --squash feature/SAAS-4902-01-order-list
-git commit -m "feat(order): SAAS-4902-01 订单列表页开发 (#MR编号)"
+git merge --squash feature/TASK-4902-01-order-list
+git commit -m "feat(order): TASK-4902-01 订单列表页开发 (#MR编号)"
 
 # 方式2: 使用GitLab/GitHub界面（推荐）
 # 在MR页面选择 "Squash and Merge" 按钮
@@ -334,11 +334,11 @@ git checkout release/1.2.1
 git pull origin release/1.2.1
 
 # 2. 删除已合并的功能分支（可选，保持仓库整洁）
-git branch -d feature/SAAS-4902-01-order-list
-git push origin --delete feature/SAAS-4902-01-order-list
+git branch -d feature/TASK-4902-01-order-list
+git push origin --delete feature/TASK-4902-01-order-list
 
 # 3. 更新Jira任务状态
-# 将 SAAS-4902-01 状态从 "In Progress" 改为 "Done" 或 "Code Review"
+# 将 TASK-4902-01 状态从 "In Progress" 改为 "Done" 或 "Code Review"
 ```
 
 ---
@@ -384,25 +384,25 @@ git push origin --delete feature/SAAS-4902-01-order-list
 
 ```bash
 # 交互式模式（推荐新手使用）
-pnpm commit:helper --task SAAS-4902-01
+pnpm commit:helper --task TASK-4902-01
 
 # 命令行模式
 pnpm commit:helper \
-  --task SAAS-4902-01 \
+  --task TASK-4902-01 \
   --type feat \
   --scope order \
   "实现订单列表页"
 
 # 管道方式：直接提交
 pnpm commit:helper \
-  --task SAAS-4902-01 "实现订单列表页" | git commit -F -
+  --task TASK-4902-01 "实现订单列表页" | git commit -F -
 ```
 
 **输出示例**:
 ```
-feat(order): SAAS-4902-01 实现订单列表页UI和分页加载
+feat(order): TASK-4902-01 实现订单列表页UI和分页加载
 
-📝 Jira: https://jira.example.com/browse/SAAS-4902-01
+📝 Jira: https://jira.example.com/browse/TASK-4902-01
 
 Co-Authored-By: Zhang San <zhangsan@example.com>
 ```
@@ -428,7 +428,7 @@ pnpm commit:tracker export --format json
 ```
 
 **工作原理**: 通过正则匹配 Git Commit Message，检测：
-1. 是否包含 Jira 任务编号（如 `SAAS-4902-01`）
+1. 是否包含 Jira 任务编号（如 `TASK-4902-01`）
 2. 格式是否符合规范（`type(scope): TASK-ID desc`）
 
 **报告内容**:
@@ -469,18 +469,18 @@ pnpm commit:tracker export --format json
 COMMIT_MSG_FILE=$1
 COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
 
-# 正则匹配 Jira 编号格式 (如 SAAS-4902-01)
-JIRA_PATTERN="(SAAS-[0-9]+-[0-9]+|[A-Z]+-[0-9]+)"
+# 正则匹配 Jira 编号格式 (如 TASK-4902-01)
+JIRA_PATTERN="(TASK-[0-9]+-[0-9]+|[A-Z]+-[0-9]+)"
 
 if ! echo "$COMMIT_MSG" | grep -qE "$JIRA_PATTERN"; then
     echo ""
     echo "❌ ERROR: Commit message must contain a Jira task number!"
     echo ""
     echo "Expected format:"
-    echo "  feat(scope): SAAS-XXXX-NN description"
+    echo "  feat(scope): TASK-XXXX-NN description"
     echo ""
     echo "Example:"
-    echo "  feat(order): SAAS-4902-01 implement order list"
+    echo "  feat(order): TASK-4902-01 implement order list"
     echo ""
     exit 1
 fi
@@ -560,15 +560,15 @@ exit 0
 
 ### 开始开发前
 
-- [ ] 已确认要开发的子任务编号（SAAS-XXXX-NN）
+- [ ] 已确认要开发的子任务编号（TASK-XXXX-NN）
 - [ ] 已从最新 `release` 分支创建功能分支
-- [ ] 分支命名符合规范：`feature/SAAS-XXXX-NN-short-name`
+- [ ] 分支命名符合规范：`feature/TASK-XXXX-NN-short-name`
 - [ ] 已了解任务需求和验收标准
 
 ### 开发过程中
 
 - [ ] 每次Commit都包含正确的Jira编号
-- [ ] Commit message 符合 `{type}({scope}): SAAS-XXXX-NN description` 格式
+- [ ] Commit message 符合 `{type}({scope}): TASK-XXXX-NN description` 格式
 - [ ] 高风险代码标记了 `⚠️ High Risk`
 - [ ] 定期同步主分支：`git pull origin release`
 
@@ -598,7 +598,7 @@ git checkout release/1.2.1
 git pull origin release/1.2.1
 
 # 2. 切回功能分支，rebase主分支
-git checkout feature/SAAS-4902-01-order-list
+git checkout feature/TASK-4902-01-order-list
 git rebase release/1.2.1
 
 # 3. 解决冲突（如有）
@@ -607,7 +607,7 @@ git add <conflicted-file>
 git rebase --continue
 
 # 4. 强制推送（因为rebase改变了历史）
-git push --force-with-lease origin feature/SAAS-4902-01-order-list
+git push --force-with-lease origin feature/TASK-4902-01-order-list
 ```
 
 ### Q2: 一个Commit对应多个子任务怎么办？
@@ -632,10 +632,10 @@ git revert <merge-commit-hash>  # 只能revert
 
 ```bash
 # 查看某个子任务的所有Commit
-git log --oneline --grep="SAAS-4902-01"
+git log --oneline --grep="TASK-4902-01"
 
 # 查看某个父需求下所有子任务的Commit
-git log --oneline --grep="SAAS-4902"
+git log --oneline --grep="TASK-4902"
 ```
 
 ---

@@ -34,7 +34,7 @@
 
 ### 3.1 Info.plist 隐私权限描述（`privacyDescription`）
 
-**核心原则**：每条 `NSXxxUsageDescription` 必须贴合实际业务消费点，**拒绝套话**。范本见 `config/projects/qianyueji/app.ts:67-82`（相机/麦克风/相册/定位逐条标注消费点）。
+**核心原则**：每条 `NSXxxUsageDescription` 必须贴合实际业务消费点，**拒绝套话**。范本见 `config/projects/<PROJECT_A>/app.ts:67-82`（相机/麦克风/相册/定位逐条标注消费点）。
 
 | 权限键 | 项目消费点（须逐一核查） |
 |--------|------------------------|
