@@ -26,11 +26,20 @@
 
 | skill | 何时读 |
 |------|-------|
-| [uniapp-skill](./skills/uniapp-skill.md) | 页面 / 分包 / 生命周期 / 多端（必读） |
-| [nativebridge-skill](./skills/nativebridge-skill.md) | 平台能力 adapter（支付/扫码/分享/上传） |
-| [ui-style-skill](./skills/ui-style-skill.md) | uview-plus + UnoCSS + 安全区 + 主题 token |
+| [uniapp-skill](./skills/uniapp-skill/SKILL.md) | 页面 / 分包 / 生命周期 / 多端（必读） |
+| [nativebridge-skill](./skills/nativebridge-skill/SKILL.md) | 平台能力 adapter（支付/扫码/分享/上传） |
+| [ui-style-skill](./skills/ui-style-skill/SKILL.md) | uview-plus + UnoCSS + 安全区 + 主题 token |
 
 + shared 必读：vue3-typescript / api / pinia / component / composables / review / testing。
+
+### 覆盖 shared 中性 workflow
+
+安装本 flavor 时，以下 4 份实战流程会覆盖 `shared/workflows/` 的同名中性版本（未安装本 flavor 的项目使用中性版）：
+
+- [development.md](./workflows/development.md)
+- [bugfix.md](./workflows/bugfix.md)
+- [pr-review.md](./workflows/pr-review.md)
+- [release.md](./workflows/release.md)
 
 ## 四、生成文件（uni-app 专属）
 
@@ -44,7 +53,7 @@
 
 ## 五、多端差异
 
-条件编译标识与验证矩阵见 [docs-guide/11-multi-platform-diff-matrix.md](./docs-guide/11-multi-platform-diff-matrix.md) 与 [skills/uniapp-skill.md](./skills/uniapp-skill.md)。
+条件编译标识与验证矩阵见 [docs-guide/11-multi-platform-diff-matrix.md](./docs-guide/11-multi-platform-diff-matrix.md) 与 [skills/uniapp-skill/SKILL.md](./skills/uniapp-skill/SKILL.md)。
 
 ## 六、docs-guide（8 篇工程指南）
 

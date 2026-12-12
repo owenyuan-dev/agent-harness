@@ -10,7 +10,7 @@ enabled: true
 必须读取：
 
 - `.agents/skills/core/<FRAMEWORK_SKILL>.md`
-- `.agents/skills/core/api-skill.md`
+- `.agents/skills/core/api-skill/SKILL.md`
 - `.agents/rules/project-rules.md`
 - `.agents/rules/generated-files-rules.md`
 - `.agents/project/api-standard.md`

@@ -1,7 +1,8 @@
 ---
 name: dev-requirement-breakdown
+metadata:
+  agent_created: "true"
 description: "Jira 需求分析与开发任务拆解（只拆任务与工时预估，不含编码执行）：从 Jira 父需求和 Axure 原型页面中提取需求内容，按前端/后端拆分为开发子任务和自测子任务，并根据难度评级设置预估工时。需要编码执行的完整交付用 dev-delivery-lifecycle。触发词：拆需求、拆开发任务、需求拆分、任务拆解、预估工时、创建子任务。"
-agent_created: true
 ---
 
 # Jira 需求分析与开发任务拆解
@@ -221,7 +222,7 @@ h3. 关联开发任务
 
 ### Step 8: 写入记忆
 
-将本次拆分的工时预估标准、Jira 配置信息写入项目记忆（`.agents/memory/`，项目记忆真源，见 `core/memory-skill.md`；不写工具私有路径），下次复用。
+将本次拆分的工时预估标准、Jira 配置信息写入项目记忆（`.agents/memory/`，项目记忆真源，见 `core/memory-skill/SKILL.md`；不写工具私有路径），下次复用。
 
 ## 注意事项
 

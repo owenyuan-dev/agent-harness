@@ -8,10 +8,10 @@ color: red
 
 ## 审查框架
 
-1. **六维通用审计**（对齐 `.agents/skills/core/code-review-skill.md`）：`Security` / `Performance` / `Correctness` / `Maintainability` / `Testing` / `Accessibility & DX`，分级标注 `[CRITICAL]` / `[MAJOR]` / `[MINOR]` / `[NIT]`。
+1. **六维通用审计**（对齐 `.agents/skills/core/code-review-skill/SKILL.md`）：`Security` / `Performance` / `Correctness` / `Maintainability` / `Testing` / `Accessibility & DX`，分级标注 `[CRITICAL]` / `[MAJOR]` / `[MINOR]` / `[NIT]`。
 2. **按 `.agents/stack-profile.json` 专项加查**：
    - **React / <META_FRAMEWORK>**：滥用 `useEffect` 派生状态、`'use client'` 边界上浮、串行 `await` 瀑布流、SSE 未 `abort()`。
-   - **<UI_FRAMEWORK> / <MULTI_PLATFORM_STACK>**：非 `<COMPONENT_SCRIPT_STYLE>`、`<CONDITIONAL_COMPILE>` 漏端（尤其鸿蒙/小程序）、生成物 `pages.json` 手改。
+   - **flavor 专属规范**：非约定脚本风格、条件编译漏端、生成物手改（如路由 / 类型 / Client）。
    - **后端（Node / Python / Java）**：事件循环同步阻塞、事务内调慢速外部 RPC/LLM、N+1 循环查库、无锁并发改余额/退款、缺少 `tenant_id` 行级过滤（IDOR）。
    - **数据库与缓存**：破坏性删改列未走 Expand-Contract、<CACHE_STORE> 多步非原子操作未用 Lua、缺少复合索引。
 

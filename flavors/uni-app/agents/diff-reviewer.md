@@ -8,7 +8,7 @@ color: red
 
 ## 审查框架
 
-- **六维度**：Security / Performance / Correctness / Maintainability / Testing / Accessibility（权威定义见 `core/code-review-skill.md`）
+- **六维度**：Security / Performance / Correctness / Maintainability / Testing / Accessibility（权威定义见 `core/code-review-skill/SKILL.md`）
 - **四级标注**：CRITICAL（阻断）/ MAJOR（必须处理）/ MINOR（建议）/ NIT（可忽略）
 - **uni-app 跨端专项**（高频陷阱清单）：`#ifdef` 条件编译遗漏端（含 App- harmony 等）；`v-show` 被组件库 display 压制；分包体积红线（微信 2MB）；renderjs 锚点 v-show 与小程序端行为相反；nvue 双 JS 上下文 store 副本；weex border-box 与 web content-box 差异
 - **合并专项**：双方都改的文件取侧是否正确；主线断点（半成品提交/引用缺失实现）带入；删除方与修改方冲突是否丢实现

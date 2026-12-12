@@ -15,9 +15,9 @@
 
 ### 不适用
 
-- 通用 UI / 样式 / <UI_LIB> 用法 → `ui-style-skill.md`
-- 设计稿拆解 → `design-analysis-skill.md`
-- 像素级视觉验收 → `ui-verification-skill.md`
+- 通用 UI / 样式 / <UI_LIB> 用法 → `ui-style-skill/SKILL.md`
+- 设计稿拆解 → `design-analysis-skill/SKILL.md`
+- 像素级视觉验收 → `ui-verification-skill/SKILL.md`
 
 ## 3. 架构总览（三层链路）
 
@@ -294,5 +294,5 @@ background: var(--gradient-primary-h); // 270deg（支付栏 / 预约按钮）
 
 - 开发主流程：`.agents/workflows/development.md` §6（UI 先行）、§9.5（字段变更联动）
 - 字段映射红线：`.agents/rules/project-rules.md`
-- 通用 UI 样式：`ui-style-skill.md` §4（主题变量，需与本 skill 同步）
+- 通用 UI 样式：`ui-style-skill/SKILL.md` §4（主题变量，需与本 skill 同步）
 - 运行时配置：`src/config/CLAUDE.md`

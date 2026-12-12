@@ -57,7 +57,7 @@ http.Post<ResultVO>('/path', params);
 
 分页优先复用共享类型，如 `PageParams` / `PageResult<T>`。
 
-字段全链路对齐：UI 字段名 = 接口字段名 = 类型字段名，三者同名；接口字段变更后跑 `pnpm type-check` 驱动全链路更新。映射红线见 `.agents/rules/project-rules.md`，做法见 `.agents/skills/core/api-skill.md` §10。
+字段全链路对齐：UI 字段名 = 接口字段名 = 类型字段名，三者同名；接口字段变更后跑 `pnpm type-check` 驱动全链路更新。映射红线见 `.agents/rules/project-rules.md`，做法见 `.agents/skills/core/api-skill/SKILL.md` §10。
 
 ## OpenAPI
 

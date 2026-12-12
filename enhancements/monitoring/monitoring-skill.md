@@ -22,10 +22,10 @@
 
 ### 不适用
 
-- 普通 API 封装与业务错误处理 → `api-skill.md`
-- 性能优化与包体分析 → `performance-skill.md`
-- 发布检查与线上验证 → `release-skill.md`
-- 测试计划与回归清单 → `testing-skill.md`
+- 普通 API 封装与业务错误处理 → `api-skill/SKILL.md`
+- 性能优化与包体分析 → `performance-skill/SKILL.md`
+- 发布检查与线上验证 → `release-skill/SKILL.md`
+- 测试计划与回归清单 → `testing-skill/SKILL.md`
 
 ## 3. 通道边界
 
@@ -51,7 +51,7 @@ src/api/track.ts        自有埋点接口封装
 - 未配置 <ERROR_SDK> id 时必须静默跳过，不阻塞启动。
 - API 业务错误和网络错误优先由 `src/http/alova.ts` 统一上报，页面 catch 不重复上报。
 - 登录 / 登出涉及用户标识时，应同步设置或清理 <ERROR_SDK> userId。
-- 修改 `src/http/alova.ts` 的上报逻辑属于 High Risk，需要 `review-skill.md` + `testing-skill.md`。
+- 修改 `src/http/alova.ts` 的上报逻辑属于 High Risk，需要 `review-skill/SKILL.md` + `testing-skill/SKILL.md`。
 
 ## 5. 埋点规则（src/services/<biz-track>/）
 

@@ -22,12 +22,12 @@
 
 | # | 思维维度 | 原有覆盖评估 | 暴露的核心短板 | 本次补齐动作 |
 | :-: | :--- | :---: | :--- | :--- |
-| 1 | **产品分析与市场调研** | ⭐⭐ (1/5) | 仅从“已有 PRD”开始（偏大厂接单执行），**完全缺乏** 0→1 需求验证、竞品拆解、商业定价与 AI 成本毛利测算 | ✅ 新增 `product-discovery-skill.md` + `/dev-product-discovery` + `product-researcher` 子代理 |
-| 2 | **系统高稳定与可观测** | ⭐⭐ (2/5) | 分散在安全/发布文档里，缺跨语言的超时预算、退避抖动、熔断降级、幂等键、优雅停机、背压与可观测三支柱真源 | ✅ 新增 `resilience-observability-skill.md` |
-| 3 | **全栈高性能思维** | ⭐⭐ (2/5) | 原 `performance-skill.md` 严重停留在旧前端/小程序语境（残留主包瘦身/旧库名），缺后端慢 SQL/N+1/多级缓存/深分页/AI 首字延迟 TTFT | ✅ 重写升级 `performance-skill.md` 为全栈性能工程真源 |
-| 4 | **好交互（Interaction Craft）** | ⭐⭐⭐ (3/5) | `design-taste-skill.md` 解决了视觉不丑，但缺同心圆角、大热区、异步四态机、乐观更新、动效曲线与无障碍键盘流 | ✅ 新增 `interaction-craft-skill.md` 与 `design-taste` 互补 |
+| 1 | **产品分析与市场调研** | ⭐⭐ (1/5) | 仅从“已有 PRD”开始（偏大厂接单执行），**完全缺乏** 0→1 需求验证、竞品拆解、商业定价与 AI 成本毛利测算 | ✅ 新增 `product-discovery-skill/SKILL.md` + `/dev-product-discovery` + `product-researcher` 子代理 |
+| 2 | **系统高稳定与可观测** | ⭐⭐ (2/5) | 分散在安全/发布文档里，缺跨语言的超时预算、退避抖动、熔断降级、幂等键、优雅停机、背压与可观测三支柱真源 | ✅ 新增 `resilience-observability-skill/SKILL.md` |
+| 3 | **全栈高性能思维** | ⭐⭐ (2/5) | 原 `performance-skill/SKILL.md` 严重停留在旧前端/小程序语境（残留主包瘦身/旧库名），缺后端慢 SQL/N+1/多级缓存/深分页/AI 首字延迟 TTFT | ✅ 重写升级 `performance-skill/SKILL.md` 为全栈性能工程真源 |
+| 4 | **好交互（Interaction Craft）** | ⭐⭐⭐ (3/5) | `design-taste-skill/SKILL.md` 解决了视觉不丑，但缺同心圆角、大热区、异步四态机、乐观更新、动效曲线与无障碍键盘流 | ✅ 新增 `interaction-craft-skill/SKILL.md` 与 `design-taste` 互补 |
 | 5 | **好 UI 品味（Visual Taste）** | ⭐⭐⭐⭐⭐ (4.5/5) | 已有 `design-taste` + `design-analysis` + `ui-redesign` + `ui-verification`，体系成熟 | 保持优势，与 `interaction-craft-skill` 联动 |
-| 6 | **好阅读、好维护与封装复用** | ⭐⭐⭐⭐ (4/5) | `engineering-philosophy` 缺量化认知负荷红线；`component-skill` 偏旧版 Vue 模板，缺跨前后端组件组合、深模块方法封装与业务反哺模板剥离红线 | ✅ 升级 `engineering-philosophy-skill.md` + `codebase-design-skill.md`（`all`），新增 `reusable-abstraction-skill.md` |
+| 6 | **好阅读、好维护与封装复用** | ⭐⭐⭐⭐ (4/5) | `engineering-philosophy` 缺量化认知负荷红线；`component-skill` 偏旧版 Vue 模板，缺跨前后端组件组合、深模块方法封装与业务反哺模板剥离红线 | ✅ 升级 `engineering-philosophy-skill/SKILL.md` + `codebase-design-skill/SKILL.md`（`all`），新增 `reusable-abstraction-skill/SKILL.md` |
 | 7 | **全栈系统与契约思维** | ⭐⭐⭐⭐ (4/5) | 垂直切片、契约优先、架构体检、领域建模已齐备 | 与 `resilience` + `performance` + `product-discovery` 闭环贯通 |
 | 8 | **测试与质量验证思维** | ⭐⭐⭐⭐⭐ (4.5/5) | 上一轮已升级 L1–L4 测试金字塔、`browser-qa-skill`、`/dev-qa-verify`、`qa-verifier` 与三层测试账号记忆 | 持续配合 `Superpowers` 式 Red-Green-Refactor 纪律执行 |
 

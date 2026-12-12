@@ -38,12 +38,18 @@ const RULES = [
   {
     id: 'internal-repo-name',
     desc: '内部仓库 / 项目名',
-    re: /\b(?:gongzuo|ai-template-master|tutoro-ai-v2|AskNest|app-release-center|app-publisher|image-compressor|ios-upload-tool|client-miniapp|saas-config)\b/gi,
+    // 同时覆盖连字符与空格写法（如 Tutoro-AI v2 / kb-qa-rag）
+    re: /\b(?:gongzuo|ai-template-master|tutoro(?:[-\s]?ai)?(?:[-\s]?v2)?|kb[-\s]?qa(?:[-\s]?rag)?|AskNest|app-release-center|app-publisher|image-compressor|ios-upload-tool|client-miniapp|saas-config)\b/gi,
   },
   {
     id: 'internal-product-codename',
     desc: '内部产品代号 / 公司 / 域名',
     re: /(?:qianyueji|追伴|zhuiban|yangwei|易宝支付|JTLive|livecore|hnsywl\.top)/gi,
+  },
+  {
+    id: 'internal-tenant-brand',
+    desc: '内部租户品牌 / 主体 / 子域',
+    re: /(?:悦享界|千悦集|苗元集|本草食方|miaoyuanji|bcsf|xzwoxh|海南时韵|时韵网络)/gi,
   },
   {
     id: 'internal-business-field',

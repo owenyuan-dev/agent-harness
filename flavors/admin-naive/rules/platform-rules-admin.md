@@ -20,7 +20,7 @@ admin 后台常见的「平台差异」不是多端，而是**一套代码多个
 
 ## 多后台维度红线
 
-- 路由地图、权限码枚举、登录入口按平台**分目录 / 分枚举**组织（见 [vue-router](../skills/vue-router-skill.md) / [admin-permission](../skills/admin-permission-skill.md) §3），禁止在业务代码里写平台 if 分支判断平台。
+- 路由地图、权限码枚举、登录入口按平台**分目录 / 分枚举**组织（见 [vue-router](../skills/vue-router-skill/SKILL.md) / [admin-permission](../skills/admin-permission-skill/SKILL.md) §3），禁止在业务代码里写平台 if 分支判断平台。
 - 改动任一平台的登录 / 权限 / 路由链路时，Platform Risks 必须写明**两个平台分别的影响**，并双平台分别构建验证（构建命令矩阵见 `.agents/project/release-standard.md`）。
 - 新增页面时确认挂在正确平台的路由地图下；公共页面（两平台共用）须声明双方 meta。
 

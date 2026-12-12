@@ -1,7 +1,7 @@
 # 全局资产登记表（Global Asset Registry）
 
-> 配套 `core/engineering-philosophy-skill.md §3`。**默认不新增全局**；本表只登记通过准入五问的资产。
-> 一份 `.agents/project/global-asset-registry.md`（进 git），新增 / 消费 / 清理都在此登记。
+> 配套 `core/engineering-philosophy-skill/SKILL.md §3`。**默认不新增全局**；本表只登记通过准入五问的资产。
+> 落到目标仓 `.agents/project/` 下的 global-asset-registry.md（进 git），新增 / 消费 / 清理都在此登记。
 
 ## 1. 准入五问（新增前逐问回答，全"是"才继续）
 

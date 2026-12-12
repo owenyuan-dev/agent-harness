@@ -1,18 +1,19 @@
 ---
 name: dev-app-review
-description: "本项目 App 提审合规检查命令入口。路由到 skills/app-review-skill.md 知识库（iOS/微信小程序/鸿蒙/Android 四平台资质清单 + 拒审规避策略 + 法规审查框架 PIPL/GB35273/164号文）。适用于提审前资质核验、拒审风险排查、上架合规检查。触发词：提审、上架、拒审、拒审风险、资质合规、应用商店审核、app review、苹果审核、微信小程序审核、鸿蒙审核、双清单、164号文。"
-applicable_flavors: [uni-app]
+description: "本项目 App 提审合规检查命令入口。路由到 skills/app-review-skill/SKILL.md 知识库（iOS/微信小程序/鸿蒙/Android 四平台资质清单 + 拒审规避策略 + 法规审查框架 PIPL/GB35273/164号文）。适用于提审前资质核验、拒审风险排查、上架合规检查。触发词：提审、上架、拒审、拒审风险、资质合规、应用商店审核、app review、苹果审核、微信小程序审核、鸿蒙审核、双清单、164号文。"
+metadata:
+  applicable_flavors: "uni-app"
 ---
 
 # App Review（命令入口 · 引用 skills/app-review-skill）
 
-> 薄入口：提审知识库正文统一在 `.agents/skills/app-review-skill.md`。本 adapter 提供 `/dev-app-review` 命令入口与触发词路由，不重复维护资质清单与法规正文。
+> 薄入口：提审知识库正文统一在 `.agents/skills/app-review-skill/SKILL.md`。本 adapter 提供 `/dev-app-review` 命令入口与触发词路由，不重复维护资质清单与法规正文。
 >
-> 与其他 `dev-*` adapter 路由到 `.agents/workflows/*` 不同，本 adapter 路由到 `skills/app-review-skill.md`——因为提审合规是知识库/检查类能力（非项目工作流），归 core 层。形态对标 `dev-code-review`（路由 core 方法论）。
+> 与其他 `dev-*` adapter 路由到 `.agents/workflows/*` 不同，本 adapter 路由到 `skills/app-review-skill/SKILL.md`——因为提审合规是知识库/检查类能力（非项目工作流），归 core 层。形态对标 `dev-code-review`（路由 core 方法论）。
 
 ## 执行流程
 
-1. 读知识库真源：`.agents/skills/app-review-skill.md`（资质清单 + 双清单制度 + 164号文 6 类违规）。
+1. 读知识库真源：`.agents/skills/app-review-skill/SKILL.md`（资质清单 + 双清单制度 + 164号文 6 类违规）。
 2. 按涉及平台**只补读对应 references**（不全量）：
    - iOS：`app-review-skill/references/platform-ios.md`
    - 微信小程序：`app-review-skill/references/platform-mp-weixin.md`
@@ -31,9 +32,9 @@ applicable_flavors: [uni-app]
 
 ## 关联
 
-- 知识库真源：`.agents/skills/app-review-skill.md`（+ references/ 四平台细则 + compliance-basis 法规）
-- 隐私文档生成（本 Skill 审查的对象）：`skills/privacy-doc-skill.md`（无 dev-* 命令入口，走 skills/README.md 路由表触发）
+- 知识库真源：`.agents/skills/app-review-skill/SKILL.md`（+ references/ 四平台细则 + compliance-basis 法规）
+- 隐私文档生成（本 Skill 审查的对象）：`skills/privacy-doc-skill/SKILL.md`（无 dev-* 命令入口，走 skills/README.md 路由表触发）
 - 发布流程：`dev-release` → `.agents/workflows/release.md`
-- 上线前 gate：`dev-pre-release-review` → `core/delivery-gate/pre-release-review-skill.md`
+- 上线前 gate：`dev-pre-release-review` → `core/delivery-gate/pre-release-review-skill/SKILL.md`
 - 任务路由：`skills/README.md` 路由表（提审分析 / 隐私文档生成）
 - 产物校验：`pnpm check:privacy`

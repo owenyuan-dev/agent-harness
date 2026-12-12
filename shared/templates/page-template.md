@@ -1,207 +1,88 @@
 # `.agents/templates/page-template.md`
 
-> <FRAMEWORK> 页面模板。配套 `.agents/skills/core/<FRAMEWORK>-skill.md`、`.agents/workflows/development.md`。
-> **技术栈对齐**：主包 `src/pages/`、模块 `src/<MODULES>/<Package>/pages/`；路由由 `<路由配置源>` 生成 `src/<路由配置>`（禁手改）；导航栏优先 <UI_LIB> `<NAVBAR>`；请求走 <HTTP_LIB> + `src/api`；状态走 `src/hooks` / `src/store`。
-> 复制到目标页面目录后替换 `<...>` 占位符，并按需保留分页/刷新逻辑。
+> 技术栈中性页面设计模板。代码写法按所选 flavor 的页面 / 路由 skill 填充；本模板只约束“页面必须想清楚什么”。
 
-## 页面模板
+## 页面元信息
 
-```vue
-<route lang="json">
-{
-  "style": { "navigationBarTitleText": "页面标题" }
-}
-</route>
+| 项 | 值 |
+|:--|:--|
+| 页面名称 | `<名称>` |
+| 页面路径 / 路由 | `<路径>` |
+| 所属模块 | `<模块>` |
+| 页面职责 | `<一句话>` |
+| 是否需要登录 | `<是 / 否>` |
+| 是否进入导航 / 菜单 | `<是 / 否>` |
+| 是否生成路由 | `<是：改源头后重跑生成 / 否>` |
 
-<template>
-  <view class="page-template">
-    <!-- 导航栏：优先 <UI_LIB> <NAVBAR> -->
-    <NAVBAR> title="页面标题" :placeholder="true" @leftClick="onBack" />
+## 状态矩阵
 
-    <!-- Loading 状态 -->
-    <view v-if="loading" class="page-template__loading">
-      <text>加载中...</text>
-    </view>
+| 状态 | 触发条件 | UI 表现 | 可执行操作 |
+|:--|:--|:--|:--|
+| loading | 首次加载 / 刷新 | `<骨架 / 占位 / 文案>` | 无 |
+| empty | 请求成功但无数据 | `<空态文案 / 插图>` | `<重试 / 去创建>` |
+| error | 请求失败 / 超时 | `<错误文案>` | `<重试>` |
+| success | 有数据 | `<内容区>` | `<主操作>` |
+| disabled | 无权限 / 未登录 | `<提示 / 跳转>` | `<登录>` |
 
-    <!-- Error 状态 -->
-    <view v-else-if="error" class="page-template__error">
-      <text>{{ error }}</text>
-      <button class="page-template__retry" @click="handleRetry">重新加载</button>
-    </view>
-
-    <!-- Empty 状态 -->
-    <view v-else-if="isEmpty" class="page-template__empty">
-      <text>暂无数据</text>
-    </view>
-
-    <!-- Content 内容区 -->
-    <view v-else class="page-template__content">
-      <!-- 页面内容写在这里 -->
-    </view>
-  </view>
-</template>
-
-<COMPONENT_SCRIPT_STYLE>
-import { 页面生命周期, onPullDownRefresh, onReachBottom, 页面生命周期, onUnload } from '@dcloudio/<FRAMEWORK>';
-import { computed, ref } from '<UI_FRAMEWORK>';
-// import { getXxxDetail } from '@/api/<module>';
-// import type { XxxDetailVO } from '@/typings/<module>';
-
-/**
- * 页面说明：
- * - 页面名称：<名称>
- * - 页面路径：<主包 src/pages/xxx 或 模块 src/<MODULES>/<Pkg>/pages/xxx>
- * - 页面职责：<职责>
- * - 是否需要登录：是 / 否（路由拦截器配置）
- * - 是否需要分页：是 / 否
- * - 是否需要下拉刷新：是 / 否（<路由配置源> 的 enablePullDownRefresh）
- * - 是否涉及平台差异：H5 / mp-weixin / App / 鸿蒙
- */
-
-interface PageOptions {
-  id?: string;
-}
-
-interface PageData {
-  id: string;
-  title: string;
-}
-
-// ─── State ───
-const loading = ref(false);
-const error = ref('');
-const detail = ref<PageData | null>(null);
-
-// 分页状态（长列表优先复用 src/hooks/useZPaging，此处仅示例）
-const list = ref<PageData[]>([]);
-
-const isEmpty = computed(() => !loading.value && !error.value && !detail.value && list.value.length === 0);
-
-/** 页面加载：读取参数、初始化 */
-页面生命周期((options: PageOptions) => {
-  if (options.id) loadData(options.id);
-  else loadData();
-});
-
-/** 页面显示：返回刷新、登录态刷新等 */
-页面生命周期(() => {
-  // 按需刷新
-});
-
-/** 下拉刷新 */
-onPullDownRefresh(async () => {
-  try {
-    await refreshData();
-  } finally {
-    uni.stopPullDownRefresh();
-  }
-});
-
-/** 上拉加载（长列表用 useZPaging 时由组件回调） */
-onReachBottom(() => {
-  loadMore();
-});
-
-/** 卸载：清理定时器、事件监听 */
-onUnload(() => {
-  cleanup();
-});
-
-async function loadData(id?: string) {
-  loading.value = true;
-  error.value = '';
-  try {
-    // const data = await getXxxDetail(id!);
-    // detail.value = data;
-    void id; // TODO: 替换为真实接口调用，禁止 原生请求
-  } catch (err) {
-    error.value = '加载失败，请稍后重试';
-  } finally {
-    loading.value = false;
-  }
-}
-
-async function refreshData() {
-  await loadData();
-}
-
-async function loadMore() {
-  if (loading.value) return;
-  // 优先复用 useZPaging
-}
-
-function handleRetry() {
-  loadData();
-}
-
-function onBack() {
-  uni.navigateBack();
-}
-
-function cleanup() {
-  // clearTimeout / clearInterval / uni.offEvent
-}
-</script>
-
-<style scoped lang="scss">
-.page-template {
-  min-height: 100vh;
-  padding: 24rpx;
-  box-sizing: border-box;
-
-  &__loading,
-  &__empty,
-  &__error {
-    min-height: 300rpx;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: 28rpx;
-    color: var(--color-text-secondary);
-  }
-
-  &__retry {
-    margin-top: 24rpx;
-  }
-
-  &__content {
-    width: 100%;
-  }
-}
-</style>
-```
-
-> 注：本项目用约定式路由，页面 `definePage` / `<route>` 宏的配置会自动生成到 `src/<路由配置>`（由 `<路由配置源>` + vite 插件处理）。复杂路由配置仍以 `<路由配置源>` 为准。
-
-## 使用规则（编码前必检）
+## 数据流
 
 ```text
-[ ] 页面归属：主包 src/pages/ 还是模块 src/<MODULES>/<Pkg>/pages/
-[ ] 路由配置：<路由配置源> 是否需要登记（禁手改 src/<路由配置>）
-[ ] 是否需要登录校验（路由拦截器 LOGIN_STRATEGY）
-[ ] 是否需要模块（主包体积限制）
-[ ] 是否需要 tabBar 配置
-[ ] 是否有页面参数（页面生命周期 options）
-[ ] 是否有 loading / empty / error 三态
-[ ] 是否有下拉刷新（需 <路由配置源> enablePullDownRefresh）
-[ ] 长列表是否复用 src/hooks/useZPaging
-[ ] 是否需要 页面生命周期 返回刷新
-[ ] 是否涉及 H5 / 小程序 / App / 鸿蒙 差异（平台分支）
-[ ] 导航栏是否用 <NAVBAR>
-[ ] 是否需要真机验证
+入口参数 → 参数校验 → 请求层 → 状态更新 → 渲染
+                  ↓
+             错误 / 空态 / 权限分支
+```
+
+- 接口调用走统一请求层与 API 模块，禁止页面直写原生请求。
+- 页面私有状态与共享状态边界明确；跨页面共享才提升为全局状态。
+- 缓存、分页、重试策略明确。
+
+## 生命周期与清理
+
+```text
+[ ] 首次进入：读取参数 / 初始化
+[ ] 重新进入：是否刷新、是否保留状态
+[ ] 离开：清理定时器 / 订阅 / 事件监听 / 未完成请求
+[ ] 返回：是否需要刷新上一页
+```
+
+## 可访问性与布局
+
+```text
+[ ] 键盘可达、焦点顺序合理
+[ ] 文本可缩放、超长文本有防御布局
+[ ] 点击热区足够（移动端 ≥ 44px）
+[ ] 响应式断点明确
+[ ] 颜色对比度符合可访问性要求
+```
+
+## 平台 / 客户端形态差异
+
+按 `.agents/stack-profile.json` 中已装形态逐项填写；未涉及写「不涉及」：
+
+```text
+形态 A：<差异点 / 分支标识 / 验证要求>
+形态 B：<...>
+```
+
+## 验收清单
+
+```text
+[ ] 路由 / 菜单已登记，生成物已同步
+[ ] loading / empty / error / success 四态完整
+[ ] 权限与登录态分支正确
+[ ] 请求走统一请求层
+[ ] 无无意义 any / 类型完整
+[ ] 平台差异已验证或标注不涉及
+[ ] 可访问性与响应式检查通过
 ```
 
 ## 禁止事项
 
 ```text
-1. 禁止页面直接调用 原生请求；走 src/api。
-2. 禁止手改 src/<路由配置>；改 <路由配置源>。
-3. 禁止页面写大量复杂业务逻辑；复杂逻辑进 src/hooks 或 src/services。
-4. 禁止散落 storage key；状态走 src/store（<STORE_LAYER> 统一隔离）。
-5. 禁止直接写生产接口地址。
-6. 禁止默认使用 window / document / 浏览器本地存储（平台分支隔离）。
-7. 禁止不处理 loading / empty / error。
-8. 禁止导航栏不用 <NAVBAR> 自定义第三方导航栏。
-9. 禁止硬编码颜色（`#fff`/`#333`/`#666`/`#999`/`#f8f8f8`），用 `$ui-*` 别名或 `var(--color-*)`。
+1. 页面直写原生请求
+2. 手改生成的路由 / 类型 / Client
+3. 页面堆大量业务逻辑（抽到 hooks / services / 领域模块）
+4. 散落 storage key
+5. 硬编码生产地址、密钥、色值
+6. 不处理 loading / empty / error
 ```

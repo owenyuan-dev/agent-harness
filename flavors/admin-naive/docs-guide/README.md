@@ -9,4 +9,4 @@
 | [03-auth-and-permission.md](./03-auth-and-permission.md) | 登录 Token 管理 + 权限码集中声明 + 三层权限（路由/菜单/按钮） |
 | [04-crud-pattern.md](./04-crud-pattern.md) | 列表页 CRUD 标准范式（分页契约 + columns + 弹窗编辑） |
 
-执行细节与 Review Checklist 见对应 skill：[naive-ui](../skills/naive-ui-skill.md) / [vue-router](../skills/vue-router-skill.md) / [admin-layout](../skills/admin-layout-skill.md) / [admin-table](../skills/admin-table-skill.md) / [admin-permission](../skills/admin-permission-skill.md)。
+执行细节与 Review Checklist 见对应 skill：[naive-ui](../skills/naive-ui-skill/SKILL.md) / [vue-router](../skills/vue-router-skill/SKILL.md) / [admin-layout](../skills/admin-layout-skill/SKILL.md) / [admin-table](../skills/admin-table-skill/SKILL.md) / [admin-permission](../skills/admin-permission-skill/SKILL.md)。

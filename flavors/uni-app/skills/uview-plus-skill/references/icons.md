@@ -6,7 +6,7 @@
 
 用法是去掉 `uicon-` 前缀的名字：`<up-icon name="star-fill" size="20"></up-icon>`。
 
-**名字写错不会报错，只会渲染不出图标**，所以务必从下面的清单里挑，或者改用 `customIcon` 扩展自己的字体图标（本项目运营/业务语义图标另有自建 iconfont，见 `core/view/ui-style-skill.md` §3 图标体系）。
+**名字写错不会报错，只会渲染不出图标**，所以务必从下面的清单里挑，或者改用 `customIcon` 扩展自己的字体图标（本项目运营/业务语义图标另有自建 iconfont，见 `core/view/ui-style-skill/SKILL.md` §3 图标体系）。
 
 - `IE-circle-fill`
 - `account`

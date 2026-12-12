@@ -29,11 +29,11 @@
 
 | 场景 | skill |
 |------|-------|
-| 组件用法 / 主题 / 消息 API | [naive-ui-skill](./skills/naive-ui-skill.md) |
-| 路由 / 守卫 / 懒加载 | [vue-router-skill](./skills/vue-router-skill.md) |
-| 布局 / 菜单 / 标签页 | [admin-layout-skill](./skills/admin-layout-skill.md) |
-| 列表 CRUD（表格 + 搜索 + 分页） | [admin-table-skill](./skills/admin-table-skill.md) |
-| 权限 / 菜单 / 按钮级 | [admin-permission-skill](./skills/admin-permission-skill.md) |
+| 组件用法 / 主题 / 消息 API | [naive-ui-skill](./skills/naive-ui-skill/SKILL.md) |
+| 路由 / 守卫 / 懒加载 | [vue-router-skill](./skills/vue-router-skill/SKILL.md) |
+| 布局 / 菜单 / 标签页 | [admin-layout-skill](./skills/admin-layout-skill/SKILL.md) |
+| 列表 CRUD（表格 + 搜索 + 分页） | [admin-table-skill](./skills/admin-table-skill/SKILL.md) |
+| 权限 / 菜单 / 按钮级 | [admin-permission-skill](./skills/admin-permission-skill/SKILL.md) |
 | Web 平台约束 | [rules/web-platform-rules](./rules/web-platform-rules.md) |
 | 多后台维度（admin/tenant 类，若适用） | [rules/platform-rules-admin](./rules/platform-rules-admin.md) |
 | 生成文件（adapter / d.ts / 类型） | [rules/generated-files-rules-admin](./rules/generated-files-rules-admin.md) |

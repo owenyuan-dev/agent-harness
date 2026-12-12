@@ -1,6 +1,6 @@
 # 03 · 登录认证与三层权限
 
-> admin-naive 工程指南。搭好后把实际模型回填 [admin-permission-skill](../skills/admin-permission-skill.md) §3。
+> admin-naive 工程指南。搭好后把实际模型回填 [admin-permission-skill](../skills/admin-permission-skill/SKILL.md) §3。
 
 ## 1. 登录与 Token
 

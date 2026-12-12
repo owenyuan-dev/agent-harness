@@ -17,7 +17,7 @@
 | **研发全生命周期门禁（SDLC Gates）** | `pre-development-review` / `pre-test-check` / `test-impact` / `pre-release-review` / `post-development-retrospective` | 把 DoR / DoD / 影响面评估 / 无指责复盘全部标准化成可调用的 `dev-*` 技能链 |
 | **确定性规则巡检与棘轮门禁** | `<work-repo>/scripts/check-ai-rules.mjs` / `check-coverage-ratchet.ts` / `check-circular-ratchet.mjs` | 自动扫描 Markdown 文档中失效的代码路径、不存在的 `pnpm` 脚本与 >180 天过期规范 |
 | **Jira 读写权限分离工具链** | `packages/<JIRA_TOOLKIT>`（Python 零依赖 CLI + MCP） | **“MCP 只读查询、CLI 人工确认写状态（dry-run 先行）”** 的安全架构非常成熟（145 单测） |
-| **多端打包发布控制台** | `packages/<release-console>`（<NODE_FRAMEWORK> + Node SQLite + <UI_FRAMEWORK> RBAC） | 把 HBuilderX 打包、证书管理与多市场上架做成三角色权限解耦的内网 Web 平台 |
+| **多端打包发布控制台** | `packages/<release-console>`（<NODE_FRAMEWORK> + Node <EMBEDDED_DB> + <UI_FRAMEWORK> RBAC） | 把 HBuilderX 打包、证书管理与多市场上架做成三角色权限解耦的内网 Web 平台 |
 
 ---
 
@@ -91,9 +91,9 @@
 已在 `flavors/` 下按 `agentskills.io` 高密度规范新增 **6 大场景层、11 个核心生产级 Skills、6 个 CodeBuddy 自动挂载 `.mdc` 规则**，并升级了 `init-template.mjs`（支持多选叠加与 `--flavor=... --yes` 非交互一键安装）：
 
 1. **<UI_FRAMEWORK> + <META_FRAMEWORK>（`flavors/react-nextjs/`）**
-   - `react-typescript-skill.md`（反 `useEffect` 派生状态、对称清理、组合模式、严格 TS）
-   - `nextjs-app-router-skill.md`（RSC 叶子边界、`Promise.all`/Suspense 防瀑布流、Server Actions 鉴权、SSE 流式 UI）
-   - `react-state-query-skill.md`（TanStack Query v5 Key 工厂 + Zustand v5 SSR 防闪烁 + RHF/Zod 同源表单）
+   - `react-typescript-skill/SKILL.md`（反 `useEffect` 派生状态、对称清理、组合模式、严格 TS）
+   - `nextjs-app-router-skill/SKILL.md`（RSC 叶子边界、`Promise.all`/Suspense 防瀑布流、Server Actions 鉴权、SSE 流式 UI）
+   - `react-state-query-skill/SKILL.md`（TanStack Query v5 Key 工厂 + Zustand v5 SSR 防闪烁 + RHF/Zod 同源表单）
 2. **Node.js 后端（`flavors/backend-node/`）**
    - `nodejs-backend-skill.md`（事件循环防阻塞、三层解耦、有界流式上传、事务外禁慢 RPC、SIGTERM 优雅停机）
 3. **Python 后端与 AI 引擎（`flavors/backend-python/`）**
@@ -101,9 +101,9 @@
 4. **Java 企业后端（`flavors/backend-java/`）**
    - `java-<JAVA_FRAMEWORK>-skill.md`（<JAVA_RUNTIME> + <JAVA_FRAMEWORK> 3 四层与 DTO/VO/DO 隔离、雪花 Long 转 String、`<TX_ANNOTATION>` 四大失效与大事务红线、防 N+1、WebFlux SSE 透传）
 5. **数据库与缓存队列（`flavors/database/`）**
-   - `relational-sql-migration-skill.md`（<RELATIONAL_DB>/<RELATIONAL_DB> 类型红线、Expand-Contract 零停机迁移、联合索引与 `EXPLAIN ANALYZE`、CAS/悲观锁与幂等唯一表、`<VECTOR_STORE>` HNSW）
+   - `relational-sql-migration-skill/SKILL.md`（<RELATIONAL_DB>/<RELATIONAL_DB> 类型红线、Expand-Contract 零停机迁移、联合索引与 `EXPLAIN ANALYZE`、CAS/悲观锁与幂等唯一表、`<VECTOR_STORE>` HNSW）
    - `<CACHE_STORE>-cache-queue-skill.md`（穿透/击穿/雪崩与 AI 缓存租户隔离、**<CACHE_STORE> Lua 原子脚本取代非原子多步调用**、<QUEUE_LIB>/ARQ/Celery 极简 Payload 与消费幂等）
 6. **全栈跨端协同（`flavors/fullstack/`）**
-   - `fullstack-contract-delivery-skill.md`（契约先行垂直切片五步法、`int64` 全链路字符串化、零重命名胶水、`X-Request-ID` 贯通）
-   - `fullstack-auth-security-skill.md`（双 Token 单飞并发防重刷、服务端派生 `tenant_id` 防水平越权 IDOR、Webhook RawBody 验签 + 事件表幂等、防 SSRF）
-   - `fullstack-streaming-ai-skill.md`（结构化 SSE JSON 事件帧契约、前端跨 chunk 行缓冲防 `JSON.parse` 崩溃、Nginx `proxy_buffering off` 必配清单、30s 同步流 vs `202` 异步队列选型边界）
+   - `fullstack-contract-delivery-skill/SKILL.md`（契约先行垂直切片五步法、`int64` 全链路字符串化、零重命名胶水、`X-Request-ID` 贯通）
+   - `fullstack-auth-security-skill/SKILL.md`（双 Token 单飞并发防重刷、服务端派生 `tenant_id` 防水平越权 IDOR、Webhook RawBody 验签 + 事件表幂等、防 SSRF）
+   - `fullstack-streaming-ai-skill/SKILL.md`（结构化 SSE JSON 事件帧契约、前端跨 chunk 行缓冲防 `JSON.parse` 崩溃、Nginx `proxy_buffering off` 必配清单、30s 同步流 vs `202` 异步队列选型边界）

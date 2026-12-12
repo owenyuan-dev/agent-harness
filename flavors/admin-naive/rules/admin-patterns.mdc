@@ -8,10 +8,10 @@ globs: src/router/**,src/layout/**,src/layouts/**,src/views/**,src/directives/**
 
 处理路由、布局、菜单、权限、列表页任务时必须读取：
 
-- `.agents/skills/vue-router-skill.md`（路由模式 / 地图组织 / 守卫数组 / name 枚举）
-- `.agents/skills/admin-layout-skill.md`（布局选型 / 路由挂布局 / 菜单同源）
-- `.agents/skills/admin-permission-skill.md`（三层权限 / authKeys 集中 / v-auth 指令）
-- `.agents/skills/admin-table-skill.md`（列表页 CRUD / 分页契约）
+- `.agents/skills/vue-router-skill/SKILL.md`（路由模式 / 地图组织 / 守卫数组 / name 枚举）
+- `.agents/skills/admin-layout-skill/SKILL.md`（布局选型 / 路由挂布局 / 菜单同源）
+- `.agents/skills/admin-permission-skill/SKILL.md`（三层权限 / authKeys 集中 / v-auth 指令）
+- `.agents/skills/admin-table-skill/SKILL.md`（列表页 CRUD / 分页契约）
 - `.agents/rules/platform-rules-admin.md`（多后台维度，若适用）
 - `.agents/rules/high-risk-rules.md`（登录 / 权限为高风险链路）
 

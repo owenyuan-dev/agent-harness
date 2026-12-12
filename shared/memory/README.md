@@ -45,12 +45,12 @@ metadata:
 
 **本项目 memory 真源 = `.agents/memory/`，写入请写这里，勿写 `~/.claude/...`。**
 
-1. AI 评估某事实值得沉淀（见 `.agents/skills/core/memory-skill.md` 的「何时存」判据）。
+1. AI 评估某事实值得沉淀（见 `.agents/skills/core/memory-skill/SKILL.md` 的「何时存」判据）。
 2. 用 Write 工具写到 `.agents/memory/<slug>.md`。
 3. 在 `MEMORY.md` 追加一行索引：`- [标题](<slug>.md) — hook`。
-4. 运行 `pnpm ai:setup-adapters` 把真源正向同步到 Claude 私有路径，recall 才能读到。
+4. 运行 `pnpm ai:setup-adapters -- --sync-memory` 把真源正向同步到 Claude 私有路径，recall 才能读到。
 
-> Claude Code 的 harness 默认指令指向私有路径，本目录 + `memory-skill.md` + 根 `AGENTS.md` 共同**覆盖**该默认：写真源，再同步。
+> Claude Code 的 harness 默认指令指向私有路径，本目录 + `memory-skill/SKILL.md` + 根 `AGENTS.md` 共同**覆盖**该默认：写真源，再同步。
 
 ## 与 Claude Code 私有路径的关系
 
@@ -60,7 +60,7 @@ metadata:
 | 进 git | ✅ | ❌（gitignore） |
 | 谁写 | AI / 人 | 同步脚本生成，**勿手改** |
 | 谁读 | 所有工具直接读 | Claude Code recall 自动读 |
-| 维护 | 单一事实源 | `pnpm ai:setup-adapters` 正向同步维持 |
+| 维护 | 单一事实源 | `pnpm ai:setup-adapters -- --sync-memory` 正向同步维持 |
 
 关系等同 `.agents/skills/dev-*`（源）→ `.claude/skills/dev-*`（本地生成镜像）。
 
@@ -78,7 +78,7 @@ metadata:
 
 | 命令 | 作用 |
 | --- | --- |
-| `pnpm ai:setup-adapters` | 正向同步：`.agents/memory/` → Claude 私有路径（含 dev-* adapter / agents 生成） |
+| `pnpm ai:setup-adapters -- --sync-memory` | 正向同步：`.agents/memory/` → Claude 私有路径（含 dev-* adapter / agents 生成；不加参数不镜像记忆） |
 | `pnpm ai:memory-pull` | 反向回流：私有路径里真源缺失的新文件 cp 回 `.agents/memory/`（兜底） |
 | `pnpm ai:memory-check` | 校验：两端文件集合一致性，漂移则提示 |
 
@@ -92,4 +92,4 @@ metadata:
 | `CLAUDE.md`（根/模块） | 项目规范权威源 | 规范；memory 是 AI 工作记忆（git log 看不出的 why） |
 | handoff（OS temp） | 单次会话交接 | 不进仓、一次性；memory 进 git、跨会话 |
 
-写入/维护规范见 `.agents/skills/core/memory-skill.md`。
+写入/维护规范见 `.agents/skills/core/memory-skill/SKILL.md`。

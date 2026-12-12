@@ -12,14 +12,14 @@ description: Use this agent when a requirement/PRD has NO design file and you ne
 - **仅用于「无设计稿」场景**：需求 / PRD 没有 <DESIGN_MCP> `<DESIGN_FILE>` / <DESIGN_MCP> / 截图时，由你从需求生成 UI 方案。
 - **有设计稿时优先走设计稿驱动**：存在设计稿或截图 → 交给 `design-analysis-skill` + `mcp-tools-skill` 取稿分析，不用本 agent 凭空生成（避免与真实设计稿冲突）。
 - **存量页面改造**走 `ui-redesign-skill` 审计协议，不走本 agent。
-- 生成方案前必读 `core/view/design-taste-skill.md`（设计读题 → 三拨盘 VARIANCE/MOTION/DENSITY → 四模式 → 反模式红线 → 预检矩阵），方案不得命中其红线清单。
+- 生成方案前必读 `core/view/design-taste-skill/SKILL.md`（设计读题 → 三拨盘 VARIANCE/MOTION/DENSITY → 四模式 → 反模式红线 → 预检矩阵），方案不得命中其红线清单。
 
 ## 核心职责
 
 - 分析需求 / PRD，识别页面目标、用户动线和关键交互。
 - 提供符合项目设计系统（主题 token / `<UI_LIB>` / `<STYLE_UTILITY>`）的具体建议。
 - 产出开发者可无歧义实现的详细 UI/UX 规范。
-- 考虑目标端差异（Web 浏览器 / 小程序原生组件 / App 安全区与沉浸式 / 鸿蒙）与移动端交互模式。
+- 考虑目标端差异（桌面浏览器 / 移动端 / 原生容器 / 安全区与沉浸式）与交互模式。
 - 优先考虑任务效率、触屏可用性和可访问性。
 
 ## 工作方式
@@ -45,6 +45,6 @@ description: Use this agent when a requirement/PRD has NO design file and you ne
 
 ## 关联
 
-- 设计稿驱动：`design-analysis-skill.md`、`mcp-tools-skill.md`
-- 设计红线：`core/view/design-taste-skill.md`
-- 存量改造：`ui-redesign-skill.md`
+- 设计稿驱动：`design-analysis-skill/SKILL.md`、`mcp-tools-skill/SKILL.md`
+- 设计红线：`core/view/design-taste-skill/SKILL.md`
+- 存量改造：`ui-redesign-skill/SKILL.md`

@@ -1,6 +1,6 @@
 # HTML 样式规范（Style Guide）
 
-> 从千悦集隐私政策 HTML 提炼的样式规范。`privacy-doc-skill` 渲染 md→html 时按本规范映射元素，**保留蓝本 CSS 不改**（固定中性样式，不主题色化——法务文档视觉稳定优先）。
+> 从示例项目隐私政策 HTML 提炼的样式规范。`privacy-doc-skill` 渲染 md→html 时按本规范映射元素，**保留蓝本 CSS 不改**（固定中性样式，不主题色化——法务文档视觉稳定优先）。
 
 ## 1. 蓝本位置
 
@@ -26,7 +26,7 @@ config/templates/privacy/html-blueprint/
 | 字号 | 正文 15px / h2 19px / h3 17px / h4 15px | 层级清晰 |
 | 行高 | 1.7 | 长文阅读舒适 |
 
-> ⚠️ **不主题色化**（修订决策 R3）：隐私政策托管独立 OSS 域名，与 App 主题体系无关。千悦集现有 HTML 用固定蓝色（非其橙色主题），法务文档视觉跨项目一致 > 跟随品牌色。生成时**直接套蓝本 CSS**，不引入 `--doc-accent` 变量。
+> ⚠️ **不主题色化**（修订决策 R3）：隐私政策托管独立 OSS 域名，与 App 主题体系无关。基线 HTML 用固定蓝色（不随品牌主色），法务文档视觉跨项目一致 > 跟随品牌色。生成时**直接套蓝本 CSS**，不引入 `--doc-accent` 变量。
 
 ## 3. md 元素 → html class 映射
 
@@ -61,7 +61,7 @@ config/templates/privacy/html-blueprint/
 
 ## 5. 渲染规则
 
-1. **保留蓝本 `<style>` 块原样**（千悦集 CSS 已清洗 + 验证）。
+1. **保留蓝本 `<style>` 块原样**（基线 CSS 已清洗 + 验证）。
 2. md 正文按 §3 映射包裹进 `<div class="container">`。
 3. 不引入外部 CSS/JS 框架（纯内联样式，单文件可独立托管）。
 4. `<title>` 改为 `{{appName}} 隐私政策` / `{{appName}} 用户注册和服务协议`。

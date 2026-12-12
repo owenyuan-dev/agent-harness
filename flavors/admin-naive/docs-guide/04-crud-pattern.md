@@ -1,6 +1,6 @@
 # 04 · 列表页 CRUD 标准范式
 
-> admin-naive 工程指南。按本篇写列表页；实际契约回填 [admin-table-skill](../skills/admin-table-skill.md) §3。
+> admin-naive 工程指南。按本篇写列表页；实际契约回填 [admin-table-skill](../skills/admin-table-skill/SKILL.md) §3。
 
 ## 1. 页面结构（四件套）
 

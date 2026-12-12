@@ -1,440 +1,254 @@
 # `.agents/workflows/pr-review.md`
 
-# PR Review Workflow
+# PR Review Workflow（技术栈中性）
 
-## 1. Workflow 目标
+> AI 只做第一轮结构化审查，不替代人工最终决策。技术栈专项规则由已装 flavor skills 提供。
 
-本 Workflow 用于规范 <UI_FRAMEWORK> + <FRAMEWORK> + <HTTP_LIB> 项目的 Pull Request Review 流程。
+## 1. 目标
 
-目标是让 AI 在 PR 阶段帮助团队完成第一轮质量检查，提前发现明显问题，并输出统一格式的 Review 结果，提升协作效率。
-
----
+在 PR 阶段提前发现明显问题，输出统一格式的 Review 结果，明确阻断项、建议项与人工复核重点，提升协作效率。
 
 ## 2. 适用场景
-
-当出现以下情况时，使用本 Workflow：
 
 ```text
 新功能 PR
 BugFix PR
 重构 PR
 组件 PR
-接口 PR
+接口 / 契约 PR
 发布前 PR
 公共模块变更 PR
 ```
 
----
-
 ## 3. 输入材料
 
-AI Review 前需要尽量提供：
-
 ```text
-1. PR 标题
-2. PR 描述
-3. 需求背景
-4. 变更文件列表
-5. Diff
-6. 测试结果
-7. 影响平台
-8. 相关 Issue / 需求链接
+1. PR 标题 / 描述
+2. 需求背景 / 验收标准
+3. 变更文件列表与 Diff
+4. 测试结果 / 验证证据
+5. 影响范围（模块 / 客户端形态）
+6. 相关 Issue / 需求链接
 ```
 
-如果 PR 描述不完整，AI 必须先提示缺少哪些信息。
-
----
+PR 描述不完整时，AI 必须先提示缺少哪些信息，再继续能做的部分。
 
 ## 4. 标准流程
 
 ```text
 读取 PR 背景
 ↓
-识别变更类型
+识别变更类型与风险等级
 ↓
 识别影响范围
 ↓
-检查 <UI_FRAMEWORK> 规范
+按文件类别检查（UI / API / 状态 / 可观测性 / 配置与生成物 / 测试）
 ↓
-检查 <FRAMEWORK> 规范
+检查安全、性能、正确性、可维护性
 ↓
-检查 API 和状态
-↓
-检查 UI 和性能
-↓
-检查安全和测试
-↓
-输出 Review
-↓
-标注人工重点复核区域
+输出 Review 与人工复核重点
 ```
 
----
+## 5. 识别 PR 类型与风险
 
-## 5. Step 1：识别 PR 类型
-
-AI 需要判断 PR 类型：
+类型：
 
 ```text
-feature：新功能
-fix：Bug 修复
-refactor：重构
-style：样式调整
-test：测试
-docs：文档
-chore：工程配置
-release：发布
+feature / fix / refactor / style / test / docs / chore / release
 ```
 
-同时判断风险等级：
+风险等级：
 
 ```text
-Low：纯样式、文档、小组件
-Medium：普通页面、普通接口、局部逻辑
-High：登录、支付、订单、权限、全局 request、全局 store、公共组件
+Low    ：纯样式、文档、小组件
+Medium ：普通页面、普通接口、局部逻辑
+High   ：登录、支付、订单、权限、全局请求层、全局状态、公共组件、迁移、构建配置
 ```
 
----
-
-## 6. Step 2：识别影响范围
-
-AI 必须输出：
+## 6. 影响范围输出
 
 ```text
 ## 影响范围
 
-页面：
-- xxx
-
+模块 / 页面：
 组件：
-- xxx
-
-接口：
-- xxx
-
-<BUSINESS_DOMAINS>：
-- xxx
-
-平台：
-- H5
-- 微信小程序
-- Android App
-- iOS App
-
-高风险链路：
-- 登录 / 支付 / 订单 / 权限 / 无
+接口 / 契约：
+状态 / 缓存：
+客户端形态（按 stack-profile.json）：
+高风险链路：登录 / 支付 / 订单 / 权限 / 迁移 / 无
 ```
 
----
+## 7. 按文件类别 Review
 
-## 7. Step 3：Diff Review
-
-AI 需要按文件类型 Review。
-
-### 7.1 `.vue` 文件
-
-检查：
+### 7.1 UI / 组件
 
 ```text
-<UI_FRAMEWORK> 规范
-TypeScript 类型
-页面生命周期
-组件职责
-UI 状态
-事件清理
-样式污染
+框架与项目规范
+类型完整
+生命周期 / 事件清理
+组件职责与复用边界
+loading / empty / error 状态
+样式污染与可访问性
 ```
 
-### 7.2 `src/api/*.ts` / `src/http/*.ts`
-
-检查：
+### 7.2 接口 / 请求层 / 契约
 
 ```text
-是否通过 <HTTP_LIB>（<HTTP_LAYER>）+ src/api 统一定义
-是否有参数类型
-是否有响应类型
-是否处理错误
-是否影响登录态
+是否走统一请求层与 API 模块
+入参 / 出参是否有类型
+错误与超时是否处理
+是否影响登录态 / 权限
+契约变更是否同步生成类型与调用方
+是否处理幂等与重试
 ```
 
-### 7.3 `src/store/*.ts`
-
-检查：
+### 7.3 状态 / 缓存
 
 ```text
-状态是否合理
-是否滥用全局 <BUSINESS_DOMAINS>
-是否有类型
-是否有重置逻辑
+状态是否合理、是否滥用全局
+是否有类型与重置逻辑
+缓存失效 / 并发 / 一致性
+租户或用户边界是否隔离
 ```
 
-### 7.4 `src/utils/monitor/**` / `src/services/<biz-track>/**` / `src/api/track.ts`
-
-检查：
+### 7.4 可观测性 / 埋点
 
 ```text
-是否区分 Aegis 与 track / eventBatch 通道
-是否避免页面 / hook 中重复上报
+日志是否结构化、是否脱敏
+指标 / Trace 是否覆盖关键路径
+埋点事件名、触发时机、字段是否明确
 上报失败是否静默降级且不阻塞业务
-是否脱敏 token / 手机号 / 用户隐私
-是否保留弱网重试或失败降级
-是否说明事件名、触发时机、字段和验证方式
-是否影响全局 request、登录、支付、订单等 High Risk 链路
+是否重复上报
 ```
 
-### 7.5 `<路由配置源>` / `src/<路由配置>`
-
-检查：
+### 7.5 配置 / 生成物
 
 ```text
-页面路径源配置是否正确
-tabBar 是否受影响
-模块是否合理
-导航栏配置是否正确
-生成的 src/<路由配置> 是否需要同步检查
+环境配置、构建配置、权限配置是否变化
+生成文件是否被手改（应改源头并重跑生成）
+路由 / 类型 / Client 等生成物是否同步
+发布配置与回滚方案
 ```
 
-### 7.6 `<应用配置源>` / `src/<应用配置>`
-
-检查：
+### 7.6 测试
 
 ```text
-权限源配置是否变化
-App 配置是否变化
-小程序配置是否变化
-版本信息是否变化
-是否需要发布说明
-生成的 src/<应用配置> 是否需要同步检查
+新增逻辑是否有对应测试
+是否覆盖正常 / 边界 / 异常 / 越权
+测试是否确定性、无外部依赖
+Bug 修复是否包含回归测试
 ```
 
----
+## 8. 平台 / 兼容性风险
 
-## 8. Step 4：平台风险检查
-
-AI 必须输出：
+按 `.agents/stack-profile.json` 中已装客户端形态输出；未涉及形态写「不涉及」并说明原因：
 
 ```text
 ## Platform Risks
 
-H5：
-- 是否使用浏览器专属 API
+形态 A：
+- 专属 API / 权限 / 审核 / 兼容风险
 
-微信小程序：
-- 是否有 <PLATFORM_SDK>.* 依赖
-- 是否有审核风险
-- 是否有原生组件层级风险
+形态 B：
+- 平台差异 / 真机验证需求
 
-App：
-- 是否有 <NATIVE_BRIDGE>.* 依赖
-- 是否有权限变化
-- 是否需要真机验证
-
-iOS / Android：
-- 是否存在平台差异
+未涉及：
+- 当前 diff 未发现该形态风险
 ```
 
-如果没有明显风险，也必须写：
-
-```text
-当前 diff 未发现明显平台专属风险，但仍建议在目标发布平台完成基础回归。
-```
-
----
-
-## 9. Step 5：测试检查
-
-AI 必须判断是否缺少测试。
-
-输出：
+## 9. 测试缺失判断
 
 ```text
 ## Missing Tests
 
 建议补充：
 - 单元测试：
-- 组件测试：
-- 页面测试：
-- 平台测试：
-- 回归测试：
+- 集成 / 契约测试：
+- 组件 / 页面测试：
+- 端到端 / 回归：
 ```
 
-高风险 PR 必须要求人工补充测试说明。
+High Risk PR 必须要求人工补充测试说明。
 
----
-
-## 10. Step 6：Review 输出模板
-
-AI 最终必须输出：
+## 10. Review 输出模板
 
 ```text
 # PR Review Result
 
 ## Review Summary
-
 本 PR 主要变更：
 风险等级：
 总体结论：
 
 ## Blocking Issues
-
 - [P0/P1] 问题描述
   - 文件：
   - 原因：
   - 建议：
 
 ## Important Suggestions
-
 - [P2] 建议描述
-  - 文件：
-  - 原因：
-  - 建议：
 
 ## Minor Suggestions
-
 - [P3] 建议描述
 
 ## Platform Risks
 
-- H5：
-- 微信小程序：
-- App：
-- iOS / Android：
-
 ## Missing Tests
 
-- 建议补充：
-
-## Suggested Patch
-
-可选代码建议。
+## Suggested Patch（可选）
 
 ## Human Review Focus
-
 请人工重点复核：
 
 ## Merge Suggestion
-
-Approve / Comment / Request Changes（详见 §11）。AI 不给最终合并决定，只给建议。
+Approve / Comment / Request Changes
 ```
 
----
-
-## 11. Approve / Request Changes 建议
-
-AI 不直接决定是否合并，但可以给出建议：
+## 11. 合并建议口径
 
 ```text
-Approve 建议：
-没有 Blocking 问题，风险较低，测试说明完整。
-
-Comment 建议：
-没有严重问题，但存在可优化点。
-
-Request Changes 建议：
-存在 P0/P1 问题，或核心链路缺少测试，或平台风险未验证。
+Approve：无 Blocking 问题、风险低、测试说明完整
+Comment：无严重问题，但存在可优化点
+Request Changes：存在 P0/P1、核心链路缺测试、平台风险未验证
 ```
 
-输出示例：
+AI 不给最终合并决定，只给建议。
+
+## 12. 高风险 PR
 
 ```text
-建议状态：Request Changes
-
-原因：
-当前 PR 涉及订单支付状态变更，但未看到支付失败、取消支付、支付成功后二次确认的测试说明，建议补充后再合并。
+修改统一请求层 / 登录 / token / 权限
+修改支付 / 订单状态 / 钱包 / 优惠券
+修改多租户隔离 / 数据边界
+修改公共组件 / 全局状态 / 路由拦截
+修改数据库迁移 / 构建配置 / 发布配置
 ```
 
----
+High Risk PR 必须：完整描述、明确测试说明、人工 Review、回滚方案，不能仅凭 AI Review 合并。
 
-## 12. PR 作者自检模板
-
-PR 作者提交前应填写：
-
-```md
-## 背景
-
-## 改动内容
-
-## 影响范围
-
-## 测试情况
-
-- [ ] H5
-- [ ] 微信小程序
-- [ ] Android App
-- [ ] iOS App
-
-## 风险点
-
-## 回滚方案
-
-## AI 使用说明
-
-- 是否使用 AI：
-- 使用场景：
-- 是否人工确认：
-```
-
----
-
-## 13. 高风险 PR 规则
-
-以下 PR 自动视为 High Risk：
+## 13. Definition of Review Done
 
 ```text
-修改 <HTTP_LAYER> 或 src/api/*
-修改登录逻辑
-修改 token 逻辑
-修改权限逻辑
-修改支付逻辑
-修改订单状态
-修改钱包 / 余额 / 优惠券
-修改公共组件
-修改全局 <BUSINESS_DOMAINS>
-修改 <应用配置源> 权限或生成的 src/<应用配置>
-修改发布配置
-```
-
-High Risk PR 必须满足：
-
-```text
-1. 有完整 PR 描述。
-2. 有明确测试说明。
-3. 有人工 Review。
-4. 有回滚方案。
-5. 不能仅凭 AI Review 合并。
-```
-
----
-
-## 14. 禁止事项
-
-AI 在 PR Review 中不允许：
-
-```text
-1. 未看 diff 就总结。
-2. 没有依据地要求大重构。
-3. 忽略 <路由配置源> / <应用配置源> 及生成文件同步关系。
-4. 忽略平台差异。
-5. 忽略测试缺失。
-6. 直接说“可以合并”而不说明风险。
-7. 替代人工最终决策。
-8. 对不确定内容给出确定判断。
-```
-
----
-
-## 15. Definition of Review Done
-
-一次 AI PR Review 完成必须包含：
-
-```text
-[ ] Review Summary
-[ ] 风险等级
+[ ] Review Summary 与风险等级
 [ ] 影响范围
 [ ] Blocking Issues
-[ ] Important Suggestions
+[ ] Important / Minor Suggestions
 [ ] Platform Risks
 [ ] Missing Tests
 [ ] Human Review Focus
 [ ] 合并建议
+```
+
+## 14. 禁止事项
+
+```text
+1. 未看 diff 就总结
+2. 无依据要求大重构
+3. 忽略生成文件与源头同步关系
+4. 忽略客户端形态差异
+5. 忽略测试缺失
+6. 直接说“可以合并”而不说明风险
+7. 替代人工最终决策
+8. 对不确定内容给出确定判断
 ```

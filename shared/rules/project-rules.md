@@ -31,7 +31,7 @@
 - 第三方工具库（lodash、crypto-es 等支持路径导入的库）使用**路径导入**而非解构导入：`import debounce from 'lodash/debounce'` ✓ / `import { debounce } from 'lodash'` ✗。仅打包用到的单个模块文件，减少产物体积。
 - 提交前至少说明 `pnpm lint` 和 `pnpm type-check` 的执行情况。
 - commit message 遵循 conventional commits（**单一 type** + 可选 scope），禁 `refactor & fix` 复合写法；完整规则见 `git-commit-rules.md`，husky `commit-msg` 会拦截不合规提交。
-- **修改或新增代码后，必须使用 `code-review` 技能**（`.agents/skills/core/code-review-skill.md`）对本次变更进行自审，覆盖 Security / Performance / Correctness / Maintainability / Testing 五大维度；审查结论（含 `[CRITICAL]` / `[MAJOR]` 级别问题）须纳入最终输出的 `Human Review Focus`。纯文档 / 注释 / 配置文案修改可豁免。
+- **修改或新增代码后，必须使用 `code-review` 技能**（`.agents/skills/core/code-review-skill/SKILL.md`）对本次变更进行自审，覆盖 Security / Performance / Correctness / Maintainability / Testing 五大维度；审查结论（含 `[CRITICAL]` / `[MAJOR]` 级别问题）须纳入最终输出的 `Human Review Focus`。纯文档 / 注释 / 配置文案修改可豁免。
 
 ## 字段映射红线
 
@@ -48,7 +48,7 @@
 
 - 组件 Props 字段名优先对齐数据源类型，父组件不做无意义改名后下传。
 - 接口字段调整时，改 `src/typings` / `src/types` 后必须跑 `pnpm type-check`，顺编译报错修复全部使用方（hooks / 组件 / 页面），不靠记忆。
-- 字段全链路对齐做法见 `.agents/skills/core/api-skill.md`；映射检测 hook 见 `.agents/hooks/validation-checklist.md`。
+- 字段全链路对齐做法见 `.agents/skills/core/api-skill/SKILL.md`；映射检测 hook 见 `.agents/hooks/validation-checklist.md`。
 
 ## ID 类型约束
 
@@ -60,7 +60,7 @@
 
 - `src/typings` 手写类型：id 字段一律 `string`。
 - `src/types` OpenAPI 生成类型：若后端 schema 标 `number`，需在请求/响应层 `String(id)` 转换（生成配置或拦截器统一处理），不在业务代码逐处转。
-- 路径 / 查询参数：`` <HTTP_CALLER>`/goods/${id}` `` 的 `id` 形参类型 `string`，示例见 `.agents/skills/core/api-skill.md`。
+- 路径 / 查询参数：`` <HTTP_CALLER>`/goods/${id}` `` 的 `id` 形参类型 `string`，示例见 `.agents/skills/core/api-skill/SKILL.md`。
 
 判定：字段名含 `id`（不区分大小写）且原类型为 `number` → 必须改 `string`。
 
@@ -82,7 +82,7 @@
 - 目录命名以 `.agents/project/folder-structure.md` 登记为准，全项目统一勿混用：多端场景惯例 `src/hooks` + `src/store`（禁 VAF 残留 `src/<COMPOSABLES_LAYER>` / `src/stores`）；admin 场景按项目实际登记（常见 `src/hooks` + `src/stores/modules`）。
 - 禁止自封装 `request.ts` 绕过 `<HTTP_LAYER>`。
 - 禁止页面、组件、hooks 直接使用原生请求 API（`<HTTP_CLIENT>` / `fetch` / `axios` 等）绕过 `<HTTP_LIB>`。
-- 禁止页面、组件、hooks 直接调用平台原生剪贴板 API（如 `uni.setClipboardData` / `navigator.clipboard.writeText`）实现复制功能；**必须使用项目统一的剪贴板 hook**（内部统一处理空值校验、错误提示、微信小程序平台分支隔离（避免双 toast 冲突）和防重复点击状态）。例外：SDK 底层工具类或「清除剪贴板」等非复制语义场景可豁免。
+- 禁止页面、组件、hooks 直接调用平台原生剪贴板 API 实现复制功能；**必须使用项目统一的剪贴板 hook**（内部统一处理空值校验、错误提示、平台分支隔离（避免双 toast 冲突）和防重复点击状态）。例外：SDK 底层工具类或「清除剪贴板」等非复制语义场景可豁免。
 - 禁止在视图层做无意义字段重命名映射（如 `{ name: data.userName }`）；语义转换（时间格式化 / 单位换算 / 枚举映射）允许并须注释，详见上方「字段映射红线」。
 - 禁止把单页面状态、弹窗显隐、表单临时值提升到全局 store。
 - 禁止把租户/项目差异硬编码进页面或组件，优先走 `config/projects/*` 或运行时配置。

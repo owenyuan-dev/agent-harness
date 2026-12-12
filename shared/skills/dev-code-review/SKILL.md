@@ -1,17 +1,17 @@
 ---
 name: dev-code-review
-description: "通用代码审查命令入口。路由到 core/code-review-skill.md 通用方法论（6 维度 checklist + 三遍扫描法 + 严重级别分类）。适用于代码自审、PR 质量放大、安全/性能审计。触发词：code review、代码审查、质量检查、安全审计、性能审计、自审、CR。"
+description: "通用代码审查命令入口。路由到 core/code-review-skill/SKILL.md 通用方法论（6 维度 checklist + 三遍扫描法 + 严重级别分类）。适用于代码自审、PR 质量放大、安全/性能审计。触发词：code review、代码审查、质量检查、安全审计、性能审计、自审、CR。"
 ---
 
 # Code Review（命令入口 · 引用 core/code-review-skill）
 
-> 薄入口：通用代码审查方法论正文统一在 `.agents/skills/core/code-review-skill.md`。本 adapter 提供 `/dev-code-review` 命令入口与触发词路由，不重复维护方法论正文。
+> 薄入口：通用代码审查方法论正文统一在 `.agents/skills/core/code-review-skill/SKILL.md`。本 adapter 提供 `/dev-code-review` 命令入口与触发词路由，不重复维护方法论正文。
 >
-> 与其他 `dev-*` adapter 路由到 `.agents/workflows/*` 不同，本 adapter 路由到 `core/code-review-skill.md`——因为代码审查是通用方法论（非项目工作流），归 core 层。
+> 与其他 `dev-*` adapter 路由到 `.agents/workflows/*` 不同，本 adapter 路由到 `core/code-review-skill/SKILL.md`——因为代码审查是通用方法论（非项目工作流），归 core 层。
 
 ## 执行流程
 
-1. 读方法论真源：`.agents/skills/core/code-review-skill.md`
+1. 读方法论真源：`.agents/skills/core/code-review-skill/SKILL.md`
 2. 按三遍扫描法执行（First 高层结构 → Second 逐行 → Third 边界加固）
 3. 每条评论带严重级别标签：`[CRITICAL]` / `[MAJOR]` / `[MINOR]` / `[NIT]`
 4. 产出审查报告，含 `Summary / Changed Files / Risks / Tests / Human Review Focus`
@@ -24,7 +24,7 @@ description: "通用代码审查命令入口。路由到 core/code-review-skill.
 
 ## 关联
 
-- 方法论真源：`.agents/skills/core/code-review-skill.md`
+- 方法论真源：`.agents/skills/core/code-review-skill/SKILL.md`
 - 项目守门员：`dev-pr-review` → `.agents/workflows/pr-review.md`
 - 强制自审约束：`.agents/rules/project-rules.md`「编码约束」
 - DoD 联动：`workflows/development.md` §10/§13、`bugfix.md` §13、`refactor.md` §8、`hooks/validation-checklist.md`

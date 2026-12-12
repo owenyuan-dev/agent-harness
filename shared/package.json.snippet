@@ -10,6 +10,7 @@
     "scan:project": "node scripts/scan-project.mjs",
     "check:contract": "node scripts/contract-check.mjs --config scripts/contract-check.manifest.json",
     "sync:contract": "node scripts/contract-sync.mjs",
-    "check:contract:sync": "node scripts/contract-sync.mjs --check"
+    "check:contract:sync": "node scripts/contract-sync.mjs --check",
+    "check": "npm run check:adapters && npm run check:rules"
   }
 }

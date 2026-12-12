@@ -72,7 +72,7 @@ AI 会：
 3. 批量替换占位符（`<HTTP_LIB>` → 实际库 等）
 4. 输出接入报告 + 待人工确认项（业务术语 / 高风险链路需人工补）
 
-详见 [shared/skills/core/project-bootstrap-skill.md](./shared/skills/core/project-bootstrap-skill.md)。
+详见 [shared/skills/core/project-bootstrap-skill/SKILL.md](./shared/skills/core/project-bootstrap-skill/SKILL.md)。
 
 ### 方式 B：手动填
 
