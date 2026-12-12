@@ -35,7 +35,7 @@
 | `src/types/` | 自动生成类型，禁手改 |
 | `src/enum/` | 全局枚举（含 StoreName 命名空间） |
 | `src/style/` | 全局样式（`_theme.scss` 封闭色板 + `_tokens.scss` `$ui-*` 别名） |
-| `src/layouts/` | 布局组件（default.<UI_FRAMEWORK> slot 透传） |
+| `src/layouts/` | 布局组件（default.<COMPONENT_EXT> slot 透传） |
 | `src/tabbar/` | 自定义底部导航栏 |
 | `src/<MODULES>/<BUSINESS_DOMAINS>/<THIRD_PARTY_IM_SDK>/` | 腾讯云 IM UI 组件（第三方，禁手改，2026-07-05 由主包 `src/<THIRD_PARTY_IM_SDK>/` 迁入 <BUSINESS_DOMAINS> 模块） |
 | `src/uni_modules/` | <FRAMEWORK> 插件 |

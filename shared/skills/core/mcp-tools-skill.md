@@ -110,7 +110,7 @@ description: "MCP Tools Skill — 本 Skill 统一说明团队标配 MCP 工具�
 - 引入新依赖或升级库版本（API 语法 / 配置 / 迁移）
 - 不确定的库 API、框架能力、CLI 用法
 - <UI_LIB> / <HTTP_LIB> / <CSS_SOLUTION> / <FRAMEWORK> / 腾讯云 IM 等关键库的边界用法
-- 版本差异（如 <UI_FRAMEWORK> 3.3+ 与旧版、<FRAMEWORK> 不同目标平台能力）
+- 版本差异（如 <UI_FRAMEWORK> 与旧版、<FRAMEWORK> 不同目标平台能力）
 ```
 
 ### 4.2 调用流程

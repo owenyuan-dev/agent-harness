@@ -5,7 +5,7 @@
 
 ## 技术栈
 
-- <UI_FRAMEWORK> 3 + TypeScript + `<FRAMEWORK>`。
+- <UI_FRAMEWORK> + TypeScript + `<FRAMEWORK>`。
 - 请求层使用 `<HTTP_LIB>`：`<HTTP_LAYER>` + `src/api/*.ts`。
 - 状态层使用 <STATE_LIB>：`src/store/`，持久化关注 `src/store/<STORE_LAYER>.ts`。
 - UI 使用 `<UI_LIB>`、`<CSS_SOLUTION>`、项目主题变量。
@@ -25,7 +25,7 @@
 
 - 使用 TypeScript 明确契约，不用 `any` / `as any` 掩盖类型问题。
 - 组合式函数使用 `useXxx.ts`。
-- <UI_FRAMEWORK> 单文件组件和目录入口倾向 `PascalCase/index.vue`。
+- <COMPONENT_EXT> 单文件组件和目录入口倾向 `PascalCase/index.vue`。
 - 手写类型放 `src/typings/`，自动生成类型保留在 `src/types/`。
 - 新代码使用 <UI_FRAMEWORK> Composition API 和 `<COMPONENT_SCRIPT_STYLE>`。
 - 第三方工具库（lodash、crypto-es 等支持路径导入的库）使用**路径导入**而非解构导入：`import debounce from 'lodash/debounce'` ✓ / `import { debounce } from 'lodash'` ✗。仅打包用到的单个模块文件，减少产物体积。

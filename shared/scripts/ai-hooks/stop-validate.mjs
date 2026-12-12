@@ -62,7 +62,7 @@ function main() {
   if (files.length > 0) {
     warnings.push({
       rule: '输出五项齐全',
-      msg: '[Stop] 确认交付五项齐全：Summary / Changed Files / Risks & Compatibility / Tests & Validation / Human Review Focus。',
+      msg: '[Stop] 确认交付五项齐全：Summary / Changed Files / Risks & Compatibility / Tests & Validation / Human Review Focus。Tests / Validation 须按 validation-checklist.md 注明档位（L0 / L1 / L2a / R / L2b）与实际命令；页面/交互类改动写明运行时验证结果。',
     });
   }
 

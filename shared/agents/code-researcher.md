@@ -9,7 +9,7 @@ color: cyan
 ## 核心职责
 
 - **全链路引用追踪**：跨前端（React/Vue）、共享契约、后端（Node/Python/Java）与数据库脚本检索符号消费方，严格区分真实运行消费 vs 仅类型引用 vs 注释/测试假命中。
-- **死代码与冗余导出核查**：做引用闭包核验，排除动态路由、框架自动注册（如 <META_FRAMEWORK> 文件路由 / <PY_FRAMEWORK> Router / Spring Bean / <MULTI_PLATFORM_STACK> easycom）等假阳性机制后再定性。
+- **死代码与冗余导出核查**：做引用闭包核验，排除动态路由、框架自动注册（如 <META_FRAMEWORK> 文件路由 / <PY_FRAMEWORK> Router / <DI_CONTAINER> 托管 Bean / <MULTI_PLATFORM_STACK> easycom）等假阳性机制后再定性。
 - **架构边界审计**：检查跨层违规依赖（如 Controller 直连 DB、前端越过契约手抄 DTO、服务端密钥混入客户端包）。
 
 ## 输出规范与红线

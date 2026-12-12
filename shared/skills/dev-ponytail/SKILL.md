@@ -100,14 +100,14 @@ description: 极简主义编码哲学（懒惰的高级开发者），写代码/
 
 ## 🔗 与本项目技术栈结合
 
-当在本项目（<UI_FRAMEWORK> 3 + TypeScript + <MULTI_PLATFORM_STACK> + <HTTP_LIB> + <UI_LIB>）中使用 Ponytail 时：
+当在本项目（<UI_FRAMEWORK> + TypeScript + <MULTI_PLATFORM_STACK> + <HTTP_LIB> + <UI_LIB>）中使用 Ponytail 时：
 
 ### 优先级顺序
 
 ```
 1. <UI_LIB> 组件 > 自定义组件 > 第三方 UI 库
 2. <HTTP_LIB> (已有) > 新增 HTTP 库
-3. <UI_FRAMEWORK> 3 Composition API > Vuex/<STATE_LIB>（简单场景）
+3. <UI_FRAMEWORK> Composition API > <LEGACY_STATE_LIB>/<STATE_LIB>（简单场景）
 4. TypeScript 原生类型 > 运行时类型检查库
 5. CSS/UnoCSS > CSS-in-JS > JS 样式操作
 6. uni-API > polyfill > 原生插件

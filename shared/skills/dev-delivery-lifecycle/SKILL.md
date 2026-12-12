@@ -445,7 +445,7 @@ git checkout -b feature/v1.2/TASK-XXXX-task-name
 |--------|------|------|
 | **P0** | <UI_LIB> 组件 | 自定义组件 / 其他 UI 库 |
 | **P1** | <HTTP_LIB> (`src/http`) | 新增 HTTP 库 / `<HTTP_CLIENT>` |
-| **P2** | <UI_FRAMEWORK> 3 Composition API | Vuex / <STATE_LIB>（简单场景） |
+| **P2** | <UI_FRAMEWORK> Composition API | <LEGACY_STATE_LIB> / <STATE_LIB>（简单场景） |
 | **P3** | TypeScript 原生类型 | 运行时类型检查库 |
 | **P4** | CSS / UnoCSS | CSS-in-JS / JS 操作样式 |
 | **P5** | uni-API | polyfill / 原生插件 |
