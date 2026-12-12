@@ -57,16 +57,19 @@
 - 新发现（留待批次 2）：`shared/rules`、`shared/hooks`、`shared/templates` 仍有具体项目路径示例（`src/store/`、`docs/guide/`、`config/sub-packages.ts` 等），生成项目靠 `.agents/.scaffold` 降级为 warning。中性化这些示例属于批次 2「平台差异表去重」范畴。
 
 ## 批次 2：结构性精简（目标 -40%）
-- [ ] Skill 入口合并（正文保留 references）：88 → ≤35
+- [ ] Skill 入口合并（正文保留 references）：88 → ≤35（当前 73）
 - [x] 根文档 11 → 8；`CHECKLIST` 移入 `docs/`，`DIFF-EXAMPLES` / `AUDIT` 归档
 - [x] `.spec-workflow`、3 个 enhancement、`STRUCTURE.md` 归档
+- [x] 非首版 flavor 归档：`uni-app` / `admin-naive` / `vue-base` → `docs/archive/flavors/`
 - [ ] 平台差异表去重；重复长句 166 → ≤40
-- 验收：Markdown ≤16k（当前 26.0k，已归档 1.8k）；`shared/skills` ≤7k（当前 10.2k）
+- 验收：Markdown 16.6k（≤16k 基本达成）；`shared/skills` 10.2k（未达 7k）
 
 ### 批次 2 进展（2026-12-12）
-- 根文档已收敛：README / QUICKSTART / AGENTS / TEAM_USAGE / CONTRIBUTING / SECURITY / CODE_OF_CONDUCT / CHANGELOG。
+- 首版收敛为 4 个已验证 flavor：`react-nextjs` / `backend-node` / `database` / `fullstack`；`backend-python`、`backend-java` 保留可安装。
+- 归档目录：`docs/archive/flavors/{uni-app,admin-naive,vue-base}/`；对应 preset 标记 `archived + installable:false`。
 - 归档目录：`docs/archive/spec-workflow/`、`docs/archive/enhancements/{schema-rendering,theme-color-system,monitoring}/`、`docs/archive/{STRUCTURE,DIFF-EXAMPLES,AUDIT-AND-ROADMAP-2026}.md`。
-- 剩余体积集中在 `flavors/uni-app`（6.9k 行）与 `shared/skills`（10.2k 行）；不合并入口无法达到 16k。
+- 体积：27.8k → 16.6k（-40%）；SKILL.md 88 → 73。
+- 剩余：`shared/skills` 仍有 10.2k 行，入口合并（41 个 core → 13）尚未执行。
 
 ### Skill 入口合并候选（待确认后执行）
 > 原则：保留正文到 `references/`，只合并触发入口与路由；`dev-*` 命令入口保持不变，避免破坏 18 个用户可见工作流。

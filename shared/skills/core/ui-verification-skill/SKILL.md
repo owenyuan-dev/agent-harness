@@ -16,7 +16,7 @@ description: "UI Verification Skill — 本 Skill 用于在页面或组件实现
 相关 Skill：
 
 - UI 分析输入：`.agents/skills/core/design-analysis-skill/SKILL.md`
-- 样式和多端视觉规范：`.agents/skills/ui-style-skill/SKILL.md`
+- 样式和多端视觉规范：所选前端 flavor 的 UI / 样式 skill
 - 页面 / 模块 / 生命周期：`.agents/skills/core/<FRAMEWORK>-skill.md`
 - 测试和回归：`.agents/skills/core/testing-skill/SKILL.md`
 
@@ -30,7 +30,7 @@ description: "UI Verification Skill — 本 Skill 用于在页面或组件实现
 ### 不适用
 
 - 设计稿拆解与还原清单 → `design-analysis-skill/SKILL.md`
-- 样式写法规范与主题 token → `ui-style-skill/SKILL.md`
+- 样式写法规范与主题 token → 所选前端 flavor 的 UI / 样式 skill
 - 功能正确性与代码评审 → `review-skill/SKILL.md`
 
 ## 3. 核心原则

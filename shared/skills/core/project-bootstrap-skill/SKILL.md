@@ -28,7 +28,7 @@ node scripts/scan-project.mjs          # 输出 JSON
 ```
 
 脚本输出（AI 消费）：
-- `flavor`：识别到的场景（<FRAMEWORK> / admin-naive）
+- `flavor`：识别到的场景（<FRAMEWORK> / <FRONTEND_FLAVOR>）
 - `techStack`：httpLib / uiLib / storeLayer / routing / css
 - `placeholders`：直接可填的占位符映射（`<HTTP_LIB>` → 实际值）
 - `dirStructure.srcTop`：src/ 一级目录

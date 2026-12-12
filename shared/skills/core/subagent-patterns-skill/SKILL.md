@@ -87,9 +87,9 @@ Skill 与 Subagent 是两层不同机制：
 | 大范围只读调研：引用/使用方分析、死代码与重复分析、依赖归属、产物核对 | 调研 agent（`code-researcher`，**<MULTI_PLATFORM_STACK> flavor 层**） | `context-economy-skill/SKILL.md` |
 | 大 diff / 合并审查：sprint 合并、release 合并、交付物、大 PR 的六维度 + 跨端专项审查 | 审查 agent（`diff-reviewer`，**<MULTI_PLATFORM_STACK> flavor 层**） | `code-review-skill/SKILL.md` 六维度；跨端陷阱清单内嵌于其定义 |
 | 文档一致性审计：dev-* 变更后路由文档同步核对、口径漂移扫描 | 审计 agent（`docs-sync-auditor`，**<MULTI_PLATFORM_STACK> flavor 层**） | 检查单真源 = 根 `AGENTS.md` 同步检查单 |
-| <TEST_RUNNER> 用例补齐：单元/组件测试编写 + 自跑验证（只写测试文件，交付回主流程 review） | 测试 agent（`test-writer`，**<MULTI_PLATFORM_STACK> flavor 层**） | `testing-skill/SKILL.md` |
+| <TEST_RUNNER> 用例补齐：单元/组件测试编写 + 自跑验证（只写测试文件，交付回主流程 review） | 测试 agent（`test-writer`，**<FRONTEND_FLAVOR> flavor 层**） | `testing-skill/SKILL.md` |
 
-> 内置 subagent 共 **6 个**（定义位置：`shared/agents/planner.md` + `flavors/<MULTI_PLATFORM_STACK>/agents/` 其余 5 个，经 `pnpm ai:setup-adapters` 三端同步到 `.claude/.codebuddy/.trae/agents/`）。除 `test-writer`（只写测试文件）外均「只输出结论/文档，不落地代码」，业务代码由主 agent 在已确认拟改文件清单内完成——`test-writer` 是该红线的显式例外。命名注：调研 agent 定名 `code-researcher` 以避开 CodeBuddy 内置同名 `code-explorer`（见 §7）。admin-naive 场景可参照这 4 个新角色在本仓或目标项目补通用版定义。
+> 内置 subagent 共 **6 个**（定义位置：`shared/agents/planner.md` + `flavors/<FRONTEND_FLAVOR>/agents/` 其余 5 个，经 `pnpm ai:setup-adapters` 三端同步到 `.claude/.codebuddy/.trae/agents/`）。除 `test-writer`（只写测试文件）外均「只输出结论/文档，不落地代码」，业务代码由主 agent 在已确认拟改文件清单内完成——`test-writer` 是该红线的显式例外。命名注：调研 agent 定名 `code-researcher` 以避开 CodeBuddy 内置同名 `code-explorer`（见 §7）。Web 中后台 / 多端场景可参照这 4 个新角色在本仓或目标项目补通用版定义。
 
 ## 6. 并行 vs 顺序
 

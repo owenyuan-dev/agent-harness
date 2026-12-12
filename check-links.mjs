@@ -61,7 +61,7 @@ function resolvePath(fromFile, raw) {
     ['memory/', 'shared/memory/'],
     ['hooks/', 'shared/hooks/'],
     ['presets/', 'shared/presets/'],
-    ['docs-guide/', 'flavors/uni-app/docs-guide/'],
+    ['docs-guide/', 'docs/archive/flavors/uni-app/docs-guide/'],
     ['scripts/', 'shared/scripts/'],
     ['core/', 'shared/skills/core/'],
   ];
@@ -85,9 +85,9 @@ function resolvePath(fromFile, raw) {
     if (fm && /^(skills|rules|templates|workflows|project|agents|docs-guide)\//.test(p)) {
       tries.push(join(ROOT, `flavors/${fm[1]}`, p));
     }
-    // vue-base 会随 uni-app / admin-naive 自动挂载，其模板可被其他 flavor 的流程引用
+    // vue-base 已归档，其模板可被归档 flavor 的流程引用
     if (p.startsWith('templates/')) {
-      tries.push(join(ROOT, 'flavors', 'vue-base', p));
+      tries.push(join(ROOT, 'docs', 'archive', 'flavors', 'vue-base', p));
     }
     // shared 内引用 flavor 技能时，回退到所有 flavor
     if (p.startsWith('skills/')) {
