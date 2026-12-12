@@ -64,6 +64,6 @@
 ## 七、快速接入
 
 1. 装依赖（见 [package.json.snippet](./package.json.snippet)）。
-2. 填 [CHECKLIST](../../CHECKLIST.md) §二（uni-app 分组）：分包清单 / 多端验证矩阵 / 平台能力 adapter。
+2. 填 [CHECKLIST](../../docs/CHECKLIST.md) §二（uni-app 分组）：分包清单 / 多端验证矩阵 / 平台能力 adapter。
 3. 参考 [project/](./project/) 的 pages.config.ts.example / manifest.config.ts.example / uno.config.ts.example 三个泛化配置示例（复制到项目根并替换占位）。
 4. 跑 `pnpm ai:setup-adapters` + `pnpm check:adapters`。

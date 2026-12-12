@@ -45,10 +45,9 @@ function walk(dir) {
   }
 }
 walk('shared');
-walk('.spec-workflow');
 for (const f of [
-  'AGENTS.md', 'README.md', 'QUICKSTART.md', 'CHECKLIST.md', 'DIFF-EXAMPLES.md',
-  'TEAM_USAGE.md', 'AUDIT-AND-ROADMAP-2026.md', 'CONTRIBUTING.md', 'SECURITY.md',
+  'AGENTS.md', 'README.md', 'QUICKSTART.md', 'docs/CHECKLIST.md',
+  'TEAM_USAGE.md', 'CONTRIBUTING.md', 'SECURITY.md',
   'CHANGELOG.md', 'CODE_OF_CONDUCT.md',
 ]) files.push(f);
 

@@ -61,12 +61,12 @@
 └── 还没定 → 参考 shared/skills/core/api-skill（token 拦截 / 401 / 错误处理）做选型
 ```
 
-填 [CHECKLIST](../../CHECKLIST.md) 的 `<HTTP_LIB>` / `<HTTP_LAYER>` 后，shared 的 api-skill 自动适配。
+填 [CHECKLIST](../../docs/CHECKLIST.md) 的 `<HTTP_LIB>` / `<HTTP_LAYER>` 后，shared 的 api-skill 自动适配。
 
 ## 六、快速接入 checklist
 
 1. 装依赖（naive-ui / vue-router / pinia / pinia-plugin-persistedstate / unplugin-*，见 [package.json.snippet](./package.json.snippet)）。
-2. 填 [CHECKLIST](../../CHECKLIST.md)（请求层 / 样式方案 / 路由 meta / 权限模型 / 菜单来源）。
+2. 填 [CHECKLIST](../../docs/CHECKLIST.md)（请求层 / 样式方案 / 路由 meta / 权限模型 / 菜单来源）。
 3. 回填 5 个 skill 的 §3 项目占位（naive-ui 自动导入与消息封装 / vue-router 模式与路由地图 / admin-layout 布局清单 / admin-table 分页契约 / admin-permission 权限码模型）。
 4. 参 [project/](./project/) 的 router-example / layout-example / api-example 搭骨架，配 [docs-guide](./docs-guide/README.md) 4 篇指南。
 5. 跑 `node scripts/ai-hooks/setup-adapters.mjs` + `sync-adapters.mjs`。

@@ -57,4 +57,4 @@ node examples/demo.mjs ./my-app frontend-web --force
 - [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) — 社区行为准则
 - [LICENSE](./LICENSE) — MIT 许可证
 
-架构演进与行业对标详述见 [AUDIT-AND-ROADMAP-2026.md](./AUDIT-AND-ROADMAP-2026.md)，完整 Flavor 矩阵见 [flavors/README.md](./flavors/README.md)。
+架构演进与行业对标详述见 [docs/archive/AUDIT-AND-ROADMAP-2026.md](./docs/archive/AUDIT-AND-ROADMAP-2026.md)，完整 Flavor 矩阵见 [flavors/README.md](./flavors/README.md)。

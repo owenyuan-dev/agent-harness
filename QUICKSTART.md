@@ -50,7 +50,7 @@ node init-template.mjs --list-flavors
 2. 拷选中 flavor → 补场景专属 skill / rules / project 占位 / mdc（flavor 的 `rules/*.mdc` 分发到 `.codebuddy/rules`，作为 CodeBuddy 场景路由索引）
 3. 拷选中 enhancement → 补可选能力
 4. 合并各 `package.json.snippet` 到目标 `package.json`（scripts + devDependencies，默认不覆盖已有）
-5. 留下 `CHECKLIST.md` 引导填占位符
+5. 参照 `docs/CHECKLIST.md` 填写占位符
 
 ---
 
@@ -96,7 +96,7 @@ ls .agents/project/        # 9 个骨架文件
 | `platform-differences.md` | 平台差异 / 条件编译（<MULTI_PLATFORM_STACK> 用；admin 跳过） | ★ 按场景 |
 | `release-standard.md` | 发布流程 / 多项目构建（若装 multi-project 增强） | ★ 按需 |
 
-同时填根 `CHECKLIST.md` 的占位符（`<HTTP_LIB>` / `<UI_LIB>` / `<BUSINESS_DOMAINS>` 等），与 project 文件保持一致。
+同时填 `docs/CHECKLIST.md` 的占位符（`<HTTP_LIB>` / `<UI_LIB>` / `<BUSINESS_DOMAINS>` 等），与 project 文件保持一致。
 
 > 💡 **关于依赖**：模板**零运行时依赖**——ai-hooks 脚本纯 Node 内置，skills/workflows 是文档资产，**无需 `pnpm install` 模板本身**。各 flavor 的 `package.json.snippet` 只是依赖**建议清单**（<UI_LIB> / <UI_LIB> 等），按需手动加到你项目的 `package.json`，不是 init 后的必装步骤。
 
@@ -111,7 +111,7 @@ pnpm check:adapters        # 校验三端 adapter 一致（必须全绿）
 ```bash
 # 定位所有待填占位（占位符统一为 <UPPER_SNAKE_CASE> 裸 token）
 grep -rnE '<[A-Z][A-Z_]{2,}>' --include='*.md' --include='*.mdc' --include='*.ts' .
-# 或直接打开 CHECKLIST.md 逐条填
+# 或打开 docs/CHECKLIST.md 逐条填
 ```
 
 最少要填（让模板生效）：
@@ -125,7 +125,7 @@ grep -rnE '<[A-Z][A-Z_]{2,}>' --include='*.md' --include='*.mdc' --include='*.ts
 | `<BUSINESS_DOMAINS>` | 业务模块名 | `system/order/user` / `Mall/Mine` |
 | `<GEN_FILES>` | 生成文件清单 | 补充项目特有的（基础清单已含 `src/types/`） |
 
-> 完整占位符表见 [CHECKLIST.md](./CHECKLIST.md)，按 flavor × enhancement 分组。
+> 完整占位符表见 [docs/CHECKLIST.md](./docs/CHECKLIST.md)，按 flavor × enhancement 分组。
 
 ---
 

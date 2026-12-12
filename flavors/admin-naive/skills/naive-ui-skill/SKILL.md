@@ -67,7 +67,7 @@ message.success('保存成功');
 - `NConfigProvider` 的 `:theme-overrides` 覆盖品牌色（`common.primaryColor` 等），不在组件内硬编码颜色。
 - 暗黑：`:theme="darkTheme"` + 全局 `<html data-theme>` 同步 CSS 变量。
 - 页面级独立主题（如暗色大屏）须局限在对应页面 hooks 内，不污染全局。
-- 若装 [theme-color-system](../../../../enhancements/theme-color-system/) 增强，主题走封闭色板 token，NConfigProvider overrides 由 token 派生。
+- 若参考已归档的 theme-color-system 增强（`docs/archive/enhancements/theme-color-system/`），主题走封闭色板 token，NConfigProvider overrides 由 token 派生。
 
 ### 表单校验
 
