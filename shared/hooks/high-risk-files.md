@@ -2,7 +2,7 @@
 
 > **单一源**：高风险业务链路与输出要求见 `.agents/rules/high-risk-rules.md`。本文件只补充本项目**实际文件路径**，供 Hook matcher 与脚本扫描使用，不重复定义规则。
 >
-> 本文件是 shared 层通用骨架（文件路径用占位符）。接入后按 [CHECKLIST](../../CHECKLIST.md) 把占位符替换为本项目实际高风险文件；分域表格骨架保留，条目按业务裁剪。
+> 本文件是 shared 层通用骨架（文件路径用占位符）。接入后按 [CHECKLIST](../../docs/CHECKLIST.md) 把占位符替换为本项目实际高风险文件；分域表格骨架保留，条目按业务裁剪。
 
 ## 高风险业务链路（引自 high-risk-rules.md）
 

@@ -1,6 +1,6 @@
 # 任务计划（Plans）
 
-> 与 `.agents/rules/planning-rules.md` 配套。日常迭代走本目录；SDD 为**可选**补充，仅在需要规格化契约的跨端 / 高风险大变更时启用 `.spec-workflow/`。
+> 与 `.agents/rules/planning-rules.md` 配套。日常迭代走本目录；SDD 为**可选**补充，仅在需要规格化契约的跨端 / 高风险大变更时启用（模板见 `docs/archive/spec-workflow/`，需要时复制为 `.spec-workflow/`）。
 
 ## 目录
 

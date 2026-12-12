@@ -417,7 +417,7 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 
 1. 整体拷贝到目标项目根：`cp TEAM_USAGE.md <目标项目>/TEAM_USAGE.md`。
 2. 按项目实际裁剪：
-   - 占位符替换：`<API_DOC_SITE>`（<API_DOC_MCP> site）、`<HTTP_LIB>` / `<HTTP_LAYER>` / `<GEN_FILES>`（与项目 CHECKLIST.md 一致）。
+   - 占位符替换：`<API_DOC_SITE>`（<API_DOC_MCP> site）、`<HTTP_LIB>` / `<HTTP_LAYER>` / `<GEN_FILES>`（与项目 `docs/CHECKLIST.md` 一致）。
    - 纯 admin-naive 项目：删除 `dev-app-review` 行与 <MULTI_PLATFORM_STACK> 专属内容（`<ROUTE_CONFIG_FILE>` 等）。
    - <JIRA_TOOLKIT> 仓库路径、CodeBuddy 注册命令按本机/团队实际改写。
 3. 按 <JIRA_TOOLKIT> 工具仓库 `docs/new-project-setup.md` 的「四处登记」约定，把本手册与项目的 `skills/core/README.md`、`workflows/frontend-delivery-flow.md`、MCP 登记表互相引用。
