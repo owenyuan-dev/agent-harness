@@ -1,0 +1,79 @@
+/**
+ * manifest.config.ts.example — uni-app 应用配置源（泛化示例）
+ *
+ * 用途：作为 `@uni-helper/vite-plugin-uni-manifest` 的配置源，生成 `src/manifest.json`（禁手改、gitignore）。
+ * 接入：复制到项目根 `manifest.config.ts`，按项目实际替换 <占位>；
+ *      App 原生配置（包名/图标/SDK）建议放 config/projects/<name>/app.ts（多项目见 enhancements/multi-project-config/）。
+ */
+
+import process from 'node:process';
+import { defineManifestConfig } from '@uni-helper/vite-plugin-uni-manifest';
+import { loadEnv } from 'vite';
+
+const args = process.argv.slice(2);
+const mode = args.includes('--mode')
+  ? args[args.indexOf('--mode') + 1]
+  : args[0] === 'build' ? 'production' : 'development';
+const env = loadEnv(mode, process.cwd());
+
+export default defineManifestConfig({
+  'name': env.VITE_APP_TITLE || '<APP_NAME>',
+  'appid': env.VITE_UNI_APPID || '<UNI_APPID>',
+  'versionName': '<VERSION_NAME>',
+  'versionCode': '<VERSION_CODE>',
+  'transformPx': false,
+  'vueVersion': '3',
+  'h5': {
+    router: {
+      mode: 'hash',
+      base: env.VITE_APP_PUBLIC_BASE || '/',
+    },
+    // ⚠ 若第三方库（node_modules）字面量调用 uni.request，H5 生产摇树会打出空 uni 对象报错，
+    //    需关闭摇树（代价：H5 全量 uni API 进包，无体积硬约束可接受）
+    optimization: { treeShaking: { enable: false } },
+  },
+  'app-plus': {
+    usingComponents: true,
+    nvueStyleCompiler: 'uni-app',
+    compilerVersion: 3,
+    compatible: { ignoreVersion: true },
+    splashscreen: { alwaysShowBeforeRender: true, waiting: true, autoclose: true, delay: 0 },
+    // 底部安全区：offset=none 让内容铺满到屏幕最底部（iOS Home 指示条区域）
+    safearea: { bottom: { offset: 'none' } },
+    modules: [],                       // <APP_MODULES>：项目启用的 App 模块（Payment/Share/Push...）
+    distribute: {
+      android: {
+        permissions: [],               // <ANDROID_PERMISSIONS>：最小权限集
+        abiFilters: ['armeabi-v7a', 'arm64-v8a'],
+        minSdkVersion: 28,
+        targetSdkVersion: 34,
+        packagename: '<ANDROID_PACKAGE>',
+      },
+      ios: {},                         // <IOS_CONFIG>：BundleID/隐私权限描述
+      sdkConfigs: {},                  // <SDK_CONFIGS>：oauth/share 等三方 SDK（AppID 按环境差异化时走项目配置源）
+    },
+  },
+  'mp-weixin': {
+    appid: env.VITE_WX_APPID || '<WX_APPID>',
+    setting: { urlCheck: false, es6: true, minified: true },
+    optimization: { subPackages: true },
+    lazyCodeLoading: 'requiredComponents',   // 按需注入：降低启动注入耗时与内存
+    mergeVirtualHostAttributes: true,
+    usingComponents: true,
+    __usePrivacyCheck__: true,               // 显式开启隐私检查；配合 wx.onNeedPrivacyAuthorization + 自定义弹窗
+    // ⚠ 微信「全局插件」声明在 app.json 顶层 plugins 计入主包体积；分包级插件需 post-build 注入 subPackages[i].plugins
+  },
+  'mp-alipay': {
+    usingComponents: true,
+    styleIsolation: 'shared',
+    optimization: { subPackages: true },
+  },
+  'mp-toutiao': {
+    usingComponents: true,
+    mergeVirtualHostAttributes: true,
+  },
+  // 鸿蒙（若启用）：bundleName/icons/modules 来自配置源；signingConfigs 含本机绝对路径+密码，
+  // 由 HBuilderX 维护在现有 src/manifest.json，CLI 构建须保留回写、剥离配置源透传（防覆盖）
+  'app-harmony': {},
+  'uniStatistics': { enable: false },
+});
