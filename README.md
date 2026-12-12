@@ -39,6 +39,16 @@ npm run check:adapters
 npm run check:hygiene     # 开源脱敏硬门禁（命中内部信息即 exit 1）
 ```
 
+## 30 秒 Demo（可复制最小示例仓）
+
+```bash
+node examples/demo.mjs                # 默认生成 /tmp/ai-template-demo
+# 或指定目录与 preset：
+node examples/demo.mjs ./my-app frontend-web --force
+```
+
+脚本零依赖，自动完成：生成最小工程骨架 → 接入 harness（`--setup` 派生四工具入口）→ 跑 adapter 一致性与契约门禁 → 打印生成结果。产物目录可直接复制为真实项目起点。详见 [examples/README.md](./examples/README.md)。
+
 ## 文档与治理
 
 - [CONTRIBUTING.md](./CONTRIBUTING.md) — 贡献流程、命令域说明（母仓脚本 vs 目标项目命令）

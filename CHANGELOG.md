@@ -10,6 +10,10 @@
 - `check-skill-spec.mjs`：frontmatter 三件套硬校验 + 行数软提醒，接入 `npm run check` 与 CI
 - 真 skill（core + flavor，共 63 个）补齐 `name` / `description` / `applicable_flavors`
 
+### Added（DX 门面）
+- `examples/demo.mjs`：零依赖 30 秒 demo，生成最小工程 → 接入 harness（`--setup` 派生四工具入口）→ 跑 adapter / 契约门禁 → 输出可复制起点
+- `examples/README.md` + 根 README 演示入口
+
 ### Added（工程思想沉淀）
 - `shared/skills/core/engineering-philosophy-skill.md`：跨语言跨框架的编程思想总纲——更好地开发（垂直切片 / 先读后写 / 显式优于隐式 / 复杂度预算）、**全局组件·内容·方法的准入五问与治理**、性能作为设计属性（测量 / 资源对称 / 预算棘轮）、持续迭代（改进优于重写 / 复利链）、AI 协作纪律与反模式清单
 - 接入 `shared/AGENTS.md` 全局执行铁律与 `shared/skills/README.md` 路由表
