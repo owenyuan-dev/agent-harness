@@ -40,6 +40,7 @@
 3. **禁止手改生成物**：ORM Client、OpenAPI 生成类型、路由清单等自动生成文件见 `.agents/rules/generated-files-rules.md`，一律改源头并重跑生成命令。
 4. **记忆复利沉淀**：非平凡踩坑根因与架构取舍写入 `.agents/memory/`（真源入 Git），禁止只留在本地临时会话。
 5. **标准交付五项**：每次任务收尾输出 `Summary` / `Changed Files` / `Risks & Compatibility` / `Tests & Validation` / `Human Review Focus`。
+6. **工程思想取舍**：涉及全局资产新增 / 抽象时机 / 性能取舍 / 重构边界时，按 `core/engineering-philosophy-skill.md` 判断——**显式优于隐式、局部优于全局、改进优于重写**。
 
 ## 5. 常用工程与 AI 治理命令
 
