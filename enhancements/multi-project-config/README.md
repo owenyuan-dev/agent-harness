@@ -6,7 +6,7 @@
 ## 适用 / 不适用
 
 - ✅ 单仓库需产出多个品牌 App / 多租户构建（不同 AppID / 包名 / 主题 / 域名 / 显示名）。
-- ✅ 与 uni-app flavor 典型配合（多端多项目）；admin 也可（多品牌后台）。
+- ✅ 与多端 / 中后台 flavor 配合（多端多项目、多品牌后台）。
 - ❌ **单项目不要装**（徒增 configCache / ProjectName 联合类型等复杂度）。
 
 ## 两种实施模式（按项目形态选一）
@@ -14,7 +14,7 @@
 | 模式 | 适用 | 机制 | 参考源 |
 |------|------|------|--------|
 | **A. env 双维度矩阵** | Web 后台 / 同构产物多品牌 | `env/` 目录多 env 文件；vite `loadEnv` 按 `VITE_PROJECT`（+ 可叠加 `VITE_PLATFORM_TYPE` 等第二维度）读配置；构建命令矩阵 `{dev|build}[:<project>][:<env>][:<platform>]` 由 package.json scripts 直排或脚本生成 | 管理后台项目（admin/tenant 平台 × <PROJECT_A>/品牌 项目双维度） |
-| **B. config/projects 目录化 + codegen** | 多端 App / 差异重的项目 | `config/projects/<name>/` 目录化配置（`index.ts` 聚合 + `app.ts` App 原生 + `assets/` 图标）；`configCache: Record<ProjectName, ProjectConfig>` 编译期守卫（缺/多 key 编译报错）；命令多时用 `gen:scripts` codegen 生成 `dev:{name}:{platform}` 全组合 | 多端移动项目（uni-app） |
+| **B. config/projects 目录化 + codegen** | 多端 App / 差异重的项目 | `config/projects/<name>/` 目录化配置（`index.ts` 聚合 + `app.ts` App 原生 + `assets/` 图标）；`configCache: Record<ProjectName, ProjectConfig>` 编译期守卫（缺/多 key 编译报错）；命令多时用 `gen:scripts` codegen 生成 `dev:{name}:{platform}` 全组合 | 多端移动项目 |
 
 两模式共同红线：**项目差异全部收敛到配置源，禁止业务代码写项目 if 分支**；构建产物正确性靠命令矩阵 + 编译期守卫，不靠人工记忆。
 

@@ -17,7 +17,7 @@ description: "<UI_FRAMEWORK> 发布检查工作流。触发词：发布、上线
 
 ## 强制约束（技术栈对齐）
 
-> 具体技术栈由所选 flavor 注入（<FRAMEWORK>：<HTTP_LIB>/<UI_LIB>/<CSS_SOLUTION>；admin-naive：axios 或 <HTTP_LIB>/<UI_LIB>）。以下为跨场景通用约束。
+> 具体技术栈由所选 flavor 注入（`react-nextjs` 与其他前端 flavor 各自注入 <HTTP_LIB>/<UI_LIB>/<CSS_SOLUTION>）。以下为跨场景通用约束。
 
 - 统一请求层 `<HTTP_LIB>`（`<HTTP_LAYER>`）+ `src/api`、`src/hooks`、`src/store`（`<STORE_LAYER>`）、`src/typings`（+ `src/types` 自动生成）。
 - 不手改生成文件（清单见 `<GEN_FILES>` 与 `.agents/rules/generated-files-rules.md`）。

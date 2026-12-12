@@ -11,10 +11,11 @@
 1. **`AGENTS.md` 唯一权威入口 + 四工具自动同步**：以 `AGENTS.md` 为主、只维护一份 `.agents/`，通过零依赖脚本一键派生 **Claude Code / Codex / CodeBuddy / Trae** 入口并做一致性校验（`check:adapters` + `check:rules`）。
 2. **三明治可组合多栈架构（`shared` + `flavors` + `enhancements`）**：
    - **`shared/`（语言无关内核）**：`dev-development` / `dev-bugfix` / `dev-refactor` / `dev-pr-review` / `dev-release` / `dev-code-review` / `dev-test-impact`、DoR/DoD 交付门禁、5 大通用 Subagents（`planner` / `code-researcher` / `diff-reviewer` / `docs-sync-auditor` / `test-writer`）、复利记忆与 AI 度量月报。
-   - **`flavors/`（9 大可自由叠加技术栈模块）**：
-     - 前端：`react-nextjs`（<UI_FRAMEWORK> + <META_FRAMEWORK>）、`admin-naive`（<UI_FRAMEWORK> 中后台）、`<MULTI_PLATFORM_STACK>`（多端含鸿蒙）、`vue-base`
+   - **`flavors/`（首版 4 个已验证模块 + 可扩展）**：
+     - 前端：`react-nextjs`（<UI_FRAMEWORK> + <META_FRAMEWORK>）
      - 后端：`backend-node`（<NODE_FRAMEWORK> 5 / <NODE_FRAMEWORK> + <QUEUE_LIB>）、`backend-python`（<PY_FRAMEWORK> Async + <AGENT_ORCHESTRATOR>/MCP）、`backend-java`（<JAVA_RUNTIME> + <JAVA_FRAMEWORK> 3.x）
-     - 数据与全栈：`database`（<RELATIONAL_DB>/<RELATIONAL_DB>/<VECTOR_STORE> + <CACHE_STORE> Lua/队列）、`fullstack`（契约先行 + 双 Token 防越权 + SSE 流式 AI 协议）
+     - 数据与全栈：`database`（<RELATIONAL_DB>/<VECTOR_STORE> + <CACHE_STORE> Lua/队列）、`fullstack`（契约先行 + 双 Token 防越权 + SSE 流式 AI 协议）
+     - 已归档扩展：`uni-app` / `admin-naive` / `vue-base` → `docs/archive/flavors/`
 3. **纯 Node 内置零运行时依赖**：初始化、多端同步、PostToolUse/Stop 栈感知门禁、规则防漂移巡检与月度度量均无需安装任何第三方 npm 包。
 
 ---
@@ -30,9 +31,9 @@ node init-template.mjs --list-presets    # 查看全部 preset 与成熟度
 node init-template.mjs /abs/path/to/<app-name> \
   --flavor=react-nextjs,backend-node,database,fullstack --yes --setup
 
-# 示例 2：<UI_FRAMEWORK> 后台 + Python <PY_FRAMEWORK> AI 引擎 + Java 网关（如 <app-name>）
+# 示例 2：<UI_FRAMEWORK> + Python <PY_FRAMEWORK> AI 引擎
 node init-template.mjs /abs/path/to/<app-name> \
-  --flavor=admin-naive,backend-python,backend-java,database,fullstack --yes --setup
+  --flavor=react-nextjs,backend-python,database,fullstack --yes --setup
 
 # 母仓自身一致性自检
 npm run check:adapters

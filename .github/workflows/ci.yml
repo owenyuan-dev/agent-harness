@@ -28,11 +28,11 @@ jobs:
       - name: 多栈 smoke init（react-nextjs + backend-node + database + fullstack）
         run: node init-template.mjs "$RUNNER_TEMP/smoke-fullstack-react" --preset=fullstack-react-node --dry-run --yes
 
-      - name: 多栈 smoke init（admin-naive + backend-python + database + fullstack）
-        run: node init-template.mjs "$RUNNER_TEMP/smoke-fullstack-vue" --preset=fullstack-vue-python --dry-run --yes
+      - name: 多栈 smoke init（react-nextjs 标准 Web）
+        run: node init-template.mjs "$RUNNER_TEMP/smoke-web-react" --preset=frontend-web --dry-run --yes
 
-      - name: 多栈 smoke init（uni-app）
-        run: node init-template.mjs "$RUNNER_TEMP/smoke-uni-app" --preset=frontend-multi-platform --dry-run --yes
+      - name: 多栈 smoke init（backend-python + database）
+        run: node init-template.mjs "$RUNNER_TEMP/smoke-backend-python" --preset=backend-python --dry-run --yes
 
       - name: 开源脱敏硬门禁
         run: npm run check:hygiene

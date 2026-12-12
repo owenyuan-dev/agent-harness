@@ -2,7 +2,7 @@
 /**
  * init-template.mjs — 多技术栈 AI 协作工程底座（AGENTS.md + .agents + dev-*）一键初始化
  *
- * 支持前端（React/Next.js、Vue3 Admin、uni-app）、后端（Node、Python、Java）、数据库（PG/Redis）与全栈协同自由组合。
+ * 首版内置 4 flavor（react-nextjs / backend-node / database / fullstack）；其余栈见 docs/archive/flavors 与扩展说明。
  * 用法：
  *   交互模式：node init-template.mjs /abs/path/to/target
  *   非交互模式：node init-template.mjs /abs/path/to/target --flavor=react-nextjs,backend-node,database,fullstack --yes [--setup] [--force] [--dry-run]
@@ -27,14 +27,12 @@ const ENH_ARG = ARGS.find(a => a.startsWith('--enhancement='))?.split('=')[1];
 const TARGET = ARGS.find(a => !a.startsWith('--')) || process.cwd();
 
 const FLAVOR_OPTIONS = [
-  { key: '1', name: 'uni-app', desc: '移动端多端（Vue3 + H5/小程序/App/鸿蒙，自动附带 vue-base）' },
-  { key: '2', name: 'admin-naive', desc: 'Vue3 管理后台（Naive UI + vue-router，自动附带 vue-base）' },
-  { key: '3', name: 'react-nextjs', desc: 'React 19 + Next.js 15（App Router + TanStack Query + Zustand）' },
-  { key: '4', name: 'backend-node', desc: 'Node.js 服务端（Fastify 5 / NestJS + TypeScript + BullMQ）' },
-  { key: '5', name: 'backend-python', desc: 'Python 服务端（FastAPI Async + LangGraph / MCP / Text2SQL）' },
-  { key: '6', name: 'backend-java', desc: 'Java 企业服务端（Java 21 + Spring Boot 3.x 微服务/网关）' },
-  { key: '7', name: 'database', desc: '数据库与缓存（PostgreSQL/MySQL/pgvector + Redis Lua/队列）' },
-  { key: '8', name: 'fullstack', desc: '全栈跨端协同（契约先行 + 双Token防越权 + SSE流式AI协议）' },
+  { key: '1', name: 'react-nextjs', desc: 'React 19 + Next.js 15（App Router + TanStack Query + Zustand）' },
+  { key: '2', name: 'backend-node', desc: 'Node.js 服务端（Fastify 5 / NestJS + TypeScript + BullMQ）' },
+  { key: '3', name: 'backend-python', desc: 'Python 服务端（FastAPI Async + LangGraph / MCP / Text2SQL）' },
+  { key: '4', name: 'backend-java', desc: 'Java 企业服务端（Java 21 + Spring Boot 3.x 微服务/网关）' },
+  { key: '5', name: 'database', desc: '数据库与缓存（PostgreSQL/MySQL/pgvector + Redis Lua/队列）' },
+  { key: '6', name: 'fullstack', desc: '全栈跨端协同（契约先行 + 双Token防越权 + SSE流式AI协议）' },
 ];
 
 const ENHANCEMENT_OPTIONS = [
@@ -127,7 +125,7 @@ function copyFlavor(f) {
     'project': '.agents/project',
     'agents': '.agents/agents',
     'docs-guide': '.agents/docs-guide',
-    // flavor 可覆盖 shared 的中性 workflow（如 uni-app 的实战版流程）
+    // flavor 可覆盖 shared 的中性 workflow（如特定框架的实战版流程）
     'workflows': '.agents/workflows',
     // flavor 可覆盖 shared 的中性模板（如 Vue 页面/组件/状态模板）
     'templates': '.agents/templates',
@@ -259,14 +257,13 @@ async function main() {
   if (LIST_FLAVORS) {
     console.log('=== 可用 Flavor ===');
     FLAVOR_OPTIONS.forEach(f => console.log(`  ${f.key}. ${f.name.padEnd(15)} — ${f.desc}`));
-    console.log('  0. vue-base（隐式基础层，随 uni-app / admin-naive 自动挂载）');
     rl.close();
     return;
   }
   if (LIST_PRESETS) {
     console.log('=== 项目类型 × 客户端形态 → 技术栈 Preset ===');
     for (const p of presets) {
-      console.log(`\n  ${p.id} — ${p.label} [${p.maturity}${p.recommended ? ', 推荐' : ''}${p.installable === false ? ', 未实现·不可安装' : ''}]`);
+      console.log(`\n  ${p.id} — ${p.label} [${p.maturity}${p.recommended ? ', 推荐' : ''}${p.installable === false ? (p.archived ? ', 已归档·不可安装' : ', 未实现·不可安装') : ''}]`);
       console.log(`     ${p.projectType} / ${p.clientForm}`);
       console.log(`     flavors: ${p.stackFlavors.join(', ')}${p.autoAttached?.length ? ` (+自动附带 ${p.autoAttached.join(', ')})` : ''}`);
       console.log(`     ${p.note}`);
@@ -281,7 +278,7 @@ async function main() {
   console.log(`目标仓库: ${TARGET}`);
   console.log(`运行模式: ${DRY_RUN ? '预览(dry-run)' : '实写'}${UPGRADE ? ' + 升级(--upgrade)' : ''}${FORCE ? ' + 强制覆盖' : ''}${YES ? ' + 非交互(--yes)' : ''}\n`);
 
-  const validNames = new Set([...FLAVOR_OPTIONS.map(f => f.name), 'vue-base']);
+  const validNames = new Set(FLAVOR_OPTIONS.map(f => f.name));
   const keyToName = new Map(FLAVOR_OPTIONS.map(f => [f.key, f.name]));
   const presetById = new Map(presets.map(p => [p.id, p]));
 
@@ -289,7 +286,7 @@ async function main() {
   let meta = {};
 
   async function manualSelect() {
-    console.log('\n选择技术栈 Flavor（支持多选逗号分隔，如: 3,4,7,8）');
+    console.log('\n选择技术栈 Flavor（支持多选逗号分隔，如: 1,2,5,6）');
     FLAVOR_OPTIONS.forEach(f => console.log(`  ${f.key}. ${f.name.padEnd(15)} — ${f.desc}`));
     const raw = (await ask('输入编号或名称: ')).trim();
     return raw.split(',').map(s => s.trim()).filter(Boolean).map(t => keyToName.get(t) || t);
@@ -298,7 +295,7 @@ async function main() {
   function applyPreset(p) {
     if (p.installable === false) {
       const available = presets.filter(x => x.installable !== false).map(x => x.id);
-      console.error(`\n✗ preset "${p.id}" 尚未实现（${p.maturity}）：${p.note}`);
+      console.error(`\n✗ preset "${p.id}" 不可安装：${p.archived ? '对应 flavor 已归档到 docs/archive/flavors/' : p.note}`);
       console.error(`  可安装的 preset: ${available.join(', ')}`);
       rl.close();
       process.exit(1);
@@ -356,11 +353,8 @@ async function main() {
     process.exit(1);
   }
 
-  // 若包含 uni-app 或 admin-naive，自动前置挂载 vue-base（兼容 --flavor 直选）
+  // 保持选择顺序，直接用于复制
   const flavors = [];
-  if ((selected.includes('uni-app') || selected.includes('admin-naive')) && !selected.includes('vue-base')) {
-    flavors.push('vue-base');
-  }
   for (const f of selected) {
     if (!flavors.includes(f)) flavors.push(f);
   }

@@ -18,7 +18,7 @@ description: "Design Analysis Skill — 本 Skill 用于把设计稿、原型、
 - 设计稿取稿（<DESIGN_MCP> `<DESIGN_FILE>` / <DESIGN_MCP>）：`.agents/skills/core/mcp-tools-skill/SKILL.md`
 - 页面 / 模块 / 生命周期：`.agents/skills/core/<FRAMEWORK>-skill.md`
 - 组件拆分：`.agents/skills/core/component-skill/SKILL.md`
-- 样式和主题变量：`.agents/skills/ui-style-skill/SKILL.md`
+- 样式和主题变量：所选前端 flavor 的 UI / 样式 skill
 - 实现后验收：`.agents/skills/core/ui-verification-skill/SKILL.md`
 
 ## 2. 适用场景
@@ -30,7 +30,7 @@ description: "Design Analysis Skill — 本 Skill 用于把设计稿、原型、
 
 ### 不适用
 
-- 样式实现写法与主题 token → `ui-style-skill/SKILL.md`
+- 样式实现写法与主题 token → 所选前端 flavor 的 UI / 样式 skill
 - 代码实现与像素级验收 → `ui-verification-skill/SKILL.md`
 - 页面结构归属与模块 → `<FRAMEWORK>-skill.md`
 
@@ -78,7 +78,7 @@ description: "Design Analysis Skill — 本 Skill 用于把设计稿、原型、
 
 ### 4.3 汇总样式规范
 
-必须结合 `ui-style-skill/SKILL.md`：
+必须结合所选前端 flavor 的 UI / 样式 skill：
 
 - 主题色优先映射到 `--color-primary` 等项目变量。
 - 导航栏优先考虑 `<NAVBAR>`。

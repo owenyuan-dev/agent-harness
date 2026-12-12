@@ -38,7 +38,7 @@ node init-template.mjs --list-flavors
 | 提示 | 选项 | 怎么选 |
 |------|------|--------|
 | **1/2 项目类型** | 前端 / 后端 / 全栈 / 数据密集型 | 决定技术栈大类 |
-| **2/2 客户端形态** | 多端 / 小程序 / PC 中后台 / Web / SSR / 桌面 | 与项目类型交叉定位 preset；无匹配时回退手动选 flavor |
+| **2/2 客户端形态** | Web / SSR / 桌面（多端 / 小程序 / PC 中后台 preset 已随 flavor 归档） | 与项目类型交叉定位 preset；无匹配时回退手动选 flavor |
 | **enhancement** | y/n | 仅 multi-project-config；单项目选 n |
 | **确认** | y/n | y 开始拷贝 |
 | **跑 setup-adapters** | y/n | y 立即生成工具入口（也可第 2 步手动跑） |
@@ -201,30 +201,25 @@ ls .claude/skills/dev-*/   # 18 个 dev-* adapter 全部派生（含 gate / Jira
 
 ## 各场景最小接入示例
 
-### 纯 admin-naive 后台（最常见）
+### 全栈 React + Node（首版推荐）
 ```bash
-node init-template.mjs ./my-admin
-# 选 2（admin-naive），enhancement 全 n，确认 y，setup-adapters y
-cd my-admin
-pnpm install
-# 填 CHECKLIST（HTTP_LIB=axios / UI_LIB=<UI_LIB> / STORE_LAYER=<STATE_LIB>-plugin-persistedstate）
-pnpm check:adapters
+node init-template.mjs ./my-app --preset=fullstack-react-node --yes --setup
+cd my-app
+# 按 docs/CHECKLIST.md 填项目事实与占位符
+pnpm check
 # 然后用 /dev-development 开发
 ```
 
-### <MULTI_PLATFORM_STACK> 多端移动应用
+### 纯后端服务
 ```bash
-node init-template.mjs ./my-app
-# 选 1（<MULTI_PLATFORM_STACK>），enhancement 按需，确认 y
-cd my-app && pnpm install
-# 填 CHECKLIST（HTTP_LIB=<HTTP_LIB> / UI_LIB=<UI_LIB> / STORE_LAYER=uniStorage）
-pnpm check:adapters
+node init-template.mjs ./my-api --preset=backend-node --yes --setup
+# 或 --preset=backend-python / backend-java
+cd my-api && pnpm check
 ```
 
 ### 多品牌（需 multi-project 增强）
 ```bash
-node init-template.mjs ./multi-brand-app
-# 选 1（<MULTI_PLATFORM_STACK>），enhancement: multi-project-config=y，其余按需
-cd multi-brand-app && pnpm install
-# 填 CHECKLIST + enhancement 的 PROJECT_NAMES
+node init-template.mjs ./multi-brand-app --preset=fullstack-react-node \
+  --enhancement=multi-project-config --yes --setup
 ```
+

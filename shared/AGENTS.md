@@ -28,7 +28,7 @@
 ## 3. 按技术栈 Flavor 动态挂载的专项规范（见 `.agents/stack-profile.json`）
 
 - **React / <META_FRAMEWORK> (`react-nextjs`)**：`react-typescript-skill`、`nextjs-app-router-skill`、`react-state-query-skill`
-- **<UI_FRAMEWORK> / 中后台 / 多端 (`vue-base` / `admin-naive` / `<MULTI_PLATFORM_STACK>`)**：`<FRAMEWORK_SKILL>`、`<STATE_LIB>-skill`、`<COMPOSABLES_LAYER>-skill`（+ 对应端 UI/路由技能）
+- **其他前端栈（可扩展 flavor）**：对应框架 / 状态 / 组件 skill（结构参考 `docs/archive/flavors/`）
 - **后端服务 (`backend-node` / `backend-python` / `backend-java`)**：`nodejs-backend-skill` / `python-<PY_FRAMEWORK>-skill` / `java-<JAVA_FRAMEWORK>-skill`
 - **数据与缓存队列 (`database`)**：`relational-sql-migration-skill`、`<CACHE_STORE>-cache-queue-skill`
 - **全栈协同 (`fullstack`)**：`fullstack-contract-delivery-skill`、`fullstack-auth-security-skill`、`fullstack-streaming-ai-skill`
