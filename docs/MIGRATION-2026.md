@@ -30,6 +30,7 @@ node /path/to/ai-template/init-template.mjs /path/to/your-project --upgrade --ye
 ```
 
 - 覆盖 `.agents/skills|workflows|rules|templates|agents|hooks` 等模板资产；
+- 通过 `.agents/.template-manifest.json` 检测自定义：被改过的文件不覆盖，生成 `<file>.template-new` 供人工合并；首次升级无 manifest 时会提示先备份；
 - **保留** `.agents/project/` 与 `.agents/memory/`；
 - 写入 `.agents/.template-version`，记录版本与 flavor 组合；
 - 不会重新创建已被你删除的 `.agents/.scaffold`。

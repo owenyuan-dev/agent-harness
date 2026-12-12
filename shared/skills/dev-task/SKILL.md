@@ -9,8 +9,9 @@ description: "任务系统操作统一入口：查看、领取、流转、评论
 
 1. 读 `.agents/project/task-system.md` 的 `provider` 与状态映射。
 2. `provider = jira` 且 `.agents/skills/dev-jira/SKILL.md` 存在 → 转 `dev-jira`。
-3. 其他 provider → 读 `.agents/plugins/<provider>/README.md` 或项目适配说明。
-4. 未配置 provider → **人工模式**：输出待办与需要人工执行的动作，不写任何系统状态。
+3. `provider = github-issues` 且 `.agents/skills/dev-github/SKILL.md` 存在 → 转 `dev-github`。
+4. 其他 provider → 读 `.agents/plugins/<provider>/README.md` 或项目适配说明。
+5. 未配置 provider → **人工模式**：输出待办与需要人工执行的动作，不写任何系统状态。
 
 ## 2. 操作模式
 

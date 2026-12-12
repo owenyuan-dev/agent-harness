@@ -8,14 +8,16 @@
 - Skill 目录化：扁平 `skills/*.md` → `<name>/SKILL.md`；core 42 → 13 个统一入口，全仓 SKILL.md 88 → 44
 - 首版收敛 4 个已验证 flavor：`react-nextjs` / `backend-node` / `database` / `fullstack`；`uni-app` / `admin-naive` / `vue-base` 归档
 - `CLAUDE.md` 引用统一为根/模块级 `AGENTS.md`；根文档 11 → 8，历史资产移入 `docs/archive/`
-- `init-template.mjs` 增加 `--upgrade` / `.template-version` / `.scaffold`；`contract-sync` 未启用时软跳过；memory 镜像改 opt-in
-- Jira 一条龙归档到 `docs/archive/jira/`；Jira 改为可选插件 `plugins/jira`（`--plugin=jira`），核心新增中性 `dev-task` + `task-ops` 适配层
+- `init-template.mjs` 增加 `--upgrade` / `.template-version` / `.scaffold`；升级通过 `.template-manifest.json` 保留自定义文件并生成 `.template-new`；`contract-sync` 未启用时软跳过；memory 镜像改 opt-in
+- Jira 一条龙归档到 `docs/archive/jira/`；任务系统改为可选插件（`plugins/jira`、`plugins/github-issues`），核心新增中性 `dev-task` + `task-ops` 适配层
 - `dev-jira-task` + `dev-jira-submit-test` 合并为插件内 `dev-jira`；`dev-test-impact` + `dev-qa-verify` 合并为 `dev-test`（默认 dev-* 16）
 
 ### Added（吸收真实项目实践）
 - 新增开发计划、模板反哺、本地开发发布、env、e2e 五类模板
 - 新增 API Client 单飞/SSE、LLM 网关降级、SSRF/SSE 安全、Node 后端硬化四份 references
 - 新增 `starters/fullstack-saas/` Monorepo 蓝图（turbo/biome/e2e/infra/env，不含业务代码）
+- 新增 `plugins/github-issues` 第二个任务系统 provider，验证 task-ops 契约
+- 新增 `check:presets` / `check:starters`，CI 增加真实 init（无插件 / Jira / upgrade）矩阵
 - 版本基线更新：React 19 / Next 16 / Tailwind 4 / Zod 4 / AI SDK 7 / Vite 8 / Vitest 5 / Biome 2
 
 ### Added

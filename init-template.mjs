@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
 import { execSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -25,9 +26,12 @@ const RUN_SETUP = ARGS.includes('--setup');
 const FLAVOR_ARG = ARGS.find(a => a.startsWith('--flavor='))?.split('=')[1];
 const ENH_ARG = ARGS.find(a => a.startsWith('--enhancement='))?.split('=')[1];
 const TARGET = ARGS.find(a => !a.startsWith('--')) || process.cwd();
+const MANIFEST_PATH = path.join(TARGET, '.agents', '.template-manifest.json');
+const OLD_MANIFEST = UPGRADE ? loadManifest() : null;
+const MANAGED_FILES = new Map();
 
 const FLAVOR_OPTIONS = [
-  { key: '1', name: 'react-nextjs', desc: 'React 19 + Next.js 15（App Router + TanStack Query + Zustand）' },
+  { key: '1', name: 'react-nextjs', desc: 'React 19 + Next.js 16（App Router + TanStack Query + Zustand）' },
   { key: '2', name: 'backend-node', desc: 'Node.js 服务端（Fastify 5 / NestJS + TypeScript + BullMQ）' },
   { key: '3', name: 'backend-python', desc: 'Python 服务端（FastAPI Async + LangGraph / MCP / Text2SQL）' },
   { key: '4', name: 'backend-java', desc: 'Java 企业服务端（Java 21 + Spring Boot 3.x 微服务/网关）' },
@@ -41,6 +45,7 @@ const ENHANCEMENT_OPTIONS = [
 
 const PLUGIN_OPTIONS = [
   { name: 'jira', desc: 'Jira 任务系统适配（dev-jira + jira-ops + 辅助脚本，可选）' },
+  { name: 'github-issues', desc: 'GitHub Issues 适配（dev-github，依赖已登录 gh CLI，可选）' },
 ];
 const PLUGIN_ARG = ARGS.find(a => a.startsWith('--plugin='))?.split('=')[1];
 
@@ -72,24 +77,74 @@ function ensureDir(dir) {
   if (!DRY_RUN) fs.mkdirSync(dir, { recursive: true });
 }
 
-function copyEntry(src, dst, forceOverride = false) {
+function sha256(file) {
+  return createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+}
+
+function loadManifest() {
+  try {
+    return JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf-8'));
+  } catch {
+    return null;
+  }
+}
+
+function recordManaged(dst, src) {
+  if (!fs.existsSync(src)) return;
+  const rel = path.relative(TARGET, dst).split(path.sep).join('/');
+  MANAGED_FILES.set(rel, sha256(src));
+}
+
+function writeTemplateManifest() {
+  if (DRY_RUN) return;
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8'));
+  const payload = {
+    template: pkg.name,
+    version: pkg.version,
+    generatedAt: new Date().toISOString().slice(0, 10),
+    files: Object.fromEntries([...MANAGED_FILES.entries()].sort(([a], [b]) => a.localeCompare(b))),
+  };
+  ensureDir(path.dirname(MANIFEST_PATH));
+  fs.writeFileSync(MANIFEST_PATH, JSON.stringify(payload, null, 2) + '\n');
+  console.log(`  写入: .agents/.template-manifest.json（${MANAGED_FILES.size} 个托管文件）`);
+}
+
+function copyEntry(src, dst, forceOverride = false, managed = true) {
   if (!fs.existsSync(src)) return;
   const stat = fs.statSync(src);
   if (stat.isDirectory()) {
     ensureDir(dst);
     for (const entry of fs.readdirSync(src)) {
-      copyEntry(path.join(src, entry), path.join(dst, entry), forceOverride);
+      copyEntry(path.join(src, entry), path.join(dst, entry), forceOverride, managed);
     }
   } else {
-    if (fs.existsSync(dst) && !FORCE && !forceOverride) {
-      console.log(`  跳过(已存在): ${path.relative(TARGET, dst)}`);
+    const rel = path.relative(TARGET, dst).split(path.sep).join('/');
+    const exists = fs.existsSync(dst);
+    const allowUpgrade = UPGRADE && managed;
+    if (exists && !FORCE && !forceOverride && !allowUpgrade) {
+      console.log(`  跳过(已存在): ${rel}`);
+      if (managed) recordManaged(dst, src);
       return;
     }
-    console.log(`  ${(FORCE || forceOverride) && fs.existsSync(dst) ? '覆盖' : '写入'}: ${path.relative(TARGET, dst) || dst}`);
+    if (exists && UPGRADE && managed && !FORCE && !DRY_RUN) {
+      const old = OLD_MANIFEST?.files?.[rel];
+      const current = sha256(dst);
+      const userModified = OLD_MANIFEST && ((old && current !== old) || !old);
+      if (userModified) {
+        const conflict = dst + '.template-new';
+        ensureDir(path.dirname(conflict));
+        fs.copyFileSync(src, conflict);
+        console.log(`  ⚠ 保留自定义并写入新版本: ${rel}.template-new`);
+        recordManaged(dst, src);
+        return;
+      }
+    }
+    console.log(`  ${exists && (FORCE || forceOverride || allowUpgrade) ? '覆盖' : '写入'}: ${rel || dst}`);
     if (!DRY_RUN) {
       ensureDir(path.dirname(dst));
       fs.copyFileSync(src, dst);
     }
+    if (managed) recordManaged(dst, src);
   }
 }
 
@@ -113,12 +168,12 @@ function copyShared() {
   for (const [s, d] of Object.entries(map)) {
     // 升级时覆盖模板资产，但保留目标项目自有的事实与记忆
     const ownedByProject = s === 'project' || s === 'memory';
-    copyEntry(path.join(ROOT, 'shared', s), path.join(TARGET, d), UPGRADE && !ownedByProject);
+    copyEntry(path.join(ROOT, 'shared', s), path.join(TARGET, d), false, !ownedByProject);
   }
-  copyEntry(path.join(ROOT, 'shared', '.agents-README.md'), path.join(TARGET, '.agents', 'README.md'), UPGRADE);
+  copyEntry(path.join(ROOT, 'shared', '.agents-README.md'), path.join(TARGET, '.agents', 'README.md'), false, true);
   const mdc = path.join(ROOT, 'shared', '.codebuddy-shared');
   if (fs.existsSync(mdc)) {
-    copyEntry(mdc, path.join(TARGET, '.codebuddy', 'rules'), UPGRADE);
+    copyEntry(mdc, path.join(TARGET, '.codebuddy', 'rules'), false, true);
   }
 }
 
@@ -137,13 +192,14 @@ function copyFlavor(f) {
     'templates': '.agents/templates',
   };
   for (const [s, d] of Object.entries(map)) {
-    copyEntry(path.join(base, s), path.join(TARGET, d), true);
+    const owned = s === 'project';
+    copyEntry(path.join(base, s), path.join(TARGET, d), !UPGRADE, !owned);
   }
   const rulesDir = path.join(base, 'rules');
   if (fs.existsSync(rulesDir)) {
     for (const entry of fs.readdirSync(rulesDir)) {
       if (entry.endsWith('.mdc')) {
-        copyEntry(path.join(rulesDir, entry), path.join(TARGET, '.codebuddy', 'rules', entry), true);
+        copyEntry(path.join(rulesDir, entry), path.join(TARGET, '.codebuddy', 'rules', entry), !UPGRADE, true);
       }
     }
   }
@@ -151,7 +207,7 @@ function copyFlavor(f) {
 
 function copyEnhancement(e) {
   console.log(`【enhancements/${e} → .agents/enhancements/${e}】`);
-  copyEntry(path.join(ROOT, 'enhancements', e), path.join(TARGET, '.agents', 'enhancements', e));
+  copyEntry(path.join(ROOT, 'enhancements', e), path.join(TARGET, '.agents', 'enhancements', e), false, true);
 }
 
 function copyPlugin(p) {
@@ -162,9 +218,10 @@ function copyPlugin(p) {
     'workflows': '.agents/workflows',
     'rules': '.agents/rules',
     'scripts': `scripts/plugins/${p}`,
+    'README.md': `.agents/plugins/${p}/README.md`,
   };
   for (const [s, d] of Object.entries(map)) {
-    copyEntry(path.join(base, s), path.join(TARGET, d), UPGRADE);
+    copyEntry(path.join(base, s), path.join(TARGET, d), false, true);
   }
 }
 
@@ -305,6 +362,7 @@ async function main() {
   console.log('═════════════════════════════════════════════════════');
   console.log(`目标仓库: ${TARGET}`);
   console.log(`运行模式: ${DRY_RUN ? '预览(dry-run)' : '实写'}${UPGRADE ? ' + 升级(--upgrade)' : ''}${FORCE ? ' + 强制覆盖' : ''}${YES ? ' + 非交互(--yes)' : ''}\n`);
+  if (UPGRADE && !OLD_MANIFEST) console.warn('  ⚠ 未找到 .agents/.template-manifest.json：首次升级无法区分自定义文件，将按模板覆盖托管资产，建议先备份。');
 
   const validNames = new Set(FLAVOR_OPTIONS.map(f => f.name));
   const keyToName = new Map(FLAVOR_OPTIONS.map(f => [f.key, f.name]));
@@ -434,6 +492,7 @@ async function main() {
   for (const f of flavors) copyFlavor(f);
   for (const e of enhancements) copyEnhancement(e);
   for (const p of plugins) copyPlugin(p);
+  writeTemplateManifest();
   writeStackProfile(flavors, enhancements, plugins, meta);
   writeTemplateVersion(flavors, enhancements, plugins, meta);
   writeScaffoldMarker();

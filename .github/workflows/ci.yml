@@ -25,6 +25,11 @@ jobs:
       - name: 链接 / 路径门禁
         run: npm run check:links
 
+      - name: Preset / Starter 校验
+        run: |
+          npm run check:presets
+          npm run check:starters
+
       - name: 多栈 smoke init（react-nextjs + backend-node + database + fullstack）
         run: node init-template.mjs "$RUNNER_TEMP/smoke-fullstack-react" --preset=fullstack-react-node --dry-run --yes
 
@@ -39,6 +44,23 @@ jobs:
 
       - name: Skill frontmatter 规范
         run: npm run check:skills
+
+      - name: 真实 init（无插件）+ 生成物门禁
+        run: |
+          node init-template.mjs "$RUNNER_TEMP/gen-base" --preset=frontend-web --yes --setup
+          (cd "$RUNNER_TEMP/gen-base" && npm run check)
+
+      - name: 真实 init（Jira 插件）+ 生成物门禁
+        run: |
+          node init-template.mjs "$RUNNER_TEMP/gen-jira" --preset=frontend-web --plugin=jira --yes --setup
+          (cd "$RUNNER_TEMP/gen-jira" && npm run check)
+
+      - name: 升级 smoke（保留插件与项目事实）
+        run: |
+          (cd "$RUNNER_TEMP/gen-jira" && echo OWNED >> .agents/project/project-overview.md)
+          node init-template.mjs "$RUNNER_TEMP/gen-jira" --upgrade --yes
+          test -f "$RUNNER_TEMP/gen-jira/.agents/skills/dev-jira/SKILL.md"
+          (cd "$RUNNER_TEMP/gen-jira" && npm run check)
 
       - name: shared/ 通用性门禁
         run: npm run check:neutrality

@@ -51,7 +51,7 @@ AGENTS.md                 唯一权威入口（根 + 模块级）
 flavors/                  首版 4 个已验证技术栈
   react-nextjs/ backend-node/ database/ fullstack/
 enhancements/             multi-project-config（可选）
-plugins/                  jira 任务系统适配（可选，默认不装；`--plugin=jira`）
+plugins/                  任务系统适配：jira / github-issues（可选，默认不装）
 starters/                 fullstack-saas Monorepo 蓝图（可选）
 scripts/                  零依赖 Node 脚本（门禁、同步、度量、契约）
 ```

@@ -13,7 +13,7 @@
 | 子目录 | 内容 | 说明 |
 |:--|:--|:--|
 | `workflows/` | workflow：`development` / `bugfix` / `refactor` / `pr-review` / `release` + `task-ops` + `frontend-delivery-flow` | 前 4 个为技术栈中性骨架；flavor 可覆盖同名文件 |
-| `skills/core/` | 13 个统一入口 + 41 份 references | 入口为 `<entry>/SKILL.md`；正文在 `references/<name>/<name>.md` |
+| `skills/core/` | 13 个统一入口 + 41 组 references（49 份文档） | 入口为 `<entry>/SKILL.md`；正文在 `references/<name>/<name>.md` |
 | `skills/dev-*/` | 16 个 `dev-*` 命令入口 adapter | 薄入口，指向 workflow 与必读 skills |
 | `rules/` | 9 份规则（git-commit / high-risk / platform / memory-recall / planning / runtime-verify / project / generated-files） | 通用红线 |
 | `templates/` | 输出模板（PR / changelog / bug / release / test / AI review / 月度复盘 / 开发计划 / 模板反哺 / 本地发布 / env / e2e） | 可直接复制 |
