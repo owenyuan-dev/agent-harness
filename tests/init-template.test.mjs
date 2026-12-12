@@ -87,6 +87,7 @@ test('--hooks creates and losslessly merges .claude/settings.json without duplic
     const after1 = JSON.parse(fs.readFileSync(settingsPath, 'utf-8'));
     assert.equal(after1.model, 'custom-model');
     assert.deepEqual(after1.permissions, { allow: ['Read'] });
+    assert.equal(after1.hooks.PreToolUse.length, 1);
     assert.equal(after1.hooks.UserPromptSubmit.length, 1);
     assert.equal(after1.hooks.PostToolUse.length, 2);
     assert.equal(after1.hooks.Stop.length, 1);
@@ -95,6 +96,7 @@ test('--hooks creates and losslessly merges .claude/settings.json without duplic
     const r2 = runInit(dir, ['--upgrade', '--yes', '--hooks']);
     assert.equal(r2.status, 0, r2.stderr);
     const after2 = JSON.parse(fs.readFileSync(settingsPath, 'utf-8'));
+    assert.equal(after2.hooks.PreToolUse.length, 1);
     assert.equal(after2.hooks.UserPromptSubmit.length, 1);
     assert.equal(after2.hooks.PostToolUse.length, 2);
     assert.equal(after2.hooks.Stop.length, 1);
