@@ -19,9 +19,9 @@
 | 步 | 主命令 | 产出 |
 |----|--------|------|
 | ① 需求评审与拆分 | `/dev-pre-development-review` · `/dev-requirement-breakdown` | 迭代文件夹 00-05 + Jira 子任务 + 工时 |
-| ② 领取任务 | `/dev-jira task`（Jira 状态操作）+ 建分支 | 主/子任务切「处理中」+ 分支 `feature/vx.y/TASK-XXXX-NN-desc` |
+| ② 领取任务 | `/dev-task claim`（任务系统状态操作）+ 建分支 | 主/子任务切「处理中」+ 分支 `feature/vx.y/TASK-XXXX-NN-desc` |
 | ③ 开发 | `/dev-development` · `/dev-code-review` | 代码 + vitest + CR 报告 |
-| ④ 提测 | `/dev-pre-test-check` → `git-test-reset` → `/dev-jira submit` | Go 判定 + test 分支 reset + 提测说明 + Jira 转「提测」 |
+| ④ 提测 | `/dev-pre-test-check` → `git-test-reset` → `/dev-task submitTest` | Go 判定 + test 分支 reset + 提测说明 + 任务系统转「提测」 |
 | ⑤ 冒烟验证 + UI 审查 | vitest（§4）· `ui-verification` · `testing`（回归清单） | 自动化验证通过 + UI/回归清单 / Bug 转 ⑥ |
 | ⑥ 修复 Bug | `/dev-bugfix` | 修复 + 回归 + 重新提测 |
 | ⑦ 验收与上线 | `/dev-release` | 分端 Go/Kill + 发布 + 上架合规 |
@@ -41,7 +41,7 @@
 - **做**：完整性 <7 分 AI 主动追问，别跳过；工时按 §3.3 双口径分流。负责人：产品 + 前端。
 
 ### ② 领取任务　`[AI:中]`
-- **敲**：`/dev-jira task`（WIP 检查 → `start` 切处理中：子任务+主任务一起流转）+ 建分支 `feature/vx.y/TASK-XXXX-NN-desc`。命令链与通道约定见 `jira-ops.md`。
+- **敲**：`/dev-task claim`（WIP 检查 → `start` 切处理中：子任务+主任务一起流转）+ 建分支 `feature/vx.y/TASK-XXXX-NN-desc`。命令链与通道约定见 `task-ops.md`。
 - **准入**：任务选择/经办人指派是人力决策；`dev-delivery-lifecycle` Phase 4 前置门禁校验「子任务 Done / 分支合规 / commit 带任务号」，不过禁编码。详见 §3.1。
 
 ### ③ 开发（代码 + vitest + CR）　`[AI:高]`
@@ -50,9 +50,9 @@
 - **做**：跑 `self_test_checklist` 7 维自测；高风险链路写码前读 `stability-skill`；CRITICAL 清零才进 ④。AI 不替人判断业务正确性。
 
 ### ④ 提测　`[AI:中]`
-- **敲**：`/dev-pre-test-check`（gate：Go / Conditional Go / Hold / No-Go，**本 gate 无 Kill**）→ Go 后 `git-test-reset`（reset test 分支，`--force-with-lease`）→ `/dev-jira submit`（`selftest-report` 自测报告 → `submit-test --dry-run` 预演 → 正式流转 Jira 转「提测」+ 群通知文案）
+- **敲**：`/dev-pre-test-check`（gate：Go / Conditional Go / Hold / No-Go，**本 gate 无 Kill**）→ Go 后 `git-test-reset`（reset test 分支，`--force-with-lease`）→ `/dev-task submitTest`（`selftest-report` 自测报告 → `submit-test --dry-run` 预演 → 正式流转 任务系统转「提测」+ 群通知文案）
 - **入→出**：迭代文件夹 02+04 + 自测报告 → 提测检查报告 + Go 判定 + test reset 记录 + 提测说明（环境/账号/回归点）+ Jira 状态「提测」
-- **做**：gate 管质量、`git-test-reset` 管 git 操作、`dev-jira submit` 管 Jira 状态流转，三段分离别混（§3.3）；AI 辅助判定不替测试负责人决策。
+- **做**：gate 管质量、`git-test-reset` 管 git 操作、`dev-task submitTest` 管 Jira 状态流转，三段分离别混（§3.3）；AI 辅助判定不替测试负责人决策。
 
 ### ⑤ 冒烟验证 + UI 审查　`[AI:中]`
 - **敲**：跑 vitest 自动化验证（§4）· `design-skill` 出 UI 问题清单（对照 `design-analysis` ③ 产出的 UI 基线）· `testing-skill` 出回归清单 · `tooling-skill` 定位环境/账号问题；Bug 转 `/dev-bugfix`
@@ -79,7 +79,7 @@
 ## 3. 缺口与易混边界
 
 ### 3.1 ②领取任务 —— 决策归人，操作归 AI
-任务选择/经办人指派仍是**人力动作**（对齐 `no-dev-debug`）；状态操作层已由 `/dev-jira task` 承接（WIP 检查、`start` 切处理中、每日工时、阻塞暂停，通道约定见 `jira-ops.md`）。lifecycle Phase 4 前置门禁（§2②）不变。
+任务选择/经办人指派仍是**人力动作**（对齐 `no-dev-debug`）；状态操作层已由 `/dev-task claim` 承接（WIP 检查、`start` 切处理中、每日工时、阻塞暂停，通道约定见 `task-ops.md`）。lifecycle Phase 4 前置门禁（§2②）不变。
 
 ### 3.2 ⑤冒烟 —— vitest 代替手工验证 + 前端配合 UI 审查
 冒烟的**可自动化验证**（逻辑/状态/契约）用项目 vitest 承担（§4），减少手工依赖；**UI 审查前端自己用 `design-skill` 配合**（出视觉问题清单），设计师做最终验收——前端参与不甩手。⑤ 的 AI 配合 skill 组合（`testing` / `ui-verification` / `design-analysis` / `env-debug` / `dev-bugfix`）见 §2⑤。
@@ -88,13 +88,13 @@
 
 | 场景 | 易混 | 切分 |
 |------|------|------|
-| 提测 | `pre-test-check` / `git-test-reset` / `dev-jira submit` | gate（质量判定）vs git 操作（reset test）vs Jira 状态流转（`submit-test` dry-run 先行）。先判 Go → 再 reset → 最后流转 |
+| 提测 | `pre-test-check` / `git-test-reset` / `dev-task submitTest` | gate（质量判定）vs git 操作（reset test）vs Jira 状态流转（`submit-test` dry-run 先行）。先判 Go → 再 reset → 最后流转 |
 | 上线 | `pre-release-review` / `release-skill` / `git-release-merge` / `app-review` / `dev-release` | gate 判定 / 发布检查 / 生产合并 / 上架合规 / 端到端编排。`dev-release` 已自动编排前四者 |
 | 复盘 | `post-retrospective` / `scheduled-audit` | 人工深度归因（每迭代）vs 自动周期度量（正交） |
 | 审查 | `review-skill` / `review-skill` | 项目守门（给 Merge Suggestion）vs 通用放大（给 findings）。**PR Review 两步组合**：`/dev-pr-review` → `code-review` |
 | 工时 | `estimation_standards` / pre-dev 区间法 | 条目级（拆任务填，AI 系数 0.5-0.95）vs 迭代级（DoR 估，±50% + 四端系数）。分流：拆子任务用前者，估迭代总量用后者 |
 | 需求 | `pre-development-review` / `dev-delivery-lifecycle` | DoR 门禁（能否开始）vs 操作流程（怎么做）。PRD 评审优先 gate，Jira 交付优先 lifecycle；pre-dev 产基线 → lifecycle P3 建 Jira，不重复评审 |
-| Jira 操作 | `dev-jira` / `dev-requirement-breakdown` / `dev-delivery-lifecycle` | 状态流转/工时/报告操作层 vs 建单拆分与交付编排方法论。拆分产物落库二选一，不重复走两套（详见 `jira-ops.md` §4） |
+| 任务系统操作 | `dev-task` / `dev-requirement-breakdown` / `dev-delivery-lifecycle` | 状态流转/工时/报告操作层 vs 建单拆分与交付编排方法论。拆分产物落库二选一，不重复走两套（详见 `task-ops.md` §4） |
 
 ---
 
@@ -137,20 +137,20 @@
 |------|------|---------|
 | `/dev-pre-development-review` | DoR 开发前评审 gate | ① |
 | `/dev-requirement-breakdown` | Jira 需求拆子任务 + 工时 | ① |
-| `/dev-delivery-lifecycle` | 6 阶段交付编排（①③ 的方法论总调度；②领取与④提测流转由 `dev-jira` 承接） | ①③ |
+| `/dev-delivery-lifecycle` | 6 阶段交付编排（①③ 的方法论总调度；②领取与④提测流转由 `dev-task` 承接） | ①③ |
 | `/dev-development` | 编码主流程 | ③ |
 | `/dev-code-review` | 代码强制自审（→ review-skill） | ③④⑥ |
 | `/dev-ponytail` | 极简编码哲学（可叠加） | ③ |
 | `/dev-pr-review` | PR Review 守门 workflow | ③④⑦ |
 | `/dev-pre-test-check` | 提测前 DoD gate | ④ |
-| `/dev-jira submit` | Jira 提测状态流转（dry-run 先行） | ④⑥ |
+| `/dev-task submitTest` | 任务系统提测状态流转（dry-run 先行） | ④⑥ |
 | `/dev-bugfix` | Bug 修复 workflow | ⑥ |
 | `/dev-refactor` | 重构 workflow | ③（重构场景） |
 | `/dev-release` | 发布端到端编排（含上线 gate） | ⑦ |
 | `/dev-pre-release-review` | 上线前 DoD gate（单段入口） | ⑦ |
 | `/dev-app-review` | 上架合规审查（商店类） | ⑦ |
 | `/dev-post-development-retrospective` | 迭代复盘 + 反哺 DoR/DoD | ⑦' |
-| `/dev-jira task` | Jira 领取/工时/暂停操作 | ②③（每日） |
+| `/dev-task claim` | 任务系统领取/工时/暂停 | ②③（每日） |
 
 ---
 

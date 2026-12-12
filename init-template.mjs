@@ -5,8 +5,8 @@
  * 首版内置 4 flavor（react-nextjs / backend-node / database / fullstack）；其余栈见 docs/archive/flavors 与扩展说明。
  * 用法：
  *   交互模式：node init-template.mjs /abs/path/to/target
- *   非交互模式：node init-template.mjs /abs/path/to/target --flavor=react-nextjs,backend-node,database,fullstack --yes [--setup] [--force] [--dry-run]
- *   升级模式：node init-template.mjs /abs/path/to/target --upgrade --yes（保留 .agents/project 与 .agents/memory）
+ *   非交互模式：node init-template.mjs /abs/path/to/target --flavor=react-nextjs,backend-node,database,fullstack --yes [--setup] [--force] [--dry-run] [--plugin=jira]
+ *   升级模式：node init-template.mjs /abs/path/to/target --upgrade --yes（保留 .agents/project 与 .agents/memory，沿用已装插件）
  */
 
 import fs from 'node:fs';
@@ -39,6 +39,11 @@ const ENHANCEMENT_OPTIONS = [
   { name: 'multi-project-config', desc: '多租户/多品牌同仓配置化构建（单项目跳过）' },
 ];
 
+const PLUGIN_OPTIONS = [
+  { name: 'jira', desc: 'Jira 任务系统适配（dev-jira + jira-ops + 辅助脚本，可选）' },
+];
+const PLUGIN_ARG = ARGS.find(a => a.startsWith('--plugin='))?.split('=')[1];
+
 const PRESET_PATH = path.join(ROOT, 'shared', 'presets', 'project-types.json');
 const PRESET_ARG = (() => {
   const eq = process.argv.find(a => a.startsWith('--preset='));
@@ -48,6 +53,7 @@ const PRESET_ARG = (() => {
 })();
 const LIST_PRESETS = process.argv.includes('--list-presets');
 const LIST_FLAVORS = process.argv.includes('--list-flavors');
+const LIST_PLUGINS = process.argv.includes('--list-plugins');
 
 function loadPresets() {
   try {
@@ -148,7 +154,21 @@ function copyEnhancement(e) {
   copyEntry(path.join(ROOT, 'enhancements', e), path.join(TARGET, '.agents', 'enhancements', e));
 }
 
-function writeStackProfile(flavors, enhancements, meta = {}) {
+function copyPlugin(p) {
+  console.log(`【plugins/${p} → .agents/ + scripts/plugins/${p}】`);
+  const base = path.join(ROOT, 'plugins', p);
+  const map = {
+    'skills': '.agents/skills',
+    'workflows': '.agents/workflows',
+    'rules': '.agents/rules',
+    'scripts': `scripts/plugins/${p}`,
+  };
+  for (const [s, d] of Object.entries(map)) {
+    copyEntry(path.join(base, s), path.join(TARGET, d), UPGRADE);
+  }
+}
+
+function writeStackProfile(flavors, enhancements, plugins, meta = {}) {
   const profilePath = path.join(TARGET, '.agents', 'stack-profile.json');
   const payload = {
     entryPoint: 'AGENTS.md',
@@ -159,6 +179,7 @@ function writeStackProfile(flavors, enhancements, meta = {}) {
     maturity: meta.maturity ?? null,
     flavors,
     enhancements,
+    plugins,
     updatedAt: new Date().toISOString().slice(0, 10),
   };
   console.log('  写入: .agents/stack-profile.json');
@@ -168,7 +189,7 @@ function writeStackProfile(flavors, enhancements, meta = {}) {
   }
 }
 
-function writeTemplateVersion(flavors, enhancements, meta = {}) {
+function writeTemplateVersion(flavors, enhancements, plugins, meta = {}) {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8'));
   const payload = {
     template: pkg.name,
@@ -177,6 +198,7 @@ function writeTemplateVersion(flavors, enhancements, meta = {}) {
     preset: meta.preset ?? null,
     flavors,
     enhancements,
+    plugins,
   };
   const versionPath = path.join(TARGET, '.agents', '.template-version');
   console.log(`  写入: .agents/.template-version（v${pkg.version}）`);
@@ -268,6 +290,12 @@ async function main() {
       console.log(`     flavors: ${p.stackFlavors.join(', ')}${p.autoAttached?.length ? ` (+自动附带 ${p.autoAttached.join(', ')})` : ''}`);
       console.log(`     ${p.note}`);
     }
+    rl.close();
+    return;
+  }
+  if (LIST_PLUGINS) {
+    console.log('=== 可选插件（默认不安装）===');
+    PLUGIN_OPTIONS.forEach(p => console.log(`  ${p.name.padEnd(12)} — ${p.desc}`));
     rl.close();
     return;
   }
@@ -369,11 +397,33 @@ async function main() {
     }
   }
 
+  let plugins = [];
+  const validPlugins = new Set(PLUGIN_OPTIONS.map(p => p.name));
+  if (PLUGIN_ARG !== undefined) {
+    plugins = PLUGIN_ARG.split(',').map(s => s.trim()).filter(p => validPlugins.has(p));
+    const invalid = PLUGIN_ARG.split(',').map(s => s.trim()).filter(p => p && !validPlugins.has(p));
+    if (invalid.length) {
+      console.error(`无效的 plugin 参数: ${invalid.join(', ')}（用 --list-plugins 查看）`);
+      rl.close();
+      process.exit(1);
+    }
+  } else if (UPGRADE) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(path.join(TARGET, '.agents', 'stack-profile.json'), 'utf-8'));
+      plugins = Array.isArray(prev.plugins) ? prev.plugins.filter(p => validPlugins.has(p)) : [];
+    } catch { /* 首次升级无 profile 时视为无插件 */ }
+  } else if (!YES) {
+    for (const p of PLUGIN_OPTIONS) {
+      if (await askYes(`装插件 ${p.name}（${p.desc}）?`)) plugins.push(p.name);
+    }
+  }
+
   if (meta.preset) {
     console.log(`已选 preset:       ${meta.preset}（${meta.projectType} / ${meta.clientForm}，${meta.maturity}）`);
   }
   console.log(`已选 flavors:      ${flavors.join(', ')}`);
   console.log(`已选 enhancements: ${enhancements.join(', ') || '(无)'}`);
+  console.log(`已选 plugins:      ${plugins.join(', ') || '(无)'}`);
   if (!YES && !await askYes('\n确认写入目标仓库?')) {
     console.log('已取消');
     rl.close();
@@ -383,8 +433,9 @@ async function main() {
   copyShared();
   for (const f of flavors) copyFlavor(f);
   for (const e of enhancements) copyEnhancement(e);
-  writeStackProfile(flavors, enhancements, meta);
-  writeTemplateVersion(flavors, enhancements, meta);
+  for (const p of plugins) copyPlugin(p);
+  writeStackProfile(flavors, enhancements, plugins, meta);
+  writeTemplateVersion(flavors, enhancements, plugins, meta);
   writeScaffoldMarker();
   mergePackageJson(flavors, enhancements);
 

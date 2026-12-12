@@ -68,7 +68,7 @@ function resolvePath(fromFile, raw) {
   const tries = [];
   if (p.startsWith('./') || p.startsWith('../')) {
     tries.push(resolve(ROOT, dirname(fromFile), p));
-  } else if (/^(shared|flavors|enhancements|docs)\//.test(p)) {
+  } else if (/^(shared|flavors|enhancements|docs|plugins)\//.test(p)) {
     tries.push(join(ROOT, p));
   } else {
     tries.push(resolve(ROOT, dirname(fromFile), p));
@@ -98,6 +98,10 @@ function resolvePath(fromFile, raw) {
     for (const [pre, target] of map) {
       if (p.startsWith(pre)) tries.push(join(ROOT, target, p.slice(pre.length)));
     }
+    // 插件安装后的运行时路径：.agents/workflows/x.md 等可能来自 plugins/<name>/
+    if (existsSync(join(ROOT, 'plugins'))) {
+      for (const pl of readdirSync(join(ROOT, 'plugins'))) tries.push(join(ROOT, 'plugins', pl, p));
+    }
     if (!p.includes('/')) {
       for (const d of ['shared/skills/core', 'shared/workflows', 'shared/templates', 'shared/rules', 'shared/agents', 'shared/project']) {
         tries.push(join(ROOT, d, p));
@@ -111,6 +115,7 @@ const files = [
   ...list('shared'),
   ...list('flavors'),
   ...list('enhancements'),
+  ...list('plugins'),
   ...list('examples'),
   ...readdirSync(ROOT).filter(f => f.endsWith('.md')),
   ...list('docs'),

@@ -24,7 +24,7 @@
 | **上线前门禁审查（Go / Hold / No-Go）** | `dev-pre-release-review` | `.agents/skills/core/release-skill/references/pre-release-review-skill/pre-release-review-skill.md` |
 | **迭代无指责复盘（Postmortem）** | `dev-post-development-retrospective` | `.agents/skills/core/delivery-gates-skill/references/post-development-retrospective-skill/post-development-retrospective-skill.md` |
 | **全周期交付编排 / 需求拆解** | `dev-delivery-lifecycle` / `dev-requirement-breakdown` | `.agents/skills/dev-delivery-lifecycle/SKILL.md` |
-| **Jira 操作（领任务 / 工时 / 提测）** | `dev-jira` | `.agents/workflows/jira-ops.md` |
+| **任务系统操作（查看 / 领取 / 流转 / 提测）** | `dev-task` | `.agents/workflows/task-ops.md`（Jira 等 provider 由插件接入） |
 
 ## 3. 按技术栈 Flavor 动态挂载的专项规范（见 `.agents/stack-profile.json`）
 

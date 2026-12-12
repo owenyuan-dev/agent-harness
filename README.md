@@ -41,7 +41,7 @@ npm run check:contract:sync   # 未启用契约同步时自动跳过
 ```text
 AGENTS.md                 唯一权威入口（根 + 模块级）
 .agents/
-  skills/                 13 个通用入口 + 16 个 dev-* 命令入口（41 份 references）
+  skills/                 13 个通用入口 + 16 个 dev-* 命令入口（含 dev-task；装 Jira 插件后为 17）
   workflows/              六阶段交付流程（需求、开发、BugFix、重构、评审、发布）
   rules/                  高风险链路、生成物、平台与项目红线
   agents/                 planner / code-researcher / diff-reviewer / test-writer 等
@@ -51,6 +51,7 @@ AGENTS.md                 唯一权威入口（根 + 模块级）
 flavors/                  首版 4 个已验证技术栈
   react-nextjs/ backend-node/ database/ fullstack/
 enhancements/             multi-project-config（可选）
+plugins/                  jira 任务系统适配（可选，默认不装；`--plugin=jira`）
 scripts/                  零依赖 Node 脚本（门禁、同步、度量、契约）
 ```
 

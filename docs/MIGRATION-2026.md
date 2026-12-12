@@ -61,9 +61,16 @@ cp -r /path/to/ai-template/docs/archive/flavors/uni-app flavors/
 
 `uni-app` / `admin-naive` / `vue-base` 的 preset 已标记 `archived + installable:false`，不会出现在可安装列表。
 
+### 5.1 任务系统改为可选插件
+
+Jira 已从核心移到 `plugins/jira/`。需要时加 `--plugin=jira`，并在目标项目 `.agents/project/task-system.md` 设置 `provider: jira`；不接入任务系统时保持 `provider: none`，使用 `dev-task` 的人工清单模式。
+
 ### 6. 调整门禁与记忆
 
 ```bash
+# Jira 用户：安装可选插件（默认不装）
+node /path/to/ai-template/init-template.mjs /path/to/your-project --plugin=jira --yes
+
 npm run check                 # adapters + rules
 npm run check:contract:sync   # 未启用契约同步时应 exit 0
 node scripts/ai-hooks/setup-adapters.mjs --sync-memory   # 仅在需要镜像记忆时
