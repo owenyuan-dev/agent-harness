@@ -10,6 +10,10 @@
 - `check-skill-spec.mjs`：frontmatter 三件套硬校验 + 行数软提醒，接入 `npm run check` 与 CI
 - 真 skill（core + flavor，共 63 个）补齐 `name` / `description` / `applicable_flavors`
 
+### Added（契约执行器）
+- `shared/scripts/contract-sync.mjs`：配置驱动的契约同步器——解析锚版本（最新 `contract-*` tag / 显式 `--ref`）→ `git show <ref>:<src>` 生成副本 → 写 MANIFEST（ref/commit/branch/commitDate + sha256）→ `--check` 逐字节重放比对；漂移 exit 1、解析/git 失败 exit 2、`--soft` 无后端仓时降级校验。配套 `contract-sync.manifest.json` 示例与 `sync:contract` / `check:contract:sync` 命令
+- `contract-sync-skill` 命令段改为指向可执行脚本
+
 ### Added（团队级度量）
 - `shared/scripts/ai-roi-report.mjs`：从 `git log` + 事件日志聚合高价值指标——**一次通过率**（返工提交/AI 提交）、**交付周期缩短率**（同任务首末提交差，支持 `--baseline` 上月对比）、**门禁拦截率**（block/触发），附口径与局限声明；明确不用代码行数 / Token 指标
 - `ai:roi` 命令（母仓 + 目标项目 snippet）；月度复盘模板改为以 ROI 报告为主、`ai:metrics` 为补充

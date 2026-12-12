@@ -11,7 +11,7 @@
    - 2026–2027 年，中小团队 CTO 与技术总监最大的焦虑不是“没有大模型”，而是 **“买了 Claude Code / Cursor / Trae，团队写出一堆失控代码、不会沉淀经验、算不清 ROI”**。
    - 本仓基于 **Harness Engineering (`Agent = Model + Harness`)** 与 **`agentskills.io` 三层渐进式披露**思想，把规则、工作流、独立审查 Subagent、确定性 Hooks 门禁和跨会话复利记忆做成**开箱即用的零依赖模板**。
 2. **用实战反哺模板（吃自己的狗粮）**：
-   - `tutoro-ai-v2`（React + Node + DB + Fullstack）和 `AskNest`（Vue3 + Python + Java + DB + Fullstack）就是本模板最好的两个真实落地验证场——开发过程中发现的每一条误报或新红线，都会直接反哺沉淀回 `ai-template`。
+   - 两个真实业务项目（React + Node + DB + Fullstack 与 Vue3 + Python + Java + DB + Fullstack 形态）就是本模板最好的落地验证场——开发过程中发现的每一条误报或新红线，都会直接反哺沉淀回 `ai-template`；对外不暴露具体项目名。
 
 ---
 
@@ -41,4 +41,4 @@
    - 将 `.spec-workflow/` 加入 `.gitignore`（或确认是否属于本仓内部规划过程件，对外开源仓建议保持根目录极简：`AGENTS.md / README.md / init-template.mjs / shared / flavors / enhancements / docs`）；
    - `enhancements/` 里的 `schema-rendering / theme-color-system / monitoring` 仅作历史参考，后续若对外开源精简版可考虑单独归档，保持核心层清爽。
 2. **禁止反向污染纪律**：
-   - 任何业务项目（如 `tutoro-ai-v2` / `AskNest` / 公司项目）里的专属业务词、表名、域名**严禁**直接回拷进 `ai-template`；回流母仓前必须做「去业务泛化 + 跑 `npm run check:adapters` + 跑 `--dry-run` 冒烟测试」。
+   - 任何业务项目（含内部项目）里的专属业务词、表名、域名**严禁**直接回拷进 `ai-template`；回流母仓前必须做「去业务泛化 + 跑 `npm run check` + 跑 `--dry-run` 冒烟测试」。
