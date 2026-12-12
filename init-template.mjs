@@ -80,6 +80,13 @@ const LEGACY_WORKFLOW_FILES = [
   'release.md', 'task-ops.md', 'frontend-delivery-flow.md',
 ];
 
+const LEGACY_TEMPLATE_FILES = [
+  'adapter-snippets.md', 'ai-review-report-template.md', 'api-template.md',
+  'bug-report-template.md', 'changelog-template.md', 'component-template.md',
+  'global-asset-registry-template.md', 'hook-template.md', 'page-template.md',
+  'release-note-template.md', 'store-template.md',
+];
+
 const LEGACY_SKILL_DIRS = [
   'core', 'dev-code-review', 'dev-pr-review', 'dev-pre-development-review',
   'dev-pre-test-check', 'dev-pre-release-review', 'dev-post-development-retrospective',
@@ -358,6 +365,10 @@ function pruneLegacyAssets() {
         rmTarget(path.join('.agents/skills', entry.name));
       }
     }
+  }
+
+  for (const tpl of LEGACY_TEMPLATE_FILES) {
+    rmTarget(path.join('.agents/templates', tpl));
   }
 
   rmTarget('scripts/check-privacy-docs.mjs');
