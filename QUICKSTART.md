@@ -63,7 +63,7 @@ init 合并后，目标项目的 `.agents/project/` 是**骨架占位**。dev-* 
 接入后对 AI 工具说：
 
 ```
-请执行 project-bootstrap-skill 分析本项目，生成 .agents/project/ 内容并填占位符。
+请执行 tooling-skill 的项目接入流程分析本项目，生成 .agents/project/ 内容并填占位符。
 ```
 
 AI 会：

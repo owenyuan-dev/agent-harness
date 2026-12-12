@@ -74,7 +74,7 @@ shared/ 通用 skill 对所有项目生效
 
 - 参考即可，必须先本地化到本项目技术栈；禁止直接引入冲突流程。
 - 禁止直接执行第三方脚本。
-- 只迁移方法论，归档到 `shared/skills/core/<name>/` 并补本表路由与 `metadata.applicable_flavors`。
+- 只迁移方法论，归档到 `shared/skills/core/<entry>/references/<name>/<name>.md` 并补入口路由与 `metadata.applicable_flavors`。
 
 ## 7. 路径 → skill 映射（辅助触发）
 

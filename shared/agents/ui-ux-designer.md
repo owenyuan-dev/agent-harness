@@ -1,6 +1,6 @@
 ---
 name: ui-ux-designer
-description: Use this agent when a requirement/PRD has NO design file and you need a UI/UX proposal (layout sketch + design spec) before implementation. It is read-only advisory: it produces design guidance, not code. When a <DESIGN_MCP>/<DESIGN_MCP> design file or screenshot exists, prefer design-analysis-skill instead.
+description: Use this agent when a requirement/PRD has NO design file and you need a UI/UX proposal (layout sketch + design spec) before implementation. It is read-only advisory: it produces design guidance, not code. When a <DESIGN_MCP>/<DESIGN_MCP> design file or screenshot exists, prefer design-skill instead.
 ---
 
 # UI/UX Designer（无设计稿场景）

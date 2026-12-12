@@ -4,11 +4,17 @@
 
 ## [Unreleased]
 
+### Changed（2026 结构精简）
+- Skill 目录化：扁平 `skills/*.md` → `<name>/SKILL.md`；core 42 → 13 个统一入口，全仓 SKILL.md 88 → 44
+- 首版收敛 4 个已验证 flavor：`react-nextjs` / `backend-node` / `database` / `fullstack`；`uni-app` / `admin-naive` / `vue-base` 归档
+- `CLAUDE.md` 引用统一为根/模块级 `AGENTS.md`；根文档 11 → 8，历史资产移入 `docs/archive/`
+- `init-template.mjs` 增加 `--upgrade` / `.template-version` / `.scaffold`；`contract-sync` 未启用时软跳过；memory 镜像改 opt-in
+
 ### Added
 - `shared/presets/project-types.json`：项目类型 × 客户端形态 → 技术栈 preset 决策矩阵（13 个 preset，标注 verified / reference / planned）
 - `init-template.mjs`：两步向导 + `--preset` / `--list-presets` / `--list-flavors`；`stack-profile.json` 增 `projectType` / `clientForm` / `preset` / `maturity`
 - `check-skill-spec.mjs`：frontmatter 三件套硬校验 + 行数软提醒，接入 `npm run check` 与 CI
-- 真 skill（core + flavor，共 63 个）补齐 `name` / `description` / `applicable_flavors`
+- 统一入口与 flavor skill 补齐 `name` / `description` / `applicable_flavors`
 
 ### Added（契约执行器）
 - `shared/scripts/contract-sync.mjs`：配置驱动的契约同步器——解析锚版本（最新 `contract-*` tag / 显式 `--ref`）→ `git show <ref>:<src>` 生成副本 → 写 MANIFEST（ref/commit/branch/commitDate + sha256）→ `--check` 逐字节重放比对；漂移 exit 1、解析/git 失败 exit 2、`--soft` 无后端仓时降级校验。配套 `contract-sync.manifest.json` 示例与 `sync:contract` / `check:contract:sync` 命令

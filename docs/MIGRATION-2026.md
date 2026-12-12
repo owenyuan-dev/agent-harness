@@ -8,7 +8,7 @@
 | 旧 | 新 |
 |---|---|
 | 根/模块 `CLAUDE.md` 维护第二套正文 | 根/模块 `AGENTS.md` 为唯一权威源 |
-| `skills/core/<name>.md` 扁平文件 | `skills/core/<name>/SKILL.md` + `references/` |
+| `skills/core/<name>.md` 扁平文件 | `skills/core/<entry>/SKILL.md` + `references/<name>/<name>.md` |
 | 8 个 flavor 全量内置 | 首版 4 个（`react-nextjs` / `backend-node` / `database` / `fullstack`），其余归档 |
 | `setup-adapters` 自动镜像 memory | 默认只派生技能入口；需要时加 `--sync-memory` |
 | `contract-sync --check` 无配置即失败 | 未启用时软跳过；`--strict` 显式失败 |
@@ -96,4 +96,4 @@ git branch -D chore/harness-2026   # 确认未合入前
 旧版会硬失败；新版 `--check` 在未启用时 exit 0，只有 `--strict` 才视为失败。
 
 **Q：还能用旧版扁平 skill 路径吗？**
-不建议。`check:links` 会拦截悬空引用；按 `core/<name>/SKILL.md` 或 `core/<umbrella>/references/<name>/SKILL.md` 更新。
+不建议。`check:links` 会拦截悬空引用；按 `core/<entry>/SKILL.md` 或 `core/<entry>/references/<name>/<name>.md` 更新。
