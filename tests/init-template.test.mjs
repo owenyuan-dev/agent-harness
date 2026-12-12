@@ -213,3 +213,38 @@ test('non-Node root (pyproject.toml) renders direct node commands in AGENTS.md a
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('--help prints usage and exits 0', () => {
+  const res = spawnSync(process.execPath, [INIT_SCRIPT, '--help'], { cwd: ROOT, encoding: 'utf-8' });
+  assert.equal(res.status, 0);
+  assert.match(res.stdout, /--tools=/);
+  assert.match(res.stdout, /cursor, copilot/);
+});
+
+test('--tools=cursor,copilot generates thin entry adapters without clobbering handwritten copilot-instructions.md', () => {
+  const dir = makeTmpDir('cursor-copilot');
+  try {
+    const r1 = runInit(dir, ['--preset=frontend-web', '--tools=claude,cursor,copilot', '--yes', '--setup']);
+    assert.equal(r1.status, 0, r1.stderr);
+
+    const cursorEntry = path.join(dir, '.cursor', 'rules', 'ai-harness.mdc');
+    const cursorFlavorRule = path.join(dir, '.cursor', 'rules', 'react-nextjs-patterns.mdc');
+    const copilotEntry = path.join(dir, '.github', 'copilot-instructions.md');
+
+    assert.equal(fs.existsSync(cursorEntry), true);
+    assert.equal(fs.existsSync(cursorFlavorRule), true);
+    assert.equal(fs.existsSync(copilotEntry), true);
+    assert.match(fs.readFileSync(cursorEntry, 'utf-8'), /nextjs-app-router-skill\/SKILL\.md/);
+    assert.match(fs.readFileSync(copilotEntry, 'utf-8'), /nextjs-app-router-skill\/SKILL\.md/);
+
+    // sync-adapters verifies both cursor and copilot entries cleanly
+    execFileSync(process.execPath, ['scripts/ai-hooks/sync-adapters.mjs'], { cwd: dir, stdio: 'pipe' });
+
+    // Handwritten copilot-instructions.md without marker must NOT be overwritten
+    fs.writeFileSync(copilotEntry, '# Custom Handwritten Copilot Instructions\n');
+    execFileSync(process.execPath, ['scripts/ai-hooks/setup-adapters.mjs'], { cwd: dir, stdio: 'pipe' });
+    assert.match(fs.readFileSync(copilotEntry, 'utf-8'), /Custom Handwritten Copilot Instructions/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

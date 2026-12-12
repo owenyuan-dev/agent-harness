@@ -8,7 +8,7 @@
 
 1. **反 Context Bloat（拒绝上下文稀释）** → 打破 `rules/` + `workflows/` + `core/` + `dev-*` 四层套娃，收口为 **AAIF 双标准**：≤50 行 `AGENTS.md`（安装时动态渲染实装技术栈路径，零占位符断链）+ 一级平铺 `.agents/skills/<name>/SKILL.md` + 扁平 `references/`。
 2. **从软提醒到确定性硬传感器** → `post-edit-check.mjs` 与 `scan-sensitive.mjs` 内置 **Warn (`exit 0`) / Hard Block (`exit 2`)** 双级门禁（拦截明文密钥、手改生成物、未豁免破坏性 DDL、契约漂移），初始化默认无损接线到 `.claude/settings.json`。
-3. **单一事实源 + 按需装配** → 仅维护一份 `.agents/`，支持 `--profile=minimal|standard|full` 与 `--tools=claude,codex,codebuddy,trae` 按需派生（默认不污染未启用工具目录），`check:adapters` 校验零漂移。
+3. **单一事实源 + 按需装配** → 仅维护一份 `.agents/`，支持 `--profile=minimal|standard|full` 与 `--tools=claude,codex,cursor,copilot,codebuddy,trae` 按需派生（默认仅 `claude`，不污染未启用工具目录），`ai:doctor` 一键体检、`check:adapters` 校验零漂移。
 4. **复利记忆与轻量 Spec** → 中大/高风险任务走 `.agents/changes/<slug>/{proposal.md,tasks.md}`，踩坑沉淀到进 Git 的 `.agents/memory/MEMORY.md`，配合 `ai:roi` 追踪一次通过率与硬拦截率。
 
 一句话：**Agent = Model + Harness**。本仓提供的是可验证、可升级、零依赖的 Executable Harness。
@@ -22,8 +22,11 @@ node init-template.mjs /abs/path/to/your-app --preset=fullstack-react-node --yes
 # 极简轻量接入（~35 文件：核心工作流 + 所选栈 Skill + 硬门禁 Hooks）
 node init-template.mjs /abs/path/to/your-app --preset=fullstack-react-node --profile=minimal --yes --setup
 
-# 按需启用多工具入口（默认仅 claude；codex 原生免复制）
-node init-template.mjs /abs/path/to/your-app --preset=fullstack-react-node --tools=claude,codex,codebuddy --yes --setup
+# 按需启用多工具入口（支持 claude / codex / cursor / copilot / codebuddy / trae）
+node init-template.mjs /abs/path/to/your-app --preset=fullstack-react-node --tools=claude,codex,cursor,copilot --yes --setup
+
+# 免 clone 通过 npx 直跑（已配置 package.json bin 入口）
+npx github:<owner>/ai-template /abs/path/to/your-app --preset=fullstack-react-node --yes --setup
 
 # 查看可选组合与插件
 node init-template.mjs --list-presets
@@ -37,6 +40,7 @@ node init-template.mjs /abs/path/to/your-app --upgrade --yes
 生成后进入目标项目，按 [docs/CHECKLIST.md](./docs/CHECKLIST.md) 改写 `.agents/project/`（仅 4 份高维护率事实文件）并运行：
 
 ```bash
+npm run ai:doctor             # 一键体检（Node / AGENTS.md / Hooks / Adapter / 规则防漂移 / 契约）
 npm run check                 # adapters + rules 防漂移
 npm run check:contract:sync   # 未启用契约同步时软跳过
 ```

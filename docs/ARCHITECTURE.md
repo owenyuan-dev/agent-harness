@@ -75,7 +75,8 @@
 - `setup-adapters.mjs` 按 `.agents/stack-profile.json` 中的 `tools` 按需派生入口：
   - `claude` / `codebuddy` / `trae`：增量同步一级 Skills 与 Subagents，自动清理已移除的旧技能；
   - `codex`：原生直读 `AGENTS.md` + `.agents/skills/`，免复制；
-  - 预留扩展接口，后续可一行接入更多工具。
+  - `cursor`：生成薄路由入口 `.cursor/rules/ai-harness.mdc`（`alwaysApply: true`）并按需同步栈 `.mdc`；
+  - `copilot`：生成带托管标记的 `.github/copilot-instructions.md`（存在手写文件时自动跳过不覆盖）。
 
 ### 2. 无损升级（`.template-manifest.json`）
 - 每次初始化或升级都会记录托管文件的 SHA-256 指纹。
