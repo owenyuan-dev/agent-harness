@@ -27,7 +27,7 @@
 | 3 | **全栈高性能思维** | ⭐⭐ (2/5) | 原 `performance-skill.md` 严重停留在旧前端/小程序语境（残留主包瘦身/旧库名），缺后端慢 SQL/N+1/多级缓存/深分页/AI 首字延迟 TTFT | ✅ 重写升级 `performance-skill.md` 为全栈性能工程真源 |
 | 4 | **好交互（Interaction Craft）** | ⭐⭐⭐ (3/5) | `design-taste-skill.md` 解决了视觉不丑，但缺同心圆角、大热区、异步四态机、乐观更新、动效曲线与无障碍键盘流 | ✅ 新增 `interaction-craft-skill.md` 与 `design-taste` 互补 |
 | 5 | **好 UI 品味（Visual Taste）** | ⭐⭐⭐⭐⭐ (4.5/5) | 已有 `design-taste` + `design-analysis` + `ui-redesign` + `ui-verification`，体系成熟 | 保持优势，与 `interaction-craft-skill` 联动 |
-| 6 | **好阅读 & 好维护（高级工程师思维）** | ⭐⭐⭐⭐ (4/5) | `engineering-philosophy-skill.md` 价值观很强，但缺量化认知负荷红线（圈复杂度/卫语句/Colocation/副作用隔离）与 Harness 复利准则 | ✅ 升级 `engineering-philosophy-skill.md` 并统一 `applicable_flavors: [all]` |
+| 6 | **好阅读、好维护与封装复用** | ⭐⭐⭐⭐ (4/5) | `engineering-philosophy` 缺量化认知负荷红线；`component-skill` 偏旧版 Vue 模板，缺跨前后端组件组合、深模块方法封装与业务反哺模板剥离红线 | ✅ 升级 `engineering-philosophy-skill.md` + `codebase-design-skill.md`（`all`），新增 `reusable-abstraction-skill.md` |
 | 7 | **全栈系统与契约思维** | ⭐⭐⭐⭐ (4/5) | 垂直切片、契约优先、架构体检、领域建模已齐备 | 与 `resilience` + `performance` + `product-discovery` 闭环贯通 |
 | 8 | **测试与质量验证思维** | ⭐⭐⭐⭐⭐ (4.5/5) | 上一轮已升级 L1–L4 测试金字塔、`browser-qa-skill`、`/dev-qa-verify`、`qa-verifier` 与三层测试账号记忆 | 持续配合 `Superpowers` 式 Red-Green-Refactor 纪律执行 |
 
