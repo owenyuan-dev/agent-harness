@@ -32,3 +32,7 @@ metadata:
    - `prisma.$transaction(fn, { maxWait: 3000, timeout: 8000 })` 严禁在数据库事务块内发起慢速外部 RPC / LLM 请求（会耗尽连接池引发雪崩！）。
 3. **SIGTERM / SIGINT 优雅停机（Graceful Shutdown）**：
    - 监听 `SIGTERM` → 先 `await app.close()` 拒收新流量并排空进行中请求 → `await worker.close()` 等待当前消费 Job 落盘 → 最后关闭 Prisma 与 Redis 连接退出，保障容器滚动发布零丢单。
+
+## 参考
+
+- `references/production-hardening.md` — 原子配额 Lua、租户边界、分页、队列停机、存储 Port。

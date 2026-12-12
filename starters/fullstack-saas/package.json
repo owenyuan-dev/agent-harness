@@ -1,0 +1,32 @@
+{
+  "name": "fullstack-saas-blueprint",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@11.20.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d --wait",
+    "infra:down": "docker compose -f infra/docker-compose.yml down",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test:e2e": "playwright test",
+    "db:push": "pnpm --filter @app/api db:push",
+    "db:generate": "pnpm --filter @app/api db:generate",
+    "db:seed": "pnpm --filter @app/api db:seed",
+    "ai:setup-adapters": "node scripts/ai-hooks/setup-adapters.mjs",
+    "check:adapters": "node scripts/ai-hooks/sync-adapters.mjs",
+    "check:rules": "node scripts/check-ai-rules.mjs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@playwright/test": "^1.66.0",
+    "turbo": "^2.11.14",
+    "typescript": "~5.9.3"
+  }
+}

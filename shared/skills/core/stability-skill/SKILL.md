@@ -14,6 +14,7 @@ metadata:
 | 安全与越权防护 | `references/security-skill/security-skill.md` |
 | 超时、重试、幂等与可观测 | `references/resilience-observability-skill/resilience-observability-skill.md` |
 | 全栈性能优化 | `references/performance-skill/performance-skill.md` |
+| SSRF 与 SSE 连接安全 | `references/ssrf-and-sse-safety.md` |
 
 ## 通用约束
 

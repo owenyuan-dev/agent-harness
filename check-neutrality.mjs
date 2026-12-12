@@ -35,6 +35,8 @@ const BLOCK = [
 const ALLOW_PATHS = new Set([
   // 产品 README 需要点名首版技术栈，属于对外介绍，不是 shared 复用规则
   'README.md',
+  // env 模板需保留标准变量名与连接串示例
+  'shared/templates/env-example-template.md',
 ]);
 
 const files = [];

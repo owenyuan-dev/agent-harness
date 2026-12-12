@@ -28,6 +28,8 @@
 
 适用：任意「从无到有」或「从需求到落地」的开发任务。修 Bug 走 `bugfix.md`，结构优化走 `refactor.md`，Diff 审查走 `pr-review.md`，发布走 `release.md`。
 
+> 多里程碑项目先复制 `.agents/templates/development-plan-template.md` 落总控计划；只保留一份执行总表，路线图与旧计划仅作背景引用。
+
 ## 3. 输入材料
 
 开发前应尽量提供（资料不全先列「待确认问题」，不臆测）：
