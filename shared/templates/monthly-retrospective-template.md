@@ -1,7 +1,7 @@
 # 月度 AI 复盘（<YYYY-MM>）
 
 > 用法：每月初复制本模板，先跑 `pnpm ai:roi -- --month=<YYYY-MM> --baseline=<上月>` 生成高价值指标，再结合 `pnpm ai:metrics` 与人工观察填写。
-> 归档：完成后存 `.agents/plans/retrospectives/<YYYY-MM>.md`（目录已存在）。
+> 归档：完成后存 `.agents/changes/retro-<YYYY-MM>.md`。
 > 原则：度量看是否降低返工/缩短交付周期/提升门禁有效性，不以「AI 写了多少代码 / Token 消耗」为核心（古德哈特定律）。
 
 ## 1. 核心 ROI 指标
@@ -51,7 +51,7 @@
 
 ## 7. 规则更新（回流闭环）
 
-> 本月据高频问题更新的 `.agents/skills` / `.agents/workflows` / `.agents/rules`，并确认已 `pnpm check:adapters` 同步。
+> 本月据高频问题更新的 `.agents/skills` 或确定性 Hook，并确认已 `npm run check:adapters` 校验通过。
 
 | 更新文件 | 解决的违规/问题 | 是否已同步两端 |
 |----------|----------------|---------------|

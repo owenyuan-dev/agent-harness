@@ -7,9 +7,9 @@
 关联文档：
 
 - 本包 README.md（模式选型 A/B）
-- `.agents/docs-guide/14-env-and-debug.md`（uni flavor 安装时）
-- `.agents/skills/core/tooling-skill/references/env-debug-skill/env-debug-skill.md`
-- `.agents/skills/core/release-skill/SKILL.md`
+- `.agents/skills/dev-release/SKILL.md`
+- `.agents/skills/git-delivery/SKILL.md`
+- `.agents/project/conventions.md`
 
 ## 2. 适用场景
 
@@ -23,9 +23,9 @@
 
 ### 不适用
 
-- API 域名封装与请求层 → `api-skill/SKILL.md`
-- 环境联调与启动失败排查 → `tooling-skill/references/env-debug-skill/env-debug-skill.md`
-- 发布流程与发布检查 → `release-skill/SKILL.md`
+- API 域名封装与请求层 → `engineering-craft/SKILL.md`
+- 环境联调与启动失败排查 → `.agents/project/testing-env.md`
+- 发布流程与发布检查 → `dev-release/SKILL.md` 与 `git-delivery/SKILL.md`
 
 ## 3. 实施模式选型
 
@@ -50,7 +50,7 @@
    ```
    > 命令行参数注入平台维度（`process.argv` / `--` 透传），env 文件承载项目维度，避免 env 文件组合爆炸。
 4. **运行时分叉**：平台维度用工具函数（示例 `isTenantMode()`）分叉登录入口 / 权限接口 / 路由地图；数据隔离靠业务 ID 贯穿 DTO（示例 `tenantId`），非请求头注入。
-5. **事实沉淀**：命令矩阵（平台 × 项目 × 环境）写入 `.agents/project/release-standard.md`，作为发布检查依据。
+5. **事实沉淀**：命令矩阵（平台 × 项目 × 环境）写入 `.agents/project/conventions.md`，作为发布检查依据。
 
 模式 A 红线：平台 / 项目差异只在 env 文件与工具函数层分叉，**业务代码不写项目 / 平台 if 分支**。
 

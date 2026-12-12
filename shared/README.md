@@ -1,56 +1,40 @@
-# shared/ — 公共层（技术栈中性）
+# shared/ — 公共层（技术栈中性内核）
 
-> 任何技术栈项目都通用的 AI 协作内核。技术栈专属内容在 `flavors/`，可选增强在 `enhancements/`。
+> 任何技术栈项目都通用的 AAIF AI 工程底座内核。技术栈专属能力在 `flavors/`，任务系统插件在 `plugins/`，可选增强在 `enhancements/`。
 
-## 定位
+## 设计原则
 
-- **不绑定**任何具体 UI 库 / 请求库 / 状态库 / 路由方案 / 客户端平台。
-- **承载**与场景无关的「怎么做」：六阶段工作流、AI 编排骨架、质量门禁、Review / Testing / Security、Git 与发布、输出模板、adapter 同步机制、hooks 五层模型、复利记忆。
-- flavor 在 shared 之上叠加技术栈约束与项目事实；enhancement 叠加重型可选能力。
+- **语言与框架中性**：不绑定任何具体前端框架、后端框架、数据库或公司内部术语（由 `check:neutrality` 与 `check:hygiene` 门禁守护）。
+- **AAIF 双层正交**：精简 `AGENTS.md` + 一级平铺 `skills/<name>/SKILL.md`（扁平 `references/`），彻底消除多层套娃与上下文稀释。
+- **确定性传感器优先**：将密钥泄露、手改生成物、未豁免破坏性 DDL、契约漂移下沉为可阻断脚本（`exit 2`），不依赖纯文档说教。
 
-## 包含
+## 目录结构
 
-| 子目录 | 内容 | 说明 |
-|:--|:--|:--|
-| `workflows/` | workflow：`development` / `bugfix` / `refactor` / `pr-review` / `release` + `task-ops` + `frontend-delivery-flow` | 前 4 个为技术栈中性骨架；flavor 可覆盖同名文件 |
-| `skills/core/` | 13 个统一入口 + 41 组 references（49 份文档） | 入口为 `<entry>/SKILL.md`；正文在 `references/<name>/<name>.md` |
-| `skills/dev-*/` | 16 个 `dev-*` 命令入口 adapter | 薄入口，指向 workflow 与必读 skills |
-| `rules/` | 9 份规则（git-commit / high-risk / platform / memory-recall / planning / runtime-verify / project / generated-files） | 通用红线 |
-| `templates/` | 输出模板（PR / changelog / bug / release / test / AI review / 月度复盘 / 开发计划 / 模板反哺 / 本地发布 / env / e2e） | 可直接复制 |
-| `hooks/` | hook-policy / settings-examples / validation-checklist / high-risk-files / README | 确定性门禁说明 |
-| `agents/` | 8 个 Subagent 定义 | planner / code-researcher / diff-reviewer / docs-sync-auditor / test-writer / product-researcher / qa-verifier / ui-ux-designer |
-| `memory/` | MEMORY / README / testing-memory | 复利记忆真源 |
-| `project/` | 9 份项目事实模板（overview / folder / api / state / ui / platform / testing-env / business-glossary / release） | 接入后由 `project-bootstrap` 填充 |
-| `scripts/` | 17 个纯 Node 内置脚本 | adapter 同步、hooks、契约同步、度量、扫描，零第三方依赖 |
-| `presets/` | flavor-patterns / project-types | 项目类型 × 客户端形态 → flavor 决策矩阵 |
-| `AGENTS.md` | 目标项目的 AI 路由入口 | 由 `init-template.mjs` 写入目标仓库 |
-| `.codex/hooks.json` | Codex hook 注册 | 直迁 |
-| `.codebuddy-shared/` | CodeBuddy 共用 `.mdc` | 由 init 分发到 `.codebuddy/rules` |
+| 子目录 / 文件 | 内容 | 说明 |
+| :--- | :--- | :--- |
+| `AGENTS.md` | 目标项目根入口模板（≤50 行） | `init-template.mjs` 动态填充已装 Flavor 精确路径 |
+| `skills/dev-*/` | 9 个正交工作流 Skill | `discover` / `development` / `bugfix` / `refactor` / `review` / `test` / `gate` / `release` / `task` |
+| `skills/<domain>/` | 6 个高密度通用领域 Skill | `engineering-craft` / `stability-security` / `testing-qa` / `design-craft` / `git-delivery` / `memory-governance` |
+| `agents/` | 8 个独立上下文子代理 | `planner` / `code-researcher` / `diff-reviewer` / `docs-sync-auditor` / `test-writer` / `product-researcher` / `qa-verifier` / `ui-ux-designer` |
+| `project/` | 4 份高维护率项目事实源模板 | `overview.md` / `conventions.md` / `testing-env.md` / `task-system.md`（升级保留） |
+| `memory/` | 跨会话复利记忆模板 | `MEMORY.md` / `testing-memory.md` / `README.md`（升级保留） |
+| `changes/` | 轻量 Spec 变更目录说明 | 中大/高风险任务按需创建 `.agents/changes/<slug>/{proposal.md,tasks.md}`（升级保留） |
+| `templates/` | 高频工程文档模板与 E2E 骨架 | `standard` 装配核心 6 份，`full` 追加复盘/演进/E2E 骨架 |
+| `presets/` | 栈识别与确定性 Hook 规则模式 | `project-types.json` / `flavor-patterns.json` |
+| `scripts/` | 零依赖 Node 20+ 脚本 | 硬阻断 Hooks、按需 Adapter、规则防漂移、契约同步、ROI 度量 |
+| `.codex/` | Codex Hooks 注册示例 | 仅 `--tools` 包含 `codex` 时按需复制 |
+| `.codebuddy-shared/` | CodeBuddy 共用 `.mdc` 路由 | 仅 `--tools` 包含 `codebuddy` 时按需复制 |
 
-## Skill frontmatter
-
-每个 skill 文件头：
+## Skill 规范（`agentskills.io`）
 
 ```yaml
 ---
-name: review-skill
+name: engineering-craft
 description: "……"
 metadata:
-  applicable_flavors: "all"   # 或 "react-nextjs,fullstack"
+  applicable_flavors: "all"
 ---
 ```
 
-- `name` 必须与父目录同名；`description` ≤ 1024 字符。
-- `applicable_flavors` 放在 `metadata`，兼容 `agentskills.io` 规范。
-- 正文 80–200 行；长示例与脚本放 `references/` / `scripts/`。
-
-## 与其他层的关系
-
-```text
-shared（公共，必装）
-  + flavors/<name>（技术栈专属，可多选叠加）
-  + enhancements/<name>（可选增强）
-= 完整的 .agents/ 工作区
-```
-
-`init-template.mjs` 按选择合并三层到目标项目，最终产物是单一 `.agents/`；接入者无需感知分层。
+- 必须为一级目录 `<name>/SKILL.md`，`name` 与目录名一致，`description` ≤ 1024 字符。
+- `applicable_flavors` 置于 `metadata` 下；正文严控 200 行以内，参考材料放单层扁平 `references/<topic>.md`。

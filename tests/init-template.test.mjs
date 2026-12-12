@@ -1,0 +1,160 @@
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const INIT_SCRIPT = path.join(ROOT, 'init-template.mjs');
+
+function makeTmpDir(prefix) {
+  return fs.mkdtempSync(path.join(os.tmpdir(), `ai-template-${prefix}-`));
+}
+
+function countFiles(dir) {
+  let count = 0;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) count += countFiles(p);
+    else count++;
+  }
+  return count;
+}
+
+function runInit(target, args = []) {
+  return spawnSync(process.execPath, [INIT_SCRIPT, target, ...args], {
+    cwd: ROOT,
+    encoding: 'utf-8',
+  });
+}
+
+test('profiles: minimal < standard < full and AGENTS.md renders exact flavor skills without placeholders', () => {
+  const dirs = {
+    minimal: makeTmpDir('minimal'),
+    standard: makeTmpDir('standard'),
+    full: makeTmpDir('full'),
+  };
+  try {
+    for (const profile of ['minimal', 'standard', 'full']) {
+      const res = runInit(dirs[profile], ['--preset=fullstack-react-node', `--profile=${profile}`, '--yes']);
+      assert.equal(res.status, 0, `${profile} init failed: ${res.stderr}\n${res.stdout}`);
+
+      const agentsMd = fs.readFileSync(path.join(dirs[profile], 'AGENTS.md'), 'utf-8');
+      assert.match(agentsMd, /\.agents\/skills\/nextjs-app-router-skill\/SKILL\.md/);
+      assert.match(agentsMd, /\.agents\/skills\/nodejs-fastify-nestjs-skill\/SKILL\.md/);
+      assert.match(agentsMd, /\.agents\/skills\/relational-sql-migration-skill\/SKILL\.md/);
+      assert.doesNotMatch(agentsMd, /<[A-Z_]+>/, 'AGENTS.md must not contain placeholder tokens');
+
+      // verify minimal omits agents/ and templates/
+      assert.equal(fs.existsSync(path.join(dirs[profile], '.agents', 'agents')), profile !== 'minimal');
+      assert.equal(fs.existsSync(path.join(dirs[profile], '.agents', 'templates')), profile !== 'minimal');
+      assert.equal(fs.existsSync(path.join(dirs[profile], '.agents', 'templates', 'e2e')), profile === 'full');
+    }
+
+    const counts = {
+      minimal: countFiles(dirs.minimal),
+      standard: countFiles(dirs.standard),
+      full: countFiles(dirs.full),
+    };
+    assert.ok(counts.minimal < counts.standard, `expected minimal(${counts.minimal}) < standard(${counts.standard})`);
+    assert.ok(counts.standard < counts.full, `expected standard(${counts.standard}) < full(${counts.full})`);
+  } finally {
+    for (const d of Object.values(dirs)) fs.rmSync(d, { recursive: true, force: true });
+  }
+});
+
+test('--hooks creates and losslessly merges .claude/settings.json without duplicating entries', () => {
+  const dir = makeTmpDir('hooks');
+  try {
+    const claudeDir = path.join(dir, '.claude');
+    fs.mkdirSync(claudeDir, { recursive: true });
+    const settingsPath = path.join(claudeDir, 'settings.json');
+    fs.writeFileSync(settingsPath, JSON.stringify({
+      model: 'custom-model',
+      permissions: { allow: ['Read'] },
+      hooks: {
+        PostToolUse: [
+          { matcher: 'Bash', hooks: [{ type: 'command', command: 'echo custom-hook' }] },
+        ],
+      },
+    }, null, 2));
+
+    const r1 = runInit(dir, ['--preset=frontend-web', '--yes', '--hooks']);
+    assert.equal(r1.status, 0, r1.stderr);
+
+    const after1 = JSON.parse(fs.readFileSync(settingsPath, 'utf-8'));
+    assert.equal(after1.model, 'custom-model');
+    assert.deepEqual(after1.permissions, { allow: ['Read'] });
+    assert.equal(after1.hooks.UserPromptSubmit.length, 1);
+    assert.equal(after1.hooks.PostToolUse.length, 2);
+    assert.equal(after1.hooks.Stop.length, 1);
+
+    // Re-running upgrade must be idempotent (no duplicate hook entries)
+    const r2 = runInit(dir, ['--upgrade', '--yes', '--hooks']);
+    assert.equal(r2.status, 0, r2.stderr);
+    const after2 = JSON.parse(fs.readFileSync(settingsPath, 'utf-8'));
+    assert.equal(after2.hooks.UserPromptSubmit.length, 1);
+    assert.equal(after2.hooks.PostToolUse.length, 2);
+    assert.equal(after2.hooks.Stop.length, 1);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('--no-hooks skips .claude/settings.json and --tools selectively generates adapters', () => {
+  const dir = makeTmpDir('tools');
+  try {
+    const res = runInit(dir, ['--preset=frontend-web', '--tools=claude,codebuddy', '--no-hooks', '--setup', '--yes']);
+    assert.equal(res.status, 0, res.stderr);
+
+    assert.equal(fs.existsSync(path.join(dir, '.claude', 'settings.json')), false);
+    assert.equal(fs.existsSync(path.join(dir, '.claude', 'skills', 'dev-development', 'SKILL.md')), true);
+    assert.equal(fs.existsSync(path.join(dir, '.codebuddy', 'skills', 'dev-development', 'SKILL.md')), true);
+    assert.equal(fs.existsSync(path.join(dir, '.codebuddy', 'rules', 'project_rules.md')), true);
+    assert.equal(fs.existsSync(path.join(dir, '.trae')), false);
+    assert.equal(fs.existsSync(path.join(dir, '.codex')), false);
+
+    // Generated project self-checks must pass
+    execFileSync(process.execPath, ['scripts/ai-hooks/sync-adapters.mjs'], { cwd: dir, stdio: 'pipe' });
+    execFileSync(process.execPath, ['scripts/check-ai-rules.mjs'], { cwd: dir, stdio: 'pipe' });
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('--plugin=jira and --upgrade preserve project facts, memory, changes, plugins and flag customized managed files', () => {
+  const dir = makeTmpDir('upgrade');
+  try {
+    const r1 = runInit(dir, ['--preset=frontend-web', '--plugin=jira', '--yes', '--setup']);
+    assert.equal(r1.status, 0, r1.stderr);
+    assert.equal(fs.existsSync(path.join(dir, '.agents', 'skills', 'dev-jira', 'SKILL.md')), true);
+
+    const overviewPath = path.join(dir, '.agents', 'project', 'overview.md');
+    const memoryPath = path.join(dir, '.agents', 'memory', 'MEMORY.md');
+    const customChangePath = path.join(dir, '.agents', 'changes', 'feat-demo', 'proposal.md');
+    const managedSkillPath = path.join(dir, '.agents', 'skills', 'dev-bugfix', 'SKILL.md');
+
+    fs.appendFileSync(overviewPath, '\nCUSTOM_PROJECT_FACT\n');
+    fs.appendFileSync(memoryPath, '\nCUSTOM_MEMORY_FACT\n');
+    fs.mkdirSync(path.dirname(customChangePath), { recursive: true });
+    fs.writeFileSync(customChangePath, '# Custom Proposal\n');
+    fs.appendFileSync(managedSkillPath, '\n<!-- user customization -->\n');
+
+    const r2 = runInit(dir, ['--upgrade', '--yes']);
+    assert.equal(r2.status, 0, r2.stderr);
+
+    assert.match(fs.readFileSync(overviewPath, 'utf-8'), /CUSTOM_PROJECT_FACT/);
+    assert.match(fs.readFileSync(memoryPath, 'utf-8'), /CUSTOM_MEMORY_FACT/);
+    assert.equal(fs.existsSync(customChangePath), true);
+    assert.equal(fs.existsSync(path.join(dir, '.agents', 'skills', 'dev-jira', 'SKILL.md')), true);
+    assert.equal(fs.existsSync(managedSkillPath + '.template-new'), true, 'customized managed file should produce .template-new');
+
+    const profile = JSON.parse(fs.readFileSync(path.join(dir, '.agents', 'stack-profile.json'), 'utf-8'));
+    assert.deepEqual(profile.plugins, ['jira']);
+    assert.deepEqual(profile.flavors, ['react-nextjs']);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

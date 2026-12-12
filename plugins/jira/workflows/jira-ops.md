@@ -2,7 +2,7 @@
 
 # Jira 操作自动化（状态流转 / 工时 / 报告）
 
-> **定位**：本 workflow 是 `dev-jira` 的 task / submit 两个模式的正文真源（单一源），兼全局每日例程 CLI 用法手册。职责 = Jira **操作层**：领取任务切状态、每日工时、提测状态流转、自测报告、晨报/日报（全局）。需求拆分与交付编排方法论仍在 `dev-requirement-breakdown` / `dev-delivery-lifecycle`，质量 gate 仍在 `pre-test-check` 等 delivery-gate skill（边界见 §4）。
+> **定位**：本 workflow 是 `dev-jira` 的 task / submit 两个模式的正文真源（单一源），兼全局每日例程 CLI 用法手册。职责 = Jira **操作层**：领取任务切状态、每日工时、提测状态流转、自测报告、晨报/日报（全局）。需求拆分与交付编排方法论归 `dev-discover` / `dev-development`，质量 gate 归 `dev-gate`（`dod` / `retro` 等模式，边界见 §4）。
 >
 > 依赖：外部工具仓库 **<JIRA_TOOLKIT>**（独立 Python 仓库，零第三方依赖）提供 CLI + MCP 两种通道。成员一次性配置见其 `../../TEAM_USAGE.md`（凭据放 `~/.<JIRA_TOOLKIT>/`，不进本仓库）。
 >
@@ -58,7 +58,7 @@ python "$JIRA_WORKFLOW/run.py" <command> [args]
 1. **提测四步链**（对应 `frontend-delivery-flow.md` §2④）：
    `pre-test-check` gate 判 **Go** → `git-test-reset`（reset test 分支部署）→ `submit-test --dry-run` 预演 → 正式 `submit-test`。
    gate 判 Hold/No-Go **禁止**调 `submit-test`；先 gate 后流转，质量判定与状态操作分离。
-2. **编码前置**：无 Jira 子任务禁编码（`dev-delivery-lifecycle` Phase 4 门禁）；`start` 是领取任务后的第一个动作（状态先行，分支随后建 `feature/vx.y/TASK-XXXX-NN-desc`）。
+2. **编码前置**：无 Jira 子任务禁编码；`start` 是领取任务后的第一个动作（状态先行，分支随后建 `feature/vx.y/TASK-XXXX-NN-desc`）。
 3. **工时红线**：每日更新剩余工时；`worklog-suggest` 只建议，**确认后才**逐条执行/经 `log_worklog` 写入。阻塞立即 `transition --to 暂停` + @ 相关人，不拖 deadline。
 4. **提交号纪律**：commit message 任务号前置（`TASK-XXXX-NN feat(...)`），`nightly-review` 归档与 `worklog-suggest` 分配均依赖提交号匹配。
 5. **冒烟/UI（⑤）不在本 workflow**：Jira 转「提测」后，冒烟部署与设计师走查按 `frontend-delivery-flow.md` §2⑤ 执行；群通知文案由 `submit-test` 自动产出（含 @测试负责人）。
@@ -69,10 +69,10 @@ python "$JIRA_WORKFLOW/run.py" <command> [args]
 
 | 场景 | 易混 | 切分 |
 | ---- | ---- | ---- |
-| 建 Jira 子任务 | `dev-jira` / `dev-requirement-breakdown` / `dev-delivery-lifecycle` | 拆分方法论与批量建单归后两者；`create` 命令仅做单条补建（0.5~8h 校验、必填预估） |
-| 提测 | `pre-test-check` / `git-test-reset` / `dev-jira` | gate 判定 / git 操作 / Jira 状态流转，三段分离（§3.1） |
-| 工时估算 | `estimation_standards` / `worklog-suggest` | 事前估算（条目级/迭代级）归 dev-* 方法论；事后补记建议归本 workflow |
-| 复盘 | `dev-post-development-retrospective` / `week-report` | 归因复盘 vs 工时数据统计（后者为前者供数） |
+| 建 Jira 子任务 | `dev-jira` / `dev-discover` | 需求拆解与估算方法论归 `dev-discover`；`create` 命令仅做单条补建（0.5~8h 校验、必填预估） |
+| 提测 | `dev-gate` (`dod`) / `git-delivery` / `dev-jira` | gate 判定 / git 操作 / Jira 状态流转，三段分离（§3.1） |
+| 工时估算 | `dev-discover` / `worklog-suggest` | 事前估算（条目级/迭代级）归 `dev-discover`；事后补记建议归本 workflow |
+| 复盘 | `dev-gate` (`retro`) / `week-report` | 归因复盘 vs 工时数据统计（后者为前者供数） |
 
 ## 5. 前提与故障
 
@@ -92,7 +92,7 @@ python -m jira_workflow wip && python -m jira_workflow start TASK-6498 && python
 python -m jira_workflow worklog TASK-6498 --time 3h --comment "..."
 # ④ 自测报告（含 lint/type-check/test 实测；人工补判定后 --comment 发布）
 python -m jira_workflow selftest-report TASK-6497 --run-checks
-# ⑤ 提测：业务项目内先过 /dev-pre-test-check 判 Go + git-test-reset，再：
+# ⑤ 提测：业务项目内先过 /dev-gate (dod 模式) 判 Go + 确认测试分支基线，再：
 python -m jira_workflow submit-test TASK-6497 --dry-run
 python -m jira_workflow submit-test TASK-6497 --env "..." --changes "..." --regression "..."
 # 终态：TASK-6497「提测」，TASK-6498/6499「已完成」；群通知文案复制发群（网页端评论补 @）

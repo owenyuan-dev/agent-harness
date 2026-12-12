@@ -3,4 +3,5 @@ node_modules/
 *.log
 .claude/
 .spec-workflow/
+.zcf/
 .agents/metrics/ai-events.log

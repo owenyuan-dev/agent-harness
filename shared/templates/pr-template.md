@@ -67,7 +67,7 @@
 是否使用 AI：<是 / 否>
 使用场景：<需求分析 / 编码 / 测试 / Review / 文档>
 人工确认内容：<列出人工复核并确认的部分>
-引用 workflow：<.agents/workflows/xxx.md>
+引用 Skill：`.agents/skills/dev-development/SKILL.md`
 ```
 
 ## 人工确认（Reviewer 填写）

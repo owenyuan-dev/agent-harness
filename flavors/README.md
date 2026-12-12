@@ -11,7 +11,7 @@
 | **数据与队列** | [`database/`](./database/) | PostgreSQL / MySQL / pgvector + Redis | `relational-sql-migration-skill` / `redis-cache-queue-skill` |
 | **全栈协同** | [`fullstack/`](./fullstack/) | 跨前后端 Monorepo 或全栈联调交付 | `contract-sync-skill` / `fullstack-contract-delivery-skill` / `fullstack-auth-security-skill` / `fullstack-streaming-ai-skill` / `fullstack-testing-skill` |
 
-**扩展栈**：`backend-python`、`backend-java` 保留可安装；`uni-app`、`admin-naive`、`vue-base` 已归档到 `docs/archive/flavors/`，需要时按目录手动接入或参考其 skill 结构新增 flavor。
+**扩展栈**：`backend-python`、`backend-java` 保留可安装；`uni-app`、`admin-naive`、`vue-base` 已归档至 Git 标签 `archive/v1-legacy`，需要时按 [docs/MIGRATION-2026.md](../docs/MIGRATION-2026.md) 检出接入。
 
 ---
 

@@ -23,10 +23,9 @@ const PNPM_BUILTINS = new Set([
 const TARGETS = [
   'AGENTS.md',
   '.codebuddy/rules',
-  '.agents/rules',
-  '.agents/hooks',
   '.agents/workflows',
   '.agents/project',
+  '.agents/changes',
   '.agents/templates',
 ];
 

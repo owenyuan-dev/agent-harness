@@ -1,53 +1,48 @@
-# AGENTS.md — AI Engineering Router (Single Entry Point)
+# AGENTS.md — AI Engineering Harness (Single Entry Point)
 
-> **权威源声明**：根 `AGENTS.md` + `.agents/` 是本项目唯一的 AI 协作与工程规范权威源（不再维护平行的 `CLAUDE.md` 第二套正文）。开始任何任务前，先按下表识别任务类型并按需加载对应 Workflow 与所选技术栈 Flavor 的专项 Skills（遵循渐进式披露，按改动对象按需读取）。
+> **单一事实源**：本文件 + `.agents/` 是项目唯一 AI 工程规范入口（遵循 AAIF `AGENTS.md` + `agentskills.io` 一级 Skill 规范）。按任务按需加载对应 Skill，避免一次性全量读取造成上下文稀释。
 
-## 1. 主开发工作流路由（Workflow Router）
+## 1. 工作流命令路由（9 个正交 `dev-*` Skills）
 
-| 任务类型 | 命令入口 | 内部 Workflow | 通用必读 Core Skills |
-| :--- | :--- | :--- | :--- |
-| **新功能 / PRD / 页面 / 接口开发** | `dev-development` | `.agents/workflows/development.md` | `agent-orchestration-skill`、`api-skill`（+ 所选栈 Flavor 技能） |
-| **Bug 定位与修复** | `dev-bugfix` | `.agents/workflows/bugfix.md` | `review-skill`、`testing-skill`（+ 故障域对应技能） |
-| **架构重构 / 性能优化** | `dev-refactor` | `.agents/workflows/refactor.md` | `agent-orchestration-skill`、`review-skill`、`testing-skill` |
-| **PR / 合并代码审查** | `dev-pr-review` | `.agents/workflows/pr-review.md` | `review-skill`、`testing-skill` |
-| **发版与上线检查** | `dev-release` | `.agents/workflows/release.md` | `release-skill`、`testing-skill`、`git-skill`、`tooling-skill` |
-
-## 2. 质量门禁与交付生命周期命令（Gate & Ops Skills）
-
-| 场景 | 命令入口 | 路由真源 |
+| 任务场景 | Skill 入口 | 定位与职责 |
 | :--- | :--- | :--- |
-| **代码自审（写完代码强制执行）** | `dev-code-review` | `.agents/skills/core/review-skill/references/code-review-skill/code-review-skill.md` |
-| **极简主义编码约束（防过度设计）** | `dev-ponytail` | `.agents/skills/dev-ponytail/SKILL.md` |
-| **开发前技术评审（DoR Gate）** | `dev-pre-development-review` | `.agents/skills/core/delivery-gates-skill/references/pre-development-review-skill/pre-development-review-skill.md` |
-| **提测前准入检查（DoD Gate）** | `dev-pre-test-check` | `.agents/skills/core/delivery-gates-skill/references/pre-test-check-skill/pre-test-check-skill.md` |
-| **测试影响面 / 浏览器验收** | `dev-test` | `.agents/skills/core/testing-skill/references/`（impact / verify 两个模式） |
-| **上线前门禁审查（Go / Hold / No-Go）** | `dev-pre-release-review` | `.agents/skills/core/release-skill/references/pre-release-review-skill/pre-release-review-skill.md` |
-| **迭代无指责复盘（Postmortem）** | `dev-post-development-retrospective` | `.agents/skills/core/delivery-gates-skill/references/post-development-retrospective-skill/post-development-retrospective-skill.md` |
-| **全周期交付编排 / 需求拆解** | `dev-delivery-lifecycle` / `dev-requirement-breakdown` | `.agents/skills/dev-delivery-lifecycle/SKILL.md` |
-| **任务系统操作（查看 / 领取 / 流转 / 提测）** | `dev-task` | `.agents/workflows/task-ops.md`（Jira 等 provider 由插件接入） |
+| **产品调研 / 盘问 / 需求拆解** | `.agents/skills/dev-discover/SKILL.md` | `product` / `grill` / `breakdown` |
+| **新功能 / 页面 / 接口 / 全栈开发** | `.agents/skills/dev-development/SKILL.md` | 契约先行垂直切片 + 实跑验证 + 自审 |
+| **Bug 定位与最小修复** | `.agents/skills/dev-bugfix/SKILL.md` | 先复现 → 根因 → 最小修复 → 回归单测 |
+| **行为不变重构 / 性能优化** | `.agents/skills/dev-refactor/SKILL.md` | 锁基线 → 小步演进 → 前后数据对比 |
+| **代码自审 / PR 独立审查** | `.agents/skills/dev-review/SKILL.md` | `self` / `pr` 六维审计（`[CRITICAL]` 清零） |
+| **影响面分析 / 浏览器联调验收** | `.agents/skills/dev-test/SKILL.md` | `impact` / `verify`（Console/Network/双视口） |
+| **研发四阶段门禁** | `.agents/skills/dev-gate/SKILL.md` | `dor` / `dod` / `release` / `retro` |
+| **发版与上线检查** | `.agents/skills/dev-release/SKILL.md` | 门禁 → 构建冒烟 → 合并打标 → 回滚预案 |
+| **任务系统操作** | `.agents/skills/dev-task/SKILL.md` | Provider 契约入口（默认人工清单，插件可扩展） |
 
-## 3. 按技术栈 Flavor 动态挂载的专项规范（见 `.agents/stack-profile.json`）
+## 2. 通用领域能力 Skills（按任务按需读取）
 
-- **React / <META_FRAMEWORK> (`react-nextjs`)**：`react-typescript-skill`、`nextjs-app-router-skill`、`react-state-query-skill`
-- **其他前端栈（可扩展 flavor）**：对应框架 / 状态 / 组件 skill（结构参考 `docs/archive/flavors/`）
-- **后端服务 (`backend-node` / `backend-python` / `backend-java`)**：`nodejs-backend-skill` / `python-<PY_FRAMEWORK>-skill` / `java-<JAVA_FRAMEWORK>-skill`
-- **数据与缓存队列 (`database`)**：`relational-sql-migration-skill`、`<CACHE_STORE>-cache-queue-skill`
-- **全栈协同 (`fullstack`)**：`fullstack-contract-delivery-skill`、`fullstack-auth-security-skill`、`fullstack-streaming-ai-skill`
+- **工程判断与契约**：`.agents/skills/engineering-craft/SKILL.md`
+- **安全、容错与性能**：`.agents/skills/stability-security/SKILL.md`
+- **分层测试与验证**：`.agents/skills/testing-qa/SKILL.md`
+- **视觉品味与微交互**：`.agents/skills/design-craft/SKILL.md`
+- **Git 提交与发布**：`.agents/skills/git-delivery/SKILL.md`
+- **复利记忆与子代理治理**：`.agents/skills/memory-governance/SKILL.md`
+
+## 3. 已安装技术栈专项 Skills（由 `init-template` 按实装 Flavor 动态维护）
+
+<!-- STACK_SKILLS_START -->
+- （初始化时根据 `.agents/stack-profile.json` 自动填入已安装 Flavor 的精确 Skill 路径）
+<!-- STACK_SKILLS_END -->
 
 ## 4. 全局执行铁律
 
-1. **先读后写**：识别任务类型 → 读 `.agents/project/` 项目事实源与相关 Skill → 列拟改文件（跨模块 / 高风险 / >3 文件任务落 `.agents/plans/active/`）→ 再编码。
-2. **高风险链路强制复核**：涉及认证/Token、支付/退款/配额、多租户隔离、数据库迁移、全局网关/构建配置时，编码前必读 `core/stability-skill/references/security-skill/security-skill.md`，交付时显式标记 **High Risk**。
-3. **禁止手改生成物**：ORM Client、OpenAPI 生成类型、路由清单等自动生成文件见 `.agents/rules/generated-files-rules.md`，一律改源头并重跑生成命令。
-4. **记忆复利沉淀**：非平凡踩坑根因与架构取舍写入 `.agents/memory/`（真源入 Git），禁止只留在本地临时会话。
-5. **标准交付五项**：每次任务收尾输出 `Summary` / `Changed Files` / `Risks & Compatibility` / `Tests & Validation` / `Human Review Focus`。
-6. **工程思想取舍**：涉及全局资产新增 / 抽象时机 / 性能取舍 / 重构边界时，按 `core/engineering-skill/references/engineering-philosophy-skill/engineering-philosophy-skill.md` 判断——**显式优于隐式、局部优于全局、改进优于重写**。
+1. **先读后写**：先查 `.agents/project/overview.md`、`.agents/project/conventions.md` 与 `.agents/memory/MEMORY.md`；跨模块 / 高风险 / >3 文件任务先在 `.agents/changes/<slug>/` 落盘 `proposal.md` + `tasks.md`。
+2. **高风险链路强制复核**：涉及认证、权限、支付、配额、多租户隔离、数据库迁移或全局配置时，必读 `stability-security` 并在交付中标明 **High Risk**。
+3. **确定性红线禁越**：严禁明文密钥入库、严禁手改生成物、严禁未带 `-- allow-destructive` 豁免的破坏性 DDL（由 `post-edit-check` 硬阻断）。
+4. **反自评偏差与真实验证**：复杂/高危改动委派 `diff-reviewer` 独立审查；未实际运行的测试命令严禁宣称通过。
+5. **标准交付五项**：每次收尾输出 `Summary` / `Changed Files` / `Risks & Compatibility` / `Tests & Validation` / `Human Review Focus`，非平凡踩坑写入 `.agents/memory/MEMORY.md`。
 
-## 5. 常用工程与 AI 治理命令
+## 5. 治理与门禁命令
 
 ```bash
-pnpm ai:setup-adapters    # 从 .agents/ 同步生成 Claude Code / Codex / CodeBuddy / Trae 技能与 Subagents 入口（记忆镜像需加 -- --sync-memory）
-pnpm check:adapters       # 校验多工具 Adapter 与单一事实源一致性
-pnpm check:rules          # 扫描 AGENTS.md / .agents 规则中失效路径、脚本名与过期校准日期
-pnpm ai:metrics           # 汇总本月 AI Hooks 质量门禁度量报告
+npm run ai:setup-adapters   # 按 stack-profile.json 的 tools 按需派生工具入口（加 -- --sync-memory 镜像记忆）
+npm run check               # 校验 Adapter 一致性与规则防漂移
+npm run ai:roi              # 生成团队级 AI 效能 ROI 报告（一次通过率 / 交付周期 / 硬拦截率）
 ```

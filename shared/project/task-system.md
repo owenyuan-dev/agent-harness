@@ -1,36 +1,21 @@
-# Task System（任务系统事实源）
+# Task System Configuration（任务系统 Provider 配置）
 
-> 目标项目使用哪个任务系统、如何读写、状态如何映射。未接入任务系统时保持 `provider: none`，不要臆造状态。
-> 最后校准：YYYY-MM-DD
+> 本项目核心不绑定任何任务平台；按下方 `provider` 决定 `dev-task` 的执行方式。
 
-## 1. Provider
+## 当前配置
 
-```yaml
-provider: none            # none | jira | github-issues | linear | tapd | zentao | custom
-project_key: <PROJECT_KEY>
-endpoint: <API_OR_CLI_ENTRY>
-```
+- `provider`: `none`（可选：`none` | `jira` | `github-issues` | 自定义插件名）
+- `projectKey`: （接入外部任务系统后填写）
+- `wipLimit`: `2`
 
-## 2. 通道
+## 状态映射（接入外部 Provider 后填写）
 
-| 操作 | 通道 | 说明 |
-| --- | --- | --- |
-| 查询任务 / 详情 | `<READ_CHANNEL>` | 只读 |
-| 状态流转 | `<WRITE_CHANNEL>` | 用户确认后执行 |
-| 评论 / 工时 | `<WRITE_CHANNEL>` | 幂等，禁止重复写入 |
+| 通用阶段 | Provider 状态名 |
+| :--- | :--- |
+| 待处理 | TODO |
+| 进行中 | IN_PROGRESS |
+| 阻塞 | BLOCKED |
+| 提测 | IN_REVIEW |
+| 完成 | DONE |
 
-## 3. 状态映射
-
-| 通用阶段 | Provider 状态 |
-| --- | --- |
-| 待处理 | `<TODO_STATUS>` |
-| 进行中 | `<DOING_STATUS>` |
-| 阻塞 | `<BLOCKED_STATUS>` |
-| 提测 | `<TEST_STATUS>` |
-| 完成 | `<DONE_STATUS>` |
-
-## 4. 约束
-
-- 写操作 dry-run 先行；批量操作必须可回滚或可重放。
-- 凭据只放环境变量或本地凭据文件，不入库、不进日志。
-- Provider 不可用时退回人工清单，开发主流程不被阻塞。
+> 凭据仅从环境变量或本地忽略文件读取，严禁入库。未配置 provider 时 `dev-task` 自动降级为只读人工清单模式。

@@ -15,4 +15,4 @@ node init-template.mjs /path/to/project --enhancement=multi-project-config --yes
 
 ## 历史参考（已归档）
 
-`schema-rendering`、`theme-color-system`、`monitoring` 三包源项目特性强、通用化难度高，已移出 init，归档到 `docs/archive/enhancements/`，仅作方法论参考，不再随模板分发安装。
+`schema-rendering`、`theme-color-system`、`monitoring` 三包源项目特性强、通用化难度高，已移出 init，保留在 Git 标签 `archive/v1-legacy` 中供参考，不再随模板分发安装。

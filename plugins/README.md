@@ -1,6 +1,6 @@
 # plugins/ — 可选任务系统插件
 
-> 核心只定义 provider 契约（`shared/workflows/task-ops.md`）；插件实现具体任务系统通道。
+> 核心只定义 provider 契约（`shared/skills/dev-task/SKILL.md`）；插件实现具体任务系统通道。
 
 | 插件 | 安装 | 能力 | 依赖 |
 | --- | --- | --- | --- |
@@ -10,9 +10,9 @@
 安装后：
 
 - 技能入口写入 `.agents/skills/dev-<provider>/`
-- 工作流（如有）写入 `.agents/workflows/`
+- 参考流程（如有）写入 `.agents/skills/dev-<provider>/references/` 或 `.agents/plugins/<provider>/`
 - 脚本（如有）写入 `scripts/plugins/<provider>/`
 - 插件说明写入 `.agents/plugins/<provider>/README.md`
 - `stack-profile.json` 记录 `plugins`
 
-新增 provider 按 `task-ops` 五步接入：登记 `task-system.md`、最小适配器、dry-run、幂等、降级。
+新增 provider 按 `dev-task` 契约五步接入：登记 `task-system.md`、最小适配器、dry-run、幂等、降级。

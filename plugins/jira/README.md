@@ -1,6 +1,6 @@
 # Jira 插件（可选）
 
-> 面向使用 Jira 的团队。默认不安装；任务系统的通用契约与流程在 `shared/workflows/task-ops.md`，Jira 只是其中一个 provider。
+> 面向使用 Jira 的团队。默认不安装；任务系统的通用契约与流程在 `shared/skills/dev-task/SKILL.md`，Jira 只是其中一个 provider。
 
 ## 安装
 
@@ -42,8 +42,8 @@ project_key: <JIRA_PROJECT_KEY>
 
 - 未注册 MCP 或未安装 CLI 时，只输出人工操作清单，不写状态。
 - 凭据缺失、权限不足、状态未知时停止并报告阻塞，不猜测。
-- 完整团队 Jira 手册见 `docs/archive/jira/team-usage-jira.md`（仅参考，不随 init 复制）。
+- 完整团队旧版 Jira 手册保留在 Git 标签 `archive/v1-legacy`（运行 `git show archive/v1-legacy:docs/archive/jira/team-usage-jira.md` 查看，不随 init 复制）。
 
 ## 扩展其他任务系统
 
-新增 provider 时按 `shared/workflows/task-ops.md` 的五步接入：登记 `task-system.md`、实现最小适配器、dry-run、幂等、降级。插件目录使用 `plugins/<provider>/`，不需要改核心流程。
+新增 provider 时按 `shared/skills/dev-task/SKILL.md` 的契约接入：登记 `task-system.md`、实现最小适配器、dry-run、幂等、降级。插件目录使用 `plugins/<provider>/`，不需要改核心流程。

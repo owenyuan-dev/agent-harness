@@ -1,50 +1,23 @@
-# 测试环境、接口调试与测试账号地图（Testing Environment & Accounts）
+# Testing Environment（本地测试地图 · 入 Git）
 
-> 本文件入 Git，作为 AI 与开发者跨会话测试的**唯一非敏感事实源**。
-> **安全红线**：本文件**严禁**写入真实生产密码、真实 API Key 或线上用户数据；本地开发测试密码统一通过被 `.gitignore` 忽略的 `.env.test` 注入。
+> 仅记录端口、健康检查、造数命令与固定本地测试角色，**严禁在此文件写入真实密码、Token 或 API Key**（凭证仅放 `.gitignore` 忽略的 `.env.test`）。
 
----
+## 1. 本地服务与健康检查
 
-## 1. 本地服务与调试入口
+| 服务 | 本地地址 | 健康检查接口 | 启动命令 |
+| :--- | :--- | :--- | :--- |
+| Web / 前端 | `http://localhost:3000` | `/` | `npm run dev` |
+| API / 服务端 | `http://localhost:4000` | `/health` | `npm run dev:api` |
 
-| 服务 | 本地地址 | 端口 | 健康检查 / 文档入口 | 启动命令 |
-| :--- | :--- | :---: | :--- | :--- |
-| **API 后端** | `http://127.0.0.1:<API_PORT>` | `<API_PORT>` | `GET /api/v1/health` · `/docs` | `pnpm dev:api` |
-| **Web 用户端 (PC+H5)** | `http://localhost:<WEB_PORT>` | `<WEB_PORT>` | `/` | `pnpm dev:web` |
-| **Admin 管理后台** | `http://localhost:<ADMIN_PORT>` | `<ADMIN_PORT>` | `/` | `pnpm dev:admin` |
+## 2. 幂等测试数据与角色
 
----
+- **造数命令**：（如 `npm run db:seed` — 必须可重复执行且幂等）
+- **固定本地测试角色**（密码从 `.env.test` 读取）：
+  - `STANDARD_USER`：普通用户主路径验证
+  - `PRO_USER`：付费/配额与高级能力验证
+  - `ADMIN_USER`：后台与权限隔离验证
 
-## 2. 幂等测试数据准备（Seed & Reset）
+## 3. 自动化测试命令
 
-```bash
-# 1. 启动本地隔离数据库与缓存容器
-pnpm infra:up
-
-# 2. 推送 Schema 并幂等灌入 3 个标准本地测试角色与示例数据（可重复执行）
-pnpm db:push
-pnpm db:seed
-```
-
----
-
-## 3. 本地固定测试角色矩阵（Dev / Test Only）
-
-> 真实密码值维护在本地 `.env.test`（参考 `.env.test.example`），本表只登记角色语义、固定邮箱与环境变量名。
-
-| 角色标识 | 固定测试邮箱 | 权限 / 套餐等级 | 密码环境变量 | 典型测试场景 |
-| :--- | :--- | :--- | :--- | :--- |
-| `FREE_USER` | `free@example.local` | `USER` / `FREE` | `TEST_FREE_PASSWORD` | 注册登录、普通 CRUD、免费配额超限 `429`、水平越权拦截 |
-| `PRO_USER` | `pro@example.local` | `USER` / `PRO` | `TEST_PRO_PASSWORD` | 付费免限流验证、高级功能与跨用户数据隔离对比 |
-| `ADMIN_USER` | `admin@example.local` | `ADMIN` / `PRO` | `TEST_ADMIN_PASSWORD` | 独立管理后台登录、运营审计、队列监控与权限拦截 |
-
----
-
-## 4. 登录态缓存与接口冒烟规范
-
-1. **E2E 登录态复用**：登录态快照统一保存在 `e2e/.auth/{free,pro,admin}.json`（已加入 `.gitignore`），避免每条用例重复登录。
-2. **常用测试命令**：
-   - L1/L2 单测与接口集成：`pnpm test`
-   - L3 确定性 E2E：`pnpm test:e2e`
-   - L4 交互式浏览器验收：触发 `/dev-test verify` 或委派 `qa-verifier`
-3. **测试专用辅助接口红线**：如项目提供重置配额/清理测试数据的内部辅助端点，必须强校验 `NODE_ENV !== "production"`，生产环境严禁注册。
+- **L1/L2 单测与集成测试**：`npm test`
+- **L3 核心 E2E**：`npm run test:e2e`（登录态缓存放 `.gitignore` 忽略目录）

@@ -1,104 +1,109 @@
 # ai-template — Multi-Stack AI Engineering Harness
 
-> 一份 `AGENTS.md` + 一套 `.agents/`，派生 Claude Code / Codex / CodeBuddy / Trae 入口，按技术栈叠加 flavor，零运行时依赖。
+> 一份精简 `AGENTS.md`（≤50 行）+ 一级平铺 AAIF `.agents/skills/` + 开箱即用的确定性硬门禁 Hooks，按需装配 `profile` 与 `tools`，零运行时依赖。
 
 ## 2026：瓶颈在 Harness，不在模型
 
-模型能力已经够用，团队真正卡住的是四件事，本仓分别给出可落地的答案：
+模型基座能力已足够强，团队落地 AI Coding 真正卡住的是四件事，本仓分别给出确定性工程解法：
 
-1. **Prompt 会漂移** → 把约束写成 `AGENTS.md` + `.agents/rules`，由确定性脚本巡检失效路径与过期规则，而不是反复补提示词。
-2. **工具各有入口** → 只维护一份 `.agents/`，`setup-adapters` 派生四工具技能与子代理入口，`check:adapters` 校验不漂移。
-3. **上下文越堆越贵** → 按 `agentskills.io` 规范做渐进式披露：`SKILL.md` 只留触发与红线，长示例放 `references/`，按任务加载。
-4. **经验无法复利** → `.agents/memory/` 作为进 git 的踩坑账本，配合 `governance-skill` 与团队级 AI ROI 月报，把"这次怎么修好的"变成下次的默认约束。
+1. **反 Context Bloat（拒绝上下文稀释）** → 打破 `rules/` + `workflows/` + `core/` + `dev-*` 四层套娃，收口为 **AAIF 双标准**：≤50 行 `AGENTS.md`（安装时动态渲染实装技术栈路径，零占位符断链）+ 一级平铺 `.agents/skills/<name>/SKILL.md` + 扁平 `references/`。
+2. **从软提醒到确定性硬传感器** → `post-edit-check.mjs` 与 `scan-sensitive.mjs` 内置 **Warn (`exit 0`) / Hard Block (`exit 2`)** 双级门禁（拦截明文密钥、手改生成物、未豁免破坏性 DDL、契约漂移），初始化默认无损接线到 `.claude/settings.json`。
+3. **单一事实源 + 按需装配** → 仅维护一份 `.agents/`，支持 `--profile=minimal|standard|full` 与 `--tools=claude,codex,codebuddy,trae` 按需派生（默认不污染未启用工具目录），`check:adapters` 校验零漂移。
+4. **复利记忆与轻量 Spec** → 中大/高风险任务走 `.agents/changes/<slug>/{proposal.md,tasks.md}`，踩坑沉淀到进 Git 的 `.agents/memory/MEMORY.md`，配合 `ai:roi` 追踪一次通过率与硬拦截率。
 
-一句话：**Agent = Model + Harness**。本仓提供的是 Harness。
+一句话：**Agent = Model + Harness**。本仓提供的是可验证、可升级、零依赖的 Executable Harness。
 
 ## 30 秒上手
 
 ```bash
-# 首版推荐切片：React + Node + 数据库 + 全栈协同
+# 首版推荐切片：React + Node + 数据库 + 全栈协同（默认 standard 档 + Claude Hooks 自动接线）
 node init-template.mjs /abs/path/to/your-app --preset=fullstack-react-node --yes --setup
 
-# 查看可选组合与成熟度
+# 极简轻量接入（~35 文件：核心工作流 + 所选栈 Skill + 硬门禁 Hooks）
+node init-template.mjs /abs/path/to/your-app --preset=fullstack-react-node --profile=minimal --yes --setup
+
+# 按需启用多工具入口（默认仅 claude；codex 原生免复制）
+node init-template.mjs /abs/path/to/your-app --preset=fullstack-react-node --tools=claude,codex,codebuddy --yes --setup
+
+# 查看可选组合与插件
 node init-template.mjs --list-presets
 node init-template.mjs --list-flavors
+node init-template.mjs --list-plugins
 
-# 已有项目升级模板资产（保留 .agents/project 与 .agents/memory）
+# 已有项目无损升级（保留 .agents/project、.agents/memory、.agents/changes 与自定义 .claude/settings.json）
 node init-template.mjs /abs/path/to/your-app --upgrade --yes
 ```
 
-生成后进入目标项目，按 `docs/CHECKLIST.md` 改写 `.agents/project/` 并跑：
+生成后进入目标项目，按 [docs/CHECKLIST.md](./docs/CHECKLIST.md) 改写 `.agents/project/`（仅 4 份高维护率事实文件）并运行：
 
 ```bash
-npm run check          # adapters + rules
-npm run check:contract:sync   # 未启用契约同步时自动跳过
+npm run check                 # adapters + rules 防漂移
+npm run check:contract:sync   # 未启用契约同步时软跳过
 ```
 
-`examples/demo.mjs` 可在 30 秒内生成一个可复制的最小示例仓。
+运行 `node examples/demo.mjs` 可在 30 秒内生成一个完整可验证的最小示例仓。
 
-## 架构
+## 架构（AAIF 双层正交体系）
 
 ```text
-AGENTS.md                 唯一权威入口（根 + 模块级）
+AGENTS.md                 唯一权威总入口（≤50 行，动态渲染实装 Flavor 精确路径）
 .agents/
-  skills/                 13 个通用入口 + 16 个 dev-* 命令入口（含 dev-task；装 Jira 插件后为 17）
-  workflows/              六阶段交付流程（需求、开发、BugFix、重构、评审、发布）
-  rules/                  高风险链路、生成物、平台与项目红线
-  agents/                 planner / code-researcher / diff-reviewer / test-writer 等
-  project/                项目事实源（接入后按实际重写）
+  skills/                 一级平铺 AAIF Skills（原生被 Claude / Codex / OpenCode 自动发现）
+    dev-*/                9 个正交工作流（discover / development / bugfix / refactor / review / test / gate / release / task）
+    <domain>/             6 个高密度领域包（engineering-craft / stability-security / testing-qa / design-craft / git-delivery / memory-governance）
+    <flavor-skill>/       所选技术栈专项 Skill（扁平安装）
+  agents/                 8 个独立上下文专业子代理（diff-reviewer / code-researcher / test-writer / qa-verifier 等）
+  project/                4 份高维护率事实源（overview / conventions / testing-env / task-system）
   memory/                 跨会话复利记忆（进 git）
-  templates/              任务、评审、发布、复盘模板
-flavors/                  首版 4 个已验证技术栈
-  react-nextjs/ backend-node/ database/ fullstack/
-enhancements/             multi-project-config（可选）
+  changes/                轻量 Spec 变更目录（中大/高风险任务按需创建 proposal.md + tasks.md）
+  templates/              高频工程文档模板（standard 6 份 / full 追加 E2E 与复盘演进模板）
+  presets/                栈识别与确定性 Hook 规则模式配置
+flavors/                  首版 4 个已验证技术栈（react-nextjs / backend-node / database / fullstack）+ Python / Java
+enhancements/             multi-project-config（多品牌构建期配置，可选）
 plugins/                  任务系统适配：jira / github-issues（可选，默认不装）
 starters/                 fullstack-saas Monorepo 蓝图（可选）
-scripts/                  零依赖 Node 脚本（门禁、同步、度量、契约）
+scripts/                  零依赖 Node 脚本（硬门禁 Hooks、按需 Adapter、契约同步、ROI 度量）
+tests/                    Node 20+ 原生 node:test 零依赖单测套件
 ```
 
-## 首版 Flavor
+## 内置 Flavor
 
 | Flavor | 覆盖 |
-|---|---|
+| :--- | :--- |
 | `react-nextjs` | React 19 / Next.js 16 App Router、TanStack Query、Zustand、严格 TS |
 | `backend-node` | Fastify 5 / NestJS、BullMQ、TypeScript |
 | `database` | PostgreSQL / MySQL / pgvector、Redis Lua 与队列 |
 | `fullstack` | 契约同步、双 Token 鉴权、SSE 流式 AI、全栈测试 |
 
 `backend-python`（FastAPI / LangGraph / MCP）与 `backend-java`（Spring Boot 3）保留可安装。
-`uni-app`、`admin-naive`、`vue-base` 已归档到 `docs/archive/flavors/`，需要时手动接入。
+旧版 `uni-app`、`admin-naive`、`vue-base` 及历史归档保留在 Git 标签 `archive/v1-legacy`，找回方式见 [docs/MIGRATION-2026.md](./docs/MIGRATION-2026.md)。
 
-## 确定性门禁
+## 确定性门禁与硬传感器
 
-| 命令 | 作用 |
-|---|---|
-| `check:adapters` | 16 个 `dev-*` 在四工具端的一致性 |
-| `check:skills` | Agent Skills 目录结构、name、description、metadata |
-| `check:links` | Markdown 链接与反引号路径可达 |
-| `check:neutrality` | `shared/` 不混入具体技术栈 |
-| `check:hygiene` | 开源脱敏硬门禁（内部路径、品牌、域名、Jira 前缀） |
-| `check:rules` | 规则中的失效路径、脚本名、过期校准日期 |
-| `check:contract:sync` | 契约副本与锚版本漂移 |
+| 机制 / 命令 | 作用 |
+| :--- | :--- |
+| `post-edit-check.mjs` | **Hard Block (`exit 2`)**：明文密钥、手改生成物、未带 `-- allow-destructive` 豁免的破坏性 DDL、严格模式契约漂移；**Warn (`exit 0`)**：`as any`、异步阻塞、High Risk 链路提醒 |
+| `scan-sensitive.mjs` | **Hard Block (`exit 2`)**：拦截含真实密钥 / 私钥 / 生产凭证的 Prompt |
+| `npm run check:adapters` | 一级 AAIF Skill 与各派生端一致性校验 |
+| `npm run check:skills` | AAIF 一级平铺、扁平 `references/`、`name` / `description` / `metadata` 硬校验 |
+| `npm run check:links` | Markdown 链接、仓库路径与技能名路由可达性硬门禁 |
+| `npm run check:neutrality` | `shared/` 与根文档语言/框架中性门禁 |
+| `npm run check:hygiene` | 开源脱敏硬门禁（内部路径、品牌、域名、Jira 前缀） |
+| `npm run check:rules` | 目标仓规则失效路径、脚本名与过期校准日期防漂移 |
+| `npm test` | Node 原生 `node:test` 零依赖自动化单测（覆盖初始化、升级、硬阻断 Hooks、契约同步） |
 
-新接入项目会写入 `.agents/.scaffold`：项目事实未改写前，`check:rules` 的路径告警不阻断；改写完成后删除该文件即转硬门禁。
+新接入项目自动写入 `.agents/.scaffold`：项目事实未改写前，`check:rules` 路径告警不阻断；改写完成后删除该文件即转硬门禁。
 
-## 与 Prompt 包 / 框架的区别
+## 文档导航
 
-- 不是 Prompt 合集：规则、流程、门禁、记忆分层，可被检查。
-- 不是运行时框架：纯 Node 内置脚本，不引入第三方依赖，不侵入业务代码。
-- 不是单一工具插件：`AGENTS.md` 为源，四工具入口由脚本派生。
-- 不做"更聪明的模型"：只把团队已经验证过的工程约束，变成 Agent 每次都绕不过去的默认路径。
-
-## 文档
-
-- [QUICKSTART.md](./QUICKSTART.md) — 10 分钟接入
-- [TEAM_USAGE.md](./TEAM_USAGE.md) — 团队落地与 Jira 协作
-- [docs/CHECKLIST.md](./docs/CHECKLIST.md) — 项目事实与占位符清单
-- [docs/MIGRATION-2026.md](./docs/MIGRATION-2026.md) — 从 CLAUDE.md / 扁平 skill / 旧 flavor 迁移
-- [flavors/README.md](./flavors/README.md) — flavor 矩阵与组合配方
-- [starters/fullstack-saas/README.md](./starters/fullstack-saas/README.md) — 可选 Monorepo starter 蓝图
+- [QUICKSTART.md](./QUICKSTART.md) — 10 分钟接入与装配选项速查
+- [TEAM_USAGE.md](./TEAM_USAGE.md) — 团队研发日常协作手册
+- [docs/CHECKLIST.md](./docs/CHECKLIST.md) — 接入检查与项目事实源清单
+- [docs/MIGRATION-2026.md](./docs/MIGRATION-2026.md) — 旧版模板升级与 `archive/v1-legacy` 归档找回指南
+- [flavors/README.md](./flavors/README.md) — Flavor 矩阵与组合配方
+- [starters/fullstack-saas/README.md](./starters/fullstack-saas/README.md) — 可选 Monorepo Starter 蓝图
 - [CONTRIBUTING.md](./CONTRIBUTING.md) / [SECURITY.md](./SECURITY.md) / [CHANGELOG.md](./CHANGELOG.md)
 
-## 状态
+## 协议与状态
 
-MIT。首版以 GitHub 分发，暂不发 npm。演进记录见 [docs/archive/AUDIT-AND-ROADMAP-2026.md](./docs/archive/AUDIT-AND-ROADMAP-2026.md)。
+MIT License。零第三方运行时依赖，基于 Node.js 20+ 原生模块构建。演进历史见 [CHANGELOG.md](./CHANGELOG.md)。

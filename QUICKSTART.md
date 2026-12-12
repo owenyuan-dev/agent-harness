@@ -1,230 +1,122 @@
 # 快速接入（QUICKSTART）
 
-> 在新项目使用本模板的完整操作手册。3 步接入 + 命令速查 + 各 AI 工具差异 + 验证排错。
+> 3 步完成目标项目接入：选择 Preset / Profile → 填写 4 份核心项目事实 → 启动确定性门禁与 `dev-*` 工作流。
 
 ---
 
 ## 前置条件
 
-- 目标项目可以是**前端 / 后端 / 全栈**任意形态，技术栈由下方 preset 矩阵决定。
-- 已装 **Node.js ≥ 20**（脚本仅用 Node 内置模块，无需第三方运行时依赖）。
-- 本模板仓库可直接指向目标项目；也可把整个仓库拷到任意位置后按实际路径调用。
+- 目标项目可为**前端 / 后端 / 全栈**任意形态。
+- 已安装 **Node.js ≥ 20**（全部脚本仅依赖 Node 内置模块，零第三方运行时依赖）。
 
 ---
 
-## 第 1 步：运行初始化（选 preset 或 flavor，自动合并）
+## 第 1 步：一键初始化（按需装配 Profile / Tools / Hooks）
 
 ```bash
-# 交互式两步向导：先选项目类型，再选客户端形态
+# 交互式两步向导（项目类型 × 客户端形态）
 node init-template.mjs /path/to/your-project
 
-# 直接指定 preset（推荐，可复现）
-node init-template.mjs /path/to/your-project --preset=fullstack-react-node
+# 推荐：指定 preset 非交互初始化（默认 standard 档 + Claude Hooks 自动接线）
+node init-template.mjs /path/to/your-project --preset=fullstack-react-node --yes --setup
 
-# 高级：直接选 flavor（逗号分隔）
-node init-template.mjs /path/to/your-project --flavor=react-nextjs,backend-node,database,fullstack
+# 极简轻量档（仅核心工作流 + 核心领域基线 + 所选栈 Skill + 硬门禁 Hooks）
+node init-template.mjs /path/to/your-project --preset=fullstack-react-node --profile=minimal --yes --setup
 
-# 预览 / 列举
-node init-template.mjs /path/to/your-project --dry-run
+# 完整治理档（追加 E2E 骨架、月度复盘模板与全套治理脚本）
+node init-template.mjs /path/to/your-project --preset=fullstack-react-node --profile=full --yes --setup
+
+# 按需启用多工具入口（默认仅 claude；可选 claude,codex,codebuddy,trae）
+node init-template.mjs /path/to/your-project --preset=fullstack-react-node --tools=claude,codex,codebuddy --yes --setup
+
+# 可选：写入 Git pre-commit 钩子（配合 git config core.hooksPath .githooks 生效）
+node init-template.mjs /path/to/your-project --preset=fullstack-react-node --git-hooks --yes --setup
+
+# 可选：安装任务系统插件（默认不装，可选 jira / github-issues）
+node init-template.mjs /path/to/your-project --preset=fullstack-react-node --plugin=jira --yes --setup
+
+# 预览与列举
+node init-template.mjs /path/to/your-project --dry-run --yes
 node init-template.mjs --list-presets
 node init-template.mjs --list-flavors
 node init-template.mjs --list-plugins
-
-# 可选：安装 Jira 任务系统插件（默认不装）
-node init-template.mjs /path/to/your-project --preset=fullstack-react-node --plugin=jira --yes --setup
 ```
 
-`--preset` 的二维矩阵定义在 `.agents/presets/project-types.json`（项目类型 × 客户端形态），每项标注 `verified` / `reference` / `planned` 成熟度。首版推荐：
-`fullstack-react-node`（`react-nextjs + backend-node + database + fullstack`，已验证无冲突）。
+### 初始化会自动完成的事
 
-交互式选择：
-
-| 提示 | 选项 | 怎么选 |
-|------|------|--------|
-| **1/2 项目类型** | 前端 / 后端 / 全栈 / 数据密集型 | 决定技术栈大类 |
-| **2/2 客户端形态** | Web / SSR / 桌面（多端 / 小程序 / PC 中后台 preset 已随 flavor 归档） | 与项目类型交叉定位 preset；无匹配时回退手动选 flavor |
-| **enhancement** | y/n | 仅 multi-project-config；单项目选 n |
-| **plugin** | y/n | 仅 Jira 适配；不用 Jira 选 n |
-| **确认** | y/n | y 开始拷贝 |
-| **跑 setup-adapters** | y/n | y 立即生成工具入口（也可第 2 步手动跑） |
-
-> `--yes` 且未指定 preset/flavor 时，默认采用 `fullstack-react-node`。
-
-**init 自动做的事**：
-1. 拷 `shared/`（总是）→ 目标项目 `AGENTS.md`（主入口）+ `.agents/` + `scripts/ai-hooks/` + `.codex/` + `.codebuddy/rules/`
-2. 拷选中 flavor → 补场景专属 skill / rules / project 占位 / mdc（flavor 的 `rules/*.mdc` 分发到 `.codebuddy/rules`，作为 CodeBuddy 场景路由索引）
-3. 拷选中 enhancement → 补可选能力
-4. 合并各 `package.json.snippet` 到目标 `package.json`（scripts + devDependencies，默认不覆盖已有）
-5. 参照 `docs/CHECKLIST.md` 填写占位符
+1. **动态生成根 `AGENTS.md`**：根据实际选中的 Flavors 与 Plugins，精确填入 `.agents/skills/<name>/SKILL.md` 路由路径，杜绝占位符断链。
+2. **一级平铺 AAIF Skills**：将工作流 Skill（`dev-*`）、通用领域 Skill 与所选技术栈 Skill 统一落位到 `.agents/skills/<name>/SKILL.md`。
+3. **自动无损接线 Hooks**：默认将 `scan-sensitive`、`post-edit-check`、`stop-validate` 无损合并进 `.claude/settings.json`（保留你已有配置，不重复追加；传 `--no-hooks` 可跳过）。
+4. **按需派生工具入口**：仅针对 `--tools` 声明的工具生成目录；`codex` 原生直读 `AGENTS.md` + `.agents/skills/` 免复制。
+5. **写入托管清单与脚手架标记**：生成 `.agents/stack-profile.json`、`.agents/.template-manifest.json` 与 `.agents/.scaffold`，为后续 `--upgrade` 无损升级打底。
 
 ---
 
-## 第 2 步：梳理项目内容到 .agents/project/（★ 关键，让 AI 理解你的项目）
+## 第 2 步：填写 4 份核心项目事实（`.agents/project/`）
 
-init 合并后，目标项目的 `.agents/project/` 是**骨架占位**。dev-* 工作流读这些文件建立上下文，**必须按目标项目实际重写**。两种方式：
+初始化后的 `.agents/project/` 是极简骨架，只需按目标项目实际填写 **4 份高维护率文件**（`minimal` 档仅需前 2 份）：
 
-### 方式 A：AI 自动分析（推荐，省时精准）
+| 文件 | 填写内容 | 优先级 |
+| :--- | :--- | :---: |
+| `.agents/project/overview.md` | 项目定位、目录结构、核心业务链路与高风险模块 | ★★★ 必填 |
+| `.agents/project/conventions.md` | 构建/检查/测试真实命令、生成物禁手改清单、核心编码约定 | ★★★ 必填 |
+| `.agents/project/testing-env.md` | 本地启动端口、测试账号、环境变量与浏览器验收入口 | ★★ 推荐 |
+| `.agents/project/task-system.md` | 任务系统 Provider（默认 `none`，装插件后改 `jira` 或 `github-issues`） | ★ 按需 |
 
-接入后对 AI 工具说：
+> 填完后删除 `.agents/.scaffold`，再运行 `npm run check`，规则防漂移即从告警转为硬门禁。
 
-```
-请执行 tooling-skill 的项目接入流程分析本项目，生成 .agents/project/ 内容并填占位符。
-```
+---
 
-AI 会：
-1. 跑 `node scripts/scan-project.mjs` → 输出技术栈 / 目录 / 业务模块 JSON（零依赖，秒级）
-2. 基于分析生成 `project-overview` / `folder-structure` / `business-glossary` / `api-standard` 等草稿
-3. 批量替换占位符（`<HTTP_LIB>` → 实际库 等）
-4. 输出接入报告 + 待人工确认项（业务术语 / 高风险链路需人工补）
-
-详见 [shared/skills/core/tooling-skill/references/project-bootstrap-skill/project-bootstrap-skill.md](./shared/skills/core/tooling-skill/references/project-bootstrap-skill/project-bootstrap-skill.md)。
-
-### 方式 B：手动填
+## 第 3 步：验证门禁与开始使用 `dev-*` 工作流
 
 ```bash
 cd /path/to/your-project
-ls .agents/project/        # 9 个骨架文件
+npm run ai:setup-adapters   # 按 stack-profile.json 的 tools 派生工具入口（加 -- --sync-memory 镜像记忆）
+npm run check               # 校验 Adapter 一致性与规则防漂移
 ```
 
-按 [shared/project/README.md](./shared/project/README.md) 逐个重写（参考下方表格）。
+### 9 个正交 `dev-*` 工作流速查
 
-按重要性逐个填：
+| 任务场景 | 入口 Skill | 说明 |
+| :--- | :--- | :--- |
+| 产品调研 / 方案盘问 / 需求拆解 | `dev-discover` | `product` / `grill` / `breakdown` |
+| 新功能 / 页面 / 接口 / 全栈开发 | `dev-development` | 契约先行垂直切片 + 实跑验证 + 自审 |
+| Bug 定位与最小修复 | `dev-bugfix` | 先复现 → 根因 → 最小修复 → 回归单测 |
+| 行为不变重构 / 性能优化 | `dev-refactor` | 锁基线 → 小步演进 → 前后对比 |
+| 代码自审 / PR 独立审查 | `dev-review` | `self` / `pr` 六维审计（`[CRITICAL]` 清零） |
+| 影响面分析 / 浏览器联调验收 | `dev-test` | `impact` / `verify`（Console/Network/双视口） |
+| 研发四阶段质量门禁 | `dev-gate` | `dor` / `dod` / `release` / `retro` |
+| 发版与上线检查 | `dev-release` | 门禁 → 构建冒烟 → 合并打标 → 回滚预案 |
+| 任务系统操作 | `dev-task` | Provider 契约入口（默认人工清单，插件可扩展） |
 
-| 文件 | 填什么 | 优先级 |
-|------|--------|--------|
-| `project-overview.md` | 项目定位 / 技术栈 / 核心模块 / 核心业务链路 | ★★★ 必填 |
-| `folder-structure.md` | 你的目录结构 / 模块或分包划分 | ★★★ 必填 |
-| `business-glossary.md` | 业务术语词典（领域名词 / 高风险业务词） | ★★★ 必填 |
-| `api-standard.md` | 请求层实际方案（填 `<HTTP_LIB>` = 你的库） | ★★★ 必填 |
-| `state-standard.md` | 状态层方案（`<STORE_LAYER>`） | ★★ |
-| `ui-standard.md` | UI 库 / 样式约定（`<UI_LIB>`） | ★★ |
-| `platform-differences.md` | 平台差异 / 条件编译（<MULTI_PLATFORM_STACK> 用；admin 跳过） | ★ 按场景 |
-| `release-standard.md` | 发布流程 / 多项目构建（若装 multi-project 增强） | ★ 按需 |
+### 各 AI 工具调用方式
 
-同时填 `docs/CHECKLIST.md` 的占位符（`<HTTP_LIB>` / `<UI_LIB>` / `<BUSINESS_DOMAINS>` 等），与 project 文件保持一致。
-
-> 💡 **关于依赖**：模板**零运行时依赖**——ai-hooks 脚本纯 Node 内置，skills/workflows 是文档资产，**无需 `pnpm install` 模板本身**。各 flavor 的 `package.json.snippet` 只是依赖**建议清单**（<UI_LIB> / <UI_LIB> 等），按需手动加到你项目的 `package.json`，不是 init 后的必装步骤。
-
-## 第 3 步：生成工具入口 + 校验
-
-```bash
-# 模板本身不需要安装；下面命令已由 init 合并进你项目的 package.json scripts
-pnpm ai:setup-adapters     # 生成 .claude/skills/dev-*/ + .codebuddy/skills/dev-*/
-pnpm check:adapters        # 校验三端 adapter 一致（必须全绿）
-```
-
-```bash
-# 定位所有待填占位（占位符统一为 <UPPER_SNAKE_CASE> 裸 token）
-grep -rnE '<[A-Z][A-Z_]{2,}>' --include='*.md' --include='*.mdc' --include='*.ts' .
-# 或打开 docs/CHECKLIST.md 逐条填
-```
-
-最少要填（让模板生效）：
-
-| 占位符 | 填什么 | 示例 |
-|--------|--------|------|
-| `<HTTP_LIB>` | 请求库 | `axios` / `<HTTP_LIB>` |
-| `<HTTP_LAYER>` | 请求层路径 | `src/api/request.ts` / `src/http/<HTTP_LIB>.ts` |
-| `<UI_LIB>` | UI 库 | `<UI_LIB>` / `<UI_LIB>` |
-| `<STORE_LAYER>` | 持久化方案 | `<STATE_LIB>-plugin-persistedstate` / `uniStorage` |
-| `<BUSINESS_DOMAINS>` | 业务模块名 | `system/order/user` / `Mall/Mine` |
-| `<GEN_FILES>` | 生成文件清单 | 补充项目特有的（基础清单已含 `src/types/`） |
-
-> 完整占位符表见 [docs/CHECKLIST.md](./docs/CHECKLIST.md)，按 flavor × enhancement 分组。
+| 工具 | 调用方式 | 同步说明 |
+| :--- | :--- | :--- |
+| **Claude Code** | `/dev-development` 或自然语言提及 `dev-development` | `--setup` 或 `npm run ai:setup-adapters` 自动派生 `.claude/skills/` 与 `.claude/agents/` |
+| **Codex** | 直接提及 `dev-development` 等工作流 | 原生直读根 `AGENTS.md` + `.agents/skills/`，免复制 |
+| **CodeBuddy** | 在对话中触发 `dev-*` Skill | 需在 `--tools` 中包含 `codebuddy`，由 `ai:setup-adapters` 同步 |
+| **Trae** | 在对话中触发 `dev-*` Skill | 需在 `--tools` 中包含 `trae`，由 `ai:setup-adapters` 同步 |
 
 ---
 
-## 第 4 步：用 dev-* skills 触发 AI 工作流
+## 升级已有项目
 
-接入后，AI 工具（Claude Code / Codex / Trae / CodeBuddy）通过 **dev-\* 入口**触发流程：
-
-| 要做什么 | 入口 | 内部 workflow |
-|---------|------|--------------|
-| 新功能 / PRD / 新页面 / 新组件 / 接接口 / 需求分析 | `dev-development` | development.md |
-| 修 Bug / 页面报错 / 兼容问题 | `dev-bugfix` | bugfix.md |
-| 重构 / 性能优化 / 包体优化 / 拆分收敛 | `dev-refactor` | refactor.md |
-| 代码审查 / 提交前审查 / PR Review | `dev-pr-review` | pr-review.md |
-| 发布 / 上线 / 回滚 | `dev-release` | release.md |
-
-### 各 AI 工具怎么调
-
-| 工具 | 调用方式 | 是否需额外初始化 |
-|------|---------|----------------|
-| **Claude Code** | `/dev-development` 或 prompt 写 `dev-development` | 需跑过 `pnpm ai:setup-adapters`（生成本地 `.claude/skills/`） |
-| **Codex** | prompt 写「请使用 dev-development 工作流...」 | 不需要（Codex 读 `AGENTS.md` + `.agents/skills/dev-*/`） |
-| **Trae** | prompt 写「请使用 dev-development 工作流...」 | 不需要（读 `.trae/rules/project_rules.md` 路由） |
-| **CodeBuddy** | prompt 写「请使用 dev-development 工作流...」 | 不需要（读 `.codebuddy/rules/` + `.codebuddy/skills/dev-*/`） |
-
-示例 prompt：
-```
-请使用 dev-development 工作流，处理：新增一个订单列表页。
+```bash
+node /path/to/ai-template/init-template.mjs /path/to/your-project --upgrade --yes
 ```
 
-AI 会自动读 workflow + 对应 skill + 识别高风险链路，结束输出 Summary / Changed Files / Platform Risks / Tests / Human Review Focus。
-
-团队成员的日常使用手册（七阶段流程 × 工作流选择 × Jira 操作 × Prompt 模板）见 [TEAM_USAGE.md](./TEAM_USAGE.md)，接入后建议拷贝到目标项目并按文末「接入者：如何复用本手册」裁剪。
+- 自动保留 `.agents/project/`、`.agents/memory/`、`.agents/changes/` 与已装 `profile` / `tools` / `plugins`。
+- 若你曾自定义托管 Skill 文件，升级不会覆盖你的改动，而是生成 `<file>.template-new` 供人工合并。
+- 无损保留 `.claude/settings.json` 中的已有设置与自定义 Hook。
 
 ---
 
-## 命令速查
+## 常见排错
 
-| 场景 | 命令 |
-|------|------|
-| 初始化模板到目标项目 | `node init-template.mjs /path/to/project` |
-| 预览（不写盘） | 加 `--dry-run` |
-| 强制覆盖已存在文件 | 加 `--force` |
-| 生成 dev-* 工具入口 | `pnpm ai:setup-adapters` |
-| 校验 adapter 一致 | `pnpm check:adapters` |
-| AI 度量月报 | `pnpm ai:metrics` |
-| 同步记忆到 adapters | `pnpm ai:memory-pull` |
-| 校验记忆一致性 | `pnpm ai:memory-check` |
-| 扫描项目技术栈 | `pnpm scan:project` |
-
----
-
-## 验证与排错
-
-### 验证接入成功
-```bash
-pnpm check:adapters       # 应输出「全部 adapter 与单一事实源一致」
-ls .claude/skills/dev-*/   # 16 个 dev-* adapter 全部派生（含 gate / Jira 入口，属正常）
-```
-
-随便跑一个 workflow（如 `dev-development`），确认 AI 能读到 skill 路由、无引用断裂。
-
-### 常见问题
-
-| 问题 | 原因 / 解决 |
-|------|------------|
-| `check:adapters` 报必读 skills 漂移 | 改了 dev-* SKILL.md 的「必读 skills」但没同步 `sync-adapters.mjs` SKILL_MAP。两者必须一致，见 `shared/templates/adapter-snippets.md` |
-| Claude Code 找不到 `/dev-development` | 没跑 `pnpm ai:setup-adapters` 生成本地 `.claude/skills/` |
-| AI 引用了不存在的 skill | 占位符没填（如 `<HTTP_LAYER>` 还在）→ AI 无法定位请求层。填 CHECKLIST |
-| admin 场景 AI 误读 <MULTI_PLATFORM_STACK>-skill | 该 skill 有 `applicable_flavors: [<MULTI_PLATFORM_STACK>]`，路由表自动过滤；确认 AI 读的是 `skills/README.md` 双场景路由表 |
-| init 报「目标已有 .agents」| 默认不覆盖，加 `--force` 或手动清理目标 `.agents/` |
-
----
-
-## 各场景最小接入示例
-
-### 全栈 React + Node（首版推荐）
-```bash
-node init-template.mjs ./my-app --preset=fullstack-react-node --yes --setup
-cd my-app
-# 按 docs/CHECKLIST.md 填项目事实与占位符
-pnpm check
-# 然后用 /dev-development 开发
-```
-
-### 纯后端服务
-```bash
-node init-template.mjs ./my-api --preset=backend-node --yes --setup
-# 或 --preset=backend-python / backend-java
-cd my-api && pnpm check
-```
-
-### 多品牌（需 multi-project 增强）
-```bash
-node init-template.mjs ./multi-brand-app --preset=fullstack-react-node \
-  --enhancement=multi-project-config --yes --setup
-```
-
+| 现象 | 原因与处理 |
+| :--- | :--- |
+| `post-edit-check` 返回 `exit 2` 阻断 | 命中确定性红线（明文密钥 / 手改生成物 / 未豁免破坏性 DDL）。按报错修复，或对人工确认过的破坏性 SQL 加 `-- allow-destructive` 注释；临时排障可加 `--warn-only` |
+| Claude Code 找不到 `/dev-development` | 运行 `npm run ai:setup-adapters` 生成 `.claude/skills/` |
+| `check:adapters` 报漂移 | 编辑 `.agents/skills/` 后未重新同步派生端，运行 `npm run ai:setup-adapters` 即可 |
+| 升级或历史归档栈找回 | 旧版架构迁移与归档栈检出方法见 [docs/MIGRATION-2026.md](./docs/MIGRATION-2026.md) |

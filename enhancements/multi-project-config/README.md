@@ -35,7 +35,7 @@
 - [ ] 每项目配置：显示名 / API 域名 / 静态资源前缀 / AppID / 包名 / 主题色映射。
 - [ ] 构建命令命名规范（`{dev|build}:{project}:{platform}:{env}`），命令多时上 codegen。
 - [ ] （模式 B）ProjectName 联合类型 + configCache 注册（见 skill「新增项目 7 步」）。
-- [ ] admin 项目：把命令矩阵与双维度事实写入 `.agents/project/release-standard.md`。
+- [ ] admin 项目：把命令矩阵与双维度事实写入 `.agents/project/conventions.md`。
 
 ## 去项目特定要点
 

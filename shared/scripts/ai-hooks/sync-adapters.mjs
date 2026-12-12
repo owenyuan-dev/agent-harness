@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * sync-adapters.mjs — 多技术栈通用 dev-* Adapter 一致性校验
+ * sync-adapters.mjs — AAIF 一级 Skill 与多工具 Adapter 一致性校验
  *
  * 覆盖范围：
- *   - 全部 dev-* adapter（目录结构 / name / workflow 引用）
- *   - 五个主流程的“必读 skills”契约（development / bugfix / refactor / pr-review / release）
- *   - Claude / CodeBuddy / Trae 派生端（存在即校验，可用 --require-* 强制）
+ *   - 单一事实源（母仓 `shared/skills/`，目标仓 `.agents/skills/`）所有一级 `<name>/SKILL.md`
+ *   - 核心工作流 Skill 契约校验（按实际已装 profile 自适应校验）
+ *   - 已启用非原生工具派生端（Claude / CodeBuddy / Trae，依 stack-profile.json 的 tools 或已存在目录，亦支持 --require-* 强制）
  *
  * 用法：
  *   node shared/scripts/ai-hooks/sync-adapters.mjs
- *   node shared/scripts/ai-hooks/sync-adapters.mjs --require-claude --require-codebuddy --require-trae
+ *   node scripts/ai-hooks/sync-adapters.mjs --require-claude
  */
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -18,31 +18,43 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
-const CLAUDE_DIR = join(ROOT, '.claude', 'skills');
-const CODEBUDDY_DIR = join(ROOT, '.codebuddy', 'skills');
-const TRAE_DIR = join(ROOT, '.trae', 'skills');
-const CODEX_DIR = existsSync(join(ROOT, '.agents', 'skills'))
-  ? join(ROOT, '.agents', 'skills')
-  : join(ROOT, 'skills');
+const IS_TARGET_REPO = existsSync(join(ROOT, '.agents', 'skills'));
+const SOURCE_DIR = IS_TARGET_REPO ? join(ROOT, '.agents', 'skills') : join(ROOT, 'skills');
 
-const REQUIRE_CLAUDE = process.argv.includes('--require-claude');
-const REQUIRE_CODEBUDDY = process.argv.includes('--require-codebuddy');
-const REQUIRE_TRAE = process.argv.includes('--require-trae');
-
-// 跨技术栈中性的必读核心 Skill 映射（具体语言栈由各项目的 flavor 按需挂载）
-const SKILL_MAP = {
-  'development': ['agent-orchestration-skill', 'api-skill'],
-  'bugfix': ['review-skill', 'testing-skill'],
-  'refactor': ['agent-orchestration-skill', 'review-skill', 'testing-skill'],
-  'pr-review': ['review-skill', 'testing-skill'],
-  'release': ['release-skill', 'testing-skill', 'git-skill', 'tooling-skill'],
+const TOOL_DIRS = {
+  claude: { label: 'Claude', dir: join(ROOT, '.claude', 'skills'), flag: '--require-claude' },
+  codebuddy: { label: 'CodeBuddy', dir: join(ROOT, '.codebuddy', 'skills'), flag: '--require-codebuddy' },
+  trae: { label: 'Trae', dir: join(ROOT, '.trae', 'skills'), flag: '--require-trae' },
 };
 
-const REQUIRED_KEYWORDS = ['generated-files-rules.md', 'High Risk'];
-const NON_CODING_WORKFLOWS = new Set(['pr-review']);
-const NON_CODING_KEYWORDS = ['High Risk'];
+// 母仓强制存在的 9 个正交工作流 + 6 个领域能力 Skill
+const MOTHER_REQUIRED_SKILLS = [
+  'dev-discover', 'dev-development', 'dev-bugfix', 'dev-refactor',
+  'dev-review', 'dev-test', 'dev-gate', 'dev-release', 'dev-task',
+  'engineering-craft', 'stability-security', 'testing-qa',
+  'design-craft', 'git-delivery', 'memory-governance',
+];
 
-function readAdapter(dir) {
+// 核心工作流 Skill 必含依赖与红线关键词（按实际安装项校验，兼容 minimal / standard / full）
+const CORE_CONTRACTS = {
+  'dev-development': {
+    mustMention: ['engineering-craft', 'stability-security', 'High Risk', 'conventions.md'],
+  },
+  'dev-bugfix': {
+    mustMention: ['testing-qa', 'stability-security', 'High Risk'],
+  },
+  'dev-refactor': {
+    mustMention: ['engineering-craft', 'testing-qa', 'High Risk'],
+  },
+  'dev-review': {
+    mustMention: ['[CRITICAL]', 'High Risk'],
+  },
+  'dev-release': {
+    mustMention: ['git-delivery', 'testing-qa', 'High Risk'],
+  },
+};
+
+function readSkill(dir) {
   const p = join(dir, 'SKILL.md');
   return existsSync(p) ? { path: p, content: readFileSync(p, 'utf-8') } : null;
 }
@@ -58,98 +70,84 @@ function extractFrontmatterName(content) {
   return null;
 }
 
-function extractWorkflowRef(content) {
-  const m = content.match(/\.agents\/workflows\/([\w-]+)\.md/);
-  return m ? m[1] : null;
-}
-
-// 兼容目录化前后的两种写法：`api-skill.md` 与 `api-skill/SKILL.md`
-function extractMustReadSkills(content) {
-  const m = content.match(/必读\s*skills[：:]\s*([^\n]+)/);
-  if (!m) return null;
-  const skills = [...m[1].matchAll(/`?([\w-]+-skill)(?:\/SKILL\.md|\.md)`?/g)].map(x => x[1]);
-  return [...new Set(skills)].sort();
-}
-
-function listDevAdapters(baseDir) {
+function listSkills(baseDir) {
   if (!existsSync(baseDir)) return [];
   return readdirSync(baseDir, { withFileTypes: true })
-    .filter(d => d.isDirectory() && d.name.startsWith('dev-'))
+    .filter(d => d.isDirectory() && existsSync(join(baseDir, d.name, 'SKILL.md')))
     .map(d => ({ name: d.name, dir: join(baseDir, d.name) }));
 }
 
-function checkStructure(label, adp, expectedName) {
-  const issues = [];
-  if (!adp) return [`[缺失] ${label} adapter (${expectedName}) 不存在`];
+function loadConfiguredTools() {
+  const profilePath = join(ROOT, '.agents', 'stack-profile.json');
+  if (!existsSync(profilePath)) return [];
+  try {
+    const profile = JSON.parse(readFileSync(profilePath, 'utf-8'));
+    return Array.isArray(profile.tools) ? profile.tools : [];
+  } catch {
+    return [];
+  }
+}
 
-  const name = extractFrontmatterName(adp.content);
+function checkSkillEntry(label, skill, expectedName, sourceContent = null) {
+  const issues = [];
+  if (!skill) return [`[缺失] ${label} (${expectedName}) 不存在`];
+
+  const name = extractFrontmatterName(skill.content);
   if (name !== expectedName) {
     issues.push(`[${label} name] 期望 "${expectedName}"，实际 "${name}"`);
   }
-  const wf = extractWorkflowRef(adp.content);
-  if (wf) {
-    // 母仓内 workflow 位于 shared/workflows；生成项目内位于 .agents/workflows
-    const wfExists = existsSync(join(ROOT, 'workflows', `${wf}.md`))
-      || existsSync(join(ROOT, '.agents', 'workflows', `${wf}.md`));
-    if (!wfExists) issues.push(`[${label} workflow] 引用 workflows/${wf}.md 不存在`);
+  if (sourceContent !== null && skill.content !== sourceContent) {
+    issues.push(`[${label} 漂移] SKILL.md 内容与单一事实源不一致，请运行 npm run ai:setup-adapters`);
   }
   return issues;
 }
 
-function checkMustRead(label, adp, workflow, expectedSkills) {
-  const issues = [];
-  const skills = extractMustReadSkills(adp.content);
-  if (!skills || JSON.stringify(skills) !== JSON.stringify(expectedSkills)) {
-    issues.push(`[${label} 必读 skills] 期望 [${expectedSkills.join(', ')}]，实际 [${skills ? skills.join(', ') : '无'}]`);
-  }
-  const keywords = NON_CODING_WORKFLOWS.has(workflow) ? NON_CODING_KEYWORDS : REQUIRED_KEYWORDS;
-  const missing = keywords.filter(k => !adp.content.includes(k));
-  if (missing.length) {
-    issues.push(`[${label} 核心约束] 缺失关键词: ${missing.join(', ')}`);
-  }
-  return issues;
+function checkCoreContract(label, skill, skillName) {
+  const contract = CORE_CONTRACTS[skillName];
+  if (!contract || !skill) return [];
+  const missing = contract.mustMention.filter(k => !skill.content.includes(k));
+  if (missing.length === 0) return [];
+  return [`[${label} 核心契约] 缺失必要引用/约束: ${missing.join(', ')}`];
 }
 
 function main() {
-  const claudeAdapters = listDevAdapters(CLAUDE_DIR);
-  const codebuddyAdapters = listDevAdapters(CODEBUDDY_DIR);
-  const traeAdapters = listDevAdapters(TRAE_DIR);
-  const codexAdapters = listDevAdapters(CODEX_DIR);
-  const checkClaude = REQUIRE_CLAUDE || claudeAdapters.length > 0;
-  const checkCodeBuddy = REQUIRE_CODEBUDDY || codebuddyAdapters.length > 0;
-  const checkTrae = REQUIRE_TRAE || traeAdapters.length > 0;
+  const sourceSkills = listSkills(SOURCE_DIR);
+  const sourceMap = new Map(sourceSkills.map(s => [s.name, s.dir]));
+  const configuredTools = new Set(loadConfiguredTools());
 
-  const claudeMap = new Map(claudeAdapters.map(a => [a.name, a.dir]));
-  const codebuddyMap = new Map(codebuddyAdapters.map(a => [a.name, a.dir]));
-  const traeMap = new Map(traeAdapters.map(a => [a.name, a.dir]));
-  const codexMap = new Map(codexAdapters.map(a => [a.name, a.dir]));
+  const sides = [{ label: IS_TARGET_REPO ? '.agents' : 'shared', map: sourceMap, isSource: true }];
+  const counts = [`${IS_TARGET_REPO ? '.agents' : 'shared'}: ${sourceSkills.length}`];
 
-  const sides = [{ label: '.agents', map: codexMap, active: true }];
-  if (checkClaude) sides.push({ label: 'Claude', map: claudeMap, active: true });
-  if (checkCodeBuddy) sides.push({ label: 'CodeBuddy', map: codebuddyMap, active: true });
-  if (checkTrae) sides.push({ label: 'Trae', map: traeMap, active: true });
+  for (const [toolKey, cfg] of Object.entries(TOOL_DIRS)) {
+    const list = listSkills(cfg.dir);
+    const forced = process.argv.includes(cfg.flag);
+    const active = forced || list.length > 0 || (IS_TARGET_REPO && configuredTools.has(toolKey) && existsSync(cfg.dir));
+    counts.push(`${cfg.label}: ${list.length}`);
+    if (active) {
+      sides.push({ label: cfg.label, map: new Map(list.map(s => [s.name, s.dir])), isSource: false });
+    }
+  }
 
-  const allNames = new Set([...codexMap.keys()]);
-  for (const workflow of Object.keys(SKILL_MAP)) allNames.add(`dev-${workflow}`);
-  for (const s of sides) for (const name of s.map.keys()) allNames.add(name);
+  const allNames = new Set(sourceMap.keys());
+  if (!IS_TARGET_REPO) {
+    for (const req of MOTHER_REQUIRED_SKILLS) allNames.add(req);
+  }
+  for (const s of sides) {
+    for (const name of s.map.keys()) allNames.add(name);
+  }
 
   let totalIssues = 0;
   const report = [];
 
   for (const name of [...allNames].sort()) {
     const issues = [];
+    const sourceSkill = sourceMap.has(name) ? readSkill(sourceMap.get(name)) : null;
 
     for (const s of sides) {
-      issues.push(...checkStructure(s.label, s.map.has(name) ? readAdapter(s.map.get(name)) : null, name));
-    }
-
-    const workflow = name.replace(/^dev-/, '');
-    const expectedSkills = SKILL_MAP[workflow];
-    if (expectedSkills) {
-      const sorted = [...expectedSkills].sort();
-      for (const s of sides) {
-        const adp = s.map.has(name) ? readAdapter(s.map.get(name)) : null;
-        if (adp) issues.push(...checkMustRead(s.label, adp, workflow, sorted));
+      const entry = s.map.has(name) ? readSkill(s.map.get(name)) : null;
+      issues.push(...checkSkillEntry(s.label, entry, name, s.isSource ? null : (sourceSkill?.content ?? null)));
+      if (s.isSource) {
+        issues.push(...checkCoreContract(s.label, entry, name));
       }
     }
 
@@ -161,15 +159,15 @@ function main() {
     }
   }
 
-  console.log('=== Adapter 一致性校验（sync-adapters · 全部 dev-*）===');
-  console.log(`Claude: ${claudeAdapters.length}；CodeBuddy: ${codebuddyAdapters.length}；Trae: ${traeAdapters.length}；.agents: ${codexAdapters.length}`);
+  console.log('=== Adapter 一致性校验（sync-adapters · AAIF 一级 Skills）===');
+  console.log(counts.join('；'));
   console.log(report.join('\n'));
 
   if (totalIssues > 0) {
     console.log(`\n✗ 发现 ${totalIssues} 处漂移。`);
     process.exit(1);
   }
-  console.log('\n✓ 全部 dev-* adapter 与单一事实源一致。');
+  console.log('\n✓ 全部 AAIF Skill 与单一事实源一致。');
 }
 
 main();

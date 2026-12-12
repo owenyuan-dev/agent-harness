@@ -22,7 +22,7 @@
   - `flavors/fullstack/skills/fullstack-auth-security-skill/references/api-client-patterns.md`
   - `flavors/fullstack/skills/fullstack-streaming-ai-skill/references/llm-gateway-patterns.md`
   - `flavors/backend-node/skills/nodejs-fastify-nestjs-skill/references/production-hardening.md`
-  - `shared/skills/core/stability-skill/references/ssrf-and-sse-safety.md`
+  - `shared/skills/stability-security/references/ssrf-and-sse-safety.md`
 
 ## 使用步骤
 

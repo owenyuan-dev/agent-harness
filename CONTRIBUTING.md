@@ -14,23 +14,22 @@
 ## 2. 修改纪律
 
 1. **`shared/` 必须保持语言中立**：禁止把特定框架语法、公司内部术语或业务字段写进 `shared/`。框架专属内容放 `flavors/<stack>/`。
-2. **命令前缀统一 `dev-*`**：新增工作流/skill 一律以 `dev-` 开头，禁止加入公司缩写。
-3. **Skill frontmatter 必填** `name`、`description`、`applicable_flavors`（`applicable_flavors` 放进 `metadata`），正文控制在 80–200 行；长示例拆到 `references/`。
+2. **AAIF 一级平铺规范**：所有 Skill 必须直接位于 `shared/skills/<name>/SKILL.md`、`flavors/<stack>/skills/<name>/SKILL.md` 或 `plugins/<plugin>/skills/<name>/SKILL.md`（禁止 `core/` 二级嵌套），`references/` 严格单层扁平。工作流命令统一前缀 `dev-*`，禁止加入公司缩写。
+3. **Skill frontmatter 必填** `name`、`description`、`metadata.applicable_flavors`，正文控制在 200 行以内；长示例拆到扁平 `references/<topic>.md`。
 4. **`.mdc` 路由规则只做入口索引**：标明 `AGENTS.md` + `.agents/` 是唯一维护源，不重复正文。
 5. **不得引入内部信息**：本地绝对路径、内部仓库/产品名、内部 Jira 前缀、业务字段等。`check:hygiene` 会逐行扫描并在命中时 `exit 1`。
 
 ## 3. 提交前必跑
 
 ```bash
-npm run check            # = adapters + hygiene + skills
+npm run check:all        # = 全部 7 项门禁 + node:test 零依赖单测
 # 或逐项：
-npm run check:adapters   # dev-* adapter 与单一事实源一致
-npm run check:hygiene    # 开源脱敏硬门禁，命中内部信息即 exit 1
-npm run check:skills     # frontmatter 三件套硬校验 + 行数软提醒
+npm run check            # adapters + hygiene + skills + neutrality + links + presets + starters
+npm test                 # 零依赖 node:test 单元测试套件
 node init-template.mjs /tmp/smoke-test --preset=fullstack-react-node --dry-run --yes  # 多栈合并无冲突
 ```
 
-四项任一失败都不要提交。新增/修改 flavor 时，记得同步更新 `shared/presets/project-types.json` 的对应 preset。`check:adapters` 的权威说明见 [AGENTS.md](./AGENTS.md)。
+上述任一失败都不要提交。新增/修改 flavor 时，记得同步更新 `shared/presets/project-types.json` 的对应 preset。`check:adapters` 的权威说明见 [AGENTS.md](./AGENTS.md)。
 
 > `shared/scripts/check-ai-rules.mjs` 是**目标项目**脚本（检查 init 后 `.agents/` + `AGENTS.md` 的路径漂移），本母仓无 `.agents/` 目录，故不在上述清单内。
 
