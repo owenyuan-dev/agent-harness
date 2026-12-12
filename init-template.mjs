@@ -100,6 +100,8 @@ const ENHANCEMENT_OPTIONS = [
   { name: 'multi-project-config', desc: '多租户/多品牌同仓配置化构建（单项目跳过）' },
   { name: 'i18n', desc: '多语言/国际化文案治理（i18n-governance Skill + PostToolUse 硬编码文案开关检测，单语言项目跳过）' },
   { name: 'theme', desc: '颜色主题与明暗模式治理（theme-governance Skill + PostToolUse 硬编码散色开关检测，单主题项目跳过）' },
+  { name: 'seo', desc: '公网 Web SEO 与社交分享元数据治理（seo-governance Skill，内网/纯后端项目跳过）' },
+  { name: 'ai-safety', desc: 'AI 应用安全、Prompt 防护与 Token 成本治理（ai-safety-governance Skill，非 AI 项目跳过）' },
 ];
 
 const PLUGIN_OPTIONS = [
