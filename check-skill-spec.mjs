@@ -47,6 +47,7 @@ const groups = [
 const errors = [];
 const warnings = [];
 let scanned = 0;
+let thin = 0;
 
 for (const group of groups) {
   for (const rel of group.files) {
@@ -60,14 +61,16 @@ for (const group of groups) {
       errors.push(`${rel}: 缺 frontmatter.applicable_flavors`);
     }
     const lines = content.split(/\r?\n/).length;
-    if (group.name !== 'adapter' && (lines < 80 || lines > 200)) {
-      warnings.push(`${rel}: ${lines} 行（建议 80–200）`);
+    // 只对超长告警（上下文膨胀风险）；薄 skill / flavor 红线文档按设计就是短文件，不做膨胀要求。
+    if (group.name !== 'adapter' && lines > 200) {
+      warnings.push(`${rel}: ${lines} 行（建议拆入 references/）`);
     }
+    if (lines < 80) thin++;
   }
 }
 
 console.log('=== Skill 规范校验 ===');
-console.log(`扫描 ${scanned} 个 skill（core/flavor/adapter），硬错误 ${errors.length}，行数提醒 ${warnings.length}`);
+console.log(`扫描 ${scanned} 个 skill（core/flavor/adapter），硬错误 ${errors.length}，超长提醒 ${warnings.length}；薄 skill ${thin} 个（按设计允许，不告警）`);
 for (const e of errors) console.error(`✗ ${e}`);
 if (warnings.length) {
   console.log('\n行数提醒（软，不阻断）：');

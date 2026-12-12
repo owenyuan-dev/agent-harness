@@ -30,7 +30,8 @@
 - `init-template.mjs`：新增 `.agents/plans/{active,archive,retrospectives,tasks}` 骨架生成，与 planning-rules 对齐
 - `stop-validate.mjs`：收尾提示补充校验档位（L0 / L1 / L2a / R / L2b）与运行时验证要求
 - 新增 `check-neutrality.mjs` 通用性门禁（扫描 `shared/` 与根文档），接入 `npm run check` 与 CI
-- `post-edit-check.mjs`：组件脚本写法检查改为仅对应 flavor 启用，消除纯 Web / 后端项目误报
+- **代码层配置化**：新增 `shared/presets/flavor-patterns.json` + `lib/stack-patterns.mjs`，`post-edit-check.mjs` / `scan-project.mjs` 的框架判定标识符全部改为从 flavor 配置注入；无 profile 时中性降级。验证：uni-app 配置触发 4 条规则，React 配置零误报
+- **11 个超长 skill 拆分 references**（api-skill 418→132、workflow-orchestration 359→129、uniapp 406→95、dev-delivery-lifecycle 775→67 等），主文件保留红线与指针；`check-skill-spec` 只对 >200 行告警，薄 skill 按设计允许
 - `shared/hooks/validation-checklist.md`：新增 **R 审查档**（审本次改动而非重跑全仓）+ 运行时验证与记忆召回联动
 - `shared/skills/core/memory-skill.md`：正文改为生产验证的**根因 / 修法 / 关联**三段式，纠正自动 recall 的错误认知
 - 文档接入 preset 用法（README / QUICKSTART）
