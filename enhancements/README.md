@@ -8,9 +8,11 @@
 | 包 | 适用 | 不适用 |
 |----|------|--------|
 | [multi-project-config](./multi-project-config/) | 单仓库多品牌 / 多租户 / 多项目构建 | 单项目（徒增复杂度） |
+| [i18n](./i18n/) | 多语言 / 国际化产品（Web / Admin / 跨端文案治理 + Hook 检查） | 单语言内部系统 / 纯后端服务 |
 
 ```bash
 node init-template.mjs /path/to/project --enhancement=multi-project-config --yes
+node init-template.mjs /path/to/project --enhancement=i18n --yes
 ```
 
 ## 历史参考（已归档）

@@ -98,6 +98,7 @@ const LEGACY_SKILL_DIRS = [
 
 const ENHANCEMENT_OPTIONS = [
   { name: 'multi-project-config', desc: '多租户/多品牌同仓配置化构建（单项目跳过）' },
+  { name: 'i18n', desc: '多语言/国际化文案治理（i18n-governance Skill + PostToolUse 硬编码文案开关检测，单语言项目跳过）' },
 ];
 
 const PLUGIN_OPTIONS = [
@@ -267,7 +268,7 @@ function extractSkillDescription(skillMdPath) {
   }
 }
 
-function collectDynamicStackSkills(flavors, plugins) {
+function collectDynamicStackSkills(flavors, plugins, enhancements = []) {
   const lines = [];
   for (const f of flavors) {
     const skillsRoot = path.join(ROOT, 'flavors', f, 'skills');
@@ -280,6 +281,19 @@ function collectDynamicStackSkills(flavors, plugins) {
       const desc = extractSkillDescription(path.join(skillsRoot, skill, 'SKILL.md'));
       const suffix = desc ? ` — ${desc}` : '';
       lines.push(`- **${f} / \`${skill}\`**：\`.agents/skills/${skill}/SKILL.md\`${suffix}`);
+    }
+  }
+  for (const e of enhancements) {
+    const skillsRoot = path.join(ROOT, 'enhancements', e, 'skills');
+    if (!fs.existsSync(skillsRoot)) continue;
+    const dirs = fs.readdirSync(skillsRoot, { withFileTypes: true })
+      .filter(d => d.isDirectory() && fs.existsSync(path.join(skillsRoot, d.name, 'SKILL.md')))
+      .map(d => d.name)
+      .sort();
+    for (const skill of dirs) {
+      const desc = extractSkillDescription(path.join(skillsRoot, skill, 'SKILL.md'));
+      const suffix = desc ? ` — ${desc}` : '';
+      lines.push(`- **enhancement:${e} / \`${skill}\`**：\`.agents/skills/${skill}/SKILL.md\`${suffix}`);
     }
   }
   for (const p of plugins) {
@@ -314,9 +328,9 @@ function replaceBlock(doc, startMarker, endMarker, body) {
   return doc.slice(0, startIdx + startMarker.length) + '\n' + body + '\n' + doc.slice(endIdx);
 }
 
-function renderAgentsMd(flavors, plugins) {
+function renderAgentsMd(flavors, plugins, enhancements = []) {
   let out = fs.readFileSync(path.join(ROOT, 'shared', 'AGENTS.md'), 'utf-8');
-  out = replaceBlock(out, '<!-- STACK_SKILLS_START -->', '<!-- STACK_SKILLS_END -->', collectDynamicStackSkills(flavors, plugins));
+  out = replaceBlock(out, '<!-- STACK_SKILLS_START -->', '<!-- STACK_SKILLS_END -->', collectDynamicStackSkills(flavors, plugins, enhancements));
   if (isNonNodeRoot()) {
     const nodeCmds = [
       '```bash',
@@ -380,11 +394,11 @@ function pruneLegacyAssets() {
   }
 }
 
-function copyShared(profile, tools, flavors, plugins) {
+function copyShared(profile, tools, flavors, plugins, enhancements = []) {
   console.log(`【shared → .agents/ + 根 AGENTS.md（profile=${profile}, tools=${tools.join(',')}）】`);
 
-  // 1. 根 AGENTS.md（动态注入已装 Flavor / Plugin 精确 Skill 路径）
-  const renderedAgents = renderAgentsMd(flavors, plugins);
+  // 1. 根 AGENTS.md（动态注入已装 Flavor / Enhancement / Plugin 精确 Skill 路径）
+  const renderedAgents = renderAgentsMd(flavors, plugins, enhancements);
   writeManagedText(path.join(TARGET, 'AGENTS.md'), renderedAgents);
 
   // 2. .agents/README.md & presets（所有 profile 必装，供 post-edit-check 栈感知使用）
@@ -498,8 +512,19 @@ function copyFlavor(f, profile, tools) {
 }
 
 function copyEnhancement(e) {
-  console.log(`【enhancements/${e} → .agents/enhancements/${e}】`);
-  copyEntry(path.join(ROOT, 'enhancements', e), path.join(TARGET, '.agents', 'enhancements', e), false, true);
+  const base = path.join(ROOT, 'enhancements', e);
+  const skillsSrc = path.join(base, 'skills');
+  if (fs.existsSync(skillsSrc)) {
+    console.log(`【enhancements/${e} → .agents/skills/ + .agents/enhancements/${e}】`);
+    copyEntry(skillsSrc, path.join(TARGET, '.agents', 'skills'), false, true);
+    for (const entry of fs.readdirSync(base)) {
+      if (entry === 'skills' || entry === 'package.json.snippet') continue;
+      copyEntry(path.join(base, entry), path.join(TARGET, '.agents', 'enhancements', e, entry), false, true);
+    }
+  } else {
+    console.log(`【enhancements/${e} → .agents/enhancements/${e}】`);
+    copyEntry(base, path.join(TARGET, '.agents', 'enhancements', e), false, true);
+  }
 }
 
 function copyPlugin(p) {
@@ -610,6 +635,7 @@ node scripts/ai-hooks/post-edit-check.mjs
 
 function writeStackProfile(flavors, enhancements, plugins, meta = {}, opts = {}) {
   const profilePath = path.join(TARGET, '.agents', 'stack-profile.json');
+  const prev = opts.prevProfile ?? null;
   const payload = {
     entryPoint: 'AGENTS.md',
     commandPrefix: 'dev-',
@@ -623,6 +649,12 @@ function writeStackProfile(flavors, enhancements, plugins, meta = {}, opts = {})
     flavors,
     enhancements,
     plugins,
+    ...(prev?.i18n
+      ? { i18n: prev.i18n }
+      : enhancements.includes('i18n')
+        ? { i18n: { enabled: true, strict: false } }
+        : {}),
+    ...(prev?.stackPatterns ? { stackPatterns: prev.stackPatterns } : {}),
     updatedAt: new Date().toISOString().slice(0, 10),
   };
   console.log('  写入: .agents/stack-profile.json');
@@ -738,7 +770,7 @@ async function main() {
   --profile=<level>          装配档位：minimal | standard（默认）| full
   --tools=<a,b,...>          派生工具：claude（默认）, codex, cursor, copilot, codebuddy, trae
   --plugin=<a,b,...>         可选插件：jira, github-issues（见 --list-plugins）
-  --enhancement=<a,...>      可选增强：multi-project-config
+  --enhancement=<a,...>      可选增强：multi-project-config, i18n
   --hooks / --no-hooks       自动无损合并 .claude/settings.json 四阶段 Hooks（claude 默认开启）
   --git-hooks                写入 .githooks/pre-commit（需配合 git config core.hooksPath .githooks）
   --setup                    初始化后立即执行 setup-adapters 生成各端入口
@@ -948,14 +980,14 @@ async function main() {
   }
 
   if (PRUNE_LEGACY) pruneLegacyAssets();
-  copyShared(profile, tools, flavors, plugins);
+  copyShared(profile, tools, flavors, plugins, enhancements);
   for (const f of flavors) copyFlavor(f, profile, tools);
   for (const e of enhancements) copyEnhancement(e);
   for (const p of plugins) copyPlugin(p);
   if (hooksEnabled) wireClaudeHooks();
   if (ENABLE_GIT_HOOKS) wireGitPreCommitHook();
   writeTemplateManifest();
-  writeStackProfile(flavors, enhancements, plugins, meta, { profile, tools, hooksEnabled });
+  writeStackProfile(flavors, enhancements, plugins, meta, { profile, tools, hooksEnabled, prevProfile });
   writeTemplateVersion(flavors, enhancements, plugins, meta, { profile, tools });
   writeScaffoldMarker();
   mergePackageJson(flavors, enhancements);

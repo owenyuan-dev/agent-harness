@@ -53,6 +53,11 @@ function collectKnownSkills() {
       if (p.isDirectory()) scan(join(ROOT, 'plugins', p.name, 'skills'));
     }
   }
+  if (existsSync(join(ROOT, 'enhancements'))) {
+    for (const e of readdirSync(join(ROOT, 'enhancements'), { withFileTypes: true })) {
+      if (e.isDirectory()) scan(join(ROOT, 'enhancements', e.name, 'skills'));
+    }
+  }
   return names;
 }
 
