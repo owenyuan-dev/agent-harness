@@ -34,7 +34,7 @@
 | ④ 提测 | 前端开发 | 处理中 → 提测 | `dev-pre-test-check`（gate 判 Go）→ `git-test-reset` → `dev-jira-submit-test`（dry-run 先行） | 自测报告 + 提测说明（环境/账号/回归点）+ Jira 转「提测」+ 群通知文案 |
 | ⑤ 冒烟测试 + 设计师 UI 验收 | 前端开发 / 设计师 | 提测 | vitest 自动化 · `ui-verification` 配合 UI 走查；问题转 ⑥ | 冒烟部署通过 + UI 验收通过（UI 缺陷记 Jira） |
 | ⑥ 修复 Bug | 前端开发 | 修复中 → 提测 | `dev-bugfix` → 复审 + 回归 → `dev-jira-submit-test` 转回测试 | 修复 + 自测（含关联场景）+ 修复说明 |
-| ⑦ 验收与上线（+ 复盘） | 发布负责人 / 产品 | 提测 → 已完成/关闭 | `dev-release`（商店类串 `dev-app-review`，仅 <MULTI_PLATFORM_STACK> flavor）；迭代复盘 `dev-post-development-retrospective` | 验收记录 + 发布报告 + 复盘沉淀 |
+| ⑦ 验收与上线（+ 复盘） | 发布负责人 / 产品 | 提测 → 已完成/关闭 | `dev-release`；迭代复盘 `dev-post-development-retrospective` | 验收记录 + 发布报告 + 复盘沉淀 |
 
 三条贯穿全程的纪律（红线细则见「八」）：
 
@@ -52,16 +52,15 @@
 | 修 Bug | `dev-bugfix` | `bugfix.md` | 页面报错、接口异常、兼容问题、回归问题 |
 | 重构 / 优化 | `dev-refactor` | `refactor.md` | 结构优化、性能优化、包体优化、流程优化、逻辑收敛、hooks/services/components 归位 |
 | Review 代码 / 提交前审查 / PR | `dev-pr-review` | `pr-review.md` | 检查当前 diff、本次提交、PR 风险、多端风险、缺失测试 |
-| 发布检查 | `dev-release` | `release.md` | H5/小程序/App/鸿蒙发布、多项目构建、回滚方案；内置 pre-release-review 分端 Go/Hold 判定 |
-| 代码自审 / 安全性能审计 | `dev-code-review` | core/quality/code-review-skill | 改完代码强制自审（6 维度 checklist）、PR 质量放大、安全/性能审计 |
+| 发布检查 | `dev-release` | `release.md` | Web / Node 发布、回滚方案；内置 pre-release 的 Go/Hold/No-Go 判定 |
+| 代码自审 / 安全性能审计 | `dev-code-review` | `review-skill` 的 code-review reference | 改完代码强制自审（6 维度 checklist）、PR 质量放大、安全/性能审计 |
 | Jira 需求完整交付（需求→编码→提测一条龙） | `dev-delivery-lifecycle` | 集成 requirement/development/ponytail/code-review | 从 Jira 父需求到交付的 6 阶段编排；只拆任务不编码走 `dev-requirement-breakdown` |
 | Jira 需求拆解（拆子任务+工时） | `dev-requirement-breakdown` | dev-delivery-lifecycle/references/ | 从 Jira 父需求和 Axure 原型拆开发/自测子任务与预估工时 |
 | 极简编码模式（可叠加） | `dev-ponytail` | 极简模式 | 写代码/重构/修 Bug 时追求最少代码与最短路径 |
-| 开发前评审（DoR gate） | `dev-pre-development-review` | core/delivery-gate/pre-development-review-skill | PRD 评审 + 任务拆分 + 工时 + 风险，产出迭代文件夹 |
-| 提测前检查（DoD gate） | `dev-pre-test-check` | core/delivery-gate/pre-test-check-skill | 自测后提测前对照验收标准输出 Go/Conditional Go/Hold |
-| 上线前审查（DoD gate） | `dev-pre-release-review` | core/delivery-gate/pre-release-review-skill | Bug 回归 + 四端就绪分端 Go/Hold/No-Go/Kill（已并入 dev-release，本命令为单段入口） |
-| 迭代复盘 | `dev-post-development-retrospective` | core/delivery-gate/post-development-retrospective-skill | blameless postmortem：偏差量化+5why 归因+经验沉淀 |
-| App 提审合规（仅 <MULTI_PLATFORM_STACK> flavor） | `dev-app-review` | skills/app-review-skill | iOS/小程序/鸿蒙/Android 资质清单、拒审风险、法规审查 |
+| 开发前评审（DoR gate） | `dev-pre-development-review` | `delivery-gates-skill` 的 DoR reference | PRD 评审 + 任务拆分 + 工时 + 风险，产出迭代文件夹 |
+| 提测前检查（DoD gate） | `dev-pre-test-check` | `delivery-gates-skill` 的 DoD reference | 自测后提测前对照验收标准输出 Go/Conditional Go/Hold |
+| 上线前审查（DoD gate） | `dev-pre-release-review` | `release-skill` 的 pre-release reference | Bug 回归 + 四端就绪分端 Go/Hold/No-Go/Kill（已并入 dev-release，本命令为单段入口） |
+| 迭代复盘 | `dev-post-development-retrospective` | `delivery-gates-skill` 的 retrospective reference | blameless postmortem：偏差量化+5why 归因+经验沉淀 |
 | Jira 领任务 / 工时 / 暂停 | `dev-jira-task` | `jira-ops.md` | 领取任务切「处理中」、每日工时记录/补记建议、阻塞暂停标记 |
 | Jira 提测流转 | `dev-jira-submit-test` | `jira-ops.md` | 自测报告 + 一键提测（转「提测」+ 提测说明 + 群通知文案），dry-run 先行；前置须 pre-test-check 判 Go |
 
@@ -71,7 +70,7 @@
 
 ## 三、Jira 怎么用（对齐 <JIRA_TOOLKIT> 工具仓库）
 
-Jira 操作能力由独立工具仓库 **<JIRA_TOOLKIT>**（Python，零第三方依赖）提供，CLI 与 MCP 两条通道。操作层手册真源：`.agents/workflows/jira-ops.md`；工具侧安装与日常实战见工具仓库 `docs/team-setup.md` 与 `USAGE_GUIDE.md`。
+Jira 操作能力由独立工具仓库 **<JIRA_TOOLKIT>**（Python，零第三方依赖）提供，CLI 与 MCP 两条通道。操作层手册真源：`.agents/workflows/jira-ops.md`；工具侧安装与日常实战见工具仓库 `<JIRA_TOOLKIT>/docs/team-setup.md` 与 `USAGE_GUIDE.md`。
 
 ### 3.1 通道约定：MCP 读、CLI 写
 
@@ -418,9 +417,9 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 1. 整体拷贝到目标项目根：`cp TEAM_USAGE.md <目标项目>/TEAM_USAGE.md`。
 2. 按项目实际裁剪：
    - 占位符替换：`<API_DOC_SITE>`（<API_DOC_MCP> site）、`<HTTP_LIB>` / `<HTTP_LAYER>` / `<GEN_FILES>`（与项目 `docs/CHECKLIST.md` 一致）。
-   - 纯 admin-naive 项目：删除 `dev-app-review` 行与 <MULTI_PLATFORM_STACK> 专属内容（`<ROUTE_CONFIG_FILE>` 等）。
+   - 非首版 flavor（uni-app / admin-naive 等）：如需接入，从 `docs/archive/flavors/` 恢复后按对应 README 裁剪。
    - <JIRA_TOOLKIT> 仓库路径、CodeBuddy 注册命令按本机/团队实际改写。
-3. 按 <JIRA_TOOLKIT> 工具仓库 `docs/new-project-setup.md` 的「四处登记」约定，把本手册与项目的 `skills/core/README.md`、`workflows/frontend-delivery-flow.md`、MCP 登记表互相引用。
+3. 按 <JIRA_TOOLKIT> 工具仓库 `<JIRA_TOOLKIT>/docs/new-project-setup.md` 的「四处登记」约定，把本手册与项目的 `skills/README.md`、`workflows/frontend-delivery-flow.md`、MCP 登记表互相引用。
 4. 日常维护：流程主线与团队《前端开发工作流程》对齐；命令清单变更时同步 `.agents/skills/README.md` 路由表（单一事实源）。
 
 与 <JIRA_TOOLKIT> 仓库 `TEAM_USAGE.md` 的关系：那边是实战项目的手册定版；本文件是其**模板化泛化**（占位符 + 双 flavor 兼容），供新项目起步复用。

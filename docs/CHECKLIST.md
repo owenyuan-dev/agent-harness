@@ -10,17 +10,17 @@ init 后 `.agents/project/` 是骨架占位（含源项目示例，已部分占�
 
 ### 方式 A：AI 自动分析（推荐，省时精准）
 
-对 AI 工具说「**请执行 project-bootstrap-skill 分析本项目，生成 .agents/project/ 内容并填占位符**」。AI 会：
+对 AI 工具说「**请执行 tooling-skill 的项目接入流程分析本项目，生成 .agents/project/ 内容并填占位符**」。AI 会：
 1. 跑 `node scripts/scan-project.mjs`（零依赖，秒级）→ 输出技术栈 / 目录 / 业务模块 / 占位符映射 JSON
 2. 基于分析生成 project 文件草稿（project-overview / folder-structure / business-glossary / api-standard）
 3. 批量替换 shared 占位符为实际值
 4. 输出接入报告 + 待人工确认项
 
-详见 [shared/skills/core/tooling-skill/references/project-bootstrap-skill/project-bootstrap-skill.md](./shared/skills/core/tooling-skill/references/project-bootstrap-skill/project-bootstrap-skill.md)。
+详见 [shared/skills/core/tooling-skill/references/project-bootstrap-skill/project-bootstrap-skill.md](../shared/skills/core/tooling-skill/references/project-bootstrap-skill/project-bootstrap-skill.md)。
 
 ### 方式 B：手动填
 
-必填 4 个（详见 [shared/project/README.md](./shared/project/README.md)）：
+必填 4 个（详见 [shared/project/README.md](../shared/project/README.md)）：
 
 - [ ] `project-overview.md` — 项目定位 / 技术栈 / 核心模块 / 核心业务链路
 - [ ] `folder-structure.md` — 你的目录结构 / 模块或分包划分

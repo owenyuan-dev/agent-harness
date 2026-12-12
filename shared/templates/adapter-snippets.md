@@ -32,7 +32,7 @@
 
 | workflow | 必读 skills |
 |----------|-------------|
-| development | agent-orchestration-skill, <FRAMEWORK_SKILL>, <FRAMEWORK>-skill, api-skill（页面 / 组件 / hooks / 样式按对象补读 <COMPOSABLES_LAYER>/engineering-skill/ui-style；有设计稿加 tooling-skill/design-skill；新库加 tooling-skill/Context7；验收加 design-skill） |
+| development | agent-orchestration-skill, <FRAMEWORK_SKILL>, <FRAMEWORK>-skill, api-skill（页面 / 组件 / hooks / 样式按对象补读 <COMPOSABLES_LAYER>/engineering-skill/ui-style；有设计稿加 design-skill；新库加 tooling-skill；验收加 design-skill） |
 | bugfix | review-skill, testing-skill（+ 问题对应 skill） |
 | refactor | agent-orchestration-skill, <FRAMEWORK_SKILL>, review-skill, testing-skill（+ 优化 / 重构对象对应 skill） |
 | pr-review | review-skill, testing-skill（+ diff 对应 skill） |

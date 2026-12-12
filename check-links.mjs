@@ -107,7 +107,14 @@ function resolvePath(fromFile, raw) {
   return { p, tries };
 }
 
-const files = [...list('shared'), ...list('flavors')];
+const files = [
+  ...list('shared'),
+  ...list('flavors'),
+  ...list('enhancements'),
+  ...list('examples'),
+  ...readdirSync(ROOT).filter(f => f.endsWith('.md')),
+  ...list('docs'),
+];
 for (const rel of files) {
   const key = rel.replace(/^\.\//, '');
   if (SKIP_FILES.has(key)) continue;
