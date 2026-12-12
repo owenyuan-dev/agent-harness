@@ -10,7 +10,7 @@
 ```markdown
 ## 📌 需求点总结（TASK-XXXX）
 
-> 来源：{原型地址/Jira} | 抓取方式：{playwright-mcp-server/Python/Jira} | 页面数：{N}
+> 来源：{原型地址/Jira} | 抓取方式：{<BROWSER_MCP>-mcp-server/Python/Jira} | 页面数：{N}
 
 ### 一、新增功能
 
@@ -67,8 +67,8 @@ M1(改造现有) ──▶ E1(枚举变更) ──▶ D1(类型变更)
 预计修改文件：
 ├── src/types/xxx.ts          ← 类型定义（D1, E1）
 ├── src/services/api/xxx.ts   ← API 接口（N1）
-├── src/views/xxx/index.vue   ← 列表页（N2）
-├── src/views/xxx/xxx.vue     ← 表单/详情（N1, M1）
+├── src/views/xxx/index.<COMPONENT_EXT>   ← 列表页（N2）
+├── src/views/xxx/xxx.<UI_FRAMEWORK>     ← 表单/详情（N1, M1）
 └── ...
 ```
 ```

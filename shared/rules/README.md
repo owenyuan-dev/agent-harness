@@ -12,7 +12,7 @@ Rules 用来解决这些问题：
 - 统一边界：让 AI 在命名、目录、接口、状态、平台差异、高风险链路上有明确依据。
 - 按需加载：只在需要确认某类规范时读取对应规则，避免一次性塞入整本文档。
 - 降低漂移：把长期稳定的“做什么 / 不做什么”沉淀在项目里，不依赖单轮对话记忆。
-- 提高接纳率：生成或审查结果更贴合本项目的 Vue3 + TypeScript + <FRAMEWORK> + <HTTP_LIB> + Pinia + <UI_LIB> 技术栈。
+- 提高接纳率：生成或审查结果更贴合本项目的 <UI_FRAMEWORK> + TypeScript + <FRAMEWORK> + <HTTP_LIB> + <STATE_LIB> + <UI_LIB> 技术栈。
 
 ## Rules / Skills / Workflows 边界
 
@@ -39,7 +39,7 @@ Rules 用来解决这些问题：
 | --- | --- | --- |
 | `project-rules.md` | 开始任何编码、Review、发布任务前 | 技术栈、目录边界、基础编码约束、AI 输出字段 |
 | `generated-files-rules.md` | 涉及页面、manifest、OpenAPI、环境配置时 | 禁止手改生成文件，明确应改源配置或脚本入口 |
-| `platform-rules.md` | 涉及多端、平台分支、平台 API、nativeBridge 时 | 收敛平台差异，避免 `wx.*` / `plus.*` / `window.*` 散落 |
+| `platform-rules.md` | 涉及多端、平台分支、平台 API、nativeBridge 时 | 收敛平台差异，避免 `<PLATFORM_SDK>.*` / `<NATIVE_BRIDGE>.*` / `<BROWSER_GLOBAL>.*` 散落 |
 | `high-risk-rules.md` | 涉及登录、支付、订单、钱包、优惠券、权限、全局链路时 | 标记 High Risk，强制输出验证和人工复核重点 |
 | `git-commit-rules.md` | 生成 / 审查 commit message、提交前 | type 白名单（禁复合 type）、scope 推荐、husky 拦截机制 |
 | `../hooks/high-risk-files.md` | 命中高风险文件路径时（请求层 / 权限码 / 守卫 / 持久化 / 构建配置等） | 高风险文件清单与输出要求（PostToolUse 门禁依据） |
@@ -67,7 +67,7 @@ Rules 用来解决这些问题：
 - Schema 渲染：`src/schema/` 配置驱动（blockRegistry + codegen 覆盖页 `index.<project>.vue`，禁手改）；mp 禁 `<component :is>` 用静态 v-if。
 - 埋点：`src/services/<biz-track>/`（原 `cls/` 已迁移），接口 `/api/dw/eventBatch`。
 - 多项目：配置源在 `config/projects/{saas,<PROJECT_A>}/`（目录化），不要把租户差异写死到页面。
-- 禁止通用 VAF 残留：不要新建 `src/composables`、`src/stores`、自封装 `request.ts`，页面不要直写 `原生请求`。
+- 禁止通用 VAF 残留：不要新建 `src/<COMPOSABLES_LAYER>`、`src/stores`、自封装 `request.ts`，页面不要直写 `原生请求`。
 
 ## 维护原则
 

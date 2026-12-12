@@ -56,10 +56,10 @@ description: "Context Economy Skill — 本 Skill 用于约束 AI 在本项目�
 
 shell 搜索结果不集成权限 UI、不带回链接，且常产出噪声，优先用专用工具。
 
-### 4.3 设计文件（.pen）
+### 4.3 设计文件（<DESIGN_FILE>）
 
-- `.pen` 是加密文件，**只走 Pencil MCP**（`get_editor_state` → `batch_get` → 必要时 `get_screenshot`）。
-- **禁止**对 `.pen` 使用 `Read` / `Grep`：既读不出内容，又会把乱码灌进上下文。详见 `mcp-tools-skill.md`。
+- `<DESIGN_FILE>` 是加密文件，**只走 <DESIGN_MCP> MCP**（`get_editor_state` → `batch_get` → 必要时 `get_screenshot`）。
+- **禁止**对 `<DESIGN_FILE>` 使用 `Read` / `Grep`：既读不出内容，又会把乱码灌进上下文。详见 `mcp-tools-skill.md`。
 
 ### 4.4 Skill / 文档加载
 
@@ -92,7 +92,7 @@ shell 搜索结果不集成权限 UI、不带回链接，且常产出噪声，�
 [ ] 长文件是否用 offset/limit 取段
 [ ] 是否复读了已编辑文件或已知事实
 [ ] 是否用专用工具代替了 cat/grep/find
-[ ] .pen 是否只走了 Pencil MCP
+[ ] <DESIGN_FILE> 是否只走了 <DESIGN_MCP> MCP
 [ ] skill 是否按路由按需加载，而非全量读取
 [ ] 大范围搜索是否交给子 agent 且只收结论
 [ ] 独立调用是否并行发出
@@ -101,7 +101,7 @@ shell 搜索结果不集成权限 UI、不带回链接，且常产出噪声，�
 
 ## 6. 禁止事项
 
-- 禁止对 `.pen` 文件使用 `Read` / `Grep`。
+- 禁止对 `<DESIGN_FILE>` 文件使用 `Read` / `Grep`。
 - 禁止复读刚编辑的文件来"确认改动生效"。
 - 禁止把大段源码 / 大目录列表贴进对话充当上下文。
 - 禁止一次性读取全部 core skill"以防万一"。
@@ -111,4 +111,4 @@ shell 搜索结果不集成权限 UI、不带回链接，且常产出噪声，�
 ## 7. 关联 workflow
 
 - 所有 workflow 通用（`development.md` / `bugfix.md` / `refactor.md` / `pr-review.md` / `release.md`）。
-- 与 `mcp-tools-skill.md`（Pencil / Context7 使用）、`workflow-orchestration-skill.md`（渐进加载）、`subagent-patterns-skill.md`（子 agent 委派细节）互补。
+- 与 `mcp-tools-skill.md`（<DESIGN_MCP> / Context7 使用）、`workflow-orchestration-skill.md`（渐进加载）、`subagent-patterns-skill.md`（子 agent 委派细节）互补。

@@ -57,7 +57,7 @@ flowchart LR
 - 识别**业务模型语义鸿沟**（PRD 概念 vs 项目概念，单列专题）
 - 标注依赖架构决策项
 - ⭐**业务领域完整性核查**（按交易/商品/营销/搜索/定位/直播联动/非功能等领域 checklist，找 PRD 漏定义的核心闭环——非仅逐 FN 对照；v3.1.45 复盘教训：仅逐 FN 易漏直播↔电商联动缺失/SKU 体系/价格库存规则）
-- ⭐**四端落地隐患识别**（PRD 描述中的 Web/单端思维对 H5/小程序/App/鸿蒙的坑：localStorage/deep watch、tel:协议、position:sticky、坐标系 WGS84/GCJ02/BD09、base64 图、hash 路由等）
+- ⭐**四端落地隐患识别**（PRD 描述中的 Web/单端思维对 H5/小程序/App/鸿蒙的坑：浏览器本地存储/deep watch、tel:协议、position:sticky、坐标系 WGS84/GCJ02/BD09、base64 图、hash 路由等）
 - ⭐**合规视角**（隐私协议/消费者保护/未成年人/敏感字段脱敏，接入 `app-review-privacy-system`；PRD 是外部原型时常缺合规，落地 App 上架审核必补）
 
 ### 阶段 3 方案构思

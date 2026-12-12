@@ -8,7 +8,7 @@
 统一使用 `<HTTP_LAYER>` 导出的 `http` 实例：
 
 ```ts
-import { http } from '@/http/alova';
+import { http } from '@/http/<HTTP_LIB>';
 
 http.Get<ResultVO>('/path');
 http.Post<ResultVO>('/path', params);

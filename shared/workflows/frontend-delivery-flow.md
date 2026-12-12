@@ -65,7 +65,7 @@
 - **做**：修完必须复核 + 回归，不能直转测。
 
 ### ⑦ 验收与上线　`[AI:中]`
-- **敲**：`/dev-release`（端到端：`release-skill` 发布检查 → `pre-release-review` 上线 gate **分端 Go/Hold/No-Go/Kill** → 商店类串 `/dev-app-review`（uni-app flavor）→ `git-release-merge` 生产合并）
+- **敲**：`/dev-release`（端到端：`release-skill` 发布检查 → `pre-release-review` 上线 gate **分端 Go/Hold/No-Go/Kill** → 商店类串 `/dev-app-review`（<MULTI_PLATFORM_STACK> flavor）→ `git-release-merge` 生产合并）
 - **入→出**：迭代文件夹 05 + 提测报告 + Bug 修复记录 + 上架材料（证书/版本号/隐私协议）→ 发布报告 + 分端 Go/Kill + 上架合规 + 生产合并
 - **做**：商店类（App/小程序/鸿蒙）必走 `app-review`，H5 跳过；gate 给 Kill 必须回炉；只做单段 gate 用 `/dev-pre-release-review`。AI 不替发布负责人按发布键、不填真实资质。负责人：发布负责人 + 产品（验收）/ 前端（发布）。
 
@@ -98,9 +98,9 @@
 
 ---
 
-## 4. 自动化测试用例规范（配合 `testing-skill`；以项目实际测试框架为准，示例为 Vitest）
+## 4. 自动化测试用例规范（配合 `testing-skill`；以项目实际测试框架为准，示例为 <TEST_RUNNER>）
 
-未配置测试框架的项目，⑤ 的自动化验证退化为 `pnpm lint` + `pnpm type-check` + 自测 Checklist；已配置 Vitest 的按下述规范执行（门禁是否串 lint-staged 按项目实际）。**承担 ⑤ 冒烟阶段的自动化验证**（代替手工回归的可自动化部分），提测前 `pre-test-check` 也会核自测覆盖度。
+未配置测试框架的项目，⑤ 的自动化验证退化为 `pnpm lint` + `pnpm type-check` + 自测 Checklist；已配置 <TEST_RUNNER> 的按下述规范执行（门禁是否串 lint-staged 按项目实际）。**承担 ⑤ 冒烟阶段的自动化验证**（代替手工回归的可自动化部分），提测前 `pre-test-check` 也会核自测覆盖度。
 
 **必写红线**（改动即补，CRITICAL=0 才提测）：
 - **认证**：token 过期判定、登录注册分支、权限校验

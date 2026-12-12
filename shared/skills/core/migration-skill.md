@@ -9,7 +9,7 @@ applicable_flavors: [<FRAMEWORK>]
 
 ## 1. Skill 目标
 
-沉淀本项目**大规模迁移 / 依赖升级**的可复用方法论，避免每次迁移重新踩坑。覆盖：跨版本升级（uni-app / uview-plus / Vue3）、存量重构迁移（如 CLS→自有埋点）、规范统一（如 git 分支规范）、主题 token 迁移等。
+沉淀本项目**大规模迁移 / 依赖升级**的可复用方法论，避免每次迁移重新踩坑。覆盖：跨版本升级（<MULTI_PLATFORM_STACK> / <UI_LIB> / <UI_FRAMEWORK>）、存量重构迁移（如 CLS→自有埋点）、规范统一（如 git 分支规范）、主题 token 迁移等。
 
 与 `refactor.md` workflow 的关系：refactor 覆盖**局部重构 / 优化**（结构 / 性能 / 包体），本 Skill 覆盖**全局性、多批次、长周期、高风险**的迁移专项，强调**兼容层 / 灰度 / 回滚 / 分批次**策略。
 

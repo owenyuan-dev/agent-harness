@@ -5,15 +5,15 @@
 
 ## 技术栈
 
-- Vue 3 + TypeScript + `<FRAMEWORK>`。
+- <UI_FRAMEWORK> 3 + TypeScript + `<FRAMEWORK>`。
 - 请求层使用 `<HTTP_LIB>`：`<HTTP_LAYER>` + `src/api/*.ts`。
-- 状态层使用 Pinia：`src/store/`，持久化关注 `src/store/<STORE_LAYER>.ts`。
+- 状态层使用 <STATE_LIB>：`src/store/`，持久化关注 `src/store/<STORE_LAYER>.ts`。
 - UI 使用 `<UI_LIB>`、`<CSS_SOLUTION>`、项目主题变量。
 - 多项目配置位于 `config/projects/<PROJECT_NAMES>/`（目录化：`index.ts` + `app.ts` + `assets/` + `schemas/`），环境文件位于 `env/`。
 
 ## 目录边界
 
-- 主代码页面放 `src/pages/`（uni-app flavor 主包；admin flavor 用 `src/views/`）。
+- 主代码页面放 `src/pages/`（<MULTI_PLATFORM_STACK> flavor 主包；admin flavor 用 `src/views/`）。
 - 模块/分包页面放 `src/<MODULES>/*/pages/`。
 - 页面私有组件、hooks、types 优先放页面目录内。
 - 模块复用组件、hooks、utils 放对应模块目录。
@@ -25,9 +25,9 @@
 
 - 使用 TypeScript 明确契约，不用 `any` / `as any` 掩盖类型问题。
 - 组合式函数使用 `useXxx.ts`。
-- Vue 单文件组件和目录入口倾向 `PascalCase/index.vue`。
+- <UI_FRAMEWORK> 单文件组件和目录入口倾向 `PascalCase/index.vue`。
 - 手写类型放 `src/typings/`，自动生成类型保留在 `src/types/`。
-- 新代码使用 Vue3 Composition API 和 `<script setup lang="ts">`。
+- 新代码使用 <UI_FRAMEWORK> Composition API 和 `<COMPONENT_SCRIPT_STYLE>`。
 - 第三方工具库（lodash、crypto-es 等支持路径导入的库）使用**路径导入**而非解构导入：`import debounce from 'lodash/debounce'` ✓ / `import { debounce } from 'lodash'` ✗。仅打包用到的单个模块文件，减少产物体积。
 - 提交前至少说明 `pnpm lint` 和 `pnpm type-check` 的执行情况。
 - commit message 遵循 conventional commits（**单一 type** + 可选 scope），禁 `refactor & fix` 复合写法；完整规则见 `git-commit-rules.md`，husky `commit-msg` 会拦截不合规提交。
@@ -79,9 +79,9 @@
 
 ## 禁止事项
 
-- 目录命名以 `.agents/project/folder-structure.md` 登记为准，全项目统一勿混用：uni 场景惯例 `src/hooks` + `src/store`（禁 VAF 残留 `src/composables` / `src/stores`）；admin 场景按项目实际登记（常见 `src/hooks` + `src/stores/modules`）。
+- 目录命名以 `.agents/project/folder-structure.md` 登记为准，全项目统一勿混用：多端场景惯例 `src/hooks` + `src/store`（禁 VAF 残留 `src/<COMPOSABLES_LAYER>` / `src/stores`）；admin 场景按项目实际登记（常见 `src/hooks` + `src/stores/modules`）。
 - 禁止自封装 `request.ts` 绕过 `<HTTP_LAYER>`。
-- 禁止页面、组件、hooks 直接使用原生请求 API（`uni.request` / `fetch` / `axios` 等）绕过 `<HTTP_LIB>`。
+- 禁止页面、组件、hooks 直接使用原生请求 API（`<HTTP_CLIENT>` / `fetch` / `axios` 等）绕过 `<HTTP_LIB>`。
 - 禁止页面、组件、hooks 直接调用平台原生剪贴板 API（如 `uni.setClipboardData` / `navigator.clipboard.writeText`）实现复制功能；**必须使用项目统一的剪贴板 hook**（内部统一处理空值校验、错误提示、微信小程序平台分支隔离（避免双 toast 冲突）和防重复点击状态）。例外：SDK 底层工具类或「清除剪贴板」等非复制语义场景可豁免。
 - 禁止在视图层做无意义字段重命名映射（如 `{ name: data.userName }`）；语义转换（时间格式化 / 单位换算 / 枚举映射）允许并须注释，详见上方「字段映射红线」。
 - 禁止把单页面状态、弹窗显隐、表单临时值提升到全局 store。

@@ -1,7 +1,7 @@
 # `.agents/templates/hook-template.md`
 
-> Composable / Hook 模板。配套 `.agents/skills/core/composables-skill.md`。
-> **技术栈对齐**：项目用 `src/hooks/`（禁止 `src/composables`），命名 `useXxx.ts`。复杂业务流程进 `src/services/`，hook 编排 service + 状态。
+> Composable / Hook 模板。配套 `.agents/skills/core/<COMPOSABLES_LAYER>-skill.md`。
+> **技术栈对齐**：项目用 `src/hooks/`（禁止 `src/<COMPOSABLES_LAYER>`），命名 `useXxx.ts`。复杂业务流程进 `src/services/`，hook 编排 service + 状态。
 > 复制为 `src/hooks/use<Name>.ts` 后替换 `<...>` 占位符。
 
 ## Hook 模板
@@ -9,7 +9,7 @@
 ```ts
 import type { XxxItem } from '@/typings/<module>';
 import { getXxxList } from '@/api/<module>';
-import { computed, ref } from 'vue';
+import { computed, ref } from '<UI_FRAMEWORK>';
 
 /**
  * Hook 说明：
@@ -150,7 +150,7 @@ onUnload(() => {
 ## 命名规范
 
 ```text
-文件：src/hooks/useXxx.ts（禁止 src/composables/）
+文件：src/hooks/useXxx.ts（禁止 src/<COMPOSABLES_LAYER>/）
 命名：useXxx（useZPaging / usePay / useAuth / useIMLogin）
 目录：通用 hook 放 src/hooks/，大模块可建子目录（如 src/hooks/CouponRedemption/、src/hooks/common/）
 ```
@@ -172,7 +172,7 @@ onUnload(() => {
 ## 禁止事项
 
 ```text
-1. 禁止目录用 src/composables（通用 VAF 残留）；本项目是 src/hooks。
+1. 禁止目录用 src/<COMPOSABLES_LAYER>（通用 VAF 残留）；本项目是 src/hooks。
 2. 禁止 hook 内直接调用 原生请求；走 src/api。
 3. 禁止把所有页面逻辑无脑抽 hook。
 4. 禁止 hook 返回一大堆无关状态。

@@ -54,21 +54,21 @@ interface Order {
 }
 ```
 
-### Alova规范
+### <HTTP_LIB>规范
 
 ```typescript
-// ✅ 正确：统一使用Alova
-import { http } from '@/http/alova';
+// ✅ 正确：统一使用<HTTP_LIB>
+import { http } from '@/http/<HTTP_LIB>';
 const res = http.Get('/api/orders');
 
-// ❌ 错误：禁止uni.request
-uni.request({ url: '/api/orders' }); // VAF残留
+// ❌ 错误：禁止<HTTP_CLIENT>
+<HTTP_CLIENT>({ url: '/api/orders' }); // VAF残留
 ```
 
 ### 组件规范
 
 ```vue
-<!-- ✅ 正确：使用uview-plus -->
+<!-- ✅ 正确：使用<UI_LIB> -->
 <template>
   <up-navbar title="订单列表" />
   <up-button type="primary">提交</up-button>
@@ -185,7 +185,7 @@ uni.request({ url: '/api/orders' }); // VAF残留
 ## 变更文件清单
 
 ### 高风险文件（需人工复核）
-- `src/http/alova.ts` - [变更说明]
+- `src/http/<HTTP_LIB>.ts` - [变更说明]
 - `src/services/authService.ts` - [变更说明]
 
 ### 一般变更文件
@@ -400,7 +400,7 @@ pnpm build:production
 ## 变更文件清单
 
 ### 高风险文件（需人工复核）
-- `src/http/alova.ts` - Token续期优化
+- `src/http/<HTTP_LIB>.ts` - Token续期优化
 - `src/services/authService.ts` - 登录流程改造
 
 ### 一般变更文件

@@ -60,9 +60,9 @@ Skill 与 Subagent 是两层不同机制：
 
 ```text
 目标：找出仓库内所有违反项目技术栈边界的通用 VAF 残留。
-范围：src/ 目录下所有 .ts / .vue 文件，排除 src/types/（自动生成）。
+范围：src/ 目录下所有 .ts / .<UI_FRAMEWORK> 文件，排除 src/types/（自动生成）。
 查找：
-  - src/composables/ 目录或引用
+  - src/<COMPOSABLES_LAYER>/ 目录或引用
   - src/stores/ 目录或引用（注意区分 src/store/ 是合法的）
   - 自封装 request.ts（非 <HTTP_LAYER>）
   - 页面或组件内直接调用 原生请求
@@ -74,21 +74,21 @@ Skill 与 Subagent 是两层不同机制：
 
 | 场景 | 委派方向 | 配合 skill |
 | --- | --- | --- |
-| 全仓库搜 `原生请求` / VAF 残留（`src/composables`、`src/stores`、自封装 `request.ts`） | 只读搜索 | `api-skill.md`、`review-skill.md` |
+| 全仓库搜 `原生请求` / VAF 残留（`src/<COMPOSABLES_LAYER>`、`src/stores`、自封装 `request.ts`） | 只读搜索 | `api-skill.md`、`review-skill.md` |
 | OpenAPI 类型 diff：`src/types/`（生成）vs `src/typings/`（手写）一致性 | 对比分析 | `api-skill.md` |
 | 设计稿 vs 实现像素级 diff（截图比对、布局核对） | 验证 | `ui-verification-skill.md`、`mcp-tools-skill.md` |
-| 跨模块 pattern 一致性（如 <BUSINESS_DOMAINS> / <BUSINESS_DOMAINS> / <BUSINESS_DOMAINS> 列表分页写法是否统一） | 一致性排查 | `composables-skill.md`、`<FRAMEWORK>-skill.md` |
+| 跨模块 pattern 一致性（如 <BUSINESS_DOMAINS> / <BUSINESS_DOMAINS> / <BUSINESS_DOMAINS> 列表分页写法是否统一） | 一致性排查 | `<COMPOSABLES_LAYER>-skill.md`、`<FRAMEWORK>-skill.md` |
 | 大范围重构前的依赖图谱（谁引用了某组件 / hook / store） | 依赖梳理 | 对应对象 skill |
-| 平台 API 散落扫描（`wx.*` / `my.*` / `tt.*` / `plus.*` / `window.*` 是否绕过 nativeBridge） | 合规扫描 | `nativebridge-skill.md`、`platform-rules.md` |
+| 平台 API 散落扫描（`<NATIVE_BRIDGE>.*` / `<BROWSER_GLOBAL>.*` 是否绕过 nativeBridge） | 合规扫描 | `nativebridge-skill.md`、`platform-rules.md` |
 | 主题 token 硬编码扫描（`#fff` / `#333` / `#666` 等是否未用语义 token） | 合规扫描 | `ui-style-skill.md` |
 | 复杂功能 / PRD 的 WBS 任务分解规划（产出阶段拆解 + 涉及文件 + 待确认问题文档） | 规划 agent（`planner`，**shared 层**） | `workflow-orchestration-skill.md`、`development.md` |
-| 无设计稿时从需求 / PRD 生成移动端 UI 方案（布局草图 + 设计规范） | 设计 agent（`ui-ux-designer`，**uni-app flavor 层**） | `design-analysis-skill.md`、`ui-style-skill.md` |
-| 大范围只读调研：引用/使用方分析、死代码与重复分析、依赖归属、产物核对 | 调研 agent（`code-researcher`，**uni-app flavor 层**） | `context-economy-skill.md` |
-| 大 diff / 合并审查：sprint 合并、release 合并、交付物、大 PR 的六维度 + 跨端专项审查 | 审查 agent（`diff-reviewer`，**uni-app flavor 层**） | `code-review-skill.md` 六维度；跨端陷阱清单内嵌于其定义 |
-| 文档一致性审计：dev-* 变更后路由文档同步核对、口径漂移扫描 | 审计 agent（`docs-sync-auditor`，**uni-app flavor 层**） | 检查单真源 = 根 `AGENTS.md` 同步检查单 |
-| Vitest 用例补齐：单元/组件测试编写 + 自跑验证（只写测试文件，交付回主流程 review） | 测试 agent（`test-writer`，**uni-app flavor 层**） | `testing-skill.md` |
+| 无设计稿时从需求 / PRD 生成移动端 UI 方案（布局草图 + 设计规范） | 设计 agent（`ui-ux-designer`，**<MULTI_PLATFORM_STACK> flavor 层**） | `design-analysis-skill.md`、`ui-style-skill.md` |
+| 大范围只读调研：引用/使用方分析、死代码与重复分析、依赖归属、产物核对 | 调研 agent（`code-researcher`，**<MULTI_PLATFORM_STACK> flavor 层**） | `context-economy-skill.md` |
+| 大 diff / 合并审查：sprint 合并、release 合并、交付物、大 PR 的六维度 + 跨端专项审查 | 审查 agent（`diff-reviewer`，**<MULTI_PLATFORM_STACK> flavor 层**） | `code-review-skill.md` 六维度；跨端陷阱清单内嵌于其定义 |
+| 文档一致性审计：dev-* 变更后路由文档同步核对、口径漂移扫描 | 审计 agent（`docs-sync-auditor`，**<MULTI_PLATFORM_STACK> flavor 层**） | 检查单真源 = 根 `AGENTS.md` 同步检查单 |
+| <TEST_RUNNER> 用例补齐：单元/组件测试编写 + 自跑验证（只写测试文件，交付回主流程 review） | 测试 agent（`test-writer`，**<MULTI_PLATFORM_STACK> flavor 层**） | `testing-skill.md` |
 
-> 内置 subagent 共 **6 个**（定义位置：`shared/agents/planner.md` + `flavors/uni-app/agents/` 其余 5 个，经 `pnpm ai:setup-adapters` 三端同步到 `.claude/.codebuddy/.trae/agents/`）。除 `test-writer`（只写测试文件）外均「只输出结论/文档，不落地代码」，业务代码由主 agent 在已确认拟改文件清单内完成——`test-writer` 是该红线的显式例外。命名注：调研 agent 定名 `code-researcher` 以避开 CodeBuddy 内置同名 `code-explorer`（见 §7）。admin-naive 场景可参照这 4 个新角色在本仓或目标项目补通用版定义。
+> 内置 subagent 共 **6 个**（定义位置：`shared/agents/planner.md` + `flavors/<MULTI_PLATFORM_STACK>/agents/` 其余 5 个，经 `pnpm ai:setup-adapters` 三端同步到 `.claude/.codebuddy/.trae/agents/`）。除 `test-writer`（只写测试文件）外均「只输出结论/文档，不落地代码」，业务代码由主 agent 在已确认拟改文件清单内完成——`test-writer` 是该红线的显式例外。命名注：调研 agent 定名 `code-researcher` 以避开 CodeBuddy 内置同名 `code-explorer`（见 §7）。admin-naive 场景可参照这 4 个新角色在本仓或目标项目补通用版定义。
 
 ## 6. 并行 vs 顺序
 

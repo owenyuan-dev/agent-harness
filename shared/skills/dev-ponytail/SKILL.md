@@ -100,14 +100,14 @@ description: 极简主义编码哲学（懒惰的高级开发者），写代码/
 
 ## 🔗 与本项目技术栈结合
 
-当在本项目（Vue 3 + TypeScript + uni-app + Alova + uview-plus）中使用 Ponytail 时：
+当在本项目（<UI_FRAMEWORK> 3 + TypeScript + <MULTI_PLATFORM_STACK> + <HTTP_LIB> + <UI_LIB>）中使用 Ponytail 时：
 
 ### 优先级顺序
 
 ```
-1. uview-plus 组件 > 自定义组件 > 第三方 UI 库
-2. Alova (已有) > 新增 HTTP 库
-3. Vue 3 Composition API > Vuex/Pinia（简单场景）
+1. <UI_LIB> 组件 > 自定义组件 > 第三方 UI 库
+2. <HTTP_LIB> (已有) > 新增 HTTP 库
+3. <UI_FRAMEWORK> 3 Composition API > Vuex/<STATE_LIB>（简单场景）
 4. TypeScript 原生类型 > 运行时类型检查库
 5. CSS/UnoCSS > CSS-in-JS > JS 样式操作
 6. uni-API > polyfill > 原生插件
@@ -115,11 +115,11 @@ description: 极简主义编码哲学（懒惰的高级开发者），写代码/
 
 ### 项目特有约束
 
-- ✅ 使用 `src/store/`（已有），不要引入 Pinia
-- ✅ 使用 `src/http/` Alova 实例，不要封装新的 request
-- ✅ 使用 `uview-plus` 组件，不要引入其他 UI 库
+- ✅ 使用 `src/store/`（已有），不要引入 <STATE_LIB>
+- ✅ 使用 `src/http/` <HTTP_LIB> 实例，不要封装新的 request
+- ✅ 使用 `<UI_LIB>` 组件，不要引入其他 UI 库
 - ✅ 类型放 `src/typings/`，不要用 type-only 包
-- ❌ 禁止新增 `src/composables/`、`src/stores/`（VAF 残留）
+- ❌ 禁止新增 `src/<COMPOSABLES_LAYER>/`、`src/stores/`（VAF 残留）
 - ❌ 禁止硬编码颜色，使用 Token
 
 ### 示例
@@ -127,14 +127,14 @@ description: 极简主义编码哲学（懒惰的高级开发者），写代码/
 ```typescript
 // ❌ 过度设计：自定义封装
 class OrderService {
-  private api: AlovaInstance;
-  constructor() { this.api = createAlova({ ... }); }
+  private api: <HTTP_LIB>Instance;
+  constructor() { this.api = create<HTTP_LIB>({ ... }); }
   async getOrder(id: string) { return this.api.Get('/order/' + id); }
 }
 
-// ✅ ponytail：直接用现有 Alova 实例
-import { alovaInstance } from '@/http/alova';
-const getOrder = (id: string) => alovaInstance.Get(`/order/${id}`);
+// ✅ ponytail：直接用现有 <HTTP_LIB> 实例
+import { <HTTP_LIB>Instance } from '@/http/<HTTP_LIB>';
+const getOrder = (id: string) => <HTTP_LIB>Instance.Get(`/order/${id}`);
 ```
 
 ```vue

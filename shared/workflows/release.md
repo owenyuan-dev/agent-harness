@@ -52,7 +52,7 @@ gate 判 Go 后生产合并（git-release-merge-skill）
 ### 5.1 强制约束（技术栈对齐）
 
 - 请求层 <HTTP_LIB>（`<HTTP_LAYER>` + `src/api/*.ts`）、状态 `src/store/`（<STORE_LAYER>）、主包 + 模块（7 个，单一事实源 `config/sub-packages.ts`）、多项目 `config/projects/{saas,<PROJECT_A>}/`。
-- **禁止**通用 VAF 残留：`src/composables`、`src/stores`、自封装 `request.ts`、页面直写 `原生请求`。
+- **禁止**通用 VAF 残留：`src/<COMPOSABLES_LAYER>`、`src/stores`、自封装 `request.ts`、页面直写 `原生请求`。
 - **不手改生成文件**：含 `src/<路由配置>`、`src/<应用配置>`、`config/registry.autogen.ts`、schema 覆盖页等，完整清单见 `.agents/rules/generated-files-rules.md`。
 - 发布涉及登录/支付/订单/钱包/优惠券/权限/全局 request/store/App 权限/小程序配置/发布脚本时，标记 High Risk + 人工复核（见 `.agents/rules/high-risk-rules.md`）。
 

@@ -1,14 +1,14 @@
 # `.agents/templates/component-template.md`
 
-> Vue3 + <FRAMEWORK> 组件模板。配套 `.agents/skills/core/component-skill.md`、`.agents/workflows/development.md`、`.agents/project/ui-standard.md`。
-> **技术栈对齐**：`<script setup lang="ts">`；通用 UI 优先 <UI_LIB>（导航栏必须 `<NAVBAR>`）；样式优先 <CSS_SOLUTION> 原子类；跨端 API 平台分支隔离。
+> <UI_FRAMEWORK> + <FRAMEWORK> 组件模板。配套 `.agents/skills/core/component-skill.md`、`.agents/workflows/development.md`、`.agents/project/ui-standard.md`。
+> **技术栈对齐**：`<COMPONENT_SCRIPT_STYLE>`；通用 UI 优先 <UI_LIB>（导航栏必须 `<NAVBAR>`）；样式优先 <CSS_SOLUTION> 原子类；跨端 API 平台分支隔离。
 > 复制到目标组件目录后替换 `<...>` 占位符。
 
 ## 组件归属（先定层级）
 
 ```text
-src/components/Ui*/index.vue         全局通用 UI 组件（Ui 前缀，无业务）
-src/components/Biz*/index.vue        全局业务组件（Biz 前缀，可含轻业务）
+src/components/Ui*/index.<COMPONENT_EXT>         全局通用 UI 组件（Ui 前缀，无业务）
+src/components/Biz*/index.<COMPONENT_EXT>        全局业务组件（Biz 前缀，可含轻业务）
 src/<MODULES>/<Pkg>/components/    模块公共组件（仅模块内复用）
 <page>/components/                    页面私有组件（仅本页使用）
 ```
@@ -43,8 +43,8 @@ src/<MODULES>/<Pkg>/components/    模块公共组件（仅模块内复用）
   </view>
 </template>
 
-<script setup lang="ts">
-import { computed } from 'vue';
+<COMPONENT_SCRIPT_STYLE>
+import { computed } from '<UI_FRAMEWORK>';
 
 /**
  * 组件说明：
@@ -128,7 +128,7 @@ defineExpose({ handleConfirm, handleCancel });
 
 | 场景 | 要求 | 组件 |
 |------|------|------|
-| 导航栏 | **必须**用 <UI_LIB> | `<<NAVBAR> />` |
+| 导航栏 | **必须**用 <UI_LIB> | `<NAVBAR> />` |
 | 按钮/表单/列表/弹窗等通用 UI | 优先 <UI_LIB>，不满足再自研 | 参考 <UI_LIB> 文档 |
 | 图标 | 优先 <UI_LIB> 内置 | `<up-icon />` |
 | 特殊业务组件 | <UI_LIB> 无法满足时，封装到 `src/components/` | 需团队评审 |
@@ -159,7 +159,7 @@ defineExpose({ handleConfirm, handleCancel });
 6. 复杂逻辑抽 src/hooks。
 7. Props / Emits 必须有 TypeScript 类型。
 8. 必须考虑 loading / empty / disabled 等状态。
-9. 跨端 API（window/document/localStorage/wx.*/plus.*）平台分支隔离。
+9. 跨端 API（浏览器全局对象与本地存储 API/<PLATFORM_SDK>.*/<NATIVE_BRIDGE>.*）平台分支隔离。
 ```
 
 ## 禁止事项

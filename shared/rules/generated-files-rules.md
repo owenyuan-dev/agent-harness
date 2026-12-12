@@ -1,6 +1,6 @@
 # Generated Files Rules（通用骨架）
 
-> 生成文件治理通用规则。**场景专属清单由所选 flavor 的同名文件补充或替换**（uni-app flavor 版同名覆盖本文件；admin flavor 见 `generated-files-rules-admin.md`）。
+> 生成文件治理通用规则。**场景专属清单由所选 flavor 的同名文件补充或替换**（<MULTI_PLATFORM_STACK> flavor 版同名覆盖本文件；admin flavor 见 `generated-files-rules-admin.md`）。
 > 最后校准：2026-08-15
 
 ## 通用禁手改（所有项目）

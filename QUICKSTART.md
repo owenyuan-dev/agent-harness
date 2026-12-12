@@ -93,12 +93,12 @@ ls .agents/project/        # 9 个骨架文件
 | `api-standard.md` | 请求层实际方案（填 `<HTTP_LIB>` = 你的库） | ★★★ 必填 |
 | `state-standard.md` | 状态层方案（`<STORE_LAYER>`） | ★★ |
 | `ui-standard.md` | UI 库 / 样式约定（`<UI_LIB>`） | ★★ |
-| `platform-differences.md` | 平台差异 / 条件编译（uni-app 用；admin 跳过） | ★ 按场景 |
+| `platform-differences.md` | 平台差异 / 条件编译（<MULTI_PLATFORM_STACK> 用；admin 跳过） | ★ 按场景 |
 | `release-standard.md` | 发布流程 / 多项目构建（若装 multi-project 增强） | ★ 按需 |
 
 同时填根 `CHECKLIST.md` 的占位符（`<HTTP_LIB>` / `<UI_LIB>` / `<BUSINESS_DOMAINS>` 等），与 project 文件保持一致。
 
-> 💡 **关于依赖**：模板**零运行时依赖**——ai-hooks 脚本纯 Node 内置，skills/workflows 是文档资产，**无需 `pnpm install` 模板本身**。各 flavor 的 `package.json.snippet` 只是依赖**建议清单**（naive-ui / uview-plus 等），按需手动加到你项目的 `package.json`，不是 init 后的必装步骤。
+> 💡 **关于依赖**：模板**零运行时依赖**——ai-hooks 脚本纯 Node 内置，skills/workflows 是文档资产，**无需 `pnpm install` 模板本身**。各 flavor 的 `package.json.snippet` 只是依赖**建议清单**（<UI_LIB> / <UI_LIB> 等），按需手动加到你项目的 `package.json`，不是 init 后的必装步骤。
 
 ## 第 3 步：生成工具入口 + 校验
 
@@ -118,10 +118,10 @@ grep -rnE '<[A-Z][A-Z_]{2,}>' --include='*.md' --include='*.mdc' --include='*.ts
 
 | 占位符 | 填什么 | 示例 |
 |--------|--------|------|
-| `<HTTP_LIB>` | 请求库 | `axios` / `Alova` |
-| `<HTTP_LAYER>` | 请求层路径 | `src/api/request.ts` / `src/http/alova.ts` |
-| `<UI_LIB>` | UI 库 | `naive-ui` / `uview-plus` |
-| `<STORE_LAYER>` | 持久化方案 | `pinia-plugin-persistedstate` / `uniStorage` |
+| `<HTTP_LIB>` | 请求库 | `axios` / `<HTTP_LIB>` |
+| `<HTTP_LAYER>` | 请求层路径 | `src/api/request.ts` / `src/http/<HTTP_LIB>.ts` |
+| `<UI_LIB>` | UI 库 | `<UI_LIB>` / `<UI_LIB>` |
+| `<STORE_LAYER>` | 持久化方案 | `<STATE_LIB>-plugin-persistedstate` / `uniStorage` |
 | `<BUSINESS_DOMAINS>` | 业务模块名 | `system/order/user` / `Mall/Mine` |
 | `<GEN_FILES>` | 生成文件清单 | 补充项目特有的（基础清单已含 `src/types/`） |
 
@@ -194,7 +194,7 @@ ls .claude/skills/dev-*/   # 5 个主工作流 adapter（.agents/skills/ 下共 
 | `check:adapters` 报必读 skills 漂移 | 改了 dev-* SKILL.md 的「必读 skills」但没同步 `sync-adapters.mjs` SKILL_MAP。两者必须一致，见 `shared/templates/adapter-snippets.md` |
 | Claude Code 找不到 `/dev-development` | 没跑 `pnpm ai:setup-adapters` 生成本地 `.claude/skills/` |
 | AI 引用了不存在的 skill | 占位符没填（如 `<HTTP_LAYER>` 还在）→ AI 无法定位请求层。填 CHECKLIST |
-| admin 场景 AI 误读 uniapp-skill | 该 skill 有 `applicable_flavors: [uni-app]`，路由表自动过滤；确认 AI 读的是 `skills/README.md` 双场景路由表 |
+| admin 场景 AI 误读 <MULTI_PLATFORM_STACK>-skill | 该 skill 有 `applicable_flavors: [<MULTI_PLATFORM_STACK>]`，路由表自动过滤；确认 AI 读的是 `skills/README.md` 双场景路由表 |
 | init 报「目标已有 .agents」| 默认不覆盖，加 `--force` 或手动清理目标 `.agents/` |
 
 ---
@@ -207,24 +207,24 @@ node init-template.mjs ./my-admin
 # 选 2（admin-naive），enhancement 全 n，确认 y，setup-adapters y
 cd my-admin
 pnpm install
-# 填 CHECKLIST（HTTP_LIB=axios / UI_LIB=naive-ui / STORE_LAYER=pinia-plugin-persistedstate）
+# 填 CHECKLIST（HTTP_LIB=axios / UI_LIB=<UI_LIB> / STORE_LAYER=<STATE_LIB>-plugin-persistedstate）
 pnpm check:adapters
 # 然后用 /dev-development 开发
 ```
 
-### uni-app 多端移动应用
+### <MULTI_PLATFORM_STACK> 多端移动应用
 ```bash
 node init-template.mjs ./my-app
-# 选 1（uni-app），enhancement 按需，确认 y
+# 选 1（<MULTI_PLATFORM_STACK>），enhancement 按需，确认 y
 cd my-app && pnpm install
-# 填 CHECKLIST（HTTP_LIB=Alova / UI_LIB=uview-plus / STORE_LAYER=uniStorage）
+# 填 CHECKLIST（HTTP_LIB=<HTTP_LIB> / UI_LIB=<UI_LIB> / STORE_LAYER=uniStorage）
 pnpm check:adapters
 ```
 
 ### 多品牌（需 multi-project 增强）
 ```bash
 node init-template.mjs ./multi-brand-app
-# 选 1（uni-app），enhancement: multi-project-config=y，其余按需
+# 选 1（<MULTI_PLATFORM_STACK>），enhancement: multi-project-config=y，其余按需
 cd multi-brand-app && pnpm install
 # 填 CHECKLIST + enhancement 的 PROJECT_NAMES
 ```

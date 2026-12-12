@@ -281,8 +281,8 @@ Reviewers 在审查 MR/PR 时，需确认以下项目：
 ##### 必须检查项（Blocking）
 
 - [ ] **Commit格式**: 所有commit都包含正确的Jira任务编号
-- [ ] **无VAF残留**: 无 `composables/stores/request.ts` 违规
-- [ ] **技术栈合规**: 使用Alova/uview-plus/store/hooks/typings
+- [ ] **无VAF残留**: 无 `<COMPOSABLES_LAYER>/stores/request.ts` 违规
+- [ ] **技术栈合规**: 使用<HTTP_LIB>/<UI_LIB>/store/hooks/typings
 - [ ] **ID类型正确**: ID字段使用string类型
 - [ ] **无敏感信息**: 无硬编码密钥/Token/密码
 - [ ] **ESLint/TypeCheck**: 本地已通过检查

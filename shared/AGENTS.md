@@ -27,10 +27,10 @@
 
 ## 3. 按技术栈 Flavor 动态挂载的专项规范（见 `.agents/stack-profile.json`）
 
-- **React / Next.js (`react-nextjs`)**：`react-typescript-skill`、`nextjs-app-router-skill`、`react-state-query-skill`
-- **Vue3 / 中后台 / 多端 (`vue-base` / `admin-naive` / `uni-app`)**：`vue3-typescript-skill`、`pinia-skill`、`composables-skill`（+ 对应端 UI/路由技能）
-- **后端服务 (`backend-node` / `backend-python` / `backend-java`)**：`nodejs-fastify-nestjs-skill` / `python-fastapi-skill` / `java-springboot-skill`
-- **数据与缓存队列 (`database`)**：`relational-sql-migration-skill`、`redis-cache-queue-skill`
+- **React / <META_FRAMEWORK> (`react-nextjs`)**：`react-typescript-skill`、`nextjs-app-router-skill`、`react-state-query-skill`
+- **<UI_FRAMEWORK> / 中后台 / 多端 (`vue-base` / `admin-naive` / `<MULTI_PLATFORM_STACK>`)**：`<FRAMEWORK_SKILL>`、`<STATE_LIB>-skill`、`<COMPOSABLES_LAYER>-skill`（+ 对应端 UI/路由技能）
+- **后端服务 (`backend-node` / `backend-python` / `backend-java`)**：`nodejs-backend-skill` / `python-<PY_FRAMEWORK>-skill` / `java-<JAVA_FRAMEWORK>-skill`
+- **数据与缓存队列 (`database`)**：`relational-sql-migration-skill`、`<CACHE_STORE>-cache-queue-skill`
 - **全栈协同 (`fullstack`)**：`fullstack-contract-delivery-skill`、`fullstack-auth-security-skill`、`fullstack-streaming-ai-skill`
 
 ## 4. 全局执行铁律
@@ -44,7 +44,7 @@
 ## 5. 常用工程与 AI 治理命令
 
 ```bash
-pnpm ai:setup-adapters    # 从 .agents/ 同步生成 Claude / CodeBuddy / Trae 技能与 Subagents 入口 + Memory 镜像
+pnpm ai:setup-adapters    # 从 .agents/ 同步生成 Claude Code / Codex / CodeBuddy / Trae 技能与 Subagents 入口 + Memory 镜像
 pnpm check:adapters       # 校验多工具 Adapter 与单一事实源一致性
 pnpm check:rules          # 扫描 AGENTS.md / .agents 规则中失效路径、脚本名与过期校准日期
 pnpm ai:metrics           # 汇总本月 AI Hooks 质量门禁度量报告

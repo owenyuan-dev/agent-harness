@@ -1,6 +1,6 @@
 ---
 name: dev-bugfix
-description: "Vue3 Bug 修复工作流。触发词：修复 Bug、页面报错、兼容问题。"
+description: "<UI_FRAMEWORK> Bug 修复工作流。触发词：修复 Bug、页面报错、兼容问题。"
 ---
 
 # BugFix（Tool adapter · 引用 .agents/workflows）
@@ -16,7 +16,7 @@ description: "Vue3 Bug 修复工作流。触发词：修复 Bug、页面报错�
 
 ## 强制约束（技术栈对齐）
 
-> 具体技术栈由所选 flavor 注入（<FRAMEWORK>：Alova/<UI_LIB>/<CSS_SOLUTION>；admin-naive：axios 或 alova/naive-ui）。以下为跨场景通用约束。
+> 具体技术栈由所选 flavor 注入（<FRAMEWORK>：<HTTP_LIB>/<UI_LIB>/<CSS_SOLUTION>；admin-naive：axios 或 <HTTP_LIB>/<UI_LIB>）。以下为跨场景通用约束。
 
 - 统一请求层 `<HTTP_LIB>`（`<HTTP_LAYER>`）+ `src/api`、`src/hooks`、`src/store`（`<STORE_LAYER>`）、`src/typings`（+ `src/types` 自动生成）。
 - 不手改生成文件（清单见 `<GEN_FILES>` 与 `.agents/rules/generated-files-rules.md`）。

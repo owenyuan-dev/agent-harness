@@ -94,9 +94,9 @@ feat(mall): 新增骨架屏              ← 允许（不带任务号，warning 
 
 | 路径 | scope |
 | --- | --- |
-| `src/subPackages/Mall/**` | `Mall` |
-| `src/subPackages/<LIVE_MODULE>/**` | `<LIVE_MODULE>` |
-| `src/subPackages/Message/**` | `Message` |
+| `src/<SUBPACKAGE_DIR>/Mall/**` | `Mall` |
+| `src/<SUBPACKAGE_DIR>/<LIVE_MODULE>/**` | `<LIVE_MODULE>` |
+| `src/<SUBPACKAGE_DIR>/Message/**` | `Message` |
 | `src/http/**`、`src/api/**` | `http` / `api` |
 | `src/store/**` | `store` |
 | `src/hooks/**` | `hooks` |

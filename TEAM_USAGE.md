@@ -1,6 +1,6 @@
 # 团队 AI 工作流使用手册（模板版）
 
-> 面向**接入了本模板的目标项目**中的日常研发成员。你不需要理解 `.agents/` 的全部实现细节，只需要按流程选对工作流入口、说清楚需求，Jira 操作按本手册对齐 **jira-workflow** 工具仓库。
+> 面向**接入了本模板的目标项目**中的日常研发成员。你不需要理解 `.agents/` 的全部实现细节，只需要按流程选对工作流入口、说清楚需求，Jira 操作按本手册对齐 **<JIRA_TOOLKIT>** 工具仓库。
 >
 > - 流程主线依据团队《前端开发工作流程》：**需求评审与任务拆分 → 领取任务 → 开发 → 提测 → 冒烟+UI 验收 → 修复 Bug → 验收与上线**。
 > - 核心目标：需求有评审、任务有归属、进度有更新、提测有标准、上线有验收、问题有复盘。
@@ -34,7 +34,7 @@
 | ④ 提测 | 前端开发 | 处理中 → 提测 | `dev-pre-test-check`（gate 判 Go）→ `git-test-reset` → `dev-jira-submit-test`（dry-run 先行） | 自测报告 + 提测说明（环境/账号/回归点）+ Jira 转「提测」+ 群通知文案 |
 | ⑤ 冒烟测试 + 设计师 UI 验收 | 前端开发 / 设计师 | 提测 | vitest 自动化 · `ui-verification` 配合 UI 走查；问题转 ⑥ | 冒烟部署通过 + UI 验收通过（UI 缺陷记 Jira） |
 | ⑥ 修复 Bug | 前端开发 | 修复中 → 提测 | `dev-bugfix` → 复审 + 回归 → `dev-jira-submit-test` 转回测试 | 修复 + 自测（含关联场景）+ 修复说明 |
-| ⑦ 验收与上线（+ 复盘） | 发布负责人 / 产品 | 提测 → 已完成/关闭 | `dev-release`（商店类串 `dev-app-review`，仅 uni-app flavor）；迭代复盘 `dev-post-development-retrospective` | 验收记录 + 发布报告 + 复盘沉淀 |
+| ⑦ 验收与上线（+ 复盘） | 发布负责人 / 产品 | 提测 → 已完成/关闭 | `dev-release`（商店类串 `dev-app-review`，仅 <MULTI_PLATFORM_STACK> flavor）；迭代复盘 `dev-post-development-retrospective` | 验收记录 + 发布报告 + 复盘沉淀 |
 
 三条贯穿全程的纪律（红线细则见「八」）：
 
@@ -61,7 +61,7 @@
 | 提测前检查（DoD gate） | `dev-pre-test-check` | core/delivery-gate/pre-test-check-skill | 自测后提测前对照验收标准输出 Go/Conditional Go/Hold |
 | 上线前审查（DoD gate） | `dev-pre-release-review` | core/delivery-gate/pre-release-review-skill | Bug 回归 + 四端就绪分端 Go/Hold/No-Go/Kill（已并入 dev-release，本命令为单段入口） |
 | 迭代复盘 | `dev-post-development-retrospective` | core/delivery-gate/post-development-retrospective-skill | blameless postmortem：偏差量化+5why 归因+经验沉淀 |
-| App 提审合规（仅 uni-app flavor） | `dev-app-review` | skills/app-review-skill | iOS/小程序/鸿蒙/Android 资质清单、拒审风险、法规审查 |
+| App 提审合规（仅 <MULTI_PLATFORM_STACK> flavor） | `dev-app-review` | skills/app-review-skill | iOS/小程序/鸿蒙/Android 资质清单、拒审风险、法规审查 |
 | Jira 领任务 / 工时 / 暂停 | `dev-jira-task` | `jira-ops.md` | 领取任务切「处理中」、每日工时记录/补记建议、阻塞暂停标记 |
 | Jira 提测流转 | `dev-jira-submit-test` | `jira-ops.md` | 自测报告 + 一键提测（转「提测」+ 提测说明 + 群通知文案），dry-run 先行；前置须 pre-test-check 判 Go |
 
@@ -69,21 +69,21 @@
 
 ---
 
-## 三、Jira 怎么用（对齐 jira-workflow 工具仓库）
+## 三、Jira 怎么用（对齐 <JIRA_TOOLKIT> 工具仓库）
 
-Jira 操作能力由独立工具仓库 **jira-workflow**（Python，零第三方依赖）提供，CLI 与 MCP 两条通道。操作层手册真源：`.agents/workflows/jira-ops.md`；工具侧安装与日常实战见工具仓库 `docs/team-setup.md` 与 `USAGE_GUIDE.md`。
+Jira 操作能力由独立工具仓库 **<JIRA_TOOLKIT>**（Python，零第三方依赖）提供，CLI 与 MCP 两条通道。操作层手册真源：`.agents/workflows/jira-ops.md`；工具侧安装与日常实战见工具仓库 `docs/team-setup.md` 与 `USAGE_GUIDE.md`。
 
 ### 3.1 通道约定：MCP 读、CLI 写
 
 | 通道 | 工具 / 命令 | 用途 | 权限 |
 | ---- | ---- | ---- | ---- |
-| MCP（个人全局注册 `jira-workflow` server） | `my_tasks` / `search` / `issue_info` / `wip_check` / `worklog_suggest` | 查任务、查详情、WIP 检查、工时补记建议 | 只读 / 建议 |
+| MCP（个人全局注册 `<JIRA_TOOLKIT>` server） | `my_tasks` / `search` / `issue_info` / `wip_check` / `worklog_suggest` | 查任务、查详情、WIP 检查、工时补记建议 | 只读 / 建议 |
 | MCP | `log_worklog` / `add_comment` | 记工时、加评论（最小写单元） | 写，确认后调用 |
 | CLI | `start` / `submit-test` / `transition` / `create` 等 | 复合状态流转（MCP **有意不暴露**） | 写，人工确认后执行 |
 
 `start` / `submit-test` 等复合流转保持「CLI + 人工确认」路径，AI 不得代点；查询类任务 AI 可直接走 MCP。
 
-### 3.2 MCP 工具速查（7 个，前缀 `mcp__jira-workflow__`）
+### 3.2 MCP 工具速查（7 个，前缀 `mcp__<JIRA_TOOLKIT>__`）
 
 | 工具 | 用途 | 关键参数 |
 | ---- | ---- | ---- |
@@ -140,30 +140,30 @@ python "$JIRA_WORKFLOW/run.py" <command> [args]
 
 ```bash
 # 1. 克隆工具仓库（团队共享；管理员维护 config.json）
-git clone <团队仓库地址> ~/tools/jira-workflow
+git clone <团队仓库地址> ~/tools/<JIRA_TOOLKIT>
 
 # 2. 个人凭据与配置放用户目录（对所有业务项目生效，不入库）
-mkdir ~/.jira-workflow
-cp ~/tools/jira-workflow/.env.example ~/.jira-workflow/.env            # 填 JIRA_TOKEN（PAT）
-cp ~/tools/jira-workflow/personal.example.json ~/.jira-workflow/personal.json  # 填用户名/姓名/git.repos
+mkdir ~/.<JIRA_TOOLKIT>
+cp ~/tools/<JIRA_TOOLKIT>/.env.example ~/.<JIRA_TOOLKIT>/.env            # 填 JIRA_TOKEN（PAT）
+cp ~/tools/<JIRA_TOOLKIT>/personal.example.json ~/.<JIRA_TOOLKIT>/personal.json  # 填用户名/姓名/git.repos
 
 # 3. 验证（在业务项目根执行，能看到任务列表即成功）
-python ~/tools/jira-workflow/run.py my-tasks
+python ~/tools/<JIRA_TOOLKIT>/run.py my-tasks
 
 # 可选：安装为全局命令
-pip install --user -e ~/tools/jira-workflow
+pip install --user -e ~/tools/<JIRA_TOOLKIT>
 ```
 
-**Token 获取**：Jira 头像 → 个人资料 → Personal Access Tokens → Create token（建议设长或不过期），立即复制写入 `~/.jira-workflow/.env` 的 `JIRA_TOKEN=`。PAT 即你的身份与权限；泄露/离职在同一页面 Revoke。
+**Token 获取**：Jira 头像 → 个人资料 → Personal Access Tokens → Create token（建议设长或不过期），立即复制写入 `~/.<JIRA_TOOLKIT>/.env` 的 `JIRA_TOKEN=`。PAT 即你的身份与权限；泄露/离职在同一页面 Revoke。
 
 **MCP 注册**（用户级注册一次，所有项目可用；AI 客户端的用户级 MCP 配置）：
 
 ```json
 {
   "mcpServers": {
-    "jira-workflow": {
+    "<JIRA_TOOLKIT>": {
       "command": "python",
-      "args": ["<本机 jira-workflow 仓库路径>/run.py", "mcp-serve"]
+      "args": ["<本机 <JIRA_TOOLKIT> 仓库路径>/run.py", "mcp-serve"]
     }
   }
 }
@@ -172,7 +172,7 @@ pip install --user -e ~/tools/jira-workflow
 CodeBuddy 一行命令（用户级，路径按本机实际）：
 
 ```bash
-codebuddy mcp add --scope user jira-workflow -- python <JIRA_CLI_PATH> mcp-serve
+codebuddy mcp add --scope user <JIRA_TOOLKIT> -- python <JIRA_CLI_PATH> mcp-serve
 ```
 
 ### 3.6 运行位置拆分
@@ -224,7 +224,7 @@ python -m jira_workflow submit-test TASK-6497 \
 需求描述：
 目标用户：
 目标平台：H5 / mp-weixin / App / APP-HARMONY / mp-alipay / mp-toutiao（admin 项目写：浏览器 SPA）
-设计稿：Pencil .pen / Figma 链接 / 截图（如有）
+设计稿：<DESIGN_MCP> <DESIGN_FILE> / <DESIGN_MCP> 链接 / 截图（如有）
 接口文档：
 页面/组件/接口范围：
 埋点需求：
@@ -314,12 +314,12 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 
 | MCP | 用途 | 何时用 |
 | --- | --- | --- |
-| **Pencil** | `.pen` 设计文件读取 / 验收 | 有 Pencil 设计稿时，自动取稿转 UI 清单 |
-| **Playwright** | H5 浏览器自动化 / 截图 / 控制台 / UI 验收 | H5 视觉验收、交互排查（仅 H5，小程序/App 用各自工具） |
-| **Apifox** | 接口文档 / 契约读取（site 见 `<API_DOC_SITE>`） | 接口接入联调、字段核对 |
+| **<DESIGN_MCP>** | `<DESIGN_FILE>` 设计文件读取 / 验收 | 有 <DESIGN_MCP> 设计稿时，自动取稿转 UI 清单 |
+| **<BROWSER_MCP>** | H5 浏览器自动化 / 截图 / 控制台 / UI 验收 | H5 视觉验收、交互排查（仅 H5，小程序/App 用各自工具） |
+| **<API_DOC_MCP>** | 接口文档 / 契约读取（site 见 `<API_DOC_SITE>`） | 接口接入联调、字段核对 |
 | **Context7** | 库 / 框架文档查询 | 引入新库、不确定 API、版本迁移 |
-| **Figma** | Figma 设计稿节点 / 样式 | 有 Figma 设计稿时（按需） |
-| **jira-workflow**（团队自研） | Jira 任务查询 / 工时建议 / 提测流转 | 领任务、记工时、提测（`dev-jira-*` 工作流自动调用；配置见本文 §3.5） |
+| **<DESIGN_MCP>** | <DESIGN_MCP> 设计稿节点 / 样式 | 有 <DESIGN_MCP> 设计稿时（按需） |
+| **<JIRA_TOOLKIT>**（团队自研） | Jira 任务查询 / 工时建议 / 提测流转 | 领任务、记工时、提测（`dev-jira-*` 工作流自动调用；配置见本文 §3.5） |
 
 ---
 
@@ -332,7 +332,7 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 - 上传、定位、推送。
 - 全局 request、token、storage、store。
 - 路由拦截、公共组件、项目配置、环境配置、构建发布脚本。
-- `pages.config.ts`、`manifest.config.ts`、`config/projects/*`（uni-app flavor；admin 对应路由表/环境配置源文件）。
+- `<ROUTE_CONFIG_FILE>`、`<APP_MANIFEST_FILE>`、`config/projects/*`（<MULTI_PLATFORM_STACK> flavor；admin 对应路由表/环境配置源文件）。
 
 高风险链路写码前先读 `.agents/skills/core/security-skill.md`；AI 不得对高风险内容做未经人工确认的大改。
 
@@ -371,8 +371,8 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 
 - 不要只说「帮我写一下」，要说明目标、平台、验收标准。
 - 不要让 AI 直接改生成文件（清单见 `<GEN_FILES>` 与 `.agents/rules/generated-files-rules.md`）。
-- 不要让 AI 在页面里直接写 `uni.request`（统一走 `<HTTP_LAYER>` 请求层）。
-- 不要让 AI 对 `.pen` 设计文件用 Read/Grep（必须走 Pencil MCP）。
+- 不要让 AI 在页面里直接写 `<HTTP_CLIENT>`（统一走 `<HTTP_LAYER>` 请求层）。
+- 不要让 AI 对 `<DESIGN_FILE>` 设计文件用 Read/Grep（必须走 <DESIGN_MCP> MCP）。
 - 不要让 AI 凭记忆断言库 API（应 Context7 核查）。
 - 不要让 AI 把踩坑记忆写进工具私有路径（`~/.claude/...`），应写 `.agents/memory/`（进 git 团队共享）。
 - 不要让 AI 代替你流转 Jira 状态（写操作须你确认后执行）；AI 不得臆造 Jira 状态。
@@ -400,7 +400,7 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 | --- | --- |
 | 常规质量检查 | `pnpm lint` |
 | TypeScript 检查 | `pnpm type-check` |
-| 单元测试（已配 Vitest 的项目） | `pnpm test` |
+| 单元测试（已配 <TEST_RUNNER> 的项目） | `pnpm test` |
 | 扫描项目技术栈（生成 .agents/project 草稿） | `pnpm scan:project` |
 | 生成本地 Claude/CodeBuddy 入口 | `pnpm ai:setup-adapters` |
 | Adapter 一致性校验 | `pnpm check:adapters` |
@@ -417,13 +417,13 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 
 1. 整体拷贝到目标项目根：`cp TEAM_USAGE.md <目标项目>/TEAM_USAGE.md`。
 2. 按项目实际裁剪：
-   - 占位符替换：`<API_DOC_SITE>`（Apifox site）、`<HTTP_LIB>` / `<HTTP_LAYER>` / `<GEN_FILES>`（与项目 CHECKLIST.md 一致）。
-   - 纯 admin-naive 项目：删除 `dev-app-review` 行与 uni-app 专属内容（`pages.config.ts` 等）。
-   - jira-workflow 仓库路径、CodeBuddy 注册命令按本机/团队实际改写。
-3. 按 jira-workflow 工具仓库 `docs/new-project-setup.md` 的「四处登记」约定，把本手册与项目的 `skills/core/README.md`、`workflows/frontend-delivery-flow.md`、MCP 登记表互相引用。
+   - 占位符替换：`<API_DOC_SITE>`（<API_DOC_MCP> site）、`<HTTP_LIB>` / `<HTTP_LAYER>` / `<GEN_FILES>`（与项目 CHECKLIST.md 一致）。
+   - 纯 admin-naive 项目：删除 `dev-app-review` 行与 <MULTI_PLATFORM_STACK> 专属内容（`<ROUTE_CONFIG_FILE>` 等）。
+   - <JIRA_TOOLKIT> 仓库路径、CodeBuddy 注册命令按本机/团队实际改写。
+3. 按 <JIRA_TOOLKIT> 工具仓库 `docs/new-project-setup.md` 的「四处登记」约定，把本手册与项目的 `skills/core/README.md`、`workflows/frontend-delivery-flow.md`、MCP 登记表互相引用。
 4. 日常维护：流程主线与团队《前端开发工作流程》对齐；命令清单变更时同步 `.agents/skills/README.md` 路由表（单一事实源）。
 
-与 jira-workflow 仓库 `TEAM_USAGE.md` 的关系：那边是实战项目的手册定版；本文件是其**模板化泛化**（占位符 + 双 flavor 兼容），供新项目起步复用。
+与 <JIRA_TOOLKIT> 仓库 `TEAM_USAGE.md` 的关系：那边是实战项目的手册定版；本文件是其**模板化泛化**（占位符 + 双 flavor 兼容），供新项目起步复用。
 
 ---
 
@@ -436,4 +436,4 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 - `.agents/skills/README.md`（skill 路由权威映射）
 - `.agents/workflows/frontend-delivery-flow.md`（七阶段 × skills 完整映射）
 - `.agents/workflows/jira-ops.md`（Jira 操作层真源）
-- jira-workflow 工具仓库 `README.md` / `USAGE_GUIDE.md` / `docs/`（命令全表、实战、配置）
+- <JIRA_TOOLKIT> 工具仓库 `README.md` / `USAGE_GUIDE.md` / `docs/`（命令全表、实战、配置）

@@ -4,7 +4,7 @@
 
 > **定位**：本 workflow 是 `dev-jira-task` / `dev-jira-submit-test` 两命令的正文真源（单一源），兼全局每日例程 CLI 用法手册。职责 = Jira **操作层**：领取任务切状态、每日工时、提测状态流转、自测报告、晨报/日报（全局）。需求拆分与交付编排方法论仍在 `dev-requirement-breakdown` / `dev-delivery-lifecycle`，质量 gate 仍在 `pre-test-check` 等 delivery-gate skill（边界见 §4）。
 >
-> 依赖：外部工具仓库 **jira-workflow**（独立 Python 仓库，零第三方依赖）提供 CLI + MCP 两种通道。成员一次性配置见其 `docs/team-setup.md`（凭据放 `~/.jira-workflow/`，不进本仓库）。
+> 依赖：外部工具仓库 **<JIRA_TOOLKIT>**（独立 Python 仓库，零第三方依赖）提供 CLI + MCP 两种通道。成员一次性配置见其 `docs/team-setup.md`（凭据放 `~/.<JIRA_TOOLKIT>/`，不进本仓库）。
 >
 > 读者：前端开发、AI。命令速查见 §2，与交付流程的串接红线见 §3。
 
@@ -14,8 +14,8 @@
 
 | 通道 | 工具/命令 | 用途 | 权限 |
 | ---- | ---- | ---- | ---- |
-| MCP（个人全局注册 `jira-workflow` server） | `mcp__jira-workflow__my_tasks` / `search` / `issue_info` / `wip_check` / `worklog_suggest` | 查任务、查详情、WIP 检查、工时补记建议 | 只读/建议 |
-| MCP | `mcp__jira-workflow__log_worklog` / `add_comment` | 记工时、加评论（最小写单元） | 写，须确认后调用 |
+| MCP（个人全局注册 `<JIRA_TOOLKIT>` server） | `mcp__<JIRA_TOOLKIT>__my_tasks` / `search` / `issue_info` / `wip_check` / `worklog_suggest` | 查任务、查详情、WIP 检查、工时补记建议 | 只读/建议 |
+| MCP | `mcp__<JIRA_TOOLKIT>__log_worklog` / `add_comment` | 记工时、加评论（最小写单元） | 写，须确认后调用 |
 | CLI | `start` / `transition` / `submit-test` / `create` 等 | 复合状态流转（MCP **有意不暴露**） | 写，人工确认后执行 |
 
 **命令入口约定**（本文所有 CLI 示例统一写法）：
@@ -24,7 +24,7 @@
 # 已 pip install --user -e <工具仓库> 的成员：
 python -m jira_workflow <command> [args]
 
-# 未安装的成员（JIRA_WORKFLOW 指向本机工具仓库路径，如 ~/tools/jira-workflow）：
+# 未安装的成员（JIRA_WORKFLOW 指向本机工具仓库路径，如 ~/tools/<JIRA_TOOLKIT>）：
 python "$JIRA_WORKFLOW/run.py" <command> [args]
 ```
 
@@ -77,7 +77,7 @@ python "$JIRA_WORKFLOW/run.py" <command> [args]
 ## 5. 前提与故障
 
 - **未注册 MCP / 未装 CLI**：读操作降级为 CLI 查询命令（`my-tasks` 等），写操作必须 CLI；两者都不可用时提示成员按工具仓库 `docs/team-setup.md` 配置，不臆造 Jira 状态。
-- **凭据缺失**（`~/.jira-workflow/.env` 无 token）：命令会在 stderr 提示，不进入任何写操作。
+- **凭据缺失**（`~/.<JIRA_TOOLKIT>/.env` 无 token）：命令会在 stderr 提示，不进入任何写操作。
 - **状态名不匹配**（Jira 工作流调整）：`transition --list` 查可用流转后再操作。
 
 ## 6. 实战样例（TASK-6497 全流程真机记录，2026-08-14）

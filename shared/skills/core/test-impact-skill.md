@@ -1,7 +1,7 @@
 ---
 name: test-impact-skill
 description: Use before QA handoff or release to analyze git diffs across frontend, backend APIs, and database migrations, deriving direct and transitive blast radius plus a prioritized P0/P1/P2 regression test checklist.
-applicable_flavors: [uni-app, admin-naive, react-nextjs, backend-node, backend-python, backend-java, database, fullstack]
+applicable_flavors: [<MULTI_PLATFORM_STACK>, admin-naive, react-nextjs, backend-node, backend-python, backend-java, database, fullstack]
 ---
 
 # 提测影响面与回归重点清单规范（Test Impact Analysis）

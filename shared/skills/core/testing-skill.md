@@ -48,9 +48,9 @@ Platform Validation:
 
 推荐方向：
 
-- Vue / Vite 生态优先 Vitest。
-- 组件测试可使用 Vue Test Utils。
-- H5 E2E 可使用 Playwright。
+- <UI_FRAMEWORK> / Vite 生态优先 <TEST_RUNNER>。
+- 组件测试可使用 <UI_FRAMEWORK> Test Utils。
+- H5 E2E 可使用 <BROWSER_MCP>。
 - 小程序和 App 核心链路需要平台工具或真机验证。
 
 > 具体落地步骤（依赖、配置、目录、门禁替换）见 §4.1，当前为预备路线、未落地。
@@ -64,15 +64,15 @@ pnpm lint
 pnpm type-check
 ```
 
-项目尚未配置统一 Vitest / Playwright 脚本时，AI 不应声称已执行自动化测试，只能输出建议或补充脚本方案。
+项目尚未配置统一 <TEST_RUNNER> / <BROWSER_MCP> 脚本时，AI 不应声称已执行自动化测试，只能输出建议或补充脚本方案。
 
-### 4.1 Vitest 落地预备步骤（待引入，当前未落地）
+### 4.1 <TEST_RUNNER> 落地预备步骤（待引入，当前未落地）
 
-> 本节为"未来引入 Vitest"的预备路线，**当前项目未引入测试依赖、未配置 test 脚本、`lint-staged` 仍为占位**。实际引入属高风险变更（新依赖 + 改全员提交门禁），必须走 SDD proposal + 人工复核，不得在普通开发任务中顺手添加。
+> 本节为"未来引入 <TEST_RUNNER>"的预备路线，**当前项目未引入测试依赖、未配置 test 脚本、`lint-staged` 仍为占位**。实际引入属高风险变更（新依赖 + 改全员提交门禁），必须走 SDD proposal + 人工复核，不得在普通开发任务中顺手添加。
 
 引入时按以下顺序（仅供参考，非现在执行）：
 
-1. **依赖**（devDependencies）：`vitest`、`@vue/test-utils`、`@vitest/coverage-v8`（如需覆盖率）。Vue3 + Vite 生态优先 Vitest，对齐 `performance-skill.md`「不为小优化引入大依赖」。
+1. **依赖**（devDependencies）：`vitest`、`@vue/test-utils`、`@vitest/coverage-v8`（如需覆盖率）。<UI_FRAMEWORK> + Vite 生态优先 <TEST_RUNNER>，对齐 `performance-skill.md`「不为小优化引入大依赖」。
 2. **脚本**（package.json）：补 `"test": "vitest"`、`"test:run": "vitest run"`、`"test:coverage": "vitest run --coverage"`。
 3. **配置**：`vitest.config.ts` 置于根目录，`environment` 按用例选 `jsdom`（组件测试）或 `node`（纯函数）；alias 对齐 `vite.config.ts`。
 4. **目录约定**：测试文件与被测文件同目录、同名 `.test.ts`（如 `src/utils/foo.ts` → `src/utils/foo.test.ts`），不新建集中目录，降低映射成本。

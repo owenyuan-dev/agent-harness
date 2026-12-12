@@ -21,7 +21,7 @@ freedom: medium
 
 适用：新页面/组件**无设计稿**需 AI 决定视觉；局部视觉升级无稿参照；UI 设计类 subagent 的知识底座。
 
-不适用：有设计稿 → `design-analysis-skill`；样式落地规范 → 所选 flavor 的 ui-style（uni-app）/ naive-ui（admin）；存量审计改造 → `ui-redesign-skill`；实现后验收 → `ui-verification-skill`。
+不适用：有设计稿 → `design-analysis-skill`；样式落地规范 → 所选 flavor 的 ui-style（<MULTI_PLATFORM_STACK>）/ <UI_LIB>（admin）；存量审计改造 → `ui-redesign-skill`；实现后验收 → `ui-verification-skill`。
 
 ## 3. 第一步：设计读题（写代码之前）
 
@@ -116,11 +116,11 @@ freedom: medium
 
 ## 7. 栈适配表（维度固定，值按项目栈替换）
 
-| 维度 | uni-app 移动端示例 | Web/管理后台示例 |
+| 维度 | <MULTI_PLATFORM_STACK> 移动端示例 | Web/管理后台示例 |
 | --- | --- | --- |
 | 动效实现 | CSS transition / uni.createAnimation，禁 GSAP | CSS transition / 项目动画库（按依赖引入） |
 | 原子类 | UnoCSS | Tailwind / 项目规范 |
-| 组件库 | uview-plus（easycom） | naive-ui / shadcn 等项目所选 |
+| 组件库 | <UI_LIB>（easycom） | <UI_LIB> / shadcn 等项目所选 |
 | 配色体系 | 主题 token 封闭色板（SCSS 别名 + CSS 变量） | 设计 token / CSS 变量体系 |
 | hover/按压 | hover-class / :active | hover + focus-visible |
 | 全屏高度 | flex 高度链路（flex:1 + min-height:0） | min-height:100dvh |

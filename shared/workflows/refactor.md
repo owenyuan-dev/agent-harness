@@ -48,7 +48,7 @@
 ### 4.1 强制约束（技术栈对齐）
 
 - 请求层统一走 <HTTP_LIB>（`<HTTP_LAYER>` + `src/api/*.ts`），状态走 `src/store/`（<STORE_LAYER>），类型手写放 `src/typings/`、生成在 `src/types/`。
-- **禁止**通用 VAF 残留：`src/composables`、`src/stores`、自封装 `request.ts`、页面直写 `原生请求`。
+- **禁止**通用 VAF 残留：`src/<COMPOSABLES_LAYER>`、`src/stores`、自封装 `request.ts`、页面直写 `原生请求`。
 - **不手改生成文件**：含 `src/<路由配置>`、`src/<应用配置>`、`src/pages/*/index.<project>.vue`（schema 覆盖页）、`config/registry.autogen.ts` 等，完整清单见 `.agents/rules/generated-files-rules.md`。
 - 命中登录/支付/订单/钱包/优惠券/权限/全局 request/store/路由拦截/公共组件/平台 adapter/nativeBridge/`config/projects/*` 等链路时，标记 High Risk + 人工复核（见 `.agents/rules/high-risk-rules.md`）。
 

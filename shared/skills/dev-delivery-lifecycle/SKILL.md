@@ -8,7 +8,7 @@ freedom: medium
 
 > **版本**: 1.6.0
 > **依赖技能**: `dev-requirement-breakdown` + `dev-development` + `dev-ponytail` + `dev-code-review` + `dev-bugfix`
-> **Jira 操作层**: 查询 / 建单 / 状态流转统一走 **jira-workflow**（MCP 读 + CLI 写，通道与凭据约定见 `.agents/workflows/jira-ops.md`；本技能内的 Jira 操作细节见 [references/jira-ops-integration.md](references/jira-ops-integration.md)）
+> **Jira 操作层**: 查询 / 建单 / 状态流转统一走 **<JIRA_TOOLKIT>**（MCP 读 + CLI 写，通道与凭据约定见 `.agents/workflows/jira-ops.md`；本技能内的 Jira 操作细节见 [references/jira-ops-integration.md](references/jira-ops-integration.md)）
 > **编码哲学**: 🐴 **Ponytail 极简主义**（Phase 4 自动启用）
 
 ---
@@ -80,7 +80,7 @@ Jira需求地址: https://jira.example.com/browse/TASK-XXXX
 **可选信息**（至少提供一个，优先级从高到低）:
 ```text
 原型地址: http://prototype-server.com/page.html     # ⭐ 优先级最高
-设计稿链接: https://figma.com/file/xxx              # 可替代原型
+设计稿链接: https://<DESIGN_MCP>.com/file/xxx              # 可替代原型
 后端接口文档: https://swagger.example.com            # 纯接口开发可用
 需求截图/描述文档: ./docs/requirement.md             # 最小输入
 ```
@@ -93,7 +93,7 @@ Jira需求地址: https://jira.example.com/browse/TASK-XXXX
 
 #### 1.2 获取 Jira 需求详情
 
-使用 jira-workflow 查询（MCP 优先，通道约定见 `.agents/workflows/jira-ops.md` §1）：
+使用 <JIRA_TOOLKIT> 查询（MCP 优先，通道约定见 `.agents/workflows/jira-ops.md` §1）：
 - 需求标题、描述
 - 验收标准（Acceptance Criteria）
 - 附件（设计图、流程图）
@@ -102,7 +102,7 @@ Jira需求地址: https://jira.example.com/browse/TASK-XXXX
 
 **调用方式**:
 ```
-# MCP（推荐）：mcp__jira-workflow__issue_info(key="TASK-XXXX")
+# MCP（推荐）：mcp__<JIRA_TOOLKIT>__issue_info(key="TASK-XXXX")
 # CLI 降级：python -m jira_workflow issue-info TASK-XXXX
 ```
 
@@ -110,13 +110,13 @@ Jira需求地址: https://jira.example.com/browse/TASK-XXXX
 
 > 📌 **根据输入自动选择解析模式**，优先使用浏览器抓取内网原型
 
-##### 🌐 方式 A：playwright-mcp-server 浏览器抓取（⭐ 内网原型首选）
+##### 🌐 方式 A：<BROWSER_MCP>-mcp-server 浏览器抓取（⭐ 内网原型首选）
 
-**适用场景**：原型地址为内网 HTTP 地址（如 `http://<INTERNAL_HOST>:8080/...`），`web_fetch` 因强制 HTTPS 升级会失败，**必须使用 `playwright-mcp-server` MCP 工具**通过真实浏览器访问。
+**适用场景**：原型地址为内网 HTTP 地址（如 `http://<INTERNAL_HOST>:8080/...`），`web_fetch` 因强制 HTTPS 升级会失败，**必须使用 `<BROWSER_MCP>-mcp-server` MCP 工具**通过真实浏览器访问。
 
 > 完整操作手册（6 步标准抓取流程 + Axure iframe 提取要点 + 多页遍历）见 👉 [references/prototype_fetch_guide.md](references/prototype_fetch_guide.md)
 
-**关键要点**：Axure 真实内容在 `mainFrame` iframe 内，须用 `playwright_evaluate` 提取；多页面原型需遍历站点地图全部节点；每页截图存档供交付报告附件。
+**关键要点**：Axure 真实内容在 `mainFrame` iframe 内，须用 `<BROWSER_MCP>_evaluate` 提取；多页面原型需遍历站点地图全部节点；每页截图存档供交付报告附件。
 
 ##### 🐍 方式 B：Python 脚本解析（公网原型或本地 HTML 文件）
 
@@ -144,7 +144,7 @@ content = extract_requirement_content(jira_url, jira_token)
 
 ```text
 原型地址是否为内网 HTTP（172.x / 192.168.x / 10.x）？
-├── 是 → 方式 A：playwright-mcp-server 浏览器抓取
+├── 是 → 方式 A：<BROWSER_MCP>-mcp-server 浏览器抓取
 │        （web_fetch 会强制升级 HTTPS 导致失败）
 └── 否 → 原型地址是否为公网 HTTPS？
          ├── 是 → 方式 B：Python 脚本 / web_fetch
@@ -232,15 +232,15 @@ content = extract_requirement_content(jira_url, jira_token)
 | **数据安全** | 敏感信息明文展示 | 🔴 High | 脱敏处理 |
 | **并发问题** | 多人同时操作同一资源 | 🟠 Medium | 乐观锁/悲观锁 |
 | **性能瓶颈** | 大列表无虚拟滚动 | 🟠 Medium | 分页/虚拟滚动 |
-| **兼容性** | 小程序特有API未做条件编译 | 🟠 Medium | #ifdef 处理 |
+| **兼容性** | 小程序特有API未做条件编译 | 🟠 Medium | <CONDITIONAL_COMPILE> 处理 |
 | **权限越权** | 未校验操作权限 | 🔴 High | 前端+后端双重校验 |
 | **边界条件** | 数值溢出/除零/空指针 | 🟡 Low | 边界测试 |
 
 #### 2.3 业务标准合规性检查
 
 对照项目既有规范：
-- ✅ UI 组件库优先级（uview-plus）
-- ✅ API 层规范（Alova + src/api）
+- ✅ UI 组件库优先级（<UI_LIB>）
+- ✅ API 层规范（<HTTP_LIB> + src/api）
 - ✅ 类型定义规范（src/typings）
 - ✅ 状态管理规范（src/store）
 - ✅ ID 类型规范（string，禁止 number）
@@ -279,9 +279,9 @@ content = extract_requirement_content(jira_url, jira_token)
 
 #### 3.2 创建 Jira 子任务（双通道二选一，不重复建单）
 
-> 边界（详见 `jira-ops.md` §4）：拆分方法论归本技能，建单执行优先 jira-workflow；两条通道产物结构一致，**任选其一，禁止混用重复建单**。
+> 边界（详见 `jira-ops.md` §4）：拆分方法论归本技能，建单执行优先 <JIRA_TOOLKIT>；两条通道产物结构一致，**任选其一，禁止混用重复建单**。
 
-**通道 A（默认）：jira-workflow `create`**（单条/少量任务，自带 0.5~8h 校验、必填预估、自测子任务类型）：
+**通道 A（默认）：<JIRA_TOOLKIT> `create`**（单条/少量任务，自带 0.5~8h 校验、必填预估、自测子任务类型）：
 
 ```bash
 python -m jira_workflow create --project TASK --parent TASK-XXXX \
@@ -326,10 +326,10 @@ python .agents/skills/dev-delivery-lifecycle/scripts/create_delivery_tasks.py \
 > **强制约束**：编码前**必须**确认 Jira 父需求下已创建对应的子任务。
 > **无子任务 → 禁止编码**；**Commit Message 无子任务编号 → 禁止提交**。
 
-**校验步骤**（统一走 jira-workflow，通道约定见 `.agents/workflows/jira-ops.md` §1）：
+**校验步骤**（统一走 <JIRA_TOOLKIT>，通道约定见 `.agents/workflows/jira-ops.md` §1）：
 
 ```bash
-# 方式 1（推荐）：MCP —— mcp__jira-workflow__issue_info(key="TASK-XXXX")，查看 fields.subtasks
+# 方式 1（推荐）：MCP —— mcp__<JIRA_TOOLKIT>__issue_info(key="TASK-XXXX")，查看 fields.subtasks
 # 方式 2（降级）：CLI —— python -m jira_workflow issue-info TASK-XXXX
 ```
 
@@ -443,9 +443,9 @@ git checkout -b feature/v1.2/TASK-XXXX-task-name
 
 | 优先级 | 选择 | 禁止 |
 |--------|------|------|
-| **P0** | uview-plus 组件 | 自定义组件 / 其他 UI 库 |
-| **P1** | Alova (`src/http`) | 新增 HTTP 库 / `uni.request` |
-| **P2** | Vue 3 Composition API | Vuex / Pinia（简单场景） |
+| **P0** | <UI_LIB> 组件 | 自定义组件 / 其他 UI 库 |
+| **P1** | <HTTP_LIB> (`src/http`) | 新增 HTTP 库 / `<HTTP_CLIENT>` |
+| **P2** | <UI_FRAMEWORK> 3 Composition API | Vuex / <STATE_LIB>（简单场景） |
 | **P3** | TypeScript 原生类型 | 运行时类型检查库 |
 | **P4** | CSS / UnoCSS | CSS-in-JS / JS 操作样式 |
 | **P5** | uni-API | polyfill / 原生插件 |
@@ -453,7 +453,7 @@ git checkout -b feature/v1.2/TASK-XXXX-task-name
 ##### 🚫 项目约束（红线）
 
 - ✅ 使用 `src/store/`、`src/hooks/`、`src/typings/`
-- ❌ 禁止新增 `src/composables/`、`src/stores/`
+- ❌ 禁止新增 `src/<COMPOSABLES_LAYER>/`、`src/stores/`
 - ❌ 禁止硬编码颜色（使用 Token）
 - ❌ 禁止未请求的抽象（单实现的接口、工厂、配置类）
 
@@ -463,7 +463,7 @@ git checkout -b feature/v1.2/TASK-XXXX-task-name
 
 1. **需求理解**：确认任务范围与验收标准；🐴 质问——这功能真的需要吗？现有功能能否替代？
 2. **制定计划**：拟改文件越少越好，选最简方案；🐴 检查——有无可删的步骤？
-3. **执行编码**：先跑懒惰阶梯 → 按技术栈优先级 P0→P5 → Alova / uview-plus / 类型入 `src/typings/`；🐴 原则——一行能解决的不写两行
+3. **执行编码**：先跑懒惰阶梯 → 按技术栈优先级 P0→P5 → <HTTP_LIB> / <UI_LIB> / 类型入 `src/typings/`；🐴 原则——一行能解决的不写两行
 4. **本地验证**：`pnpm lint` + `pnpm type-check` + 本地功能测试
 
 ##### 💡 Ponytail 代码示例（本项目）
@@ -471,27 +471,27 @@ git checkout -b feature/v1.2/TASK-XXXX-task-name
 ```typescript
 // ❌ 过度设计：自定义 Service 封装
 class OrderService {
-  private api: AlovaInstance;
-  constructor() { this.api = createAlova({ baseURL: config.apiBaseUrl, ... }); }
+  private api: <HTTP_LIB>Instance;
+  constructor() { this.api = create<HTTP_LIB>({ baseURL: config.apiBaseUrl, ... }); }
   async getOrder(id: string) { return this.api.Get('/order/' + id); }
 }
 
-// ✅ Ponytail：直接复用现有 Alova 实例（一行搞定）
-import { alovaInstance } from '@/http/alova';
-const getOrder = (id: string) => alovaInstance.Get(`/order/${id}`);
+// ✅ Ponytail：直接复用现有 <HTTP_LIB> 实例（一行搞定）
+import { <HTTP_LIB>Instance } from '@/http/<HTTP_LIB>';
+const getOrder = (id: string) => <HTTP_LIB>Instance.Get(`/order/${id}`);
 ```
 
-> 同类对照：列表渲染直接用 `up-list` 等 uview-plus 组件而非抽象通用列表组件；简单场景用 `ref + 函数` 而非为单个页面建 Store。完整哲学见 `dev-ponytail`。
+> 同类对照：列表渲染直接用 `up-list` 等 <UI_LIB> 组件而非抽象通用列表组件；简单场景用 `ref + 函数` 而非为单个页面建 Store。完整哲学见 `dev-ponytail`。
 
 ##### 🔍 编码规范强制检查（含 Ponytail 维度）
 
 **基础规范**:
 - [ ] API 定义在 `src/api/`
-- [ ] HTTP 请求通过 Alova (`src/http/`)
+- [ ] HTTP 请求通过 <HTTP_LIB> (`src/http/`)
 - [ ] 状态管理在 `src/store/`
 - [ ] Hooks 在 `src/hooks/`
 - [ ] 类型在 `src/typings/`
-- [ ] 无 VAF 残留（composables/stores/request.ts）
+- [ ] 无 VAF 残留（<COMPOSABLES_LAYER>/stores/request.ts）
 - [ ] ID 字段使用 string 类型
 - [ ] 颜色使用 Token（禁止硬编码）
 
@@ -615,7 +615,7 @@ pnpm build:app
 dev-delivery-lifecycle/
 ├── SKILL.md                              # 本文件 - 技能主文档
 ├── references/
-│   ├── jira-ops-integration.md           # ⭐ Jira 操作细节（jira-workflow 通道/建单双轨/门禁校验/降级）
+│   ├── jira-ops-integration.md           # ⭐ Jira 操作细节（<JIRA_TOOLKIT> 通道/建单双轨/门禁校验/降级）
 │   ├── requirement_checklist.md          # 需求闭环检查清单
 │   ├── requirement_summary_template.md   # 需求点总结模板（Phase 1.4 产出物）
 │   ├── business_risk_assessment.md       # 业务风险评估指南（6大类）
@@ -624,7 +624,7 @@ dev-delivery-lifecycle/
 │   ├── git_workflow.md                   # Git工作流规范（分支/Commit/MR）
 │   ├── git_workflow_cheatsheet.md        # Git快速参考卡（日常使用）
 │   ├── commit_message_template.md        # Commit Message 模板规范（强制关联子任务）
-│   └── prototype_fetch_guide.md          # ⭐ 内网原型抓取手册（playwright-mcp-server）
+│   └── prototype_fetch_guide.md          # ⭐ 内网原型抓取手册（<BROWSER_MCP>-mcp-server）
 └── scripts/
     ├── create_delivery_tasks.py          # 批量创建Jira子任务脚本（存量通道B）
     ├── generate_delivery_report.py       # 交付报告生成器
@@ -684,7 +684,7 @@ Jira地址: https://jira.example.com/browse/TASK-4902
 请使用 dev-delivery-lifecycle 完成需求交付（无原型模式）：
 Jira地址: https://jira.example.com/browse/TASK-5001
 
-# 可选附加输入：设计稿（figma）/ 接口文档（swagger）/ 优先级 / 截止日期 / 仅执行特定阶段（如 Phase 1-3、Phase 5）
+# 可选附加输入：设计稿（<DESIGN_MCP>）/ 接口文档（swagger）/ 优先级 / 截止日期 / 仅执行特定阶段（如 Phase 1-3、Phase 5）
 ```
 
 ---
@@ -696,8 +696,8 @@ Jira地址: https://jira.example.com/browse/TASK-5001
 1. **Jira 服务可用**: 确保 Jira REST API 可访问
 2. **网络环境**: 原型服务需要在内网白名单中
 3. **权限配置**: 需要 Jira 的 Create Issue 权限
-4. **jira-workflow 已配置**（主通道）: 凭据放 `~/.jira-workflow/`（配置见工具仓库 `docs/team-setup.md`）；批量脚本存量通道走 `env/.jira.local`
-5. **playwright-mcp-server 已连接**（内网原型抓取必需）: 当原型为内网 HTTP 地址时，依赖此 MCP 服务通过真实浏览器抓取内容（详见 [references/prototype_fetch_guide.md](references/prototype_fetch_guide.md)）
+4. **<JIRA_TOOLKIT> 已配置**（主通道）: 凭据放 `~/.<JIRA_TOOLKIT>/`（配置见工具仓库 `docs/team-setup.md`）；批量脚本存量通道走 `env/.jira.local`
+5. **<BROWSER_MCP>-mcp-server 已连接**（内网原型抓取必需）: 当原型为内网 HTTP 地址时，依赖此 MCP 服务通过真实浏览器抓取内容（详见 [references/prototype_fetch_guide.md](references/prototype_fetch_guide.md)）
 
 ### 高风险操作警告
 
@@ -706,7 +706,7 @@ Jira地址: https://jira.example.com/browse/TASK-5001
 - [x] **支付相关**: 支付页面/支付回调/退款流程
 - [x] **金融操作**: 提现/转账/钱包操作
 - [x] **权限管理**: 角色/菜单/权限配置
-- [x] **全局请求**: alova.ts / interceptor.ts 修改
+- [x] **全局请求**: <HTTP_LIB>.ts / interceptor.ts 修改
 - [x] **多项目配置**: config/projects/* 修改
 - [x] **生成文件**: 自动生成的类型/路由/页面配置
 
@@ -727,9 +727,9 @@ A: 自动启用 **无原型降级模式**（见附录 2.A）：
 
 **Q: 原型无法访问怎么办？**
 A: 根据原型地址类型选择抓取方式：
-   - **内网 HTTP 地址**（172.x/192.168.x/10.x）：`web_fetch` 会强制升级 HTTPS 失败，**必用 `playwright-mcp-server`**（方式A）→ [prototype_fetch_guide.md](references/prototype_fetch_guide.md)
+   - **内网 HTTP 地址**（172.x/192.168.x/10.x）：`web_fetch` 会强制升级 HTTPS 失败，**必用 `<BROWSER_MCP>-mcp-server`**（方式A）→ [prototype_fetch_guide.md](references/prototype_fetch_guide.md)
    - **公网 HTTPS 地址**：直接用 `web_fetch` 或 Python 脚本（方式B）
-   - **需登录的原型**：用 `playwright-mcp-server` 模拟登录交互
+   - **需登录的原型**：用 `<BROWSER_MCP>-mcp-server` 模拟登录交互
    - **完全无法访问**：使用截图或导出的 HTML 文件作为替代输入
 
 **Q: 没有 Jira 权限怎么办？**
@@ -749,7 +749,7 @@ A: 进入 Bug 修复循环（调用 dev-bugfix），修复后重新审查。
 
 - Phase 1-2：提取 12 个功能点，发现 2 个需求闭环问题（缺取消分配确认、缺空状态处理）
 - Phase 3：拆分 9 开发任务 + 3 自测任务，共 19.5h
-- Phase 4：dev-development + 🐴 Ponytail 完成——懒惰阶梯剔除 3 个过度设计（自定义 Store/通用组件/配置类），复用现有 Alova 实例，**代码量比预估减少 23%**
+- Phase 4：dev-development + 🐴 Ponytail 完成——懒惰阶梯剔除 3 个过度设计（自定义 Store/通用组件/配置类），复用现有 <HTTP_LIB> 实例，**代码量比预估减少 23%**
 - Phase 5：CR 发现 3 MAJOR + 1 过度设计警告，全部修复
 - Phase 6：0 CRITICAL / 2 MAJOR（已记录优化计划），人工自测 15/15 通过，按时交付 ✅
 
@@ -763,9 +763,9 @@ A: 进入 Bug 修复循环（调用 dev-bugfix），修复后重新审查。
 | **1.1.0** | **2026-07-25** | **🐴 融合 Ponytail 极简主义：Phase 4 自动启用、懒惰阶梯、项目优先级、过度设计检查** | **AI Assistant** |
 | **1.2.0** | **2026-07-25** | **📋 新增无原型降级模式：纯 Jira 需求驱动、需求完整性检查清单、待确认问题模板、功能点级任务拆分** | **AI Assistant** |
 | **1.3.0** | **2026-07-25** | **⛔ Phase 4 新增编码前置门禁：子任务校验（无子任务禁止编码）+ Commit Message 模板规范（强制关联子任务编号）** | **AI Assistant** |
-| **1.4.0** | **2026-07-25** | **🌐 Phase 1 新增 playwright-mcp-server 内网原型抓取方法（方式A）+ 1.4 需求点总结强制步骤（8 维度结构化输出）+ references/prototype_fetch_guide.md 操作手册** | **AI Assistant** |
+| **1.4.0** | **2026-07-25** | **🌐 Phase 1 新增 <BROWSER_MCP>-mcp-server 内网原型抓取方法（方式A）+ 1.4 需求点总结强制步骤（8 维度结构化输出）+ references/prototype_fetch_guide.md 操作手册** | **AI Assistant** |
 | **1.5.0** | **2026-07-25** | **📁 生成文件统一输出到 local/ 目录（Git 忽略）：Phase 3.2 脚本命令路径更新 + Phase 6.1 报告输出路径说明 + create_delivery_tasks.py 默认输出改 local/ + 文件结构约定** | **AI Assistant** |
-| **1.6.0** | **2026-08-15** | **🔗 与 jira-ops 双轨收敛：Jira 查询/建单统一走 jira-workflow（废弃裸 curl + env/.jira.local 主路径）；Phase 3.2 建单双通道二选一互斥；工时标准单一来源化；Phase 6 新增 6.2.1 提测四步链（判定权移交 /dev-pre-test-check gate）；模板下沉 references/ + Git 节压缩瘦身** | **AI Assistant** |
+| **1.6.0** | **2026-08-15** | **🔗 与 jira-ops 双轨收敛：Jira 查询/建单统一走 <JIRA_TOOLKIT>（废弃裸 curl + env/.jira.local 主路径）；Phase 3.2 建单双通道二选一互斥；工时标准单一来源化；Phase 6 新增 6.2.1 提测四步链（判定权移交 /dev-pre-test-check gate）；模板下沉 references/ + Git 节压缩瘦身** | **AI Assistant** |
 
 ---
 

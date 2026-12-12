@@ -5,17 +5,17 @@
 
 ## 项目定位
 
-`<PROJECT_NAME>` 是基于 <FRAMEWORK> 的 Vue 3 + TypeScript 跨端移动应用（示例源自 uni-app 直播电商项目，接入者按实际重写）。项目服务 <BUSINESS_DOMAINS> 等业务。
+`<PROJECT_NAME>` 是基于 <FRAMEWORK> 的 <UI_FRAMEWORK> 3 + TypeScript 跨端移动应用（示例源自 <MULTI_PLATFORM_STACK> 直播电商项目，接入者按实际重写）。项目服务 <BUSINESS_DOMAINS> 等业务。
 
 ## 技术栈
 
 | 类别 | 技术 |
 | --- | --- |
-| 框架 | <FRAMEWORK> + Vue 3 |
+| 框架 | <FRAMEWORK> + <UI_FRAMEWORK> 3 |
 | 语言 | TypeScript |
 | 构建 | Vite |
 | 包管理 | pnpm |
-| 状态 | Pinia |
+| 状态 | <STATE_LIB> |
 | HTTP | <HTTP_LIB> |
 | UI | <UI_LIB> |
 | 样式 | <CSS_SOLUTION> + CSS 变量主题 |
@@ -34,7 +34,7 @@
 
 - `src/api`：接口定义。
 - `src/http`：<HTTP_LIB> 请求实例与拦截器。
-- `src/store`：Pinia store 与 <STORE_LAYER> 持久化。
+- `src/store`：<STATE_LIB> store 与 <STORE_LAYER> 持久化。
 - `src/pages`：主包页面。
 - `src/<MODULES>/*`：业务模块。
 - `src/hooks`：组合式业务逻辑。

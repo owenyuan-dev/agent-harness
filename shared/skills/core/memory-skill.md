@@ -1,5 +1,5 @@
 ---
-applicable_flavors: [uni-app, admin-naive]
+applicable_flavors: [<MULTI_PLATFORM_STACK>, admin-naive]
 name: memory-skill
 description: "Memory Skill（记忆沉淀） — 定义「什么值得作为 memory 沉淀、写在哪、怎么维护、何时清理」。memory 是项目最贵的隐性知识库——把 git log 看不出的「为什么」固化下来，跨会话/跨工具/跨人共享。"
 ---
@@ -57,9 +57,15 @@ metadata:
   originSessionId: <uuid>            # Claude 私有（会话 UUID），保留
 ---
 
-<正文：事实 + Why + How to apply>
-<feedback/project 类型：跟 **Why:** 和 **How to apply:** 行>
-<关联：[[other-slug]]>
+<正文：生产项目验证有效的三段式——根因 / 修法 / 关联>
+## 根因
+<为什么会踩坑：触发条件 + 定位链 + 真因，不是表象>
+## 修法
+<可复用的治理模式/修正步骤；带"坑"提示（如重名、路径覆盖、外部入口冲突）>
+## 关联
+<相关 memory / 规则 / 工作流；[[slug]] 互链>
+
+<feedback/user 类型：也可保留 **Why:** / **How to apply:** 行>
 ```
 
 - `metadata.type`：`user`（用户画像）/ `feedback`（工作指导，含 why）/ `project`（工作目标约束）/ `reference`（外部资源指针）。
@@ -71,7 +77,7 @@ metadata:
 - [标题](<slug>.md) — 一句话 hook
 ```
 
-新增 memory 必须同步追加索引行——这是 Claude SessionStart recall 的入口。
+新增 memory 必须同步追加索引行（索引只是钩子，细节在正文）。**注意：没有任何工具会自动注入团队记忆**——召回必须按 `.agents/rules/memory-recall-rules.md` 用 Grep 显式检索，且不要整读 `MEMORY.md`。
 
 ## 5. 写入目标（覆盖 harness 默认）
 
@@ -121,6 +127,7 @@ memory 引用的文件路径、函数名、flag 可能随演进失效。清理�
 
 ## 9. 关联
 
+- 召回规则：`.agents/rules/memory-recall-rules.md`（显式 Grep 检索 / 不整读索引 / 写入判据）。
 - 机制文档：`.agents/memory/README.md`（目录结构 / frontmatter / 多工具共享 / 命令）。
 - 同步脚本：`scripts/ai-hooks/setup-adapters.mjs`（正向）/ `sync-memory.mjs`（反向 + 校验）。
 - 过期清理：`scheduled-audit-skill.md`（周期巡检联动）。

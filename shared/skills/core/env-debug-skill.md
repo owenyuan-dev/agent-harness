@@ -120,7 +120,7 @@ App：
 鸿蒙：
 
 - 使用 `APP-HARMONY`。
-- 不假设 `plus.*` 可用。
+- 不假设 `<NATIVE_BRIDGE>.*` 可用。
 - 配合 DevEco Studio / HBuilderX 调试。
 - 鸿蒙配置不要被 CLI 覆盖。
 
@@ -153,7 +153,7 @@ App：
 [ ] H5 是否误用真实跨域配置
 [ ] 小程序是否合法域名
 [ ] App 配置生成是否执行
-[ ] 鸿蒙是否误用 APP-PLUS / plus.*
+[ ] 鸿蒙是否误用 APP-PLUS / <NATIVE_BRIDGE>.*
 ```
 
 ## 10. 禁止事项

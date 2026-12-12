@@ -1,4 +1,4 @@
-# Jira 操作细节（jira-workflow 集成）
+# Jira 操作细节（<JIRA_TOOLKIT> 集成）
 
 > 用途：`dev-delivery-lifecycle` 各 Phase 涉及的 Jira 操作落地细节。通道约定 / 凭据 / 命令速查的**权威真源是 `.agents/workflows/jira-ops.md`**，本文件只补充 lifecycle 场景化的用法与旧通道（存量兼容）说明。
 > 2026-08-15 随 v1.6.0 双轨收敛从 SKILL.md 下沉。
@@ -9,25 +9,25 @@
 
 | 操作 | 首选 | 降级 |
 |------|------|------|
-| 查需求/子任务（Phase 1.2 / Phase 4 门禁） | MCP `mcp__jira-workflow__issue_info(key="TASK-XXXX")` | CLI `python -m jira_workflow issue-info TASK-XXXX` |
+| 查需求/子任务（Phase 1.2 / Phase 4 门禁） | MCP `mcp__<JIRA_TOOLKIT>__issue_info(key="TASK-XXXX")` | CLI `python -m jira_workflow issue-info TASK-XXXX` |
 | 建子任务（Phase 3.2 通道 A） | CLI `jira_workflow create`（0.5~8h 校验、必填预估） | — |
 | 建子任务（Phase 3.2 通道 B，存量） | `scripts/create_delivery_tasks.py` 批量 | — |
 | 状态流转 / 提测（Phase 6.2.1） | `/dev-jira-submit-test`（见 jira-ops.md §3.1） | — |
 
-凭据：jira-workflow 走 `~/.jira-workflow/`（配置见工具仓库 `docs/team-setup.md`）；通道 B 走本项目 `env/.jira.local`（`*.local` 已被 Git 忽略）。
+凭据：<JIRA_TOOLKIT> 走 `~/.<JIRA_TOOLKIT>/`（配置见工具仓库 `docs/team-setup.md`）；通道 B 走本项目 `env/.jira.local`（`*.local` 已被 Git 忽略）。
 
 ## 2. Phase 4 编码前置门禁（无子任务禁止编码）
 
 主路径（SKILL.md 已列）：
 
 ```bash
-# MCP: mcp__jira-workflow__issue_info(key="TASK-XXXX") → fields.subtasks
+# MCP: mcp__<JIRA_TOOLKIT>__issue_info(key="TASK-XXXX") → fields.subtasks
 # CLI: python -m jira_workflow issue-info TASK-XXXX
 ```
 
 判断逻辑：subtasks 为空 → 「⛔ 无子任务，请先执行 Phase 3 创建子任务后再编码」；非空 → 列出 key + summary 记录备用。
 
-### 降级：jira-workflow 不可用时的 PowerShell 直调（旧写法，仅排障用）
+### 降级：<JIRA_TOOLKIT> 不可用时的 PowerShell 直调（旧写法，仅排障用）
 
 ```powershell
 # 凭据来自 env/.jira.local（旧通道），先加载到环境变量

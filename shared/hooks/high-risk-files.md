@@ -24,7 +24,7 @@
 | 认证 service（如 `src/services/authService.ts`） | 认证业务逻辑 |
 | token store（如 `src/store/token.ts`） | token 状态、过期判断 |
 | `src/store/<STORE_LAYER>.ts` | 持久化插件、租户/项目隔离前缀 |
-| 平台桥接层（如 `src/utils/nativeBridge/`，uni-app flavor） | 原生桥接（database/io/navigator） |
+| 平台桥接层（如 `src/utils/nativeBridge/`，<MULTI_PLATFORM_STACK> flavor） | 原生桥接（database/io/navigator） |
 
 ### 路由 / 权限拦截
 
@@ -56,7 +56,7 @@
 | `src/<应用配置>` | `<应用配置源>` 生成 |
 | `src/types/` | OpenAPI（`pnpm openapi` 或等价命令）生成 |
 | `env/.env.project` | 项目选择脚本生成 |
-| App 平台预处理产物（如 `src/Info.plist` / `src/androidPrivacy.json`，uni-app flavor） | 对应预处理脚本生成 |
+| App 平台预处理产物（如 `src/Info.plist` / `src/androidPrivacy.json`，<MULTI_PLATFORM_STACK> flavor） | 对应预处理脚本生成 |
 
 > Hook 检测到以上文件被直接编辑时，应提示「请改源头配置，不要手改生成文件」。
 
@@ -69,7 +69,7 @@
 | `<应用配置源>` | 应用清单源头 |
 | `env/.env.production` | 生产环境 |
 | `scripts/*` 构建与发布脚本 | 构建链路 |
-| tabbar/导航配置（如 `src/tabbar/config.ts`，uni-app flavor） | 导航配置 |
+| tabbar/导航配置（如 `src/tabbar/config.ts`，<MULTI_PLATFORM_STACK> flavor） | 导航配置 |
 
 ## Hook 扫描规则
 

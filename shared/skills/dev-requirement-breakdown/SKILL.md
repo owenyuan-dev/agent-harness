@@ -50,7 +50,7 @@ Axure 原型是 HTML 页面，通过 curl 抓取后需要：
 
 1. 抓取目标页面 HTML：`curl -s "http://{prototype-host}/path/to/page.html"`
 2. 抓取需求说明页（如有）：通常文件名为 `需求说明.html`
-3. 抓取站点索引：`start.html` 或 `data/document.js`，获取所有页面列表
+3. 抓取站点索引：`start.html` 或 `data/<DOC_INDEX>.js`，获取所有页面列表
 4. 从 HTML 中提取文字内容：用 `sed` 去除 HTML 标签，保留纯文本
 
 ```bash

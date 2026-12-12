@@ -12,10 +12,10 @@ description: "多技术栈通用主开发工作流（覆盖新功能/PRD/新页�
 1. 读主流程：`.agents/workflows/development.md` 与 `.agents/project/` 项目事实源
 2. 读必读 skills：`workflow-orchestration-skill.md`、`api-skill.md`
 3. 按项目已安装的 Flavor（见 `.agents/stack-profile.json`）按需加载技术栈专属 Skills：
-   - **React / Next.js**：`react-typescript-skill.md`、`nextjs-app-router-skill.md`、`react-state-query-skill.md`
-   - **Vue3 / Admin / uni-app**：`vue3-typescript-skill.md`、`pinia-skill.md`、`composables-skill.md`（及对应端路由/UI skill）
-   - **Node / Python / Java 后端**：`nodejs-fastify-nestjs-skill.md` / `python-fastapi-skill.md` / `java-springboot-skill.md`
-   - **数据库与 Redis 队列**：`relational-sql-migration-skill.md`、`redis-cache-queue-skill.md`
+   - **React / <META_FRAMEWORK>**：`react-typescript-skill.md`、`nextjs-app-router-skill.md`、`react-state-query-skill.md`
+   - **<UI_FRAMEWORK> / Admin / <MULTI_PLATFORM_STACK>**：`<FRAMEWORK_SKILL>.md`、`<STATE_LIB>-skill.md`、`<COMPOSABLES_LAYER>-skill.md`（及对应端路由/UI skill）
+   - **Node / Python / Java 后端**：`nodejs-backend-skill.md` / `python-<PY_FRAMEWORK>-skill.md` / `java-<JAVA_FRAMEWORK>-skill.md`
+   - **数据库与 <CACHE_STORE> 队列**：`relational-sql-migration-skill.md`、`<CACHE_STORE>-cache-queue-skill.md`
    - **全栈跨端需求**：`fullstack-contract-delivery-skill.md`、`fullstack-auth-security-skill.md`、`fullstack-streaming-ai-skill.md`
 4. 六阶段推进，遵守分级确认门禁；编码完成后执行 `dev-code-review` 自审（CRITICAL 清零），产出标准五项（Summary / Changed Files / Platform Risks / Tests & Validation / Human Review Focus）。
 

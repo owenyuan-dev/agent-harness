@@ -5,7 +5,7 @@
 
 ## 状态管理
 
-项目使用 Pinia，store 目录为 `src/store/`（当前约 15 个 store，命名空间见 `src/enum/stores.ts`）。新增 store 应沿用 composition API 风格。
+项目使用 <STATE_LIB>，store 目录为 `src/store/`（当前约 15 个 store，命名空间见 `src/enum/stores.ts`）。新增 store 应沿用 composition API 风格。
 
 ## <BUSINESS_DOMAINS> 归属
 
@@ -50,4 +50,4 @@
 - <BUSINESS_DOMAINS> 层级和状态归属红线见 `.agents/rules/project-rules.md`。
 - token / user / request / storage / store 公共链路风险见 `.agents/rules/high-risk-rules.md`。
 
-本文件只记录 Pinia、<STORE_LAYER>、store 组织方式等项目事实；禁止事项以 rules 为准，避免重复维护。
+本文件只记录 <STATE_LIB>、<STORE_LAYER>、store 组织方式等项目事实；禁止事项以 rules 为准，避免重复维护。

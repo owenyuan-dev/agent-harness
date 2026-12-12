@@ -1,6 +1,6 @@
 ---
 name: dev-jira-task
-description: "Jira 领取任务与状态操作（阶段②）：WIP 检查、领取任务切「处理中」（子任务+主任务）、每日工时记录、阻塞暂停标记。查询走 jira-workflow MCP（mcp__jira-workflow__*），状态流转走 CLI 人工确认。触发词：领取任务、开始任务、我的任务、记工时、任务暂停、WIP 检查。"
+description: "Jira 领取任务与状态操作（阶段②）：WIP 检查、领取任务切「处理中」（子任务+主任务）、每日工时记录、阻塞暂停标记。查询走 <JIRA_TOOLKIT> MCP（mcp__<JIRA_TOOLKIT>__*），状态流转走 CLI 人工确认。触发词：领取任务、开始任务、我的任务、记工时、任务暂停、WIP 检查。"
 ---
 
 # Jira Task（Tool adapter · 引用 .agents/workflows）

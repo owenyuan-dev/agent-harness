@@ -18,7 +18,7 @@ config/projects/*.ts
   ↓ Vite 注入 SCSS 变量（$theme-primary-color 等）
 src/style/_theme.scss
   ↓ 定义 CSS 变量（--color-primary 等）
-<CSS_SOLUTION> / Vue 组件 / SCSS 使用
+<CSS_SOLUTION> / <UI_FRAMEWORK> 组件 / SCSS 使用
 ```
 
 封闭色板（34 token / 6 组，单一事实源 `src/style/_theme.scss`，色板 token 以 `src/style/_theme.scss` 为单一事实源）：
@@ -64,7 +64,7 @@ src/style/_theme.scss
 页面导航栏必须优先使用 <UI_LIB> `<NAVBAR>`：
 
 ```vue
-<<NAVBAR> title="页面标题" :placeholder="true" @leftClick="onBack" />
+<NAVBAR> title="页面标题" :placeholder="true" @leftClick="onBack" />
 ```
 
 不随意自定义导航栏或引入其他第三方导航栏。

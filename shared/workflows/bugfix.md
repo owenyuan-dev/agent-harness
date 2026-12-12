@@ -4,7 +4,7 @@
 
 ## 1. Workflow 目标
 
-本 Workflow 用于规范 Vue3 + <FRAMEWORK> + <HTTP_LIB> 项目的 Bug 修复流程。
+本 Workflow 用于规范 <UI_FRAMEWORK> + <FRAMEWORK> + <HTTP_LIB> 项目的 Bug 修复流程。
 
 目标是让 AI 和开发者在修复 Bug 时遵循：
 
@@ -166,7 +166,7 @@ AI 排查顺序：
 [ ] 页面路径是否错误
 [ ] tabBar 页面是否错误使用 navigateTo
 [ ] 是否误用 window / document
-[ ] 是否误用 Vue Router
+[ ] 是否误用 <UI_FRAMEWORK> Router
 [ ] 页面生命周期 参数是否丢失
 [ ] 页面生命周期 是否重复请求
 [ ] onPullDownRefresh 是否没有 stop

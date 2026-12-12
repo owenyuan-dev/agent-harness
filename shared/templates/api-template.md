@@ -7,7 +7,7 @@
 ## 接口枚举与函数
 
 ```ts
-import { http } from '@/http/alova';
+import { http } from '@/http/<HTTP_LIB>';
 import type { XxxDetailVO, XxxListParams, XxxListResult } from '@/typings/<module>';
 
 /**
@@ -110,7 +110,7 @@ uploadXxx / downloadXxx 上传 / 下载
 ## 页面调用示例（页面禁止直连 原生请求）
 
 ```ts
-import { ref } from 'vue';
+import { ref } from '<UI_FRAMEWORK>';
 import { getXxxDetail, type XxxDetailVO } from '@/api/<module>';
 
 const loading = ref(false);
@@ -145,7 +145,7 @@ async function loadDetail(id: string) {
 
 ```text
 1. 禁止页面 / 组件 / hook 直接调用 原生请求。
-2. 禁止自封装 request.ts（通用 VAF 残留）；统一用 src/http/alova 的 http 实例。
+2. 禁止自封装 request.ts（通用 VAF 残留）；统一用 src/http/<HTTP_LIB> 的 http 实例。
 3. 禁止 API 返回 any、参数用 any。
 4. 禁止手写类型写入 src/types/（那是自动生成目录）。
 5. 禁止调用方手写 token、baseURL、401 跳登录（属请求层职责）。
