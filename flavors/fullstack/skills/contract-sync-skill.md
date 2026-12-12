@@ -20,11 +20,16 @@ applicable_flavors: [fullstack, react-nextjs, admin-naive, uni-app]
 ## §2 命令与锚定
 
 ```bash
-<SYNC_CMD>              # 同步（缺省锚 = 最新 contract-* tag；--ref <tag|sha> 显式钉版本）
-<CHECK_CMD>             # 重放比对：按 MANIFEST 锚 ref 重新生成 → 与工作区逐字节比对，漂移 exit 1
-node scripts/contract-check.mjs --config <manifest>   # 枚举/字典四态 diff
-node scripts/contract-check.mjs --config <manifest> --scope <side>
+# 配置：scripts/contract-sync.manifest.json（backendRepo / anchor / files.src→dest）
+pnpm sync:contract       # 同步：git show <ref>:<src> 生成副本 + 写 MANIFEST（缺省锚 = 最新 contract-* tag）
+pnpm check:contract:sync # 重放比对：按 MANIFEST 锚重新生成 → 逐字节比对，漂移 exit 1
+pnpm sync:contract -- --ref <tag|sha>          # 显式钉版本
+pnpm check:contract:sync -- --soft            # 无后端仓时仅校验副本 sha256 完整性
+pnpm check:contract      # 枚举/字典四态 diff（contract-check.manifest.json）
+pnpm check:contract -- --scope <side>
 ```
+
+> 可执行脚本：`scripts/contract-sync.mjs`（同步/重放）、`scripts/contract-check.mjs`（四态 diff）。解析 / git 失败 exit 2，漂移 exit 1，不静默跳过。
 
 - 读取走 `git show <ref>:<path>`——**不要求后端工作区检出对应分支**，只需本地仓已 fetch。
 - 锚点看 `MANIFEST.json`（backend ref/commit/branch/commitDate + 逐文件 sha256），回答「对齐哪个后端版本」以它为准。
