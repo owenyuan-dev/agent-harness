@@ -9,7 +9,8 @@
     "check:adapters": "node shared/scripts/ai-hooks/sync-adapters.mjs",
     "ai:setup-adapters": "node shared/scripts/ai-hooks/setup-adapters.mjs",
     "check:hygiene": "node check-open-source-hygiene.mjs",
-    "check": "npm run check:adapters && npm run check:hygiene"
+    "check:skills": "node check-skill-spec.mjs",
+    "check": "npm run check:adapters && npm run check:hygiene && npm run check:skills"
   },
   "keywords": [
     "ai",

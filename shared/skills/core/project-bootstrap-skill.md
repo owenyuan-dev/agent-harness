@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: project-bootstrap-skill
+description: "Project Bootstrap Skill（接入分析 · AI 自动化） — 接入模板后首次执行：AI 自动分析目标项目 → 生成 .agents/project/ + 填占位符 + 校验流程。"
 ---
 # Project Bootstrap Skill（接入分析 · AI 自动化）
 

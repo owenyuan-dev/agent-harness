@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: testing-skill
+description: "Testing Skill — 本 Skill 用于规范 AI 生成测试计划、测试用例和回归清单。项目当前以 pnpm lint 和 pnpm type-check 为基础门禁，自动化测试按风险渐进补齐。"
 ---
 
 # Testing Skill

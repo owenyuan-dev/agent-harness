@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: scheduled-audit-skill
+description: "Scheduled Audit Skill — 本 Skill 定义周期性 / 手动巡检的\"巡什么、怎么触发、产出什么\"。Hooks 是 AI 操作时的被动门禁，做不到定时；本 Skill 把\"定期回头看\"显式化：全量类型 / 规范扫描、依赖与安全、死代码、AI 度量复盘，产出可追踪的报告，而非靠记忆偶尔跑…"
 ---
 
 # Scheduled Audit Skill

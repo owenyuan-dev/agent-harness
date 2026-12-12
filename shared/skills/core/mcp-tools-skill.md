@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: mcp-tools-skill
+description: "MCP Tools Skill — 本 Skill 统一说明团队标配 MCP 工具的使用场景、调用规范与红线，供 development.md 等 workflow 在需要时引用。"
 ---
 
 # MCP Tools Skill

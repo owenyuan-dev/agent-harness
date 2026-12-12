@@ -2,6 +2,18 @@
 
 本文件记录 `ai-template` 母仓自身的版本变化。格式参考 [Keep a Changelog](https://keepachangelog.com/)，版本遵循 [SemVer](https://semver.org/)。
 
+## [Unreleased]
+
+### Added
+- `shared/presets/project-types.json`：项目类型 × 客户端形态 → 技术栈 preset 决策矩阵（13 个 preset，标注 verified / reference / planned）
+- `init-template.mjs`：两步向导 + `--preset` / `--list-presets` / `--list-flavors`；`stack-profile.json` 增 `projectType` / `clientForm` / `preset` / `maturity`
+- `check-skill-spec.mjs`：frontmatter 三件套硬校验 + 行数软提醒，接入 `npm run check` 与 CI
+- 真 skill（core + flavor，共 63 个）补齐 `name` / `description` / `applicable_flavors`
+
+### Changed
+- `post-edit-check.mjs`：`.vue` script-setup 检查改为仅 Vue 系 flavor 启用，消除 React Web / 后端项目误报
+- 文档接入 preset 用法（README / QUICKSTART）
+
 ## [0.2.0] - 2026-12-12
 
 ### Added

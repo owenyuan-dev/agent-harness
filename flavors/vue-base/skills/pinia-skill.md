@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: pinia-skill
+description: "Pinia Skill — 本 Skill 用于规范 Pinia store 的设计、类型、持久化、重置和 Review，避免把页面状态滥用为全局状态。"
 ---
 
 # Pinia Skill

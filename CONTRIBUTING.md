@@ -22,13 +22,15 @@
 ## 3. 提交前必跑
 
 ```bash
+npm run check            # = adapters + hygiene + skills
+# 或逐项：
 npm run check:adapters   # dev-* adapter 与单一事实源一致
 npm run check:hygiene    # 开源脱敏硬门禁，命中内部信息即 exit 1
-node init-template.mjs /tmp/smoke-test \
-  --flavor=react-nextjs,backend-node,database,fullstack --dry-run --yes  # 多栈合并无冲突
+npm run check:skills     # frontmatter 三件套硬校验 + 行数软提醒
+node init-template.mjs /tmp/smoke-test --preset=fullstack-react-node --dry-run --yes  # 多栈合并无冲突
 ```
 
-三项任一失败都不要提交。`check:adapters` 与 smoke init 的权威说明见 [AGENTS.md](./AGENTS.md)。
+四项任一失败都不要提交。新增/修改 flavor 时，记得同步更新 `shared/presets/project-types.json` 的对应 preset。`check:adapters` 的权威说明见 [AGENTS.md](./AGENTS.md)。
 
 > `shared/scripts/check-ai-rules.mjs` 是**目标项目**脚本（检查 init 后 `.agents/` + `AGENTS.md` 的路径漂移），本母仓无 `.agents/` 目录，故不在上述清单内。
 

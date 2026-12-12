@@ -2,6 +2,7 @@
 name: migration
 description: 大规模迁移/依赖升级专项方法论：兼容层/灰度开关/回滚点/迁移后审计，沉淀本项目 color-token、CLS→自有埋点、git-branch-spec 等迁移经验。触发：跨版本迁移、依赖升级、迁移专项、版本大升级。
 freedom: medium
+applicable_flavors: [<FRAMEWORK>]
 ---
 
 # Migration Skill（大规模迁移 / 依赖升级专项）

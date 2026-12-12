@@ -2,6 +2,7 @@
 name: git-test-reset
 description: test 分支提测重置（reset --hard 非 merge）/多迭代接力切换/bug 修复后重新提测/hotfix 回流后重测，含 force-with-lease 高危 checklist 与 AI 对比基准。触发：提测、reset test、test 分支、接力提测、重新提测
 freedom: low
+applicable_flavors: [<FRAMEWORK>]
 ---
 
 # Git Test Reset Skill

@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [admin-naive]
+name: vue-router-skill
+description: "Vue Router Skill — admin-naive flavor 的 vue-router 路由规范。§3 项目占位由接入者按实际回填。"
 ---
 # Vue Router Skill
 

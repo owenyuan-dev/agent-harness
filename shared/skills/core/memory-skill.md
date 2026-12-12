@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [uni-app, admin-naive]
+name: memory-skill
+description: "Memory Skill（记忆沉淀） — 定义「什么值得作为 memory 沉淀、写在哪、怎么维护、何时清理」。memory 是项目最贵的隐性知识库——把 git log 看不出的「为什么」固化下来，跨会话/跨工具/跨人共享。"
 ---
 
 # Memory Skill（记忆沉淀）

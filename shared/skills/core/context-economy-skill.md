@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: context-economy-skill
+description: "Context Economy Skill — 本 Skill 用于约束 AI 在本项目协作中用最少的上下文（token）完成同等质量的任务。上下文是有限资源：大文件全量读取、重复搜索、把文件内容贴进对话都会挤占有效信息、拖慢响应、推高成本。本 Skill 把\"省 token\"从隐性习惯升级为可执行规则。"
 ---
 
 # Context Economy Skill

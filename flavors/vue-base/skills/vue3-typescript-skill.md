@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: vue3-typescript-skill
+description: "Vue3 + TypeScript Skill — 本 Skill 是 Vue3 + TypeScript 的基础能力规范，用于约束 AI 在本项目中生成、修改、重构 Vue / TypeScript 代码时的基础语法、类型安全、响应式设计和可维护性。"
 ---
 
 # Vue3 + TypeScript Skill

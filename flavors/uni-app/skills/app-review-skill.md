@@ -2,6 +2,7 @@
 name: app-review
 description: 沉淀 iOS/微信小程序/鸿蒙/Android 四平台提审资质清单、拒审原因与规避策略，辅助生成提审检查报告。触发：提审分析、拒审风险排查、上架清单、资质合规。
 freedom: medium
+applicable_flavors: [uni-app]
 ---
 
 # App Review Skill（提审知识库）

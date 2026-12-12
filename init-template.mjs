@@ -39,6 +39,25 @@ const ENHANCEMENT_OPTIONS = [
   { name: 'multi-project-config', desc: '多租户/多品牌同仓配置化构建（单项目跳过）' },
 ];
 
+const PRESET_PATH = path.join(ROOT, 'shared', 'presets', 'project-types.json');
+const PRESET_ARG = (() => {
+  const eq = process.argv.find(a => a.startsWith('--preset='));
+  if (eq) return eq.slice('--preset='.length);
+  const i = process.argv.indexOf('--preset');
+  return i !== -1 ? process.argv[i + 1] : null;
+})();
+const LIST_PRESETS = process.argv.includes('--list-presets');
+const LIST_FLAVORS = process.argv.includes('--list-flavors');
+
+function loadPresets() {
+  try {
+    return JSON.parse(fs.readFileSync(PRESET_PATH, 'utf-8'));
+  } catch {
+    console.error(`无法读取 preset 矩阵: ${PRESET_PATH}`);
+    process.exit(1);
+  }
+}
+
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 const ask = q => new Promise(r => rl.question(q, r));
 const askYes = async q => (await ask(`${q} [y/N] `)).toLowerCase() === 'y';
@@ -79,6 +98,7 @@ function copyShared() {
     'project': '.agents/project',
     'agents': '.agents/agents',
     'memory': '.agents/memory',
+    'presets': '.agents/presets',
     'AGENTS.md': 'AGENTS.md',
     'scripts': 'scripts',
     '.codex': '.codex',
@@ -121,11 +141,15 @@ function copyEnhancement(e) {
   copyEntry(path.join(ROOT, 'enhancements', e), path.join(TARGET, '.agents', 'enhancements', e));
 }
 
-function writeStackProfile(flavors, enhancements) {
+function writeStackProfile(flavors, enhancements, meta = {}) {
   const profilePath = path.join(TARGET, '.agents', 'stack-profile.json');
   const payload = {
     entryPoint: 'AGENTS.md',
     commandPrefix: 'dev-',
+    projectType: meta.projectType ?? null,
+    clientForm: meta.clientForm ?? null,
+    preset: meta.preset ?? null,
+    maturity: meta.maturity ?? null,
     flavors,
     enhancements,
     updatedAt: new Date().toISOString().slice(0, 10),
@@ -180,6 +204,28 @@ function mergePackageJson(flavors, enhancements) {
 }
 
 async function main() {
+  const presetsDoc = loadPresets();
+  const presets = presetsDoc.presets;
+
+  if (LIST_FLAVORS) {
+    console.log('=== 可用 Flavor ===');
+    FLAVOR_OPTIONS.forEach(f => console.log(`  ${f.key}. ${f.name.padEnd(15)} — ${f.desc}`));
+    console.log('  0. vue-base（隐式基础层，随 uni-app / admin-naive 自动挂载）');
+    rl.close();
+    return;
+  }
+  if (LIST_PRESETS) {
+    console.log('=== 项目类型 × 客户端形态 → 技术栈 Preset ===');
+    for (const p of presets) {
+      console.log(`\n  ${p.id} — ${p.label} [${p.maturity}${p.recommended ? ', 推荐' : ''}]`);
+      console.log(`     ${p.projectType} / ${p.clientForm}`);
+      console.log(`     flavors: ${p.stackFlavors.join(', ')}${p.autoAttached?.length ? ` (+自动附带 ${p.autoAttached.join(', ')})` : ''}`);
+      console.log(`     ${p.note}`);
+    }
+    rl.close();
+    return;
+  }
+
   console.log('═════════════════════════════════════════════════════');
   console.log(' Multi-Stack Harness Generator (AGENTS.md + dev-*)');
   console.log('═════════════════════════════════════════════════════');
@@ -188,15 +234,63 @@ async function main() {
 
   const validNames = new Set([...FLAVOR_OPTIONS.map(f => f.name), 'vue-base']);
   const keyToName = new Map(FLAVOR_OPTIONS.map(f => [f.key, f.name]));
+  const presetById = new Map(presets.map(p => [p.id, p]));
 
   let selected = [];
-  if (FLAVOR_ARG) {
-    selected = FLAVOR_ARG.split(',').map(s => s.trim()).filter(Boolean).map(t => keyToName.get(t) || t);
-  } else {
-    console.log('【1】选择技术栈 Flavor（支持多选逗号分隔，如: 3,4,7,8）');
+  let meta = {};
+
+  async function manualSelect() {
+    console.log('\n选择技术栈 Flavor（支持多选逗号分隔，如: 3,4,7,8）');
     FLAVOR_OPTIONS.forEach(f => console.log(`  ${f.key}. ${f.name.padEnd(15)} — ${f.desc}`));
-    const raw = (await ask('输入编号或名称（逗号分隔）: ')).trim();
-    selected = raw.split(',').map(s => s.trim()).filter(Boolean).map(t => keyToName.get(t) || t);
+    const raw = (await ask('输入编号或名称: ')).trim();
+    return raw.split(',').map(s => s.trim()).filter(Boolean).map(t => keyToName.get(t) || t);
+  }
+
+  function applyPreset(p) {
+    selected = [...p.stackFlavors];
+    meta = { projectType: p.projectType, clientForm: p.clientForm, preset: p.id, maturity: p.maturity };
+    if (p.maturity === 'planned') console.warn(`  ⚠ ${p.id} 标记为 planned：${p.note}`);
+    else if (p.note) console.log(`  ℹ ${p.note}`);
+    for (const a of (p.autoAttached ?? [])) {
+      if (!selected.includes(a)) selected.push(a);
+    }
+  }
+
+  if (PRESET_ARG) {
+    const p = presetById.get(PRESET_ARG);
+    if (!p) {
+      console.error(`未知 preset: ${PRESET_ARG}（用 --list-presets 查看）`);
+      rl.close();
+      process.exit(1);
+    }
+    applyPreset(p);
+  } else if (FLAVOR_ARG) {
+    selected = FLAVOR_ARG.split(',').map(s => s.trim()).filter(Boolean).map(t => keyToName.get(t) || t);
+  } else if (YES) {
+    // 非交互且未指定：默认首版已验证切片
+    applyPreset(presetById.get('fullstack-react-node'));
+  } else {
+    console.log('【1/2】选择项目类型');
+    presetsDoc.projectTypes.forEach((t, i) => console.log(`  ${i + 1}. ${t.label}`));
+    console.log('  0. 跳过向导，手动选 flavor');
+    const typeRaw = (await ask('输入编号: ')).trim();
+    if (typeRaw === '0') {
+      selected = await manualSelect();
+    } else {
+      const type = presetsDoc.projectTypes[Number(typeRaw) - 1];
+      if (!type) { console.error('无效的项目类型编号'); rl.close(); process.exit(1); }
+      console.log('【2/2】选择客户端形态');
+      presetsDoc.clientForms.forEach((c, i) => console.log(`  ${i + 1}. ${c.label}`));
+      const formRaw = (await ask('输入编号: ')).trim();
+      const form = presetsDoc.clientForms[Number(formRaw) - 1];
+      if (!form) { console.error('无效的客户端形态编号'); rl.close(); process.exit(1); }
+      const match = presets.find(p => p.projectType === type.id && p.clientForm === form.id);
+      if (match) applyPreset(match);
+      else {
+        console.log(`  ℹ ${type.label} × ${form.label} 暂无 preset，回退到手动选 flavor。`);
+        selected = await manualSelect();
+      }
+    }
   }
 
   if (selected.length === 0 || selected.some(f => !validNames.has(f))) {
@@ -205,7 +299,7 @@ async function main() {
     process.exit(1);
   }
 
-  // 若包含 uni-app 或 admin-naive，自动前置挂载 vue-base
+  // 若包含 uni-app 或 admin-naive，自动前置挂载 vue-base（兼容 --flavor 直选）
   const flavors = [];
   if ((selected.includes('uni-app') || selected.includes('admin-naive')) && !selected.includes('vue-base')) {
     flavors.push('vue-base');
@@ -224,6 +318,9 @@ async function main() {
     }
   }
 
+  if (meta.preset) {
+    console.log(`已选 preset:       ${meta.preset}（${meta.projectType} / ${meta.clientForm}，${meta.maturity}）`);
+  }
   console.log(`已选 flavors:      ${flavors.join(', ')}`);
   console.log(`已选 enhancements: ${enhancements.join(', ') || '(无)'}`);
   if (!YES && !await askYes('\n确认写入目标仓库?')) {
@@ -235,7 +332,7 @@ async function main() {
   copyShared();
   for (const f of flavors) copyFlavor(f);
   for (const e of enhancements) copyEnhancement(e);
-  writeStackProfile(flavors, enhancements);
+  writeStackProfile(flavors, enhancements, meta);
   mergePackageJson(flavors, enhancements);
 
   if (!DRY_RUN && (RUN_SETUP || (!YES && await askYes('\n立即运行 setup-adapters 生成各端入口?')))) {

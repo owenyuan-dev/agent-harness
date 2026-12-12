@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: subagent-patterns-skill
+description: "Subagent Patterns Skill — 本 Skill 用于规范 AI 何时把任务委派给 subagent（独立 worker）、如何写委派 prompt，以及哪些任务不该委派。"
 ---
 
 # Subagent Patterns Skill

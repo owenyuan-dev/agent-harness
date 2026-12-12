@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [uni-app, admin-naive]
+name: code-review-skill
+description: "Code Review Skill（通用代码审查方法论） — 系统化的代码审查方法论，覆盖 6 个维度（Security / Performance / Correctness / Maintainability / Testing / Accessibility），配合三遍扫描法和严重级别分类。本 Skill 是 通用…"
 ---
 
 # Code Review Skill（通用代码审查方法论）

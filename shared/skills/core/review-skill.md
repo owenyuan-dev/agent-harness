@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: review-skill
+description: "Review Skill — 本 Skill 用于规范 AI Code Review。AI Review 负责第一轮扫描风险、缺陷和测试缺口，不替代人工 Review。"
 ---
 
 # Review Skill

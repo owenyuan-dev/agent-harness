@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: release-skill
+description: "Release Skill — 本 Skill 用于规范 AI 辅助发布检查、发布说明、Changelog、回滚方案和发布后验证。AI 不能替代发布负责人做最终发布决策。"
 ---
 
 # Release Skill

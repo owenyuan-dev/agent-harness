@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: env-debug-skill
+description: "Env Debug Skill — 本 Skill 用于规范 AI 处理环境配置、项目切换、H5 代理、小程序合法域名、App / 鸿蒙调试、本地静态资源和联调问题。"
 ---
 
 # Env Debug Skill

@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [admin-naive]
+name: admin-layout-skill
+description: "Admin Layout Skill — 管理后台全局 Layout（主框架 / 多标签 / 表单 / 详情 / 抽屉 / 树形布局）规范。§3 项目占位由接入者按实际回填。"
 ---
 # Admin Layout Skill
 

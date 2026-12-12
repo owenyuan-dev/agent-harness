@@ -2,6 +2,7 @@
 name: git-commit
 description: 生成/审查/修复 commit message，对齐 husky（任务号前置 + Conventional Commits + scope + header ≤120）。触发：提交、commit message、husky 拦截、commitlint、任务号、--amend
 freedom: low
+applicable_flavors: [<FRAMEWORK>]
 ---
 
 # Git Commit Skill

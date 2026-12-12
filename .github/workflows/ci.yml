@@ -27,3 +27,6 @@ jobs:
 
       - name: 开源脱敏硬门禁
         run: npm run check:hygiene
+
+      - name: Skill frontmatter 规范
+        run: npm run check:skills

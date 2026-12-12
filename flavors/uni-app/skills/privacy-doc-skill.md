@@ -2,6 +2,7 @@
 name: privacy-doc
 description: AI 驱动生成定制化隐私政策/用户协议 md 与 html（读项目配置+md 模板，支持批量+多平台 SDK 差异，html 按样式蓝本渲染非机械转换）。触发：生成隐私政策/隐私文档/privacy-doc/批量生成协议。
 freedom: medium
+applicable_flavors: [uni-app]
 ---
 
 # Privacy Doc Skill（隐私文档生成）
