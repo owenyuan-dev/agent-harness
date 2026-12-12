@@ -28,6 +28,10 @@ node init-template.mjs /path/to/your-project --flavor=react-nextjs,backend-node,
 node init-template.mjs /path/to/your-project --dry-run
 node init-template.mjs --list-presets
 node init-template.mjs --list-flavors
+node init-template.mjs --list-plugins
+
+# 可选：安装 Jira 任务系统插件（默认不装）
+node init-template.mjs /path/to/your-project --preset=fullstack-react-node --plugin=jira --yes --setup
 ```
 
 `--preset` 的二维矩阵定义在 `.agents/presets/project-types.json`（项目类型 × 客户端形态），每项标注 `verified` / `reference` / `planned` 成熟度。首版推荐：
@@ -40,6 +44,7 @@ node init-template.mjs --list-flavors
 | **1/2 项目类型** | 前端 / 后端 / 全栈 / 数据密集型 | 决定技术栈大类 |
 | **2/2 客户端形态** | Web / SSR / 桌面（多端 / 小程序 / PC 中后台 preset 已随 flavor 归档） | 与项目类型交叉定位 preset；无匹配时回退手动选 flavor |
 | **enhancement** | y/n | 仅 multi-project-config；单项目选 n |
+| **plugin** | y/n | 仅 Jira 适配；不用 Jira 选 n |
 | **确认** | y/n | y 开始拷贝 |
 | **跑 setup-adapters** | y/n | y 立即生成工具入口（也可第 2 步手动跑） |
 

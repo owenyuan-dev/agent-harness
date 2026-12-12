@@ -24,6 +24,7 @@
 | <BUSINESS_DOMAINS> / 状态 | `state-standard.md` | `.agents/skills/core/<STATE_LIB>-skill.md`、`.agents/rules/high-risk-rules.md` |
 | 页面 / 模块 / 多端 | `folder-structure.md`、`platform-differences.md` | `.agents/skills/core/<FRAMEWORK>-skill.md`、`.agents/rules/platform-rules.md` |
 | UI / 组件 | `ui-standard.md` | `.agents/skills/ui-style-skill/SKILL.md`、`.agents/skills/core/engineering-skill/references/component-skill/component-skill.md` |
+| 任务系统 | `task-system.md` | `.agents/skills/dev-task/SKILL.md`、Jira 插件（若装） |
 | 发布 / 环境 / 多项目 | `release-standard.md` | `.agents/skills/core/release-skill/SKILL.md`、`enhancements/multi-project-config/`（若装） |
 | 业务命名 / 领域判断 | `business-glossary.md` | 对应 workflow + review/testing skills |
 

@@ -32,6 +32,7 @@ init 后 `.agents/project/` 是骨架占位（含源项目示例，已部分占�
 - [ ] `ui-standard.md` — UI 库 / 样式约定（`<UI_LIB>`）
 - [ ] `platform-differences.md` — 平台差异 / 条件编译（<MULTI_PLATFORM_STACK> 场景；admin 跳过）
 - [ ] `release-standard.md` — 发布流程（多项目时配合 multi-project 增强）
+- [ ] `task-system.md` — 任务系统 provider / 通道 / 状态映射（不接入可保持 `provider: none`）
 
 > 💡 模板零运行时依赖（ai-hooks 纯 Node 内置，skills/workflows 是文档），**无需 `pnpm install` 模板本身**。各 flavor 的 `package.json.snippet` 是依赖建议清单，按需手动加到你项目的 `package.json`。
 
@@ -101,6 +102,8 @@ pnpm check:adapters       # 校验 .agents / .claude / .codebuddy 三端 adapter
 ```
 
 若校验报漂移，修复指引见 `shared/templates/adapter-snippets.md`，必读 skills 权威映射见 `shared/skills/README.md`。
+
+> 任务系统：默认 `provider: none`；Jira 用户在 init 时加 `--plugin=jira`，再填 `.agents/project/task-system.md`。
 
 ---
 

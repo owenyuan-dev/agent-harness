@@ -59,6 +59,7 @@ function parseFrontmatter(content) {
 const groups = [
   { name: 'core/flavor', files: [...walk('shared/skills/core'), ...walk('flavors').filter(f => /^flavors\/[^/]+\/skills\//.test(f))] },
   { name: 'adapter', files: walk('shared/skills').filter(f => /^shared\/skills\/dev-[^/]+\/SKILL\.md$/.test(f)) },
+  { name: 'plugin', files: walk('plugins').filter(f => /^plugins\/[^/]+\/skills\/[^/]+\/SKILL\.md$/.test(f)) },
 ];
 
 for (const group of groups) {

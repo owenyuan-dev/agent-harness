@@ -1,4 +1,4 @@
-# `.agents/workflows/jira-ops.md`
+# `plugins/jira/workflows/jira-ops.md`
 
 # Jira 操作自动化（状态流转 / 工时 / 报告）
 

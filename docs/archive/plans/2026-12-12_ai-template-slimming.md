@@ -118,3 +118,8 @@ core：41 → 13；flavor：28 → 约 13（每个 flavor 1–3 个入口）。�
 - Jira 一条龙（delivery-lifecycle references + scripts、TEAM_USAGE Jira 段）归档到 `docs/archive/jira/`；保留 `jira-ops.md` 与通用 6 阶段入口。
 - `dev-jira-task` + `dev-jira-submit-test` → `dev-jira`（task / submit）；`dev-test-impact` + `dev-qa-verify` → `dev-test`（impact / verify）。
 - dev-* 18 → 16；SKILL.md 44 → 42；Markdown 16.6k → 13.0k；`shared/skills` 10.4k → 6.8k，两条验收线达成。
+
+### 任务系统插件化（2026-12-12）
+- 核心新增 `dev-task` + `shared/workflows/task-ops.md` + `shared/project/task-system.md`，把任务系统操作抽象为 provider 契约。
+- Jira 资产移入 `plugins/jira/`（dev-jira / jira-ops / scripts / README）；`init-template` 增加 `--plugin=jira` 与 `--list-plugins`，默认不安装。
+- 默认 dev-* 16 个（含 dev-task）；安装 Jira 插件后 17 个。

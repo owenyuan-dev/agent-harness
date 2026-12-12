@@ -4,7 +4,7 @@
 >
 > - 流程主线依据团队《前端开发工作流程》：**需求评审与任务拆分 → 领取任务 → 开发 → 提测 → 冒烟+UI 验收 → 修复 Bug → 验收与上线**。
 > - 核心目标：需求有评审、任务有归属、进度有更新、提测有标准、上线有验收、问题有复盘。
-> - 本文件是模板包级手册；文中 `.agents/...` 路径指 **init 接入后目标项目内**的落位（模板源码中对应 `shared/...`，如 `.agents/workflows/jira-ops.md` = `shared/workflows/jira-ops.md`）。接入者如何把它裁剪进自己的项目见文末「十一、接入者：如何复用本手册」。
+> - 本文件是模板包级手册；文中 `.agents/...` 路径指 **init 接入后目标项目内**的落位（模板源码中对应 `shared/...`，如 `.agents/workflows/task-ops.md` = `shared/workflows/task-ops.md`）。接入者如何把它裁剪进自己的项目见文末「十一、接入者：如何复用本手册」。
 
 ## 一句话使用方式
 
@@ -29,11 +29,11 @@
 | 阶段 | 主责 | Jira 状态 | 团队入口 | 关键产出 |
 | ---- | ---- | ---- | ---- | ---- |
 | ① 需求评审与任务拆分 | 产品评审 / 开发拆分 | — | `dev-pre-development-review`（DoR 评审）→ `dev-requirement-breakdown`（拆 Jira 子任务） | 迭代文件夹 00-05 + 前端开发/自测子任务（0.5～8h、含预估工时） |
-| ② 领取任务 | 前端开发 | 待处理 → 处理中 | `dev-jira task`（WIP 检查 → `start`）+ 建分支 | 经办人指派本人、主/子任务切「处理中」、剩余工时确认、分支就绪 |
+| ② 领取任务 | 前端开发 | 待处理 → 处理中 | `dev-task claim`（WIP 检查 → `start`）+ 建分支 | 经办人指派本人、主/子任务切「处理中」、剩余工时确认、分支就绪 |
 | ③ 开发 | 前端开发 | 处理中 | `dev-development`（编码）→ `dev-code-review`（强制自审）；`dev-ponytail` 可叠加 | 代码 + 自测通过 + 评审通过；每日更新工时 |
-| ④ 提测 | 前端开发 | 处理中 → 提测 | `dev-pre-test-check`（gate 判 Go）→ `git-test-reset` → `dev-jira submit`（dry-run 先行） | 自测报告 + 提测说明（环境/账号/回归点）+ Jira 转「提测」+ 群通知文案 |
+| ④ 提测 | 前端开发 | 处理中 → 提测 | `dev-pre-test-check`（gate 判 Go）→ `git-test-reset` → `dev-task submitTest`（dry-run 先行） | 自测报告 + 提测说明（环境/账号/回归点）+ 任务系统转「提测」+ 群通知文案 |
 | ⑤ 冒烟测试 + 设计师 UI 验收 | 前端开发 / 设计师 | 提测 | vitest 自动化 · `ui-verification` 配合 UI 走查；问题转 ⑥ | 冒烟部署通过 + UI 验收通过（UI 缺陷记 Jira） |
-| ⑥ 修复 Bug | 前端开发 | 修复中 → 提测 | `dev-bugfix` → 复审 + 回归 → `dev-jira submit` 转回测试 | 修复 + 自测（含关联场景）+ 修复说明 |
+| ⑥ 修复 Bug | 前端开发 | 修复中 → 提测 | `dev-bugfix` → 复审 + 回归 → `dev-task submitTest` 转回测试 | 修复 + 自测（含关联场景）+ 修复说明 |
 | ⑦ 验收与上线（+ 复盘） | 发布负责人 / 产品 | 提测 → 已完成/关闭 | `dev-release`；迭代复盘 `dev-post-development-retrospective` | 验收记录 + 发布报告 + 复盘沉淀 |
 
 三条贯穿全程的纪律（红线细则见「八」）：
@@ -61,15 +61,15 @@
 | 提测前检查（DoD gate） | `dev-pre-test-check` | `delivery-gates-skill` 的 DoD reference | 自测后提测前对照验收标准输出 Go/Conditional Go/Hold |
 | 上线前审查（DoD gate） | `dev-pre-release-review` | `release-skill` 的 pre-release reference | Bug 回归 + 就绪检查后的 Go/Hold/No-Go/Kill（已并入 dev-release，本命令为单段入口） |
 | 迭代复盘 | `dev-post-development-retrospective` | `delivery-gates-skill` 的 retrospective reference | blameless postmortem：偏差量化+5why 归因+经验沉淀 |
-| Jira 操作（领任务 / 工时 / 提测） | `dev-jira` | `jira-ops.md` | task：WIP 检查 / 领取 / 工时 / 暂停；submit：自测报告 + 提测流转，dry-run 先行 |
+| 任务系统（查看 / 领取 / 流转 / 提测） | `dev-task` | `.agents/workflows/task-ops.md` | provider 可插拔；未接入时输出人工清单。Jira 用户安装 `--plugin=jira` |
 
 命令 × 流程环节的完整映射见 `.agents/workflows/frontend-delivery-flow.md` §5。
 
 ---
 
-## 三、Jira 协作（可选）
+## 三、任务系统（可选插件）
 
-Jira 操作统一走 `dev-jira`（task / submit 两个模式），正文真源 `.agents/workflows/jira-ops.md`。完整团队手册（通道、MCP/CLI 命令、生命周期、报表）已归档到 `docs/archive/jira/team-usage-jira.md`；未接入 Jira 的项目跳过本节。
+任务系统统一走 `dev-task`，provider 契约见 `.agents/workflows/task-ops.md`。Jira 用户安装插件：`node init-template.mjs <target> --plugin=jira`，安装后 `dev-task` 自动路由到 `dev-jira`。完整 Jira 手册在 `docs/archive/jira/team-usage-jira.md`；未接入任务系统的项目保持 `provider: none`。
 
 ## 四、常用 Prompt 模板
 
@@ -102,7 +102,7 @@ Jira 操作统一走 `dev-jira`（task / submit 两个模式），正文真源 `
 影响平台：
 相关页面/模块：
 报错日志：
-Jira Bug 号：（修复后走 dev-jira submit 转回「提测」）
+任务号：（修复后走 dev-task submitTest 转回「提测」）
 ```
 
 ### 代码评审 / 提交前审查 / PR Review
@@ -148,7 +148,7 @@ Jira Bug 号：（修复后走 dev-jira submit 转回「提测」）
 ### Jira 领任务 / 记工时 / 阻塞
 
 ```text
-请使用 dev-jira task 工作流：
+请使用 dev-task claim 工作流：
 领取任务 TASK-XXXX-NN（先做 WIP 检查，确认后 start 切处理中）
 / 查我的任务 / 记工时 TASK-XXXX-NN 3h「做了什么」（或给我今天的工时补记建议）
 / TASK-XXXX-NN 阻塞了，切暂停并备注「原因，@相关人」
@@ -157,7 +157,7 @@ Jira Bug 号：（修复后走 dev-jira submit 转回「提测」）
 ### Jira 提测流转
 
 ```text
-请使用 dev-jira submit 工作流提测 TASK-XXXX：
+请使用 dev-task submitTest 工作流提测 TASK-XXXX：
 先出 /dev-pre-test-check 判定（须 Go），生成自测报告（--run-checks），
 再 submit-test --dry-run 预演给我确认，确认后正式执行并给群通知文案。
 提测说明补充：环境 xxx / 账号 xxx / 变更 xxx / 影响范围 xxx / 回归点 xxx。
@@ -176,7 +176,7 @@ Jira Bug 号：（修复后走 dev-jira submit 转回「提测」）
 | **<API_DOC_MCP>** | 接口文档 / 契约读取（site 见 `<API_DOC_SITE>`） | 接口接入联调、字段核对 |
 | **Context7** | 库 / 框架文档查询 | 引入新库、不确定 API、版本迁移 |
 | **<DESIGN_MCP>** | <DESIGN_MCP> 设计稿节点 / 样式 | 有 <DESIGN_MCP> 设计稿时（按需） |
-| **<JIRA_TOOLKIT>**（团队自研） | Jira 任务查询 / 工时建议 / 提测流转 | 领任务、记工时、提测（`dev-jira` 自动调用；配置见归档手册） |
+| **<JIRA_TOOLKIT>**（团队自研） | Jira 任务查询 / 工时建议 / 提测流转 | 领任务、记工时、提测（装 Jira 插件后由 `dev-task` 路由；配置见插件 README） |
 
 ---
 
@@ -197,7 +197,7 @@ Jira Bug 号：（修复后走 dev-jira submit 转回「提测」）
 
 ## 七、不同 Agent 怎么接入
 
-> 以下以开发任务（`dev-development`）为例；其他任务把 `dev-development` 替换为对应入口（如 `dev-bugfix` / `dev-jira task`）。
+> 以下以开发任务（`dev-development`）为例；其他任务把 `dev-development` 替换为对应入口（如 `dev-bugfix` / `dev-task claim`）。
 
 | Agent | 团队成员怎么用 | 是否需要额外初始化 |
 | --- | --- | --- |
@@ -292,5 +292,5 @@ Jira Bug 号：（修复后走 dev-jira submit 转回「提测」）
 - `.agents/README.md`（工作区总览与维护入口，init 后位于目标项目）
 - `.agents/skills/README.md`（skill 路由权威映射）
 - `.agents/workflows/frontend-delivery-flow.md`（七阶段 × skills 完整映射）
-- `.agents/workflows/jira-ops.md`（Jira 操作层真源）
+- `.agents/workflows/task-ops.md`（任务系统契约）；Jira 用户另装 `plugins/jira/workflows/jira-ops.md`
 - <JIRA_TOOLKIT> 工具仓库 `README.md` / `USAGE_GUIDE.md` / `docs/`（命令全表、实战、配置）
