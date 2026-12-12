@@ -1,0 +1,94 @@
+# 架构与设计原理（Harness Architecture）
+
+> 本文解释 `ai-template` 背后的工程设计理念，帮助团队成员在 10 分钟内不仅“会用命令”，更理解 **为什么这样设计**。
+
+---
+
+## 一、核心理念：Agent = Model + Harness
+
+大模型本身已经具备很强的编码能力，但团队直接裸用 AI 写代码通常会反复踩四个坑：
+
+1. **Context Bloat（上下文稀释）**：把几百页规范一次性塞进全局 Prompt，既烧 Token 又让模型注意力发散，遵循率反而下降。
+2. **规则漂移**：规范写在文档里，代码与目录改了文档没改，AI 按过时路径写错代码。
+3. **软提醒失效**：只在 Markdown 里写“禁止提交密钥 / 禁止 `git push --force`”，模型在长会话疲劳时依然会违规。
+4. **自评偏差与经验流失**：让同一个上下文的 AI 自己审自己写的代码，往往一路放行；这次踩过的坑下次换个会话又重踩一遍。
+
+`ai-template` 的解法不是“写更长的 Prompt”，而是构建一套**可验证、可阻断、可升级的 Harness（工程底座）**。
+
+---
+
+## 二、AAIF 双层正交信息架构
+
+遵循 2026 AAIF 开放标准（`AGENTS.md` + `agentskills.io` 一级 Skill 规范），彻底取消 `rules/` + `workflows/` + `core/` + `dev-*` 四层套娃：
+
+```text
+根 AGENTS.md（≤60 行，全局常驻，只留路由 + 5 条铁律 + 动态渲染的实装 Flavor 精确路径）
+  ├── .agents/skills/              ← 一级平铺（原生兼容 Claude Code / Codex / OpenCode 自动发现）
+  │     ├── dev-*/                 ← 9 个正交工作流（怎么推进任务：discover/development/bugfix/refactor/review/test/gate/release/task）
+  │     ├── <domain>/              ← 6 个通用领域包（怎么写好代码：engineering/stability/testing/design/git/memory）
+  │     └── <flavor-skill>/        ← 所选技术栈规范（只装当前项目用到的栈，绝不注入无关栈噪音）
+  ├── .agents/agents/              ← 8 个独立上下文专业子代理（反自评偏差 + 上下文隔离）
+  ├── .agents/project/             ← 4 份高维护率项目事实源（overview / conventions / testing-env / task-system）
+  ├── .agents/changes/             ← 轻量 Spec 变更目录（仅中大/高风险任务按需创建 proposal.md + tasks.md）
+  └── .agents/memory/              ← 进 Git 的跨会话复利记忆（根因 / 修法 / 关联）
+```
+
+### 渐进式披露（3 层加载预算）
+- **Layer 1（始终常驻）**：根 `AGENTS.md`（≤60 行）+ 各 Skill 的 frontmatter `name` 与 `description`。
+- **Layer 2（按任务触发）**：命中某类任务才读对应 `SKILL.md`（全部严控 ≤200 行高密度红线）。
+- **Layer 3（按需深挖）**：长清单、细分模式与脚本拆入单层扁平 `references/<topic>.md`，仅在遇到对应子问题时读取。
+
+---
+
+## 三、四阶段确定性传感器闭环（Executable Hooks）
+
+能由确定性脚本拦截的红线，绝不依赖口头说教。初始化时自动无损合并到 `.claude/settings.json`：
+
+```text
+用户输入 Prompt
+   │
+   ▼  [1] UserPromptSubmit → scan-sensitive.mjs
+   │      命中明文 API Key / 私钥 / 密码 / 生产凭证 → exit 2 阻断
+   │
+   ▼  [2] PreToolUse → pre-tool-guard.mjs
+   │      拦截 rm -rf /、git push --force、直推受保护主干、--no-verify、
+   │      npm publish、curl | bash、写入 .env.prod* → exit 2 阻断
+   │
+   ▼  Agent 执行编辑 / 命令
+   │
+   ▼  [3] PostToolUse → post-edit-check.mjs
+   │      • Hard Block (exit 2)：明文密钥入码 / 手改生成物 / 未豁免破坏性 DDL / 严格模式契约漂移
+   │      • Soft Warn  (exit 0)：as any / Python async 阻塞 / Java WebFlux .block() / High Risk 链路提醒
+   │
+   ▼  [4] Stop → stop-validate.mjs
+          收尾提醒：高风险标记 / dev-review 自审 / 交付五项齐全
+```
+
+所有拦截与告警事件自动记入本地 `.agents/metrics/ai-events.log`，配合 `ai:roi` 聚合**一次通过率、交付周期、门禁拦截率**，用数据驱动规范迭代。
+
+---
+
+## 四、单源多端派生与无损升级机制
+
+### 1. 单源多端（`ADAPTER_REGISTRY`）
+- `.agents/` 是唯一可编辑事实源。
+- `setup-adapters.mjs` 按 `.agents/stack-profile.json` 中的 `tools` 按需派生入口：
+  - `claude` / `codebuddy` / `trae`：增量同步一级 Skills 与 Subagents，自动清理已移除的旧技能；
+  - `codex`：原生直读 `AGENTS.md` + `.agents/skills/`，免复制；
+  - 预留扩展接口，后续可一行接入更多工具。
+
+### 2. 无损升级（`.template-manifest.json`）
+- 每次初始化或升级都会记录托管文件的 SHA-256 指纹。
+- 再次运行 `--upgrade` 时：
+  - **永不覆盖**项目自有资产：`.agents/project/`、`.agents/memory/`、`.agents/changes/`；
+  - **保护你的自定义**：若你修改过某个托管 Skill，升级不会覆盖，而是生成 `<file>.template-new` 供人工合并；
+  - **无损合并 `.claude/settings.json`**：保留你原有的 `model`、`permissions` 与自定义 Hook，不重复追加；
+  - **平滑去旧**：从旧版四层架构升级时加 `--prune-legacy`，自动清掉废弃目录与旧扁平 Skill。
+
+---
+
+## 五、相关延伸阅读
+
+- [QUICKSTART.md](../QUICKSTART.md) — 3 步快速接入与常用参数速查
+- [PLAYBOOK.md](./PLAYBOOK.md) — 5 个日常高频端到端实战剧本
+- [EXTENDING.md](./EXTENDING.md) — 在项目内定制私有 Skill 或向母仓贡献新 Flavor / Plugin
