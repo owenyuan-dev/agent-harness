@@ -15,6 +15,7 @@
 
 | 层级 | skill | applicable_flavors |
 |------|-------|-------------------|
+| **工程思想（取舍总纲）** | **engineering-philosophy**（开发方式 / 全局资产准入 / 性能维护 / 持续迭代 / AI 协作纪律） | 全栈通用 |
 | AI 编排 | workflow-orchestration / context-economy / grilling / domain-modeling / codebase-design / architecture-audit / handoff / subagent-patterns / scheduled-audit / **memory** / **migration（大规模迁移/依赖升级专项）** | 双场景 |
 | **接入辅助** | **project-bootstrap**（接入后首次跑：自动分析项目 → 生成 `.agents/project/*` + 填占位符，配合 `scripts/scan-project.mjs`） | 双场景 |
 | 基础规范 | <FRAMEWORK> / api / <STATE_LIB> / component / <COMPOSABLES_LAYER> / review / code-review / testing / quality-gates / release / git-mr / **git-commit（提交生成与任务号校验）/ git-test-reset（提测 test 分支重置）/ git-release-merge（生产合并发布）** / env-debug / mcp-tools / performance / design-analysis / **design-taste（无设计稿 AI 视觉品味基线）** / ui-verification / **ui-redesign（存量 UI 审计/换肤/翻新协议）** / **security（高风险链路写码前基线）** | 双场景 |

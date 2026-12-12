@@ -10,6 +10,10 @@
 - `check-skill-spec.mjs`：frontmatter 三件套硬校验 + 行数软提醒，接入 `npm run check` 与 CI
 - 真 skill（core + flavor，共 63 个）补齐 `name` / `description` / `applicable_flavors`
 
+### Added（工程思想沉淀）
+- `shared/skills/core/engineering-philosophy-skill.md`：跨语言跨框架的编程思想总纲——更好地开发（垂直切片 / 先读后写 / 显式优于隐式 / 复杂度预算）、**全局组件·内容·方法的准入五问与治理**、性能作为设计属性（测量 / 资源对称 / 预算棘轮）、持续迭代（改进优于重写 / 复利链）、AI 协作纪律与反模式清单
+- 接入 `shared/AGENTS.md` 全局执行铁律与 `shared/skills/README.md` 路由表
+
 ### Added（吸收生产项目实战沉淀）
 - `flavors/fullstack/skills/contract-sync-skill.md`：契约真源三层 + MANIFEST 锚定 + 四态 diff + wire 三红线的实战版规范
 - `shared/scripts/contract-check.mjs` + `contract-check.manifest.json`：枚举/字典四态 diff（一致/出入/子集视图/已知分歧），fail-loud exit 2/1，opt-in 空配置跳过；`check:contract` 已进目标项目 snippet
