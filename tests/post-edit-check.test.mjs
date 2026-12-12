@@ -190,3 +190,80 @@ test('i18n hardcoded copy check stays silent by default and activates only when 
     fs.rmSync(dirOn, { recursive: true, force: true });
   }
 });
+
+test('theme hardcoded color check stays silent by default and activates only when enhancement=theme is enabled', () => {
+  const dirOff = setupGitFixture();
+  const dirOn = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-theme-'));
+  try {
+    // 1. Default single-theme project: zero noise on raw utility colors
+    fs.mkdirSync(path.join(dirOff, 'apps', 'web', 'src'), { recursive: true });
+    fs.writeFileSync(
+      path.join(dirOff, 'apps', 'web', 'src', 'Card.tsx'),
+      'export function Card() { return <div className="bg-white text-slate-900 border-slate-200" />; }\n',
+    );
+    const resOff = runPostEdit(dirOff);
+    assert.equal(resOff.status, 0);
+    assert.doesNotMatch(resOff.stderr, /\[theme\]/);
+
+    // 2. Project with --enhancement=theme enabled
+    execFileSync(
+      process.execPath,
+      [INIT_SCRIPT, dirOn, '--preset=fullstack-react-node', '--profile=standard', '--enhancement=theme', '--no-hooks', '--yes'],
+      { cwd: ROOT, stdio: 'pipe' },
+    );
+    execFileSync('git', ['init', '-q'], { cwd: dirOn });
+    execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: dirOn });
+    execFileSync('git', ['config', 'user.name', 'Test'], { cwd: dirOn });
+    execFileSync('git', ['add', '.'], { cwd: dirOn });
+    execFileSync('git', ['commit', '-q', '-m', 'chore: init'], { cwd: dirOn });
+
+    assert.ok(fs.existsSync(path.join(dirOn, '.agents', 'skills', 'theme-governance', 'SKILL.md')));
+    const agentsMd = fs.readFileSync(path.join(dirOn, 'AGENTS.md'), 'utf-8');
+    assert.match(agentsMd, /theme-governance/);
+
+    // Semantic token classes pass cleanly
+    fs.mkdirSync(path.join(dirOn, 'apps', 'web', 'src'), { recursive: true });
+    const uiFile = path.join(dirOn, 'apps', 'web', 'src', 'Card.tsx');
+    fs.writeFileSync(
+      uiFile,
+      'export function Card() { return <div className="bg-surface text-ink border-line" />; }\n',
+    );
+    const resClean = runPostEdit(dirOn);
+    assert.equal(resClean.status, 0);
+    assert.doesNotMatch(resClean.stderr, /\[theme\]/);
+
+    // Raw color utility triggers warning (exit 0)
+    fs.writeFileSync(
+      uiFile,
+      'export function Card() { return <div className="bg-white text-slate-900" />; }\n',
+    );
+    const resWarn = runPostEdit(dirOn);
+    assert.equal(resWarn.status, 0);
+    assert.match(resWarn.stderr, /\[theme\]/);
+
+    // Inline // theme-ignore suppresses warning
+    fs.writeFileSync(
+      uiFile,
+      'export function Card() { return <div className="bg-white text-slate-900" />; } // theme-ignore\n',
+    );
+    const resIgnored = runPostEdit(dirOn);
+    assert.equal(resIgnored.status, 0);
+    assert.doesNotMatch(resIgnored.stderr, /\[theme\]/);
+
+    // strict: true blocks with exit 2
+    const profilePath = path.join(dirOn, '.agents', 'stack-profile.json');
+    const profile = JSON.parse(fs.readFileSync(profilePath, 'utf-8'));
+    profile.theme = { enabled: true, strict: true };
+    fs.writeFileSync(profilePath, JSON.stringify(profile, null, 2));
+    fs.writeFileSync(
+      uiFile,
+      'export function Card() { return <div className="border-gray-200 bg-white" />; }\n',
+    );
+    const resStrict = runPostEdit(dirOn);
+    assert.equal(resStrict.status, 2);
+    assert.match(resStrict.stderr, /\[theme\]/);
+  } finally {
+    fs.rmSync(dirOff, { recursive: true, force: true });
+    fs.rmSync(dirOn, { recursive: true, force: true });
+  }
+});

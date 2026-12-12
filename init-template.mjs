@@ -99,6 +99,7 @@ const LEGACY_SKILL_DIRS = [
 const ENHANCEMENT_OPTIONS = [
   { name: 'multi-project-config', desc: '多租户/多品牌同仓配置化构建（单项目跳过）' },
   { name: 'i18n', desc: '多语言/国际化文案治理（i18n-governance Skill + PostToolUse 硬编码文案开关检测，单语言项目跳过）' },
+  { name: 'theme', desc: '颜色主题与明暗模式治理（theme-governance Skill + PostToolUse 硬编码散色开关检测，单主题项目跳过）' },
 ];
 
 const PLUGIN_OPTIONS = [
@@ -654,6 +655,11 @@ function writeStackProfile(flavors, enhancements, plugins, meta = {}, opts = {})
       : enhancements.includes('i18n')
         ? { i18n: { enabled: true, strict: false } }
         : {}),
+    ...(prev?.theme
+      ? { theme: prev.theme }
+      : enhancements.includes('theme')
+        ? { theme: { enabled: true, strict: false } }
+        : {}),
     ...(prev?.stackPatterns ? { stackPatterns: prev.stackPatterns } : {}),
     updatedAt: new Date().toISOString().slice(0, 10),
   };
@@ -770,7 +776,7 @@ async function main() {
   --profile=<level>          装配档位：minimal | standard（默认）| full
   --tools=<a,b,...>          派生工具：claude（默认）, codex, cursor, copilot, codebuddy, trae
   --plugin=<a,b,...>         可选插件：jira, github-issues（见 --list-plugins）
-  --enhancement=<a,...>      可选增强：multi-project-config, i18n
+  --enhancement=<a,...>      可选增强：multi-project-config, i18n, theme
   --hooks / --no-hooks       自动无损合并 .claude/settings.json 四阶段 Hooks（claude 默认开启）
   --git-hooks                写入 .githooks/pre-commit（需配合 git config core.hooksPath .githooks）
   --setup                    初始化后立即执行 setup-adapters 生成各端入口
