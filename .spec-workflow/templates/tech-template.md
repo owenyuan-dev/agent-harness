@@ -19,8 +19,8 @@
 [Describe how your application is structured - this could be MVC, event-driven, plugin-based, client-server, standalone, microservices, monolithic, etc.]
 
 ### Data Storage (if applicable)
-- **Primary storage**: [e.g., PostgreSQL, files, in-memory, cloud storage]
-- **Caching**: [e.g., Redis, in-memory, disk cache]
+- **Primary storage**: [e.g., <RELATIONAL_DB>, files, in-memory, cloud storage]
+- **Caching**: [e.g., <CACHE_STORE>, in-memory, disk cache]
 - **Data formats**: [e.g., JSON, Protocol Buffers, XML, binary]
 
 ### External Integrations (if applicable)
@@ -29,16 +29,16 @@
 - **Authentication**: [e.g., OAuth, API keys, certificates]
 
 ### Monitoring & Dashboard Technologies (if applicable)
-- **Dashboard Framework**: [e.g., React, Vue, vanilla JS, terminal UI]
+- **Dashboard Framework**: [e.g., <UI_FRAMEWORK>, <UI_FRAMEWORK>, vanilla JS, terminal UI]
 - **Real-time Communication**: [e.g., WebSocket, Server-Sent Events, polling]
 - **Visualization Libraries**: [e.g., Chart.js, D3, terminal graphs]
-- **State Management**: [e.g., Redux, Vuex, file system as source of truth]
+- **State Management**: [e.g., <STATE_LIB>, <UI_FRAMEWORK>x, file system as source of truth]
 
 ## Development Environment
 
 ### Build & Development Tools
-- **Build System**: [e.g., Make, CMake, Gradle, npm scripts, cargo]
-- **Package Management**: [e.g., pip, npm, cargo, go mod, apt, brew]
+- **Build System**: [e.g., <BUILD_TOOL>, <BUILD_TOOL>, <BUILD_TOOL>, <PKG_RUNNER>, <PKG_MANAGER>]
+- **Package Management**: [e.g., <PKG_MANAGER>, <PKG_MANAGER>, <PKG_MANAGER>, <PKG_MANAGER>, <PKG_MANAGER>, <PKG_MANAGER>]
 - **Development workflow**: [e.g., hot reload, watch mode, REPL]
 
 ### Code Quality Tools
