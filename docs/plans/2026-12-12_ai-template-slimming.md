@@ -93,9 +93,15 @@
 core：41 → 13；flavor：28 → 约 13（每个 flavor 1–3 个入口）。若 35 指“非 dev-* 入口”，13 + 13 = 26 可达标；若含 18 个 `dev-*`，则总数为 44，需另行决定是否合并命令入口。
 
 ## 批次 3：2026 定位与 DX
-- README 重写：AGENTS.md 原生 + Agent Skills 标准 + 门禁 + 记忆
-- `docs/MIGRATION-2026.md`
-- ROI 指标对齐一次通过率 / 交付周期 / 拦截率
+- [x] README 重写：AGENTS.md 原生 + Agent Skills 标准 + 门禁 + 记忆
+- [x] `docs/MIGRATION-2026.md`
+- [x] ROI 指标对齐一次通过率 / 交付周期 / 拦截率
+
+### 批次 3 完成记录（2026-12-12）
+- README 收敛为 110 行：2026 Harness 论点、4 flavor、门禁表、与 prompt 包/框架的边界。
+- 新增迁移指南：`--upgrade`、CLAUDE.md 合并、目录化 skill、flavor 恢复、脚手架转硬门禁。
+- `ai-roi-report.mjs` 已使用一次通过率 / 交付周期缩短率 / 门禁拦截率，不再以代码行数或 Token 计量。
+- 当前 Markdown 16.8k（含新增迁移指南），仍在 17k 内。
 
 ## 风险
 - 重写 workflow 丢细节 → 原文件完整迁入 flavor
