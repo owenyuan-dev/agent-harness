@@ -6,7 +6,7 @@
 >
 > 非命令入口：本文档不定义 `dev-*`，执行仍走各 `dev-*` adapter → workflow / core skill。读者：前端开发、发布负责人、AI。映射权威：`skills/README.md` 路由表。
 >
-> AI 约束：不启 dev server / 不跑真机（`no-dev-debug`）；冒烟验证用项目 vitest 自动化承担（§4），UI 审查前端用 `ui-verification-skill` 配合；业务决策、发布按键归人。
+> AI 约束：不启 dev server / 不跑真机（`no-dev-debug`）；冒烟验证用项目 vitest 自动化承担（§4），UI 审查前端用 `design-skill` 配合；业务决策、发布按键归人。
 
 ---
 
@@ -47,7 +47,7 @@
 ### ③ 开发（代码 + vitest + CR）　`[AI:高]`
 - **敲**：`/dev-development`（编码：UI 先行 → Mock → 接口）→ 补 vitest（规范见 §4）→ `/dev-code-review`（强制自审）
 - **入→出**：Jira 子任务 + 设计稿（`design-analysis` 预拆 UI 清单）→ 代码 + `src/__tests__/*.spec.ts` + CR 报告（CRITICAL/MAJOR/MINOR/NIT）
-- **做**：跑 `self_test_checklist` 7 维自测；高风险链路写码前读 `security-skill`；CRITICAL 清零才进 ④。AI 不替人判断业务正确性。
+- **做**：跑 `self_test_checklist` 7 维自测；高风险链路写码前读 `stability-skill`；CRITICAL 清零才进 ④。AI 不替人判断业务正确性。
 
 ### ④ 提测　`[AI:中]`
 - **敲**：`/dev-pre-test-check`（gate：Go / Conditional Go / Hold / No-Go，**本 gate 无 Kill**）→ Go 后 `git-test-reset`（reset test 分支，`--force-with-lease`）→ `/dev-jira-submit-test`（`selftest-report` 自测报告 → `submit-test --dry-run` 预演 → 正式流转 Jira 转「提测」+ 群通知文案）
@@ -55,7 +55,7 @@
 - **做**：gate 管质量、`git-test-reset` 管 git 操作、`dev-jira-submit-test` 管 Jira 状态流转，三段分离别混（§3.3）；AI 辅助判定不替测试负责人决策。
 
 ### ⑤ 冒烟验证 + UI 审查　`[AI:中]`
-- **敲**：跑 vitest 自动化验证（§4）· `ui-verification-skill` 出 UI 问题清单（对照 `design-analysis` ③ 产出的 UI 基线）· `testing-skill` 出回归清单 · `env-debug-skill` 定位环境/账号问题；Bug 转 `/dev-bugfix`
+- **敲**：跑 vitest 自动化验证（§4）· `design-skill` 出 UI 问题清单（对照 `design-analysis` ③ 产出的 UI 基线）· `testing-skill` 出回归清单 · `tooling-skill` 定位环境/账号问题；Bug 转 `/dev-bugfix`
 - **入→出**：test 包（④ 已 reset）+ 设计稿/UI 清单 → vitest 通过 + UI 问题清单 + 回归清单 / Bug 转 ⑥
 - **做**：用项目 vitest 代替手工冒烟的**可自动化部分**（逻辑/状态/契约）；**前端自己用 `ui-verification` 配合 UI 审查**（设计师最终验收，前端不甩手）；配合测试定位环境/账号/数据问题。**AI 跑不了端到端主流程冒烟**（打开→登录→下单→支付），仍归测试真机。
 
@@ -82,7 +82,7 @@
 任务选择/经办人指派仍是**人力动作**（对齐 `no-dev-debug`）；状态操作层已由 `/dev-jira-task` 承接（WIP 检查、`start` 切处理中、每日工时、阻塞暂停，通道约定见 `jira-ops.md`）。lifecycle Phase 4 前置门禁（§2②）不变。
 
 ### 3.2 ⑤冒烟 —— vitest 代替手工验证 + 前端配合 UI 审查
-冒烟的**可自动化验证**（逻辑/状态/契约）用项目 vitest 承担（§4），减少手工依赖；**UI 审查前端自己用 `ui-verification-skill` 配合**（出视觉问题清单），设计师做最终验收——前端参与不甩手。⑤ 的 AI 配合 skill 组合（`testing` / `ui-verification` / `design-analysis` / `env-debug` / `dev-bugfix`）见 §2⑤。
+冒烟的**可自动化验证**（逻辑/状态/契约）用项目 vitest 承担（§4），减少手工依赖；**UI 审查前端自己用 `design-skill` 配合**（出视觉问题清单），设计师做最终验收——前端参与不甩手。⑤ 的 AI 配合 skill 组合（`testing` / `ui-verification` / `design-analysis` / `env-debug` / `dev-bugfix`）见 §2⑤。
 
 ### 3.3 易混 skill 边界速查
 
@@ -91,7 +91,7 @@
 | 提测 | `pre-test-check` / `git-test-reset` / `dev-jira-submit-test` | gate（质量判定）vs git 操作（reset test）vs Jira 状态流转（`submit-test` dry-run 先行）。先判 Go → 再 reset → 最后流转 |
 | 上线 | `pre-release-review` / `release-skill` / `git-release-merge` / `app-review` / `dev-release` | gate 判定 / 发布检查 / 生产合并 / 上架合规 / 端到端编排。`dev-release` 已自动编排前四者 |
 | 复盘 | `post-retrospective` / `scheduled-audit` | 人工深度归因（每迭代）vs 自动周期度量（正交） |
-| 审查 | `review-skill` / `code-review-skill` | 项目守门（给 Merge Suggestion）vs 通用放大（给 findings）。**PR Review 两步组合**：`/dev-pr-review` → `code-review` |
+| 审查 | `review-skill` / `review-skill` | 项目守门（给 Merge Suggestion）vs 通用放大（给 findings）。**PR Review 两步组合**：`/dev-pr-review` → `code-review` |
 | 工时 | `estimation_standards` / pre-dev 区间法 | 条目级（拆任务填，AI 系数 0.5-0.95）vs 迭代级（DoR 估，±50% + 四端系数）。分流：拆子任务用前者，估迭代总量用后者 |
 | 需求 | `pre-development-review` / `dev-delivery-lifecycle` | DoR 门禁（能否开始）vs 操作流程（怎么做）。PRD 评审优先 gate，Jira 交付优先 lifecycle；pre-dev 产基线 → lifecycle P3 建 Jira，不重复评审 |
 | Jira 操作 | `dev-jira-*` / `dev-requirement-breakdown` / `dev-delivery-lifecycle` | 状态流转/工时/报告操作层 vs 建单拆分与交付编排方法论。拆分产物落库二选一，不重复走两套（详见 `jira-ops.md` §4） |
@@ -139,7 +139,7 @@
 | `/dev-requirement-breakdown` | Jira 需求拆子任务 + 工时 | ① |
 | `/dev-delivery-lifecycle` | 6 阶段交付编排（①③ 的方法论总调度；②领取与④提测流转由 `dev-jira-*` 承接） | ①③ |
 | `/dev-development` | 编码主流程 | ③ |
-| `/dev-code-review` | 代码强制自审（→ code-review-skill） | ③④⑥ |
+| `/dev-code-review` | 代码强制自审（→ review-skill） | ③④⑥ |
 | `/dev-ponytail` | 极简编码哲学（可叠加） | ③ |
 | `/dev-pr-review` | PR Review 守门 workflow | ③④⑦ |
 | `/dev-pre-test-check` | 提测前 DoD gate | ④ |

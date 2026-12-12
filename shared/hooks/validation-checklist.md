@@ -52,7 +52,7 @@ AI 结束任务前，输出必须包含以下五项。`stop-validate.mjs` 扫描
 
 涉及代码修改 / 新增时，Stop 阶段额外核对：
 
-- [ ] 是否已用 `dev-code-review`（→ `core/code-review-skill/SKILL.md`）对本次变更自审
+- [ ] 是否已用 `dev-code-review`（→ `core/review-skill/references/code-review-skill/code-review-skill.md`）对本次变更自审
 - [ ] `[CRITICAL]` / `[MAJOR]` 问题是否已处理，或已纳入 Human Review Focus
 - [ ] Human Review Focus 是否包含审查结论（纯文档 / 注释 / 配置文案修改可豁免）
 

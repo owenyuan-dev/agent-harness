@@ -22,9 +22,9 @@ metadata:
 
 ### 不适用
 
-- 设计稿拆解与还原清单 → `design-analysis-skill/SKILL.md`
-- 像素级视觉验收与问题清单 → `ui-verification-skill/SKILL.md`
-- 组件归属与公共组件风险 → `component-skill/SKILL.md`
+- 设计稿拆解与还原清单 → `design-skill/references/design-analysis-skill/design-analysis-skill.md`
+- 像素级视觉验收与问题清单 → `design-skill/references/ui-verification-skill/ui-verification-skill.md`
+- 组件归属与公共组件风险 → `engineering-skill/references/component-skill/component-skill.md`
 - 平台条件编译样式差异 → `uniapp-skill/SKILL.md`
 
 ## 3. 基础规则

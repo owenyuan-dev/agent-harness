@@ -10,12 +10,12 @@ description: "多技术栈架构重构与性能优化工作流。触发词：重
 ## 执行流程
 
 1. 读主流程：`.agents/workflows/refactor.md`
-2. 读必读 skills：`workflow-orchestration-skill/SKILL.md`、`review-skill/SKILL.md`、`testing-skill/SKILL.md`
+2. 读必读 skills：`agent-orchestration-skill/SKILL.md`、`review-skill/SKILL.md`、`testing-skill/SKILL.md`
 3. 按重构目标按需补充：
-   - 前端模块/状态重构：`react-typescript-skill/SKILL.md` 或 `<FRAMEWORK_SKILL>.md`、`performance-skill/SKILL.md`
+   - 前端模块/状态重构：`react-typescript-skill/SKILL.md` 或 `<FRAMEWORK_SKILL>.md`、`stability-skill/references/performance-skill/performance-skill.md`
    - 后端分层/异步队列/并发重构：`nodejs-backend-skill.md` / `python-<PY_FRAMEWORK>-skill.md` / `java-<JAVA_FRAMEWORK>-skill.md`
-   - SQL 慢查询/索引/缓存重构：`relational-sql-migration-skill/SKILL.md`、`<CACHE_STORE>-cache-queue-skill.md`
-   - 大规模依赖升级或迁移：`migration-skill/SKILL.md`
+   - SQL 慢查询/索引/缓存重构：`governance-skill/references/migration-skill/migration-skill.md`、`<CACHE_STORE>-cache-queue-skill.md`
+   - 大规模依赖升级或迁移：`governance-skill/references/migration-skill/migration-skill.md`
 4. 严守等价性保障（重构前后测试基线全绿），输出标准五项。
 
 ## 强制约束

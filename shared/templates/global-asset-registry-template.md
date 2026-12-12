@@ -1,6 +1,6 @@
 # 全局资产登记表（Global Asset Registry）
 
-> 配套 `core/engineering-philosophy-skill/SKILL.md §3`。**默认不新增全局**；本表只登记通过准入五问的资产。
+> 配套 `core/engineering-skill/references/engineering-philosophy-skill/engineering-philosophy-skill.md §3`。**默认不新增全局**；本表只登记通过准入五问的资产。
 > 落到目标仓 `.agents/project/` 下的 global-asset-registry.md（进 git），新增 / 消费 / 清理都在此登记。
 
 ## 1. 准入五问（新增前逐问回答，全"是"才继续）
@@ -64,4 +64,4 @@
 
 ## 7. 复核节奏
 
-随周期巡检（`scheduled-audit-skill`）复核一次：消费方是否仍存在、类型契约是否漂移、是否有更轻的替代方案。复核结果写入表内「最后复核」列。
+随周期巡检（`governance-skill`）复核一次：消费方是否仍存在、类型契约是否漂移、是否有更轻的替代方案。复核结果写入表内「最后复核」列。

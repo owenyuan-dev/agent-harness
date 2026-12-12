@@ -32,11 +32,11 @@
 
 | workflow | 必读 skills |
 |----------|-------------|
-| development | workflow-orchestration-skill, <FRAMEWORK_SKILL>, <FRAMEWORK>-skill, api-skill（页面 / 组件 / hooks / 样式按对象补读 <COMPOSABLES_LAYER>/component/ui-style；有设计稿加 mcp-tools/design-analysis；新库加 mcp-tools/Context7；验收加 ui-verification） |
+| development | agent-orchestration-skill, <FRAMEWORK_SKILL>, <FRAMEWORK>-skill, api-skill（页面 / 组件 / hooks / 样式按对象补读 <COMPOSABLES_LAYER>/engineering-skill/ui-style；有设计稿加 tooling-skill/design-skill；新库加 tooling-skill/Context7；验收加 design-skill） |
 | bugfix | review-skill, testing-skill（+ 问题对应 skill） |
-| refactor | workflow-orchestration-skill, <FRAMEWORK_SKILL>, review-skill, testing-skill（+ 优化 / 重构对象对应 skill） |
+| refactor | agent-orchestration-skill, <FRAMEWORK_SKILL>, review-skill, testing-skill（+ 优化 / 重构对象对应 skill） |
 | pr-review | review-skill, testing-skill（+ diff 对应 skill） |
-| release | release-skill, testing-skill, git-mr-skill, env-debug-skill, monitoring-skill |
+| release | release-skill, testing-skill, git-skill, tooling-skill |
 
 ---
 

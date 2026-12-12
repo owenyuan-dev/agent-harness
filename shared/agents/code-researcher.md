@@ -14,6 +14,6 @@ color: cyan
 
 ## 输出规范与红线
 
-1. 先按 `.agents/skills/core/context-economy-skill/SKILL.md` 精准 Grep/Glob 缩小范围，避免盲读大文件。
+1. 先按 `.agents/skills/core/agent-orchestration-skill/references/context-economy-skill/context-economy-skill.md` 精准 Grep/Glob 缩小范围，避免盲读大文件。
 2. 每条结论必须标注 **精确证据（`文件路径:行号`）** 与 **置信度（已确认 / 需运行时验证）**。
 3. **只读红线**：绝不改动任何文件；涉及高风险链路（认证/支付/多租户/迁移）的处置决策一律交回主流程。

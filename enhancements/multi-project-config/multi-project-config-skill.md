@@ -8,7 +8,7 @@
 
 - 本包 README.md（模式选型 A/B）
 - `.agents/docs-guide/14-env-and-debug.md`（uni flavor 安装时）
-- `.agents/skills/core/env-debug-skill/SKILL.md`
+- `.agents/skills/core/tooling-skill/references/env-debug-skill/env-debug-skill.md`
 - `.agents/skills/core/release-skill/SKILL.md`
 
 ## 2. 适用场景
@@ -24,7 +24,7 @@
 ### 不适用
 
 - API 域名封装与请求层 → `api-skill/SKILL.md`
-- 环境联调与启动失败排查 → `env-debug-skill/SKILL.md`
+- 环境联调与启动失败排查 → `tooling-skill/references/env-debug-skill/env-debug-skill.md`
 - 发布流程与发布检查 → `release-skill/SKILL.md`
 
 ## 3. 实施模式选型

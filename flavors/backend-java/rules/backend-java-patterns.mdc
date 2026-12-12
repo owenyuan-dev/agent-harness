@@ -7,5 +7,5 @@ alwaysApply: false
 # Java Spring Boot 3 企业后端规范路由
 
 1. 编写或审查 `.java` 代码前必读 `.agents/skills/java-springboot-skill/SKILL.md`。
-2. 涉及建表、Flyway 迁移、联合索引或行锁防并发写脏时同步读取 `.agents/skills/relational-sql-migration-skill/SKILL.md`。
+2. 涉及建表、Flyway 迁移、联合索引或行锁防并发写脏时同步读取 `.agents/skills/core/governance-skill/references/migration-skill/migration-skill.md`。
 3. 涉及 Redis 缓存、分布式锁或限流时同步读取 `.agents/skills/redis-cache-queue-skill/SKILL.md`。

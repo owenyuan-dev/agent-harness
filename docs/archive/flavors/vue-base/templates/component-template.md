@@ -1,6 +1,6 @@
 # `.agents/templates/component-template.md`
 
-> <UI_FRAMEWORK> + <FRAMEWORK> 组件模板。配套 `.agents/skills/core/component-skill/SKILL.md`、`.agents/workflows/development.md`、`.agents/project/ui-standard.md`。
+> <UI_FRAMEWORK> + <FRAMEWORK> 组件模板。配套 `.agents/skills/core/engineering-skill/references/component-skill/component-skill.md`、`.agents/workflows/development.md`、`.agents/project/ui-standard.md`。
 > **技术栈对齐**：`<COMPONENT_SCRIPT_STYLE>`；通用 UI 优先 <UI_LIB>（导航栏必须 `<NAVBAR>`）；样式优先 <CSS_SOLUTION> 原子类；跨端 API 平台分支隔离。
 > 复制到目标组件目录后替换 `<...>` 占位符。
 

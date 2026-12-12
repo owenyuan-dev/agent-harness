@@ -8,13 +8,13 @@
 | 目录 | 职责 | 典型 skill |
 | :--- | :--- | :--- |
 | `basics/` | 语言/框架基础写法 | `react-typescript-skill`、`<FRAMEWORK_SKILL>`、`api-skill` |
-| `view/` | 视觉与设计 | `design-taste-skill`、`design-analysis-skill`、`ui-redesign-skill`、`ui-verification-skill` |
-| `data/` | 数据建模与存储 | `domain-modeling-skill`、`migration-skill`、`component-skill` |
-| `schema/` | 契约与类型 | `api-skill`（契约段）、`contract-sync-skill`、`context-economy-skill` |
-| `quality/` | 质量与测试 | `testing-skill`、`code-review-skill`、`test-impact-skill`、`security-skill` |
-| `delivery-gate/` | 交付门禁 | `pre-development-review-skill`、`pre-test-check-skill`、`pre-release-review-skill`、`post-development-retrospective-skill` |
-| `git-release/` | 提交与发布 | `git-commit-skill`、`git-mr-skill`、`git-release-merge-skill`、`release-skill` |
-| `governance/` | 治理与记忆 | `memory-skill`、`scheduled-audit-skill`、`subagent-patterns-skill` |
+| `view/` | 视觉与设计 | `design-skill`、`design-skill`、`design-skill`、`design-skill` |
+| `data/` | 数据建模与存储 | `product-skill`、`governance-skill`、`engineering-skill` |
+| `schema/` | 契约与类型 | `api-skill`（契约段）、`contract-sync-skill`、`agent-orchestration-skill` |
+| `quality/` | 质量与测试 | `testing-skill`、`review-skill`、`testing-skill`、`stability-skill` |
+| `delivery-gate/` | 交付门禁 | `delivery-gates-skill`、`delivery-gates-skill`、`release-skill`、`delivery-gates-skill` |
+| `git-release/` | 提交与发布 | `git-skill`、`git-skill`、`git-skill`、`release-skill` |
+| `governance/` | 治理与记忆 | `governance-skill`、`governance-skill`、`agent-orchestration-skill` |
 | `platform/` | 跨平台约束 | `platform-rules`、`high-risk-rules` 对应的 skill |
 | `compliance/` | 合规与隐私 | `privacy-doc-skill`、`app-review-skill` |
 | `release-center/` | 打包与上架 | 证书 / 发布流水线 / 项目管理类 skill |

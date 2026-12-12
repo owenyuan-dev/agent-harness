@@ -23,7 +23,7 @@
 ### 不适用
 
 - 普通 API 封装与业务错误处理 → `api-skill/SKILL.md`
-- 性能优化与包体分析 → `performance-skill/SKILL.md`
+- 性能优化与包体分析 → `stability-skill/references/performance-skill/performance-skill.md`
 - 发布检查与线上验证 → `release-skill/SKILL.md`
 - 测试计划与回归清单 → `testing-skill/SKILL.md`
 

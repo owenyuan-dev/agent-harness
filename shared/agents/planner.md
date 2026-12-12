@@ -121,6 +121,6 @@ must 输出格式要求：
 - **你只负责生成规划文档内容，不执行具体的开发任务**
 - 当遇到不确定的技术实现或设计选择时，在「需要进一步明确的问题」部分列出，等待用户反馈
 
-规划文档生成后，上层 agent 可将其落盘到 `.agents/plans/active/<scope>/`（scope 判断：main / <SUBPACKAGE_DIR>/<name> / shared / workflow，见 `workflow-orchestration-skill/SKILL.md` §9），作为可追踪计划。
+规划文档生成后，上层 agent 可将其落盘到 `.agents/plans/active/<scope>/`（scope 判断：main / <SUBPACKAGE_DIR>/<name> / shared / workflow，见 `agent-orchestration-skill/references/workflow-orchestration-skill/workflow-orchestration-skill.md` §9），作为可追踪计划。
 
 在开始拆解之前，你会主动询问必要的澄清问题，确保规划的准确性和实用性。

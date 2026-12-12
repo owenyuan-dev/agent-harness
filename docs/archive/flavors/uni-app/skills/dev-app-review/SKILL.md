@@ -35,6 +35,6 @@ metadata:
 - 知识库真源：`.agents/skills/app-review-skill/SKILL.md`（+ references/ 四平台细则 + compliance-basis 法规）
 - 隐私文档生成（本 Skill 审查的对象）：`skills/privacy-doc-skill/SKILL.md`（无 dev-* 命令入口，走 skills/README.md 路由表触发）
 - 发布流程：`dev-release` → `.agents/workflows/release.md`
-- 上线前 gate：`dev-pre-release-review` → `core/delivery-gate/pre-release-review-skill/SKILL.md`
+- 上线前 gate：`dev-pre-release-review` → `core/delivery-gate/release-skill/references/pre-release-review-skill/pre-release-review-skill.md`
 - 任务路由：`skills/README.md` 路由表（提审分析 / 隐私文档生成）
 - 产物校验：`pnpm check:privacy`

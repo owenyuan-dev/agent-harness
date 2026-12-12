@@ -21,8 +21,8 @@
 
 ```text
 结构优化：重复逻辑、文件拆分、组件 / hooks / services 归位。
-性能优化：包体、首屏、长列表、图片、重复渲染；额外读取 performance-skill/SKILL.md。
-门禁 / 流程优化：lint、type-check、CI、AI workflow / rules / skills；额外读取 quality-gates-skill/SKILL.md 或 workflow-orchestration-skill/SKILL.md。
+性能优化：包体、首屏、长列表、图片、重复渲染；额外读取 stability-skill/references/performance-skill/performance-skill.md。
+门禁 / 流程优化：lint、type-check、CI、AI workflow / rules / skills；额外读取 testing-skill/references/quality-gates-skill/quality-gates-skill.md 或 agent-orchestration-skill/references/workflow-orchestration-skill/workflow-orchestration-skill.md。
 ```
 
 ## 3. 标准流程
@@ -72,7 +72,7 @@
 
 - 消除重复逻辑：相似 hook / service / 工具函数收敛到 `src/hooks` / `src/services` / `src/utils`。
 - 去除过度抽象：YAGNI，删未使用的参数、分支、中间层与预留扩展点。
-- 降低单文件复杂度：过长页面 / 组件按职责拆分（参考 `component-skill/SKILL.md` 归属）。
+- 降低单文件复杂度：过长页面 / 组件按职责拆分（参考 `engineering-skill/references/component-skill/component-skill.md` 归属）。
 - 收敛平台分支：散落 `[平台分支]` 合并到 adapter（参考 `nativebridge-skill/SKILL.md`）。
 
 ### 项目约束

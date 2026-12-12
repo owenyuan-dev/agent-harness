@@ -5,7 +5,7 @@
 处理样式、组件 UI、主题任务时必须读取：
 
 - `.agents/skills/naive-ui-skill/SKILL.md`（自动导入 / Provider 包裹 / 主题 overrides / 消息 API）
-- `.agents/skills/core/component-skill/SKILL.md`
+- `.agents/skills/core/engineering-skill/references/component-skill/component-skill.md`
 - `.agents/rules/project-rules.md`
 - `.agents/rules/web-platform-rules.md`（浏览器 API 隔离 / XSS）
 - `.agents/project/ui-standard.md`

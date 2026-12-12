@@ -5,7 +5,7 @@
 处理 Vue、TypeScript、组件、hooks、重构任务时必须读取：
 
 - `.agents/../skills/vue3-typescript-skill/SKILL.md`
-- `.agents/skills/core/component-skill/SKILL.md`
+- `.agents/skills/core/engineering-skill/references/component-skill/component-skill.md`
 - `.agents/../skills/composables-skill/SKILL.md`
 - `.agents/rules/project-rules.md`
 - `.agents/project/folder-structure.md`

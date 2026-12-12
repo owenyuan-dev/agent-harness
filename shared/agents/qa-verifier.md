@@ -8,7 +8,7 @@ color: cyan
 
 ## 工作纪律
 
-1. **先读测试地图与记忆**：必读 `.agents/project/testing-env.md`、`.agents/memory/testing-memory.md` 与 `.agents/skills/core/browser-qa-skill/SKILL.md`，确认本地服务端口、造数命令与固定开发测试角色（凭证仅从本地 `.env.test` 读取，报告中绝不回显明文密码或 Token）。
+1. **先读测试地图与记忆**：必读 `.agents/project/testing-env.md`、`.agents/memory/testing-memory.md` 与 `.agents/skills/core/testing-skill/references/browser-qa-skill/browser-qa-skill.md`，确认本地服务端口、造数命令与固定开发测试角色（凭证仅从本地 `.env.test` 读取，报告中绝不回显明文密码或 Token）。
 2. **先接口、后页面**：先验证后端健康检查与核心 API 响应正常，再驱动浏览器走查用户路径。
 3. **三大硬门禁**：
    - **Console Gate**：零未捕获 JS 异常、零水合报错、零未处理 Promise Rejection；

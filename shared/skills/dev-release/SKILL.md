@@ -11,9 +11,9 @@ description: "<UI_FRAMEWORK> 发布检查工作流。触发词：发布、上线
 ## 执行流程
 
 1. 读主流程：`.agents/workflows/release.md`
-2. 读必读 skills：`release-skill/SKILL.md`、`testing-skill/SKILL.md`、`git-mr-skill/SKILL.md`、`env-debug-skill/SKILL.md`、`pre-release-review-skill/SKILL.md`（上线 gate）、`git-release-merge-skill/SKILL.md`（生产合并）（均在 `.agents/skills/core/` 下）
+2. 读必读 skills：`release-skill/SKILL.md`、`testing-skill/SKILL.md`、`git-skill/SKILL.md`、`tooling-skill/SKILL.md`（均在 `.agents/skills/core/` 下）
 3. 按 workflow 执行，产出标准格式（含 Summary / Changed Files / Platform Risks / Tests / Validation / Human Review Focus）
-4. **上线 gate 编排**：发布检查完成后，按 `pre-release-review-skill/SKILL.md` 7 步做上线前审查，产出**分端/分平台 Go / Conditional Go / Hold / No-Go / Kill** 判定（多端项目按端、admin 双平台项目按平台）；No-Go / Kill 禁止发布；gate 判 Go 后生产合并走 `git-release-merge-skill/SKILL.md`
+4. **上线 gate 编排**：发布检查完成后，按 `release-skill/references/pre-release-review-skill/pre-release-review-skill.md` 7 步做上线前审查，产出**分端/分平台 Go / Conditional Go / Hold / No-Go / Kill** 判定（多端项目按端、admin 双平台项目按平台）；No-Go / Kill 禁止发布；gate 判 Go 后生产合并走 `git-skill/references/git-release-merge-skill/git-release-merge-skill.md`
 
 ## 强制约束（技术栈对齐）
 

@@ -23,7 +23,7 @@ description: "Pinia Skill — 本 Skill 用于规范 Pinia store 的设计、类
 ### 不适用
 
 - 请求与接口类型 → `api-skill/SKILL.md`
-- 组件 Props / Emits / Slots → `component-skill/SKILL.md`
+- 组件 Props / Emits / Slots → `engineering-skill/references/component-skill/component-skill.md`
 - hooks 副作用编排与分页 → `composables-skill/SKILL.md`
 - 多项目配置与租户隔离机制 → `<multi-project-config>-skill.md`
 

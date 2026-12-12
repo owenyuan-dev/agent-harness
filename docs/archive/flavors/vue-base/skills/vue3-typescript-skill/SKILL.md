@@ -16,7 +16,7 @@ description: "Vue3 + TypeScript Skill — 本 Skill 是 Vue3 + TypeScript 的基
 | 场景 | 使用 Skill |
 | --- | --- |
 | <FRAMEWORK> 页面、生命周期、导航、多端 | `.agents/skills/core/<FRAMEWORK>-skill.md` |
-| 组件归属、Props / Emits / Slots、公共组件风险 | `.agents/skills/core/component-skill/SKILL.md` |
+| 组件归属、Props / Emits / Slots、公共组件风险 | `.agents/skills/core/engineering-skill/references/component-skill/component-skill.md` |
 | 组合式函数、分页、清理副作用 | `.agents/../composables-skill/SKILL.md` |
 | API、接口类型、请求层、错误码 | `.agents/skills/core/api-skill/SKILL.md` |
 | Pinia store、持久化、reset | `.agents/../pinia-skill/SKILL.md` |
@@ -36,7 +36,7 @@ description: "Vue3 + TypeScript Skill — 本 Skill 是 Vue3 + TypeScript 的基
 
 - <FRAMEWORK> 页面生命周期、模块归属、多端平台分支 → `<FRAMEWORK>-skill.md`
 - 请求层封装、接口类型、错误码 → `api-skill/SKILL.md`
-- 组件归属、Props / Emits / Slots 约束 → `component-skill/SKILL.md`
+- 组件归属、Props / Emits / Slots 约束 → `engineering-skill/references/component-skill/component-skill.md`
 - 样式与主题 token → `ui-style-skill/SKILL.md`
 
 ## 3. 基础规则

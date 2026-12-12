@@ -39,7 +39,7 @@ AI 必须遵守：页面和组件不直接调用 `原生请求`，业务请求�
 
 - 状态管理与持久化 → `<STATE_LIB>-skill.md`
 - UI 层错误展示、空态、loading 样式 → `ui-style-skill/SKILL.md`
-- 组件 Props / Emits / Slots 约束 → `component-skill/SKILL.md`
+- 组件 Props / Emits / Slots 约束 → `engineering-skill/references/component-skill/component-skill.md`
 - 上传 / 下载的原生能力适配 → `nativebridge-skill/SKILL.md`
 
 ## 3. 本项目 API 结构

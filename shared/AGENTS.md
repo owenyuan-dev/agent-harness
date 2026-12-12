@@ -6,23 +6,23 @@
 
 | 任务类型 | 命令入口 | 内部 Workflow | 通用必读 Core Skills |
 | :--- | :--- | :--- | :--- |
-| **新功能 / PRD / 页面 / 接口开发** | `dev-development` | `.agents/workflows/development.md` | `workflow-orchestration-skill`、`api-skill`（+ 所选栈 Flavor 技能） |
+| **新功能 / PRD / 页面 / 接口开发** | `dev-development` | `.agents/workflows/development.md` | `agent-orchestration-skill`、`api-skill`（+ 所选栈 Flavor 技能） |
 | **Bug 定位与修复** | `dev-bugfix` | `.agents/workflows/bugfix.md` | `review-skill`、`testing-skill`（+ 故障域对应技能） |
-| **架构重构 / 性能优化** | `dev-refactor` | `.agents/workflows/refactor.md` | `workflow-orchestration-skill`、`review-skill`、`testing-skill` |
+| **架构重构 / 性能优化** | `dev-refactor` | `.agents/workflows/refactor.md` | `agent-orchestration-skill`、`review-skill`、`testing-skill` |
 | **PR / 合并代码审查** | `dev-pr-review` | `.agents/workflows/pr-review.md` | `review-skill`、`testing-skill` |
-| **发版与上线检查** | `dev-release` | `.agents/workflows/release.md` | `release-skill`、`testing-skill`、`git-mr-skill`、`env-debug-skill`、`pre-release-review-skill`、`git-release-merge-skill` |
+| **发版与上线检查** | `dev-release` | `.agents/workflows/release.md` | `release-skill`、`testing-skill`、`git-skill`、`tooling-skill` |
 
 ## 2. 质量门禁与交付生命周期命令（Gate & Ops Skills）
 
 | 场景 | 命令入口 | 路由真源 |
 | :--- | :--- | :--- |
-| **代码自审（写完代码强制执行）** | `dev-code-review` | `.agents/skills/core/code-review-skill/SKILL.md` |
+| **代码自审（写完代码强制执行）** | `dev-code-review` | `.agents/skills/core/review-skill/references/code-review-skill/code-review-skill.md` |
 | **极简主义编码约束（防过度设计）** | `dev-ponytail` | `.agents/skills/dev-ponytail/SKILL.md` |
-| **开发前技术评审（DoR Gate）** | `dev-pre-development-review` | `.agents/skills/core/pre-development-review-skill/SKILL.md` |
-| **提测前准入检查（DoD Gate）** | `dev-pre-test-check` | `.agents/skills/core/pre-test-check-skill/SKILL.md` |
-| **提测影响面与回归重点清单** | `dev-test-impact` | `.agents/skills/core/test-impact-skill/SKILL.md` |
-| **上线前门禁审查（Go / Hold / No-Go）** | `dev-pre-release-review` | `.agents/skills/core/pre-release-review-skill/SKILL.md` |
-| **迭代无指责复盘（Postmortem）** | `dev-post-development-retrospective` | `.agents/skills/core/post-development-retrospective-skill/SKILL.md` |
+| **开发前技术评审（DoR Gate）** | `dev-pre-development-review` | `.agents/skills/core/delivery-gates-skill/references/pre-development-review-skill/pre-development-review-skill.md` |
+| **提测前准入检查（DoD Gate）** | `dev-pre-test-check` | `.agents/skills/core/delivery-gates-skill/references/pre-test-check-skill/pre-test-check-skill.md` |
+| **提测影响面与回归重点清单** | `dev-test-impact` | `.agents/skills/core/testing-skill/references/test-impact-skill/test-impact-skill.md` |
+| **上线前门禁审查（Go / Hold / No-Go）** | `dev-pre-release-review` | `.agents/skills/core/release-skill/references/pre-release-review-skill/pre-release-review-skill.md` |
+| **迭代无指责复盘（Postmortem）** | `dev-post-development-retrospective` | `.agents/skills/core/delivery-gates-skill/references/post-development-retrospective-skill/post-development-retrospective-skill.md` |
 | **全周期交付编排 / 需求拆解** | `dev-delivery-lifecycle` / `dev-requirement-breakdown` | `.agents/skills/dev-delivery-lifecycle/SKILL.md` |
 
 ## 3. 按技术栈 Flavor 动态挂载的专项规范（见 `.agents/stack-profile.json`）
@@ -36,11 +36,11 @@
 ## 4. 全局执行铁律
 
 1. **先读后写**：识别任务类型 → 读 `.agents/project/` 项目事实源与相关 Skill → 列拟改文件（跨模块 / 高风险 / >3 文件任务落 `.agents/plans/active/`）→ 再编码。
-2. **高风险链路强制复核**：涉及认证/Token、支付/退款/配额、多租户隔离、数据库迁移、全局网关/构建配置时，编码前必读 `core/security-skill/SKILL.md`，交付时显式标记 **High Risk**。
+2. **高风险链路强制复核**：涉及认证/Token、支付/退款/配额、多租户隔离、数据库迁移、全局网关/构建配置时，编码前必读 `core/stability-skill/references/security-skill/security-skill.md`，交付时显式标记 **High Risk**。
 3. **禁止手改生成物**：ORM Client、OpenAPI 生成类型、路由清单等自动生成文件见 `.agents/rules/generated-files-rules.md`，一律改源头并重跑生成命令。
 4. **记忆复利沉淀**：非平凡踩坑根因与架构取舍写入 `.agents/memory/`（真源入 Git），禁止只留在本地临时会话。
 5. **标准交付五项**：每次任务收尾输出 `Summary` / `Changed Files` / `Risks & Compatibility` / `Tests & Validation` / `Human Review Focus`。
-6. **工程思想取舍**：涉及全局资产新增 / 抽象时机 / 性能取舍 / 重构边界时，按 `core/engineering-philosophy-skill/SKILL.md` 判断——**显式优于隐式、局部优于全局、改进优于重写**。
+6. **工程思想取舍**：涉及全局资产新增 / 抽象时机 / 性能取舍 / 重构边界时，按 `core/engineering-skill/references/engineering-philosophy-skill/engineering-philosophy-skill.md` 判断——**显式优于隐式、局部优于全局、改进优于重写**。
 
 ## 5. 常用工程与 AI 治理命令
 

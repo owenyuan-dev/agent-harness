@@ -9,7 +9,7 @@ globs: src/style/**,src/static/**,*.scss,uno.config.ts
 处理样式、组件 UI、页面 UI 任务时必须读取：
 
 - `.agents/skills/ui-style-skill/SKILL.md`
-- `.agents/skills/core/component-skill/SKILL.md`
+- `.agents/skills/core/engineering-skill/references/component-skill/component-skill.md`
 - `.agents/rules/project-rules.md`
 - `.agents/rules/platform-rules.md`
 - `.agents/project/ui-standard.md`

@@ -10,7 +10,7 @@
 
 1. 响应以模式标签 `[模式：X]` 起头，初始为 `[模式：研究]`。
 2. 核心工作流严格按 `研究 → 构思 → 计划 → 执行 → 优化 → 评审` 顺序推进，用户可指令跳转。
-3. 确认节奏采用**分级确认门禁**（非「每步强制确认」）：每阶段显式标注 `⛔ 必停` / `✅ 可推进` 两类确认点，详见 §4 各阶段与 §4 末尾总述。立场与 `workflow-orchestration-skill/SKILL.md §7` 一致。
+3. 确认节奏采用**分级确认门禁**（非「每步强制确认」）：每阶段显式标注 `⛔ 必停` / `✅ 可推进` 两类确认点，详见 §4 各阶段与 §4 末尾总述。立场与 `agent-orchestration-skill/references/workflow-orchestration-skill/workflow-orchestration-skill.md §7` 一致。
 4. 完成任务前必须请求用户确认并询问反馈。
 
 **阶段图标对照**：
@@ -71,7 +71,7 @@
 
 复杂任务按「研究 → 构思 → 计划 → 执行 → 优化 → 评审」六阶段推进，每阶段以**模式标签**起头，有明确目标与产物。小任务可合并阶段，但不能跳过：**风险识别 / 拟改文件 / 验证说明**。
 
-> 通用编排骨架见 `.agents/skills/core/workflow-orchestration-skill/SKILL.md`；本节是开发任务的展开，各阶段用到的开发专属规则见 §5 及之后小节。
+> 通用编排骨架见 `.agents/skills/core/agent-orchestration-skill/references/workflow-orchestration-skill/workflow-orchestration-skill.md`；本节是开发任务的展开，各阶段用到的开发专属规则见 §5 及之后小节。
 
 ### 输入分型（先判断，再进六阶段）
 
@@ -103,7 +103,7 @@
 **必须完成**：
 
 - 至少给出推荐方案；存在分歧时 ≥ 2 方案，说明优缺点、风险、适用场景。
-- 方案分歧需逐题盘问时，调用 `grilling-skill/SKILL.md`（一次一题、给推荐答案、沿决策树达成共识）。
+- 方案分歧需逐题盘问时，调用 `product-skill/references/grilling-skill/grilling-skill.md`（一次一题、给推荐答案、沿决策树达成共识）。
 - 标注是否涉及公共组件 / 全局 store / 全局 request / 生成文件。
 - 详见 §8.1（技术方案模板）。
 
@@ -190,7 +190,7 @@
 
 - 计划产物：`.agents/plans/active/<scope>/`（scope：`main` / `<MODULES>/<name>` / `shared` / `workflow`）。
 - 大型需求 / 高风险变更同时创建 `.agents/sdd/changes/<change-id>/`，plan 中以 `Related SDD Change` 关联。
-- **确认节奏：分级确认门禁**。本项目不采用外部工作流「每一步都必须请求确认」的强制循环（理由见 `workflow-orchestration-skill/SKILL.md §7`）；改为每阶段显式标注 `⛔ 必停` / `✅ 可推进` 两类确认点，集中精力拦截真正需要人介入的节点。
+- **确认节奏：分级确认门禁**。本项目不采用外部工作流「每一步都必须请求确认」的强制循环（理由见 `agent-orchestration-skill/references/workflow-orchestration-skill/workflow-orchestration-skill.md §7`）；改为每阶段显式标注 `⛔ 必停` / `✅ 可推进` 两类确认点，集中精力拦截真正需要人介入的节点。
 
   跨阶段 ⛔ 必停触发器（命中任一即停，不论当前处于哪个阶段）：
 
@@ -206,7 +206,7 @@
 
 ### 时间戳规则
 
-需要写入文件名 / plan 元数据 / 归档记录 / 复盘记录时，必须从系统命令获取当前时间，不猜测。本项目主环境为 Windows Git Bash，优先用 bash `date`（与 `workflow-orchestration-skill/SKILL.md §8` 的 PowerShell 互补，二者均可用）：
+需要写入文件名 / plan 元数据 / 归档记录 / 复盘记录时，必须从系统命令获取当前时间，不猜测。本项目主环境为 Windows Git Bash，优先用 bash `date`（与 `agent-orchestration-skill/references/workflow-orchestration-skill/workflow-orchestration-skill.md §8` 的 PowerShell 互补，二者均可用）：
 
 ```bash
 date +'%Y-%m-%d %H:%M:%S'          # 默认可读（plan 元数据）
@@ -289,7 +289,7 @@ date +'%Y-%m-%dT%H:%M:%S%z'         # ISO 8601
 - 前端任务缺设计视为阻塞项，先产出结构骨架并等设计，不直接堆样式
 ```
 
-实现后视觉验收走 `ui-verification-skill`。
+实现后视觉验收走 `design-skill`。
 
 ### 6.1 开发节奏：UI 先行 → 接口后对接
 
@@ -529,5 +529,5 @@ config/projects/* / 环境配置 / 构建脚本 / <路由配置源> / <应用配
 8. 直接修改生产配置 / 对核心业务大规模不可控重构
 9. 未经说明修改公共组件 / 全局 request / store / 路由配置
 10. 引入 .zcf/plan、.claude/plan 作为项目规范产物
-11. 把「每步强制确认」作为本项目立场（与 `workflow-orchestration-skill/SKILL.md §7` 冲突）；本项目统一用「分级确认门禁」，详见 §4 各阶段 `⛔ 必停` 点与 §4 末尾总述
+11. 把「每步强制确认」作为本项目立场（与 `agent-orchestration-skill/references/workflow-orchestration-skill/workflow-orchestration-skill.md §7` 冲突）；本项目统一用「分级确认门禁」，详见 §4 各阶段 `⛔ 必停` 点与 §4 末尾总述
 ```

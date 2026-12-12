@@ -11,7 +11,7 @@ metadata:
 
 开发任何跨前后端的新功能或字段变更时，AI 必须严格按以下垂直切片顺序执行并逐步验证：
 
-1. **Step 1 · 数据模型与迁移**：更新 Schema 并生成版本化迁移文件，核对字段类型、默认值与联合索引（读 `relational-sql-migration-skill/SKILL.md`）。
+1. **Step 1 · 数据模型与迁移**：更新 Schema 并生成版本化迁移文件，核对字段类型、默认值与联合索引（读 `governance-skill/references/migration-skill/migration-skill.md`）。
 2. **Step 2 · 共享契约定义（Single Source of Truth）**：
    - **TS 全栈 Monorepo**：先在 `packages/contract` 定义入参/出参 **Zod Schema** 并导出静态类型；
    - **异构语言栈（Python FastAPI / Java Spring Boot + 前端）**：先在后端 Pydantic / Spring Doc 明确定义 OpenAPI 3.1 Schema，通过生成脚本自动同步前端 TS 类型，**严禁前端手抄一份平行的 interface**。

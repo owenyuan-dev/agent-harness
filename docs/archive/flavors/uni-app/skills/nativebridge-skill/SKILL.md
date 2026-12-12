@@ -30,7 +30,7 @@ metadata:
 - 页面路由与生命周期 → `uniapp-skill/SKILL.md`
 - 请求层与接口类型 → `api-skill/SKILL.md`
 - 权限业务流程（登录态、风控）→ `api-skill/SKILL.md` + `review-skill/SKILL.md`
-- 门禁与 CI 配置 → `quality-gates-skill/SKILL.md`
+- 门禁与 CI 配置 → `testing-skill/references/quality-gates-skill/quality-gates-skill.md`
 
 ## 3. 分层原则
 

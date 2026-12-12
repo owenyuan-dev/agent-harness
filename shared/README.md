@@ -13,7 +13,7 @@
 | 子目录 | 内容 | 说明 |
 |:--|:--|:--|
 | `workflows/` | 7 个 workflow：`development` / `bugfix` / `refactor` / `pr-review` / `release` + `jira-ops` + `frontend-delivery-flow` | 前 4 个为技术栈中性骨架；flavor 可覆盖同名文件 |
-| `skills/core/` | 42 个通用 skill + 7 份 references | 每个 skill 为 `<name>/SKILL.md`；按需加载 references |
+| `skills/core/` | 13 个统一入口 + 41 份 references | 入口为 `<entry>/SKILL.md`；正文在 `references/<name>/<name>.md` |
 | `skills/dev-*/` | 18 个 `dev-*` 命令入口 adapter | 薄入口，指向 workflow 与必读 skills |
 | `rules/` | 9 份规则（git-commit / high-risk / platform / memory-recall / planning / runtime-verify / project / generated-files） | 通用红线 |
 | `templates/` | 13 份输出模板（api / store / component / page / hook / pr / changelog / bug-report / release-note / test-plan / ai-review-report / monthly-retrospective / adapter-snippets） | 可直接复制 |
@@ -33,7 +33,7 @@
 
 ```yaml
 ---
-name: code-review-skill
+name: review-skill
 description: "……"
 metadata:
   applicable_flavors: "all"   # 或 "react-nextjs,fullstack"

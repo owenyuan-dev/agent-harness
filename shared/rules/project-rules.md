@@ -31,7 +31,7 @@
 - 第三方工具库（lodash、crypto-es 等支持路径导入的库）使用**路径导入**而非解构导入：`import debounce from 'lodash/debounce'` ✓ / `import { debounce } from 'lodash'` ✗。仅打包用到的单个模块文件，减少产物体积。
 - 提交前至少说明 `pnpm lint` 和 `pnpm type-check` 的执行情况。
 - commit message 遵循 conventional commits（**单一 type** + 可选 scope），禁 `refactor & fix` 复合写法；完整规则见 `git-commit-rules.md`，husky `commit-msg` 会拦截不合规提交。
-- **修改或新增代码后，必须使用 `code-review` 技能**（`.agents/skills/core/code-review-skill/SKILL.md`）对本次变更进行自审，覆盖 Security / Performance / Correctness / Maintainability / Testing 五大维度；审查结论（含 `[CRITICAL]` / `[MAJOR]` 级别问题）须纳入最终输出的 `Human Review Focus`。纯文档 / 注释 / 配置文案修改可豁免。
+- **修改或新增代码后，必须使用 `code-review` 技能**（`.agents/skills/core/review-skill/references/code-review-skill/code-review-skill.md`）对本次变更进行自审，覆盖 Security / Performance / Correctness / Maintainability / Testing 五大维度；审查结论（含 `[CRITICAL]` / `[MAJOR]` 级别问题）须纳入最终输出的 `Human Review Focus`。纯文档 / 注释 / 配置文案修改可豁免。
 
 ## 字段映射红线
 
