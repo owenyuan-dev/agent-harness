@@ -1,7 +1,7 @@
 # `ai-template` 整体演进规划、阶段性里程碑与开源梳理建议
 
 > **版本**：v2.0 规划基线（2026-12-12）
-> **仓库定位**：**个人开源名片“破圈奇兵” + 未来企业 AI 研发效能咨询/内训的标准化交付底座**（零第三方依赖、跨 5 大 AI 编码工具、`AGENTS.md` 为主 + `dev-*` 命令族 + 9 大可组合技术栈 Flavors）
+> **仓库定位**：**个人开源名片“破圈奇兵” + 未来企业 AI 研发效能咨询/内训的标准化交付底座**（零第三方依赖、跨 5 大 AI 编码工具、`AGENTS.md` 为主 + `dev-*` 命令族 + 首版 4 个可组合 Flavor）
 
 ---
 
@@ -19,8 +19,8 @@
 
 ### Phase 1（已完成基线｜2026.12）：多栈重构与去公司化
 - ✅ 主入口从 `CLAUDE.md` 切换为 `AGENTS.md` + `.agents/` 单一事实源；
-- ✅ 全部命令从公司缩写升级为通用 `dev-*`（16 个命令 + 6 个 Subagents）；
-- ✅ 剥离 `shared/` 层 Vue/uni-app 硬编码，拆出 `vue-base` 并新增 `react-nextjs`、`backend-node`、`backend-python`、`backend-java`、`database`、`fullstack` 六大跨栈 Flavor；
+- ✅ 全部命令从公司缩写升级为通用 `dev-*`（18 个命令 + 6 个 Subagents）；
+- ✅ 剥离 `shared/` 层 Vue/uni-app 硬编码，首版收敛为 `react-nextjs`、`backend-node`、`database`、`fullstack` 四个已验证 Flavor；`backend-python` / `backend-java` 保留可安装，其余归档到 `docs/archive/flavors/`；
 - ✅ 升级 `init-template.mjs` 支持多选组合与 `--flavor=... --yes --setup` 非交互一键接入，写入 `.agents/stack-profile.json` 驱动栈感知 Hooks。
 
 ### Phase 2（2026.12 下旬 – 2027.01｜随双旗舰开发实战打磨）：确定性阻断与渐进式瘦身

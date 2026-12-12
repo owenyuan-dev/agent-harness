@@ -34,6 +34,8 @@ const BLOCK = [
 // 属于 MCP 工具用法而非技术栈硬编码；改占位符会让示例不可执行。
 const ALLOW_PATHS = new Set([
   'shared/skills/dev-delivery-lifecycle/references/prototype_fetch_guide.md',
+  // 产品 README 需要点名首版技术栈，属于对外介绍，不是 shared 复用规则
+  'README.md',
 ]);
 
 const files = [];
