@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SKIP = new Set(['.git', 'node_modules', '.spec-workflow', 'docs/archive']);
-const SKIP_FILES = new Set(['AUDIT-AND-ROADMAP-2026.md', 'DIFF-EXAMPLES.md', 'CHANGELOG.md', 'docs/plans/2026-12-12_ai-template-slimming.md']);
+const SKIP_FILES = new Set(['CHANGELOG.md']);
 const findings = [];
 let checked = 0;
 
