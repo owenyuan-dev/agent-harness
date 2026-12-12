@@ -16,7 +16,7 @@ init 后 `.agents/project/` 是骨架占位（含源项目示例，已部分占�
 3. 批量替换 shared 占位符为实际值
 4. 输出接入报告 + 待人工确认项
 
-详见 [shared/skills/core/project-bootstrap-skill.md](./shared/skills/core/project-bootstrap-skill.md)。
+详见 [shared/skills/core/project-bootstrap-skill/SKILL.md](./shared/skills/core/project-bootstrap-skill/SKILL.md)。
 
 ### 方式 B：手动填
 

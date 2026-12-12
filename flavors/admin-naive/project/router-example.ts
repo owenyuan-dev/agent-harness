@@ -1,7 +1,7 @@
 /**
  * router-example.ts — vue-router 模块化路由示例（接入参考，非强制结构）
  *
- * 详见 ../skills/vue-router-skill.md
+ * 详见 ../skills/vue-router-skill/SKILL.md
  * 接入者：替换 meta 字段 / 路由清单为你的业务实际。
  */
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';

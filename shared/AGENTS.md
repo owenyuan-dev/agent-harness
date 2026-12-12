@@ -16,13 +16,13 @@
 
 | 场景 | 命令入口 | 路由真源 |
 | :--- | :--- | :--- |
-| **代码自审（写完代码强制执行）** | `dev-code-review` | `.agents/skills/core/code-review-skill.md` |
+| **代码自审（写完代码强制执行）** | `dev-code-review` | `.agents/skills/core/code-review-skill/SKILL.md` |
 | **极简主义编码约束（防过度设计）** | `dev-ponytail` | `.agents/skills/dev-ponytail/SKILL.md` |
-| **开发前技术评审（DoR Gate）** | `dev-pre-development-review` | `.agents/skills/core/pre-development-review-skill.md` |
-| **提测前准入检查（DoD Gate）** | `dev-pre-test-check` | `.agents/skills/core/pre-test-check-skill.md` |
-| **提测影响面与回归重点清单** | `dev-test-impact` | `.agents/skills/core/test-impact-skill.md` |
-| **上线前门禁审查（Go / Hold / No-Go）** | `dev-pre-release-review` | `.agents/skills/core/pre-release-review-skill.md` |
-| **迭代无指责复盘（Postmortem）** | `dev-post-development-retrospective` | `.agents/skills/core/post-development-retrospective-skill.md` |
+| **开发前技术评审（DoR Gate）** | `dev-pre-development-review` | `.agents/skills/core/pre-development-review-skill/SKILL.md` |
+| **提测前准入检查（DoD Gate）** | `dev-pre-test-check` | `.agents/skills/core/pre-test-check-skill/SKILL.md` |
+| **提测影响面与回归重点清单** | `dev-test-impact` | `.agents/skills/core/test-impact-skill/SKILL.md` |
+| **上线前门禁审查（Go / Hold / No-Go）** | `dev-pre-release-review` | `.agents/skills/core/pre-release-review-skill/SKILL.md` |
+| **迭代无指责复盘（Postmortem）** | `dev-post-development-retrospective` | `.agents/skills/core/post-development-retrospective-skill/SKILL.md` |
 | **全周期交付编排 / 需求拆解** | `dev-delivery-lifecycle` / `dev-requirement-breakdown` | `.agents/skills/dev-delivery-lifecycle/SKILL.md` |
 
 ## 3. 按技术栈 Flavor 动态挂载的专项规范（见 `.agents/stack-profile.json`）
@@ -36,16 +36,16 @@
 ## 4. 全局执行铁律
 
 1. **先读后写**：识别任务类型 → 读 `.agents/project/` 项目事实源与相关 Skill → 列拟改文件（跨模块 / 高风险 / >3 文件任务落 `.agents/plans/active/`）→ 再编码。
-2. **高风险链路强制复核**：涉及认证/Token、支付/退款/配额、多租户隔离、数据库迁移、全局网关/构建配置时，编码前必读 `core/security-skill.md`，交付时显式标记 **High Risk**。
+2. **高风险链路强制复核**：涉及认证/Token、支付/退款/配额、多租户隔离、数据库迁移、全局网关/构建配置时，编码前必读 `core/security-skill/SKILL.md`，交付时显式标记 **High Risk**。
 3. **禁止手改生成物**：ORM Client、OpenAPI 生成类型、路由清单等自动生成文件见 `.agents/rules/generated-files-rules.md`，一律改源头并重跑生成命令。
 4. **记忆复利沉淀**：非平凡踩坑根因与架构取舍写入 `.agents/memory/`（真源入 Git），禁止只留在本地临时会话。
 5. **标准交付五项**：每次任务收尾输出 `Summary` / `Changed Files` / `Risks & Compatibility` / `Tests & Validation` / `Human Review Focus`。
-6. **工程思想取舍**：涉及全局资产新增 / 抽象时机 / 性能取舍 / 重构边界时，按 `core/engineering-philosophy-skill.md` 判断——**显式优于隐式、局部优于全局、改进优于重写**。
+6. **工程思想取舍**：涉及全局资产新增 / 抽象时机 / 性能取舍 / 重构边界时，按 `core/engineering-philosophy-skill/SKILL.md` 判断——**显式优于隐式、局部优于全局、改进优于重写**。
 
 ## 5. 常用工程与 AI 治理命令
 
 ```bash
-pnpm ai:setup-adapters    # 从 .agents/ 同步生成 Claude Code / Codex / CodeBuddy / Trae 技能与 Subagents 入口 + Memory 镜像
+pnpm ai:setup-adapters    # 从 .agents/ 同步生成 Claude Code / Codex / CodeBuddy / Trae 技能与 Subagents 入口（记忆镜像需加 -- --sync-memory）
 pnpm check:adapters       # 校验多工具 Adapter 与单一事实源一致性
 pnpm check:rules          # 扫描 AGENTS.md / .agents 规则中失效路径、脚本名与过期校准日期
 pnpm ai:metrics           # 汇总本月 AI Hooks 质量门禁度量报告

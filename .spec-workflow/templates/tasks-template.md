@@ -128,7 +128,7 @@
   - Add test automation
   - _Leverage: tests/helpers/testUtils.ts, tests/fixtures/data.ts_
   - _Requirements: All_
-  - _Prompt: Role: QA Automation Engineer with expertise in E2E testing and test frameworks like <E2E_RUNNER> | Task: Implement comprehensive end-to-end tests covering all requirements, setting up testing framework and user journey tests using test utilities and fixtures | Restrictions: Must test real user workflows, ensure tests are maintainable and reliable, do not test implementation details | Success: E2E tests cover all critical user journeys, tests run reliably in CI/CD pipeline, user experience is validated from end-to-end_
+  - _Prompt: Role: QA Automation Engineer with expertise in E2E testing and test frameworks like <E2E_FRAMEWORK> | Task: Implement comprehensive end-to-end tests covering all requirements, setting up testing framework and user journey tests using test utilities and fixtures | Restrictions: Must test real user workflows, ensure tests are maintainable and reliable, do not test implementation details | Success: E2E tests cover all critical user journeys, tests run reliably in CI/CD pipeline, user experience is validated from end-to-end_
 
 - [ ] 6.2 Final integration and cleanup
   - Integrate all components

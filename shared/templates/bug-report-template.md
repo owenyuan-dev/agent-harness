@@ -31,10 +31,10 @@
 
 | 维度 | 值 |
 |------|------|
-| 平台 | <H5 / mp-weixin / App Android / App iOS / 鸿蒙 / 支付宝 / 抖音> |
+| 客户端形态 | <按 stack-profile.json 填写> |
 | 项目 | <saas / <PROJECT_A>>（见 `config/projects/`） |
 | 环境 | <development / test / production> |
-| 版本 | <App/小程序/代码版本号> |
+| 版本 | <代码版本号 / 构建号> |
 | 设备 | <机型 / 系统版本> |
 | 网络 | <WiFi / 4G / 弱网> |
 

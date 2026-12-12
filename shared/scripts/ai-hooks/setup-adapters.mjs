@@ -3,10 +3,14 @@
  * setup-adapters.mjs — 从 .agents 单一源生成多工具 adapter（Claude / CodeBuddy / Trae）
  *
  * 生成目标：
- *   .agents/skills/dev-*  -> .claude/skills/dev-* + .codebuddy/skills/dev-* + .trae/skills/dev-*
- *   .agents/skills/<EXTRA> -> 同上（如 uview-plus-skill 等整包技能）
- *   .agents/agents/*.md   -> .claude/agents/ + .codebuddy/agents/ + .trae/agents/（增量同步）
- *   .agents/memory/       -> Claude 私有 memory 路径（先回流防丢，再全量镜像）
+ *   .agents/skills/dev-*          -> .claude/skills/ + .codebuddy/skills/ + .trae/skills/
+ *   .agents/skills/<单个 Skill>   -> 同上（凡目录内直接含 SKILL.md 即视为可派生 Skill）
+ *   .agents/agents/*.md           -> .claude/agents/ + .codebuddy/agents/ + .trae/agents/（增量同步）
+ *   .agents/memory/               -> Claude 私有 memory 路径（仅在 --sync-memory 时镜像）
+ *
+ * 用法：
+ *   node scripts/ai-hooks/setup-adapters.mjs
+ *   node scripts/ai-hooks/setup-adapters.mjs --sync-memory
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -33,7 +37,7 @@ const CLAUDE_AGENTS_DIR = join(ROOT, '.claude', 'agents');
 const CODEBUDDY_AGENTS_DIR = join(ROOT, '.codebuddy', 'agents');
 const TRAE_AGENTS_DIR = join(ROOT, '.trae', 'agents');
 
-const EXTRA_SKILLS = ['uview-plus-skill', 'wechatide-skill'];
+const SYNC_MEMORY = process.argv.includes('--sync-memory');
 
 async function safeRm(target, maxRetries = 3, delayMs = 200) {
   for (let i = 0; i < maxRetries; i++) {
@@ -117,8 +121,12 @@ function listSourceAdapters() {
     .filter(e => e.isDirectory() && e.name.startsWith('dev-'))
     .map(e => e.name)
     .sort();
-  const extras = EXTRA_SKILLS.filter(name => existsSync(join(SOURCE_DIR, name)));
-  return [...devAdapters, ...extras];
+  // 单个 Skill 包：目录内直接含 SKILL.md（命名空间目录如 core/ 不在此列）
+  const singleSkills = readdirSync(SOURCE_DIR, { withFileTypes: true })
+    .filter(e => e.isDirectory() && !e.name.startsWith('dev-') && existsSync(join(SOURCE_DIR, e.name, 'SKILL.md')))
+    .map(e => e.name)
+    .sort();
+  return [...new Set([...devAdapters, ...singleSkills])];
 }
 
 async function main() {
@@ -143,9 +151,13 @@ async function main() {
     }
   }
 
-  console.log(`=== Adapter 生成完成（共 ${adapters.length} 个 dev-* / 扩展技能）===`);
+  console.log(`=== Adapter 生成完成（共 ${adapters.length} 个 dev-* / 单包技能）===`);
   syncAgents();
-  syncMemoryToClaude();
+  if (SYNC_MEMORY) {
+    syncMemoryToClaude();
+  } else {
+    console.log('Memory 未镜像（默认 opt-in；需要时加 --sync-memory）');
+  }
 }
 
 main();

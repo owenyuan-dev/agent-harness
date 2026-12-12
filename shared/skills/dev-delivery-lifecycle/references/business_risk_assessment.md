@@ -87,7 +87,7 @@
 
 | 场景 | 风险描述 | 影响 | 缓解措施 |
 |------|---------|------|---------|
-| API兼容性 | 小程序/H5/APP API差异 | 🟠 Medium | 条件编译(<CONDITIONAL_COMPILE>) |
+| API兼容性 | 各客户端形态 API 差异 | 🟠 Medium | 条件编译(<CONDITIONAL_COMPILE>) |
 | CSS兼容性 | 样式在不同平台表现不同 | 🟡 Low | UnoCSS/rpx单位 |
 | 存储差异 | 不同平台Storage容量/API不同 | 🟡 Low | 封装统一Storage层 |
 

@@ -1,0 +1,78 @@
+# ai-template 结构性瘦身与规范对齐（2026-12-12）
+
+> 来源：`/workflow` 审查结论 + 用户确认方案 A。
+> 目标：AGENTS.md 单入口 + agentskills.io 标准 Skills + 确定性门禁 + 复利记忆；Markdown 26.9k → ≤16k 行。
+
+## 已确认决策
+
+1. Skill 目录化：**源文件一次性迁移**（扁平 `.md` → `<name>/SKILL.md`），批量改写引用，链接门禁兜底。
+2. 历史资产：**归档到 `docs/archive/`**（`.spec-workflow`、schema/theme/monitoring 三个 enhancement、`STRUCTURE.md`）。
+3. Memory 镜像：`setup-adapters` 改为 **`--sync-memory` 显式开启**。
+
+## 批次 1：P0 正确性
+
+### WP1.1 shared 去 uni-app 化
+- [x] `shared/workflows/{development,bugfix,pr-review,release}.md` 原样迁入 `flavors/uni-app/workflows/`
+- [x] 在 `shared/workflows/` 重写 4 份中性流程（120–180 行/份）
+- [x] `init-template.mjs` `copyFlavor` 增加 `workflows` 覆盖
+- [x] `shared/skills/README.md` 改为按类别路由，不再 uni-app 优先
+- [x] `shared/README.md`、`shared/AGENTS.md` 与实际一致
+- [x] `frontend-delivery-flow.md:70`、`refactor.md:61` 平台句抽象化
+- 验收：`shared/`（除 `shared/project/`）栈词命中 0
+
+### WP1.2 Skill 目录化
+- [x] 一次性 codemod：68 个扁平 skill → `<name>/SKILL.md`，references 归位
+- [x] `applicable_flavors` 迁入 `metadata`；修复截断 description
+- [x] 77 个引用文件批量改写
+- [x] `check-skill-spec.mjs` 严格化（目录结构 / name==dir / 字段 / 长度）
+- [x] 新增 `check-links.mjs` 并挂入 `npm run check`
+- 验收：93/93 合规；name 不匹配 0；悬空链接 0
+
+### WP1.3 卫生与通用性门禁
+- [x] 替换 `flavors/README.md` 真实项目名
+- [x] 扩充 `check-open-source-hygiene.mjs` 规则并覆盖 flavors
+- [x] 扩充 `check-neutrality.mjs` 规则；`shared/project/` 豁免
+- 验收：`check:hygiene`、`check:neutrality` 全绿
+
+### WP1.4 生成物自洽
+- [x] `init-template.mjs`：`--upgrade` + `.agents/.template-version`
+- [x] `contract-sync.mjs`：缺 MANIFEST 时 `--check` 软跳过，`--strict` 硬失败
+- [x] `setup-adapters.mjs`：去 `EXTRA_SKILLS` 硬编码；memory 改 opt-in
+- [x] 初始化后自动跑 adapter + rules 自检（skill/link 门禁仍仅在母仓 CI，生成项目布局单一且源已过校验）
+- [x] 三个 preset 冒烟
+- 验收：生成项目 `npm run check` 全绿（脚手架期 `.agents/.scaffold` 使 rules 路径告警不阻断）
+
+### WP1.5 自检覆盖
+- [x] `sync-adapters.mjs` 覆盖全部 `dev-*` + Trae
+- [x] CI 增加 `check:links` 与三 preset smoke；`--strict` 作为 contract-sync 选项目前未在母仓固定启用
+- [x] 根 `package.json` 增加 `check:links` / `check:all`
+
+## 批次 1 完成记录（2026-12-12）
+
+- 门禁全绿：`npm run check`（adapters 18/18、hygiene 331 文件 0 命中、skills 88/88、neutrality 164 文档 0 命中、links 494 引用 0 悬空）。
+- 生成物验证：`fullstack-react-node` / `fullstack-vue-python` / `frontend-multi-platform` 三个 preset 真实初始化成功；生成项目 `npm run check` exit 0。
+- `--upgrade` 验证：模板资产被刷新，`.agents/project/` 项目改动保留，`.agents/.scaffold` 不会被重新写回。
+- `contract-sync --check`：无 MANIFEST 时 exit 0 软跳过；`--strict` exit 2。
+- 与计划的偏差：`check-skill-spec` 实际扫描 88 个 SKILL.md（计划写 93，含已归档/非 Skill 文件的口径差）；skill/link 门禁未复制进生成项目；CI 未固定 `--strict`。
+- 新发现（留待批次 2）：`shared/rules`、`shared/hooks`、`shared/templates` 仍有具体项目路径示例（`src/store/`、`docs/guide/`、`config/sub-packages.ts` 等），生成项目靠 `.agents/.scaffold` 降级为 warning。中性化这些示例属于批次 2「平台差异表去重」范畴。
+
+## 批次 2：结构性精简（目标 -40%）
+- Skill 入口合并（正文保留 references）：88 → ≤35
+- 根文档 11 → 8；`TEAM_USAGE`/`CHECKLIST` 并入，`DIFF-EXAMPLES`/`AUDIT` 归档
+- `.spec-workflow`、3 个 enhancement、`STRUCTURE.md` 归档
+- 平台差异表去重；重复长句 166 → ≤40
+- 验收：Markdown ≤16k；`shared/skills` ≤7k
+
+## 批次 3：2026 定位与 DX
+- README 重写：AGENTS.md 原生 + Agent Skills 标准 + 门禁 + 记忆
+- `docs/MIGRATION-2026.md`
+- ROI 指标对齐一次通过率 / 交付周期 / 拦截率
+
+## 风险
+- 重写 workflow 丢细节 → 原文件完整迁入 flavor
+- 引用漏改 → `check-links` 硬门禁
+- 工作区已有 `.spec-workflow` 2 行未提交改动 → 批次 1 不触碰，批次 2 归档时保留
+
+## 纪律
+- 不执行 git commit / push / 分支操作。
+- 每批结束停下复核，不自动进入下一批。

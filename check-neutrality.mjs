@@ -27,6 +27,7 @@ const BLOCK = [
   '@Transactional', 'langgraph', 'bullmq', 'redis', 'pgvector', 'prisma',
   'apifox', 'pencil|\\.pen', 'figma', 'playwright', 'chrome-devtools',
   'jira-workflow', 'localStorage', 'window\\.', 'document\\.', 'script setup',
+  'mysql', 'mongodb', 'sqlite', 'django', 'flask', 'postgresql',
 ];
 
 // 白名单：浏览器自动化操作手册里的 document.*/Window.* 是浏览器 API 示例，
@@ -55,6 +56,8 @@ const re = new RegExp('(' + BLOCK.join('|') + ')', 'gi');
 const findings = [];
 for (const rel of files) {
   if (ALLOW_PATHS.has(rel)) continue;
+  // shared/project/ 记录的是目标项目事实（真实栈与约束），不做中性化要求
+  if (rel.startsWith('shared/project/')) continue;
   let s;
   try { s = readFileSync(join(ROOT, rel), 'utf-8'); } catch { continue; }
   // 先剔除 <...> 占位符，避免把 <COMPOSABLES_LAYER> 里的 COMPOSABLES 当硬编码

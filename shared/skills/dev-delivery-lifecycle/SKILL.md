@@ -1,7 +1,8 @@
 ---
 name: dev-delivery-lifecycle
+metadata:
+  freedom: "medium"
 description: Jira 需求交付全流程编排（需求→检查→拆分→编码→验证→交付 6 阶段），集成 dev-requirement-breakdown/dev-development/dev-ponytail/dev-code-review/dev-bugfix。触发：需求交付/拆分开发/需求到代码/Jira交付/原型转任务/完整交付。
-freedom: medium
 ---
 
 # Jira 需求交付全流程技能 (Jira Delivery Lifecycle)

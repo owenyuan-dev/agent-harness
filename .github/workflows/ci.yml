@@ -19,11 +19,20 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Adapter 一致性
+      - name: Adapter 一致性（全部 dev-*）
         run: npm run check:adapters
 
+      - name: 链接 / 路径门禁
+        run: npm run check:links
+
       - name: 多栈 smoke init（react-nextjs + backend-node + database + fullstack）
-        run: node init-template.mjs "$RUNNER_TEMP/smoke-test" --flavor=react-nextjs,backend-node,database,fullstack --dry-run --yes
+        run: node init-template.mjs "$RUNNER_TEMP/smoke-fullstack-react" --preset=fullstack-react-node --dry-run --yes
+
+      - name: 多栈 smoke init（admin-naive + backend-python + database + fullstack）
+        run: node init-template.mjs "$RUNNER_TEMP/smoke-fullstack-vue" --preset=fullstack-vue-python --dry-run --yes
+
+      - name: 多栈 smoke init（uni-app）
+        run: node init-template.mjs "$RUNNER_TEMP/smoke-uni-app" --preset=frontend-multi-platform --dry-run --yes
 
       - name: 开源脱敏硬门禁
         run: npm run check:hygiene

@@ -6,6 +6,7 @@
  * 用法：
  *   交互模式：node init-template.mjs /abs/path/to/target
  *   非交互模式：node init-template.mjs /abs/path/to/target --flavor=react-nextjs,backend-node,database,fullstack --yes [--setup] [--force] [--dry-run]
+ *   升级模式：node init-template.mjs /abs/path/to/target --upgrade --yes（保留 .agents/project 与 .agents/memory）
  */
 
 import fs from 'node:fs';
@@ -18,6 +19,7 @@ const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const ARGS = process.argv.slice(2);
 const DRY_RUN = ARGS.includes('--dry-run');
 const FORCE = ARGS.includes('--force');
+const UPGRADE = ARGS.includes('--upgrade');
 const YES = ARGS.includes('--yes') || ARGS.includes('-y');
 const RUN_SETUP = ARGS.includes('--setup');
 const FLAVOR_ARG = ARGS.find(a => a.startsWith('--flavor='))?.split('=')[1];
@@ -105,12 +107,14 @@ function copyShared() {
     '.codex': '.codex',
   };
   for (const [s, d] of Object.entries(map)) {
-    copyEntry(path.join(ROOT, 'shared', s), path.join(TARGET, d));
+    // 升级时覆盖模板资产，但保留目标项目自有的事实与记忆
+    const ownedByProject = s === 'project' || s === 'memory';
+    copyEntry(path.join(ROOT, 'shared', s), path.join(TARGET, d), UPGRADE && !ownedByProject);
   }
-  copyEntry(path.join(ROOT, 'shared', '.agents-README.md'), path.join(TARGET, '.agents', 'README.md'));
+  copyEntry(path.join(ROOT, 'shared', '.agents-README.md'), path.join(TARGET, '.agents', 'README.md'), UPGRADE);
   const mdc = path.join(ROOT, 'shared', '.codebuddy-shared');
   if (fs.existsSync(mdc)) {
-    copyEntry(mdc, path.join(TARGET, '.codebuddy', 'rules'));
+    copyEntry(mdc, path.join(TARGET, '.codebuddy', 'rules'), UPGRADE);
   }
 }
 
@@ -123,6 +127,10 @@ function copyFlavor(f) {
     'project': '.agents/project',
     'agents': '.agents/agents',
     'docs-guide': '.agents/docs-guide',
+    // flavor 可覆盖 shared 的中性 workflow（如 uni-app 的实战版流程）
+    'workflows': '.agents/workflows',
+    // flavor 可覆盖 shared 的中性模板（如 Vue 页面/组件/状态模板）
+    'templates': '.agents/templates',
   };
   for (const [s, d] of Object.entries(map)) {
     copyEntry(path.join(base, s), path.join(TARGET, d), true);
@@ -159,6 +167,46 @@ function writeStackProfile(flavors, enhancements, meta = {}) {
   if (!DRY_RUN) {
     ensureDir(path.dirname(profilePath));
     fs.writeFileSync(profilePath, JSON.stringify(payload, null, 2) + '\n');
+  }
+}
+
+function writeTemplateVersion(flavors, enhancements, meta = {}) {
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8'));
+  const payload = {
+    template: pkg.name,
+    version: pkg.version,
+    generatedAt: new Date().toISOString().slice(0, 10),
+    preset: meta.preset ?? null,
+    flavors,
+    enhancements,
+  };
+  const versionPath = path.join(TARGET, '.agents', '.template-version');
+  console.log(`  写入: .agents/.template-version（v${pkg.version}）`);
+  if (!DRY_RUN) {
+    ensureDir(path.dirname(versionPath));
+    fs.writeFileSync(versionPath, JSON.stringify(payload, null, 2) + '\n');
+  }
+}
+
+function writeScaffoldMarker() {
+  const markerPath = path.join(TARGET, '.agents', '.scaffold');
+  if (UPGRADE || fs.existsSync(markerPath)) return;
+  console.log('  写入: .agents/.scaffold（改写项目事实后删除，即转硬门禁）');
+  if (!DRY_RUN) {
+    ensureDir(path.dirname(markerPath));
+    fs.writeFileSync(markerPath, '# 脚手架标记\n\n按目标项目改写 `.agents/project/` 后删除本文件，`npm run check:rules` 即从 warning 转为硬门禁。\n');
+  }
+}
+
+function runSelfChecks() {
+  console.log('\n【生成物自检】');
+  for (const rel of ['scripts/ai-hooks/sync-adapters.mjs', 'scripts/check-ai-rules.mjs']) {
+    if (!fs.existsSync(path.join(TARGET, rel))) continue;
+    try {
+      execSync(`node ${rel}`, { cwd: TARGET, stdio: 'inherit' });
+    } catch {
+      console.log(`  ⚠ ${rel} 未通过，请修复后再提交（可单独重跑排查）`);
+    }
   }
 }
 
@@ -231,7 +279,7 @@ async function main() {
   console.log(' Multi-Stack Harness Generator (AGENTS.md + dev-*)');
   console.log('═════════════════════════════════════════════════════');
   console.log(`目标仓库: ${TARGET}`);
-  console.log(`运行模式: ${DRY_RUN ? '预览(dry-run)' : '实写'}${FORCE ? ' + 强制覆盖' : ''}${YES ? ' + 非交互(--yes)' : ''}\n`);
+  console.log(`运行模式: ${DRY_RUN ? '预览(dry-run)' : '实写'}${UPGRADE ? ' + 升级(--upgrade)' : ''}${FORCE ? ' + 强制覆盖' : ''}${YES ? ' + 非交互(--yes)' : ''}\n`);
 
   const validNames = new Set([...FLAVOR_OPTIONS.map(f => f.name), 'vue-base']);
   const keyToName = new Map(FLAVOR_OPTIONS.map(f => [f.key, f.name]));
@@ -342,6 +390,8 @@ async function main() {
   for (const f of flavors) copyFlavor(f);
   for (const e of enhancements) copyEnhancement(e);
   writeStackProfile(flavors, enhancements, meta);
+  writeTemplateVersion(flavors, enhancements, meta);
+  writeScaffoldMarker();
   mergePackageJson(flavors, enhancements);
 
   if (!DRY_RUN && (RUN_SETUP || (!YES && await askYes('\n立即运行 setup-adapters 生成各端入口?')))) {
@@ -351,6 +401,8 @@ async function main() {
       console.log('  ⚠ setup-adapters 执行异常，可稍后手动运行 node scripts/ai-hooks/setup-adapters.mjs');
     }
   }
+
+  if (!DRY_RUN) runSelfChecks();
 
   console.log('\n✓ 初始化完成（主入口：AGENTS.md，命令族：dev-*）');
   rl.close();

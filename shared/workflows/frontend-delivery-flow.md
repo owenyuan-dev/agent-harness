@@ -67,7 +67,7 @@
 ### ⑦ 验收与上线　`[AI:中]`
 - **敲**：`/dev-release`（端到端：`release-skill` 发布检查 → `pre-release-review` 上线 gate **分端 Go/Hold/No-Go/Kill** → 商店类串 `/dev-app-review`（<MULTI_PLATFORM_STACK> flavor）→ `git-release-merge` 生产合并）
 - **入→出**：迭代文件夹 05 + 提测报告 + Bug 修复记录 + 上架材料（证书/版本号/隐私协议）→ 发布报告 + 分端 Go/Kill + 上架合规 + 生产合并
-- **做**：商店类（App/小程序/鸿蒙）必走 `app-review`，H5 跳过；gate 给 Kill 必须回炉；只做单段 gate 用 `/dev-pre-release-review`。AI 不替发布负责人按发布键、不填真实资质。负责人：发布负责人 + 产品（验收）/ 前端（发布）。
+- **做**：需提审的客户端形态（以 `.agents/stack-profile.json` 为准）必走对应 flavor 的提审合规 skill；无需提审的形态跳过；gate 给 Kill 必须回炉；只做单段 gate 用 `dev-pre-release-review`。AI 不替发布负责人按发布键、不填真实资质。负责人：发布负责人 + 产品（验收）/ 开发（发布）。
 
 ### ⑦' 复盘　`[AI:中]`
 - **敲**：`/dev-post-development-retrospective`

@@ -4,7 +4,7 @@
 
 > **定位**：本 workflow 是 `dev-jira-task` / `dev-jira-submit-test` 两命令的正文真源（单一源），兼全局每日例程 CLI 用法手册。职责 = Jira **操作层**：领取任务切状态、每日工时、提测状态流转、自测报告、晨报/日报（全局）。需求拆分与交付编排方法论仍在 `dev-requirement-breakdown` / `dev-delivery-lifecycle`，质量 gate 仍在 `pre-test-check` 等 delivery-gate skill（边界见 §4）。
 >
-> 依赖：外部工具仓库 **<JIRA_TOOLKIT>**（独立 Python 仓库，零第三方依赖）提供 CLI + MCP 两种通道。成员一次性配置见其 `docs/team-setup.md`（凭据放 `~/.<JIRA_TOOLKIT>/`，不进本仓库）。
+> 依赖：外部工具仓库 **<JIRA_TOOLKIT>**（独立 Python 仓库，零第三方依赖）提供 CLI + MCP 两种通道。成员一次性配置见其 `../../TEAM_USAGE.md`（凭据放 `~/.<JIRA_TOOLKIT>/`，不进本仓库）。
 >
 > 读者：前端开发、AI。命令速查见 §2，与交付流程的串接红线见 §3。
 
@@ -76,7 +76,7 @@ python "$JIRA_WORKFLOW/run.py" <command> [args]
 
 ## 5. 前提与故障
 
-- **未注册 MCP / 未装 CLI**：读操作降级为 CLI 查询命令（`my-tasks` 等），写操作必须 CLI；两者都不可用时提示成员按工具仓库 `docs/team-setup.md` 配置，不臆造 Jira 状态。
+- **未注册 MCP / 未装 CLI**：读操作降级为 CLI 查询命令（`my-tasks` 等），写操作必须 CLI；两者都不可用时提示成员按工具仓库 `../../TEAM_USAGE.md` 配置，不臆造 Jira 状态。
 - **凭据缺失**（`~/.<JIRA_TOOLKIT>/.env` 无 token）：命令会在 stderr 提示，不进入任何写操作。
 - **状态名不匹配**（Jira 工作流调整）：`transition --list` 查可用流转后再操作。
 

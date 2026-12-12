@@ -1,10 +1,10 @@
 # Memory 索引
 
-> 按主题聚类分组（组内最近变更优先）。已完成的历史状态标注 `[已完成 YYYY-MM-DD]`。新条目加在对应组顶部，写完跑 `pnpm ai:setup-adapters` 同步到 recall 路径。机制见 `README.md`，写入规范见 `.agents/skills/core/memory-skill.md`。
+> 按主题聚类分组（组内最近变更优先）。已完成的历史状态标注 `[已完成 YYYY-MM-DD]`。新条目加在对应组顶部，写完跑 `pnpm ai:setup-adapters` 同步到 recall 路径。机制见 `README.md`，写入规范见 `.agents/skills/core/memory-skill/SKILL.md`。
 
 <!-- 本文件是模板空索引。接入项目后，按下方分组沉淀 memory：
      每条格式「- [标题](<slug>.md) — 一句话 hook（踩坑根因 / 关键决策 / 架构状态）」。
-     memory 只记「git log / CLAUDE.md / 代码本身看不出，且未来会再用到」的 why。详见 memory-skill.md §2。 -->
+     memory 只记「git log / CLAUDE.md / 代码本身看不出，且未来会再用到」的 why。详见 memory-skill/SKILL.md §2。 -->
 
 ## AI 治理与流程
 

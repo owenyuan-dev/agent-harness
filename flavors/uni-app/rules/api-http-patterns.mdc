@@ -11,7 +11,7 @@ globs: src/api/*.ts,src/http/*.ts
 - `.agents/workflows/development.md`
 - `.agents/rules/project-rules.md`
 - `.agents/rules/generated-files-rules.md`
-- `.agents/skills/core/api-skill.md`
+- `.agents/skills/core/api-skill/SKILL.md`
 - `.agents/project/api-standard.md`
 - `.agents/rules/high-risk-rules.md`
 

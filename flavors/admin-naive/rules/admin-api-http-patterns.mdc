@@ -11,10 +11,10 @@ globs: src/api/**,src/services/**,src/http/**
 - `.agents/workflows/development.md`
 - `.agents/rules/project-rules.md`
 - `.agents/rules/generated-files-rules-admin.md`
-- `.agents/skills/core/api-skill.md`
+- `.agents/skills/core/api-skill/SKILL.md`
 - `.agents/project/api-standard.md`
 - `.agents/rules/high-risk-rules.md`
-- 列表页分页契约：`.agents/skills/admin-table-skill.md` §3
+- 列表页分页契约：`.agents/skills/admin-table-skill/SKILL.md` §3
 
 硬性约束：
 

@@ -51,7 +51,7 @@
 | 百度地图鸿蒙 | `appHarmony.sdkConfigs.baidu` | 是（位置/设备） | ✅ 必须 |
 | 鸿蒙微信分享/登录 | `appHarmony.modules.uni-share` / `uni-oauth.weixin` | 是（账号/设备） | ✅ 必须 |
 
-> ✅ **附录二已完整（2026-08-13 核查纠正）**：经验证 <PROJECT_B>/<PROJECT_A>/bcsf 三项目 `privacy-policy` 附录二均已含完整 15 项 SDK（框架 7 + 应用 5 + 鸿蒙 3，含 Aegis/易宝/华为/鸿蒙微信，`.md` 与 `.html` 一致）。memory 与本表早期「仅列 4」指**已废弃的独立 `third-party-sharing-list.md`**（2026-08-13 并入附录后删除）。本表补全框架/鸿蒙组 + `placeholder-spec §2` 派生源扩展，用于**防止未来重新生成时漏报**（非修复当前漏报）。审查核对：收集个人信息的 SDK 必须全列入双清单（漏报 = 164 号文第 2 类违规「未明示收集」）。
+> ✅ **附录二已完整（2026-08-13 核查纠正）**：经验证 <PROJECT_A>/<PROJECT_B>/<PROJECT_C> 三项目 `privacy-policy` 附录二均已含完整 15 项 SDK（框架 7 + 应用 5 + 鸿蒙 3，含 `<MONITORING_SDK>`/`<PAYMENT_SDK>`/华为/鸿蒙微信，`.md` 与 `.html` 一致）。memory 与本表早期「仅列 4」指**已废弃的独立 `third-party-sharing-list.md`**（2026-08-13 并入附录后删除）。本表补全框架/鸿蒙组 + `placeholder-spec §2` 派生源扩展，用于**防止未来重新生成时漏报**（非修复当前漏报）。审查核对：收集个人信息的 SDK 必须全列入双清单（漏报 = 164 号文第 2 类违规「未明示收集」）。
 
 #### 项目实际隐私 API 调用基线（审查基准，2026-08-13 grep `src/`，排除 uni_modules）
 

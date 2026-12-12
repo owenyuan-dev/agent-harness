@@ -10,7 +10,7 @@ color: yellow
 
 1. 读目标代码 + 同域既有 spec（沿用其 mock/stub 范式）
 2. 用例矩阵：正常 / 边界 / 失败 / 取消 / 重复（高风险链路按 `.agents/hooks/validation-checklist.md` 覆盖失败路径）
-3. 写 spec 文件（遵循 `core/testing-skill.md` 的组件测试限制与 mock 规范）
+3. 写 spec 文件（遵循 `core/testing-skill/SKILL.md` 的组件测试限制与 mock 规范）
 4. **自跑 `pnpm vitest run <单文件>` 至绿**（改码循环内不跑其他 CLI 校验，L0 纪律）
 5. 交付报告：用例清单 + 覆盖点 + 运行结果
 

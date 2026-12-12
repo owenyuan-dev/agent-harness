@@ -1,7 +1,7 @@
 # `.agents/templates/ai-review-report-template.md`
 
-> AI Code Review 输出模板。**先列问题，再写总结**（见 `.agents/skills/core/review-skill.md` 第 3 节）。
-> 字段与 `.agents/skills/core/review-skill.md` 第 6 节、`.agents/workflows/pr-review.md` 第 10 节、`.agents/templates/pr-template.md` 对齐。
+> AI Code Review 输出模板。**先列问题，再写总结**（见 `.agents/skills/core/review-skill/SKILL.md` 第 3 节）。
+> 字段与 `.agents/skills/core/review-skill/SKILL.md` 第 6 节、`.agents/workflows/pr-review.md` 第 10 节、`.agents/templates/pr-template.md` 对齐。
 > AI Review 是第一轮扫描，**不替代人工 Review**。
 
 ---
@@ -58,13 +58,11 @@
 
 ## Platform Risks
 
-<!-- 逐平台标注风险，未涉及写「不涉及」。重点：平台分支、浏览器全局对象与本地存储 API 隔离、原生组件层级、页面生命周期/页面生命周期、鸿蒙 APP-HARMONY、<HTTP_LIB> 缓存、<STORE_LAYER> 租户隔离。 -->
+<!-- 按 stack-profile.json 中已装客户端形态逐项标注；未涉及写「不涉及」。重点：平台分支、浏览器/原生 API 隔离、原生组件层级、生命周期、缓存、租户隔离。 -->
 
-- H5：<风险或不涉及>
-- 微信小程序：<风险或不涉及>
-- App（Android/iOS）：<风险或不涉及>
-- 鸿蒙：<风险或不涉及>
-- 支付宝/抖音：<风险或不涉及>
+- `<形态 A>`：<风险或不涉及>
+- `<形态 B>`：<风险或不涉及>
+- `未涉及形态`：<说明原因>
 
 ## Missing Tests
 
@@ -75,7 +73,7 @@
 ## Suggested Patch
 
 <!-- 可选。仅在问题明确、改动范围小、不会隐藏业务决策时给出。
-     不应给 patch 的场景（见 review-skill.md §7）：支付/订单状态/钱包金额、登录权限策略、生产配置、缺少业务确认、多端行为无法本地判断。无则删除本段。 -->
+     不应给 patch 的场景（见 review-skill/SKILL.md §7）：支付/订单状态/钱包金额、登录权限策略、生产配置、缺少业务确认、多端行为无法本地判断。无则删除本段。 -->
 
 ```diff
 <diff 或代码片段>

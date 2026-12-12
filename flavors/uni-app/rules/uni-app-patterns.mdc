@@ -8,7 +8,7 @@ globs: src/pages/**,src/subPackages/**,src/tabbar/**
 
 处理页面、路由、生命周期、多端兼容任务时必须读取：
 
-- `.agents/skills/uniapp-skill.md`
+- `.agents/skills/uniapp-skill/SKILL.md`
 - `.agents/rules/project-rules.md`
 - `.agents/rules/generated-files-rules.md`
 - `.agents/rules/platform-rules.md`

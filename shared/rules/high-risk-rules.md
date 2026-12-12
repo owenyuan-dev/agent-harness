@@ -10,7 +10,7 @@
 - 登录、注册、认证、权限。
 - 支付、订单、退款、钱包、优惠券。
 - 上传、定位、消息推送。
-- 直播间、课程房间、交易链路、营销管理。
+- 实时会话、交易链路、营销与权益管理。
 - 直播埋点（`src/services/<biz-track>/`：<BIZ_TRACK_SERVICE> 回调 + 直播广场曝光批量上报）。
 - schema 覆盖页 codegen 产物（`src/pages/*/index.<project>.vue` 禁手改，`pnpm gen:schema-page` 重建）。
 - 颜色 token 体系（`src/style/_theme.scss` 封闭色板，禁硬编码 `#fff`/`#333`/`#666`/`#999`/`#f8f8f8`）。
@@ -18,7 +18,7 @@
 - 全局 request、token、storage、store。
 - 路由拦截、公共组件、平台 adapter/nativeBridge。
 - `<路由配置源>`、`<应用配置源>`、`config/projects/*`、环境变量、构建和发布脚本。
-- AppID、支付配置、合法域名、App 权限、包名、版本号、SDK 配置。
+- 应用标识、支付配置、合法域名、平台权限、包名、版本号、SDK 配置。
 
 ## 高风险输出要求
 

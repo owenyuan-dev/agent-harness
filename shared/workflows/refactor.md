@@ -21,8 +21,8 @@
 
 ```text
 结构优化：重复逻辑、文件拆分、组件 / hooks / services 归位。
-性能优化：包体、首屏、长列表、图片、重复渲染；额外读取 performance-skill.md。
-门禁 / 流程优化：lint、type-check、CI、AI workflow / rules / skills；额外读取 quality-gates-skill.md 或 workflow-orchestration-skill.md。
+性能优化：包体、首屏、长列表、图片、重复渲染；额外读取 performance-skill/SKILL.md。
+门禁 / 流程优化：lint、type-check、CI、AI workflow / rules / skills；额外读取 quality-gates-skill/SKILL.md 或 workflow-orchestration-skill/SKILL.md。
 ```
 
 ## 3. 标准流程
@@ -58,7 +58,7 @@
 - 不顺手格式化无关文件。
 - 不扩大范围到未确认模块。
 - 公共组件、全局 store、全局 request 变更为高风险。
-- 平台 adapter / nativeBridge 收敛必须说明 H5 / 小程序 / App / 鸿蒙影响。
+- 平台 adapter / 原生桥接收敛必须说明各客户端形态影响（以 `.agents/stack-profile.json` 为准）。
 - 性能优化必须说明基线、目标、验证方式，禁止无基准地声称提升。
 - 门禁 / 流程优化必须说明是否会阻断全员开发，并给出回滚方式。
 - **任务计划分档**：按 `development.md` §4.3 分档（高风险链路 / 跨模块跨端 / >3 文件必建 plan，豁免须注明原因；重构默认多文件，多数场景必建）。
@@ -72,8 +72,8 @@
 
 - 消除重复逻辑：相似 hook / service / 工具函数收敛到 `src/hooks` / `src/services` / `src/utils`。
 - 去除过度抽象：YAGNI，删未使用的参数、分支、中间层与预留扩展点。
-- 降低单文件复杂度：过长页面 / 组件按职责拆分（参考 `component-skill.md` 归属）。
-- 收敛平台分支：散落 `[平台分支]` 合并到 adapter（参考 `nativebridge-skill.md`）。
+- 降低单文件复杂度：过长页面 / 组件按职责拆分（参考 `component-skill/SKILL.md` 归属）。
+- 收敛平台分支：散落 `[平台分支]` 合并到 adapter（参考 `nativebridge-skill/SKILL.md`）。
 
 ### 项目约束
 
@@ -114,7 +114,7 @@
 
 按重构 / 优化对象补充 skill 的**权威路由**见 `.agents/skills/README.md` 路由表（含页面 / 组件 / hooks / API / store / 平台 / 性能 / 门禁 / 模块设计 / 架构体检 / 领域术语 / 构思盘问）。本 workflow **不单独维护清单副本**，以该路由表为单一事实源，避免失同步。
 
-高风险重构（登录 / 支付 / 订单 / 钱包 / 权限 / 全局 request·store / 公共组件 / 路由拦截 / 多项目配置）额外读取 `review-skill.md` + `testing-skill.md`，见 `.agents/skills/README.md`。
+高风险重构（登录 / 支付 / 订单 / 钱包 / 权限 / 全局 request·store / 公共组件 / 路由拦截 / 多项目配置）额外读取 `review-skill/SKILL.md` + `testing-skill/SKILL.md`，见 `.agents/skills/README.md`。
 
 ## 8. Definition of Done
 

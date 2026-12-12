@@ -1,6 +1,6 @@
 # 02 · 路由与布局体系
 
-> admin-naive 工程指南。搭好后把实际结构回填 [vue-router-skill](../skills/vue-router-skill.md) / [admin-layout-skill](../skills/admin-layout-skill.md) §3。
+> admin-naive 工程指南。搭好后把实际结构回填 [vue-router-skill](../skills/vue-router-skill/SKILL.md) / [admin-layout-skill](../skills/admin-layout-skill/SKILL.md) §3。
 
 ## 1. 路由模式（选定后锁定）
 
@@ -36,7 +36,7 @@ src/router/
 },
 ```
 
-布局选型（Main / MultipleTabs / Blank / Form / Detail / Drawer / Tabs / Tree）见 [admin-layout-skill](../skills/admin-layout-skill.md) §4。
+布局选型（Main / MultipleTabs / Blank / Form / Detail / Drawer / Tabs / Tree）见 [admin-layout-skill](../skills/admin-layout-skill/SKILL.md) §4。
 
 ## 4. 菜单与路由同源
 

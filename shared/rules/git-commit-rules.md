@@ -70,7 +70,7 @@ BREAKING CHANGE: <如有破坏性变更必填>
 正例（取自本项目历史）：
 
 ```text
-feat(schema): 完成saas与千悦集双项目全量schema页面物化与变种适配
+feat(schema): 完成 saas 与 <PROJECT_NAME> 双项目全量 schema 页面物化与变种适配
 refactor(schema): 替换运行时SchemaRenderer为codegen项目覆盖页，清理废弃代码
 fix(<BUSINESS_DOMAINS>): 修复优惠券叠加规则校验算法
 build(vite-plugins): 主题变量守卫正则回溯修复与 process 依赖收敛

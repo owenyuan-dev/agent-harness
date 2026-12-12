@@ -1,6 +1,6 @@
 # 01 · Naive UI 接入与配置
 
-> admin-naive 工程指南。按本篇搭好后，把实际值回填到 [naive-ui-skill](../skills/naive-ui-skill.md) §3。
+> admin-naive 工程指南。按本篇搭好后，把实际值回填到 [naive-ui-skill](../skills/naive-ui-skill/SKILL.md) §3。
 
 ## 1. 安装
 

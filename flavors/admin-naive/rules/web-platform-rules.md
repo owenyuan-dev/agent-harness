@@ -17,7 +17,7 @@
 ## SPA 路由兼容
 
 - history 模式部署需 nginx / 服务端配置 `try_files $uri /index.html`，否则刷新 404。
-- hash 模式免配置但 URL 带 `#`，按团队偏好选（接入者填，见 [vue-router-skill](../skills/vue-router-skill.md) §3）。
+- hash 模式免配置但 URL 带 `#`，按团队偏好选（接入者填，见 [vue-router-skill](../skills/vue-router-skill/SKILL.md) §3）。
 
 ## SSR 占位（未来扩展）
 

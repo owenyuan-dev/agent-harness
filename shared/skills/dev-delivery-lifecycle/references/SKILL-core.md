@@ -168,7 +168,7 @@ content = extract_requirement_content(jira_url, jira_token)
 | **数据安全** | 敏感信息明文展示 | 🔴 High | 脱敏处理 |
 | **并发问题** | 多人同时操作同一资源 | 🟠 Medium | 乐观锁/悲观锁 |
 | **性能瓶颈** | 大列表无虚拟滚动 | 🟠 Medium | 分页/虚拟滚动 |
-| **兼容性** | 小程序特有API未做条件编译 | 🟠 Medium | <CONDITIONAL_COMPILE> 处理 |
+| **兼容性** | 形态特有 API 未做条件编译 | 🟠 Medium | <CONDITIONAL_COMPILE> 处理 |
 | **权限越权** | 未校验操作权限 | 🔴 High | 前端+后端双重校验 |
 | **边界条件** | 数值溢出/除零/空指针 | 🟡 Low | 边界测试 |
 
@@ -211,7 +211,7 @@ content = extract_requirement_content(jira_url, jira_token)
     └── TASK-XXXX-08: 联调自测（前后端）
 ```
 
-**工时预估标准**（单一来源，不在此双写数值）：👉 [`../dev-requirement-breakdown/references/estimation_standards.md`](../dev-requirement-breakdown/references/estimation_standards.md)（难度评级 × AI 系数，条目级 0.5~8h，含自测子任务预估）
+**工时预估标准**（单一来源，不在此双写数值）：👉 [`../../dev-requirement-breakdown/references/estimation_standards.md`](../../dev-requirement-breakdown/references/estimation_standards.md)（难度评级 × AI 系数，条目级 0.5~8h，含自测子任务预估）
 
 #### 3.2 创建 Jira 子任务（双通道二选一，不重复建单）
 
@@ -444,7 +444,7 @@ const getOrder = (id: string) => <HTTP_LIB>Instance.Get(`/order/${id}`);
 
 #### 5.1 自测 Checklist
 
-使用 `references/self_test_checklist.md`（7 维度）逐项自测，覆盖：**功能**（主流程/异常流程/边界值/数据展示）、**兼容性**（H5/微信小程序/App）、**性能**（首屏 <3s / 列表 60fps / 无内存泄漏）、**安全性**（无敏感信息泄露 / XSS 防护 / 权限校验）。
+使用 `references/self_test_checklist.md`（7 维度）逐项自测，覆盖：**功能**（主流程/异常流程/边界值/数据展示）、**兼容性**（按 stack-profile.json 的各客户端形态）、**性能**（首屏 <3s / 列表 60fps / 无内存泄漏）、**安全性**（无敏感信息泄露 / XSS 防护 / 权限校验）。
 
 #### 5.2 自动化质量检查
 

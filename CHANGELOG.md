@@ -23,11 +23,11 @@
 - `examples/README.md` + 根 README 演示入口
 
 ### Added（工程思想沉淀）
-- `shared/skills/core/engineering-philosophy-skill.md`：跨语言跨框架的编程思想总纲——更好地开发（垂直切片 / 先读后写 / 显式优于隐式 / 复杂度预算）、**全局组件·内容·方法的准入五问与治理**、性能作为设计属性（测量 / 资源对称 / 预算棘轮）、持续迭代（改进优于重写 / 复利链）、AI 协作纪律与反模式清单
+- `shared/skills/core/engineering-philosophy-skill/SKILL.md`：跨语言跨框架的编程思想总纲——更好地开发（垂直切片 / 先读后写 / 显式优于隐式 / 复杂度预算）、**全局组件·内容·方法的准入五问与治理**、性能作为设计属性（测量 / 资源对称 / 预算棘轮）、持续迭代（改进优于重写 / 复利链）、AI 协作纪律与反模式清单
 - 接入 `shared/AGENTS.md` 全局执行铁律与 `shared/skills/README.md` 路由表
 
 ### Added（吸收生产项目实战沉淀）
-- `flavors/fullstack/skills/contract-sync-skill.md`：契约真源三层 + MANIFEST 锚定 + 四态 diff + wire 三红线的实战版规范
+- `flavors/fullstack/skills/contract-sync-skill/SKILL.md`：契约真源三层 + MANIFEST 锚定 + 四态 diff + wire 三红线的实战版规范
 - `shared/scripts/contract-check.mjs` + `contract-check.manifest.json`：枚举/字典四态 diff（一致/出入/子集视图/已知分歧），fail-loud exit 2/1，opt-in 空配置跳过；`check:contract` 已进目标项目 snippet
 - `shared/rules/memory-recall-rules.md`：显式 Grep 召回、不整读索引、**没有任何工具自动注入团队记忆**的真相
 - `shared/rules/runtime-verify-rules.md`：页面/交互类改动后 dev + 浏览器验证，启动前查端口不重复起
@@ -46,7 +46,7 @@
 - **代码层配置化**：新增 `shared/presets/flavor-patterns.json` + `lib/stack-patterns.mjs`，`post-edit-check.mjs` / `scan-project.mjs` 的框架判定标识符全部改为从 flavor 配置注入；无 profile 时中性降级。验证：uni-app 配置触发 4 条规则，React 配置零误报
 - **11 个超长 skill 拆分 references**（api-skill 418→132、workflow-orchestration 359→129、uniapp 406→95、dev-delivery-lifecycle 775→67 等），主文件保留红线与指针；`check-skill-spec` 只对 >200 行告警，薄 skill 按设计允许
 - `shared/hooks/validation-checklist.md`：新增 **R 审查档**（审本次改动而非重跑全仓）+ 运行时验证与记忆召回联动
-- `shared/skills/core/memory-skill.md`：正文改为生产验证的**根因 / 修法 / 关联**三段式，纠正自动 recall 的错误认知
+- `shared/skills/core/memory-skill/SKILL.md`：正文改为生产验证的**根因 / 修法 / 关联**三段式，纠正自动 recall 的错误认知
 - 文档接入 preset 用法（README / QUICKSTART）
 
 ## [0.2.0] - 2026-12-12

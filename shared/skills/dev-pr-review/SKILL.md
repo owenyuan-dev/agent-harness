@@ -11,7 +11,7 @@ description: "<UI_FRAMEWORK> PR/合并前审查工作流（对照 PR diff 产出
 ## 执行流程
 
 1. 读主流程：`.agents/workflows/pr-review.md`
-2. 读必读 skills：`review-skill.md`、`testing-skill.md`（均在 `.agents/skills/core/` 下）
+2. 读必读 skills：`review-skill/SKILL.md`、`testing-skill/SKILL.md`（均在 `.agents/skills/core/` 下）
 3. 按 workflow 执行，产出标准格式（含 Summary / Changed Files / Platform Risks / Tests / Validation / Human Review Focus）
 
 ## 强制约束（技术栈对齐）

@@ -1,7 +1,7 @@
 /**
  * request.ts — axios 请求层示例（<HTTP_LAYER> 的 admin 实现参考）
  *
- * 详见 shared/skills/core/api-skill.md（通用请求层规范）
+ * 详见 shared/skills/core/api-skill/SKILL.md（通用请求层规范）
  * 接入者：替换 baseURL / token 存取 / 业务码处理为你的实际。
  */
 import axios, { type AxiosInstance, type AxiosRequestConfig } from 'axios';
