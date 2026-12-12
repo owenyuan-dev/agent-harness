@@ -20,7 +20,7 @@
 
 ### Data Storage (if applicable)
 - **Primary storage**: [e.g., PostgreSQL, files, in-memory, cloud storage]
-- **Caching**: [e.g., Redis, in-memory, disk cache]
+- **Caching**: [e.g., <CACHE_STORE>, in-memory, disk cache]
 - **Data formats**: [e.g., JSON, Protocol Buffers, XML, binary]
 
 ### External Integrations (if applicable)
