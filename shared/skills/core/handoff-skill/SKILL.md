@@ -59,7 +59,7 @@ description: "Handoff Skill（会话交接） — 本地化自 Matt Pocock hando
 ## 5. 与项目衔接
 
 - 引用 plan：`.agents/plans/active/<scope>/` 的 plan 文件（含 Status / Changed Files / Validation）。
-- 引用规范：`CLAUDE.md`、模块级 `CLAUDE.md`、`docs/guide/`。
+- 引用规范：`AGENTS.md`、模块级 `AGENTS.md`、`docs/guide/`。
 - 引用历史：近期 `git log` / commit hash。
 - 接手入口：指明用哪个 `dev-*` workflow adapter（dev-development / dev-bugfix / dev-refactor / dev-pr-review / dev-release）。
 

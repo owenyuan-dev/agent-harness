@@ -2,7 +2,7 @@
 
 > **校验日期**: 2026-08-12
 > **官方源**: [华为 AppGallery Connect](https://developer.huawei.com/consumer/cn/agconnect/) / [HarmonyOS 应用开发](https://developer.huawei.com/consumer/cn/harmonyos/) / [应用审核指南](https://developer.huawei.com/consumer/cn/agconnect/doc/guides)
-> ⚠️ **项目鸿蒙适配中**（根 CLAUDE.md 标注 app-harmony 适配中），尚未进入正式提审阶段。本 reference 内容以官方源为准，遇到分歧以华为最新文档判定。
+> ⚠️ **项目鸿蒙适配中**（根 AGENTS.md 标注 app-harmony 适配中），尚未进入正式提审阶段。本 reference 内容以官方源为准，遇到分歧以华为最新文档判定。
 
 ---
 
@@ -21,7 +21,7 @@
 
 | 要点 | 说明 | 规避 |
 |------|------|------|
-| **APP-HARMONY 条件编译** | 鸿蒙禁 `plus.*` 改 `uni.*`；原生差异须 `#ifdef APP-HARMONY` 隔离 | 排查遗留 `plus.*`；见根 CLAUDE.md「鸿蒙适配」 |
+| **APP-HARMONY 条件编译** | 鸿蒙禁 `plus.*` 改 `uni.*`；原生差异须 `#ifdef APP-HARMONY` 隔离 | 排查遗留 `plus.*`；见根 AGENTS.md「鸿蒙适配」 |
 | **插件 harmony 字段** | 第三方插件须在 `package.json` 声明 `harmony` 支持字段 | 集成前查插件 harmony 支持；无则评估替代 |
 | **module.json5 权限** | 权限须声明 + 合理使用 | `scripts/sync-harmony-module-json.ts` 同步 metadata |
 | **图片资源禁 SVG** | `<image>` 标签不支持 SVG | 用 PNG/WebP；iconfont 走字体（见 memory `iconfont-integration`） |

@@ -1,6 +1,6 @@
 # Project Overview
 
-> 来源：`CLAUDE.md`、`AGENTS.md`、`docs/guide/README.md`
+> 来源：`AGENTS.md`、`docs/guide/README.md`
 > 最后校准：2026-06-30
 
 ## 项目定位

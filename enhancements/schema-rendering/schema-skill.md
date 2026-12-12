@@ -1,7 +1,7 @@
 # Schema Skill
 
 > 适用：`src/schema/**` 配置驱动渲染体系开发（新增 block / 改 registry / codegen / 资产化）。
-> 关联：[docs/guide/25](../../../docs/guide/25-schema-overview.md)（**体系总览·导航入口**）、[src/schema/CLAUDE.md](../../../src/schema/CLAUDE.md)（模块文档）、[docs/guide/30](../../../docs/guide/30-schema-page-shell-codegen.md)（页面壳 codegen·当前态权威）、[docs/guide/28](../../../docs/guide/28-schema-unified-params-system.md)（统一参数体系·权威源）、[docs/guide/31](../../../docs/guide/31-schema-datatype-datasource-system.md)（dataType/dataSource）、[docs/guide/27](../../../docs/guide/27-schema-lowcode-reference-analysis.md)（设计源）。
+> 关联：[docs/guide/25](../../../docs/guide/25-schema-overview.md)（**体系总览·导航入口**）、[src/schema/AGENTS.md](../../../src/schema/AGENTS.md)（模块文档）、[docs/guide/30](../../../docs/guide/30-schema-page-shell-codegen.md)（页面壳 codegen·当前态权威）、[docs/guide/28](../../../docs/guide/28-schema-unified-params-system.md)（统一参数体系·权威源）、[docs/guide/31](../../../docs/guide/31-schema-datatype-datasource-system.md)（dataType/dataSource）、[docs/guide/27](../../../docs/guide/27-schema-lowcode-reference-analysis.md)（设计源）。
 >
 > ⚠️ 本包为**历史参考**（见 [enhancements/README.md](../README.md)）：文中 `docs/guide/NN-*`、`src/schema/` 等相对链接指向**源项目内部文档，未随模板分发**，在本仓库内为断链；仅在把本包复制回具备该体系的源项目时生效。
 
@@ -142,7 +142,7 @@ pnpm build:<PROJECT_NAMES>:mp     # mp 构建 + wxml/usingComponents 核对（pr
 
 ## 8. 关联文档
 
-- [src/schema/CLAUDE.md](../../../src/schema/CLAUDE.md)：模块文档（新增 block 步骤详解）
+- [src/schema/AGENTS.md](../../../src/schema/AGENTS.md)：模块文档（新增 block 步骤详解）
 - [docs/guide/25](../../../docs/guide/25-schema-overview.md)：**Schema 体系总览（导航入口）** —— 架构图 + 专题导航 + 新增 block 流程
 - [docs/guide/30](../../../docs/guide/30-schema-page-shell-codegen.md)：**页面壳 codegen（当前态权威）** —— 方案 B 覆盖页
 - [docs/guide/28](../../../docs/guide/28-schema-unified-params-system.md)：**统一参数体系（权威源）** —— per-block 收窄 + setter + size token + order

@@ -19,7 +19,7 @@ description: "Memory Skill（记忆沉淀） — 定义「什么值得作为 mem
 
 ## 2. 适用场景（何时存）
 
-存 memory 的判据——**git log / CLAUDE.md / 代码本身看不出，且未来会再用到**：
+存 memory 的判据——**git log / AGENTS.md / 代码本身看不出，且未来会再用到**：
 
 - **踩坑根因**：报错真因、构建陷阱、平台怪行为、库的边界用法。
 - **非平凡决策**：为什么选 A 不选 B、为什么这段代码「看着冗余但不能动」。
@@ -28,7 +28,7 @@ description: "Memory Skill（记忆沉淀） — 定义「什么值得作为 mem
 
 ### 不适用（何时不存）
 
-- 代码结构、过往修复、git history、CLAUDE.md 已记录的（这些仓库本身就记录了）。
+- 代码结构、过往修复、git history、AGENTS.md 已记录的（这些仓库本身就记录了）。
 - 一次性对话细节、临时调试过程。
 - 可从类型/接口/配置直接推断的事实。
 - 敏感凭证（密钥、AppID、生产地址）——永不入 memory。
@@ -103,10 +103,10 @@ Claude Code 的 harness 默认指令指向 `~/.claude/projects/<project-hash>/me
 | `.agents/plans/` | 任务执行计划 | plan 临时、完则归档；memory 长期、跨任务召回 |
 | `.agents/sdd/` | 需求变更规格契约 | 结构化设计文档；memory 是碎片 why |
 | `.agents/project/` | 编码前必读事实源 | 主动读的权威源；memory 是按需召回的隐性知识 |
-| `CLAUDE.md`（根/模块） | 项目规范 | 稳定规范；memory 是演进中的工作记忆 |
+| `AGENTS.md`（根/模块） | 项目规范 | 稳定规范；memory 是演进中的工作记忆 |
 | handoff（OS temp） | 单次会话交接 | 不进仓、一次性；memory 进 git、持久 |
 
-原则：内容已稳定到「该写进 CLAUDE.md/project」的成熟度，就升级过去；memory 保留「还在演进、或属于 why 不属于 what」的部分。
+原则：内容已稳定到「该写进 AGENTS.md/project」的成熟度，就升级过去；memory 保留「还在演进、或属于 why 不属于 what」的部分。
 
 ## 7. 过期清理
 
@@ -122,7 +122,7 @@ memory 引用的文件路径、函数名、flag 可能随演进失效。清理�
 - 禁止把 memory 写进 Claude 私有路径（破坏单一源）。
 - 禁止一篇多事实（拆开 + 链接）。
 - 禁止存敏感凭证 / AppID / 生产地址。
-- 禁止复制 plan / CLAUDE.md / git diff 已有的内容（只引用路径）。
+- 禁止复制 plan / AGENTS.md / git diff 已有的内容（只引用路径）。
 - 禁止新建与已有 memory 重复的条目（先查 `MEMORY.md` 索引，更新优于新建）。
 - 禁止删 frontmatter 里的 `node_type` / `originSessionId`（Claude recall 兼容）。
 

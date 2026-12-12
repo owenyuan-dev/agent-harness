@@ -1,6 +1,6 @@
 # UI Standard
 
-> 来源：`CLAUDE.md`、`docs/guide/02-components.md`、`docs/guide/README.md`
+> 来源：`AGENTS.md`、`docs/guide/02-components.md`、`docs/guide/README.md`
 > 最后校准：2026-06-30
 
 ## UI 技术

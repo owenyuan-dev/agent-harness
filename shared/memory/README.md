@@ -89,7 +89,7 @@ metadata:
 | `.agents/plans/` | 任务执行计划 | 临时、任务完归档；memory 是长期事实、跨任务召回 |
 | `.agents/sdd/` | 需求变更规格 | 结构化设计契约；memory 是碎片踩坑/决策 |
 | `.agents/project/` | 编码前必读事实源 | 权威、结构化、主动读；memory 是隐性、被动召回 |
-| `CLAUDE.md`（根/模块） | 项目规范权威源 | 规范；memory 是 AI 工作记忆（git log 看不出的 why） |
+| `AGENTS.md`（根/模块） | 项目规范权威源 | 规范；memory 是 AI 工作记忆（git log 看不出的 why） |
 | handoff（OS temp） | 单次会话交接 | 不进仓、一次性；memory 进 git、跨会话 |
 
 写入/维护规范见 `.agents/skills/core/memory-skill/SKILL.md`。

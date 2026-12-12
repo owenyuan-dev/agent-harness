@@ -1,6 +1,6 @@
 # API Standard
 
-> 来源：`docs/guide/06-http-and-store.md`、`docs/guide/15-type-system.md`、`src/http/CLAUDE.md`、`src/api/CLAUDE.md`
+> 来源：`docs/guide/06-http-and-store.md`、`docs/guide/15-type-system.md`、`src/http/AGENTS.md`、`src/api/AGENTS.md`
 > 最后校准：2026-06-30
 
 ## 请求层

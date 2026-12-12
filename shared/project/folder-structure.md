@@ -1,6 +1,6 @@
 # Folder Structure
 
-> 来源：代码目录、`CLAUDE.md`、`config/sub-packages.ts`（模块单一事实源）
+> 来源：代码目录、`AGENTS.md`、`config/sub-packages.ts`（模块单一事实源）
 > 最后校准：2026-07-07
 
 ## 根目录

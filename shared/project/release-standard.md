@@ -1,6 +1,6 @@
 # Release Standard
 
-> 来源：`CLAUDE.md`、`docs/guide/10-<multi-project-config>.md`、`docs/guide/12-git-workflow.md`、`docs/guide/14-env-and-debug.md`
+> 来源：`AGENTS.md`、`docs/guide/10-<multi-project-config>.md`、`docs/guide/12-git-workflow.md`、`docs/guide/14-env-and-debug.md`
 > 最后校准：2026-06-30
 
 ## 多项目构建

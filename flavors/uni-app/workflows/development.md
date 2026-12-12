@@ -442,7 +442,7 @@ Task 5 页面（结构 / 状态 / 生命周期 / loading-empty-error）— 参�
 [ ] 标注平台差异与高风险链路
 [ ] 不影响登录 / 支付 / 权限 / 订单等核心链路（或已标人工复核）
 [ ] 已使用 code-review 技能对本次变更自审（Security/Performance/Correctness/Maintainability/Testing），[CRITICAL]/[MAJOR] 问题已处理或纳入 Human Review Focus
-[ ] 本次若引入新目录 / 新约定 / 新依赖 / 新全局模式：已同步更新对应 rules / AGENTS.md / CLAUDE.md，避免规范滞后于代码
+[ ] 本次若引入新目录 / 新约定 / 新依赖 / 新全局模式：已同步更新对应 rules / AGENTS.md（根与模块级），避免规范滞后于代码
 ```
 
 ---

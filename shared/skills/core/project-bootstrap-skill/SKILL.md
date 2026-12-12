@@ -38,7 +38,7 @@ node scripts/scan-project.mjs          # 输出 JSON
 
 ### 3.2 AI 补充分析（脚本不覆盖的）
 
-- 读项目根 `README.md` / `CLAUDE.md`（若有）→ 项目定位 / 业务背景。
+- 读项目根 `README.md` / `AGENTS.md`（若有）→ 项目定位 / 业务背景。
 - 读 `src/typings/` 业务类型 → 提炼业务术语（实体名 / 枚举 / 核心概念）。
 - 读 `src/api/` 接口文件名 + 注释 → 补充业务域。
 - 扫 `src/store/` → 状态层实际用法（持久化 key / 模块划分）。

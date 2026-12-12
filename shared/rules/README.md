@@ -21,7 +21,7 @@ Rules 用来解决这些问题：
 | Rules | 是什么、不能是什么 | `.agents/rules/` | 原则、红线、目录边界、契约、风险判定 |
 | Skills | 怎么做、先做什么再做什么 | `.agents/skills/` | 分场景实施方法、示例、检查清单、输出模板 |
 | Workflows | 当前任务如何推进 | `.agents/workflows/` | 需求分析、开发、BugFix、Review、发布等流程 |
-| Docs | 权威工程规范 | `docs/guide/`、`CLAUDE.md`、`AGENTS.md` | 面向团队的完整规范和背景说明 |
+| Docs | 权威工程规范 | `docs/guide/`、`AGENTS.md` | 面向团队的完整规范和背景说明 |
 | SDD | 单次需求变更事实源 | `.agents/sdd/` | proposal、tasks、spec delta、设计记录 |
 
 判断方式：

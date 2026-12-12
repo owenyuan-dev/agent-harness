@@ -22,7 +22,7 @@ description: "Domain Modeling Skill（领域建模） — 本地化自 Matt Poco
 
 ### 接入项目现状
 
-新接入项目通常**无 CONTEXT.md / docs/adr/**，主要靠 `CLAUDE.md` + `docs/` + 模块级 `CLAUDE.md` 承载架构知识。本 skill 提供「领域语言层」的建立方法，**按需触发、不强求立即建立**——只有当术语混乱真正造成沟通成本时才落地。
+新接入项目通常**无 CONTEXT.md / docs/adr/**，主要靠 `AGENTS.md` + `docs/` + 模块级 `AGENTS.md` 承载架构知识。本 skill 提供「领域语言层」的建立方法，**按需触发、不强求立即建立**——只有当术语混乱真正造成沟通成本时才落地。
 
 ## 3. 文件结构
 
