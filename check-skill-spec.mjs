@@ -135,6 +135,12 @@ if (existsSync(join(ROOT, 'plugins'))) {
   }
 }
 
+if (existsSync(join(ROOT, 'enhancements'))) {
+  for (const e of readdirSync(join(ROOT, 'enhancements'), { withFileTypes: true })) {
+    if (e.isDirectory()) checkSkillRoot(`enhancements/${e.name}/skills`);
+  }
+}
+
 console.log('=== Skill 规范校验（AAIF / agentskills.io） ===');
 console.log(`扫描 ${scanned} 个一级 SKILL.md，硬错误 ${errors.length}，超长提醒 ${warnings.length}`);
 for (const e of errors) console.error(`✗ ${e}`);

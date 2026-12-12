@@ -120,3 +120,73 @@ test('blocks destructive DDL under drizzle/ and warns on Java WebFlux .block() u
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('i18n hardcoded copy check stays silent by default and activates only when enhancement=i18n is enabled', () => {
+  const dirOff = setupGitFixture();
+  const dirOn = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-i18n-'));
+  try {
+    // 1. Default single-language project: zero noise on Chinese JSX
+    fs.mkdirSync(path.join(dirOff, 'apps', 'web', 'src'), { recursive: true });
+    fs.writeFileSync(
+      path.join(dirOff, 'apps', 'web', 'src', 'Page.tsx'),
+      'export function Page() { return <button aria-label="提交表单">提交</button>; }\n',
+    );
+    const resOff = runPostEdit(dirOff);
+    assert.equal(resOff.status, 0);
+    assert.doesNotMatch(resOff.stderr, /\[i18n\]/);
+
+    // 2. Project with --enhancement=i18n enabled
+    execFileSync(
+      process.execPath,
+      [INIT_SCRIPT, dirOn, '--preset=fullstack-react-node', '--profile=standard', '--enhancement=i18n', '--no-hooks', '--yes'],
+      { cwd: ROOT, stdio: 'pipe' },
+    );
+    execFileSync('git', ['init', '-q'], { cwd: dirOn });
+    execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: dirOn });
+    execFileSync('git', ['config', 'user.name', 'Test'], { cwd: dirOn });
+    execFileSync('git', ['add', '.'], { cwd: dirOn });
+    execFileSync('git', ['commit', '-q', '-m', 'chore: init'], { cwd: dirOn });
+
+    // Verify skill and AGENTS.md injection
+    assert.ok(fs.existsSync(path.join(dirOn, '.agents', 'skills', 'i18n-governance', 'SKILL.md')));
+    const agentsMd = fs.readFileSync(path.join(dirOn, 'AGENTS.md'), 'utf-8');
+    assert.match(agentsMd, /i18n-governance/);
+
+    // Dictionary files under packages/i18n/ are ignored
+    fs.mkdirSync(path.join(dirOn, 'packages', 'i18n', 'src'), { recursive: true });
+    fs.writeFileSync(
+      path.join(dirOn, 'packages', 'i18n', 'src', 'zh.tsx'),
+      'export const sample = <span>中文词典允许</span>;\n',
+    );
+    const resDictOnly = runPostEdit(dirOn);
+    assert.equal(resDictOnly.status, 0);
+    assert.doesNotMatch(resDictOnly.stderr, /\[i18n\]/);
+
+    // Hardcoded Chinese in UI component triggers warning (exit 0)
+    fs.mkdirSync(path.join(dirOn, 'apps', 'web', 'src'), { recursive: true });
+    const uiFile = path.join(dirOn, 'apps', 'web', 'src', 'Hero.tsx');
+    fs.writeFileSync(uiFile, 'export function Hero() { return <h1>欢迎使用</h1>; }\n');
+    const resWarn = runPostEdit(dirOn);
+    assert.equal(resWarn.status, 0);
+    assert.match(resWarn.stderr, /\[i18n\]/);
+
+    // Inline // i18n-ignore suppresses warning
+    fs.writeFileSync(uiFile, 'export function Hero() { return <h1>欢迎使用</h1>; } // i18n-ignore\n');
+    const resIgnored = runPostEdit(dirOn);
+    assert.equal(resIgnored.status, 0);
+    assert.doesNotMatch(resIgnored.stderr, /\[i18n\]/);
+
+    // strict: true upgrades to exit 2 block
+    const profilePath = path.join(dirOn, '.agents', 'stack-profile.json');
+    const profile = JSON.parse(fs.readFileSync(profilePath, 'utf-8'));
+    profile.i18n = { enabled: true, strict: true };
+    fs.writeFileSync(profilePath, JSON.stringify(profile, null, 2));
+    fs.writeFileSync(uiFile, 'export function Hero() { return <input placeholder="请输入邮箱" />; }\n');
+    const resStrict = runPostEdit(dirOn);
+    assert.equal(resStrict.status, 2);
+    assert.match(resStrict.stderr, /\[i18n\]/);
+  } finally {
+    fs.rmSync(dirOff, { recursive: true, force: true });
+    fs.rmSync(dirOn, { recursive: true, force: true });
+  }
+});
