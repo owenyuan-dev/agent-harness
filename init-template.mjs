@@ -99,6 +99,7 @@ function copyShared() {
     'agents': '.agents/agents',
     'memory': '.agents/memory',
     'presets': '.agents/presets',
+    'plans': '.agents/plans',
     'AGENTS.md': 'AGENTS.md',
     'scripts': 'scripts',
     '.codex': '.codex',

@@ -5,13 +5,13 @@
 
 ## 项目定位
 
-`<PROJECT_NAME>` 是基于 <FRAMEWORK> 的 <UI_FRAMEWORK> 3 + TypeScript 跨端移动应用（示例源自 <MULTI_PLATFORM_STACK> 直播电商项目，接入者按实际重写）。项目服务 <BUSINESS_DOMAINS> 等业务。
+`<PROJECT_NAME>` 是基于 <FRAMEWORK> 的 <UI_FRAMEWORK> + TypeScript 跨端移动应用（示例源自 <MULTI_PLATFORM_STACK> 直播电商项目，接入者按实际重写）。项目服务 <BUSINESS_DOMAINS> 等业务。
 
 ## 技术栈
 
 | 类别 | 技术 |
 | --- | --- |
-| 框架 | <FRAMEWORK> + <UI_FRAMEWORK> 3 |
+| 框架 | <FRAMEWORK> + <UI_FRAMEWORK> |
 | 语言 | TypeScript |
 | 构建 | Vite |
 | 包管理 | pnpm |

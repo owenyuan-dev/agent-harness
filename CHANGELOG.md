@@ -22,6 +22,9 @@
 
 ### Changed
 - **通用化**：`shared/` 与根文档中约 90 个文件的具体框架 / 库 / 工具 / 路径写法改为 `<UPPER_SNAKE_CASE>` 占位符或抽象表述，消除 AUDIT §二.2 长期欠账；`flavors/` 栈专属内容保持不变
+- 通用化产物精修：消除 `<UI_FRAMEWORK> 3`、遗留状态库名等批量替换痕迹
+- `init-template.mjs`：新增 `.agents/plans/{active,archive,retrospectives,tasks}` 骨架生成，与 planning-rules 对齐
+- `stop-validate.mjs`：收尾提示补充校验档位（L0 / L1 / L2a / R / L2b）与运行时验证要求
 - 新增 `check-neutrality.mjs` 通用性门禁（扫描 `shared/` 与根文档），接入 `npm run check` 与 CI
 - `post-edit-check.mjs`：组件脚本写法检查改为仅对应 flavor 启用，消除纯 Web / 后端项目误报
 - `shared/hooks/validation-checklist.md`：新增 **R 审查档**（审本次改动而非重跑全仓）+ 运行时验证与记忆召回联动

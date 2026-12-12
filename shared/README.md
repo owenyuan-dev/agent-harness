@@ -5,7 +5,7 @@
 ## 定位
 
 - **不绑定**任何具体 UI 库 / 请求库 / 路由方案 / 平台。
-- **承载**与场景无关的「怎么做」：六阶段工作流、AI 编排骨架、<UI_FRAMEWORK>+TS 基础、Review/Testing/门禁、输出模板、adapter 同步机制、hooks 五层模型。
+- **承载**与场景无关的「怎么做」：六阶段工作流、AI 编排骨架、<UI_FRAMEWORK> + TypeScript 基础、Review/Testing/门禁、输出模板、adapter 同步机制、hooks 五层模型。
 - flavor（场景）与 enhancement（增强）在 shared 之上叠加专属内容。
 
 ## 包含
