@@ -1,6 +1,6 @@
 # Business Glossary
 
-> 来源：`CLAUDE.md`、`docs/guide/README.md`、代码模块索引
+> 来源：`AGENTS.md`、`docs/guide/README.md`、代码模块索引
 > 最后校准：2026-06-30
 
 ## 直播

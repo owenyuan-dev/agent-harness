@@ -295,4 +295,4 @@ background: var(--gradient-primary-h); // 270deg（支付栏 / 预约按钮）
 - 开发主流程：`.agents/workflows/development.md` §6（UI 先行）、§9.5（字段变更联动）
 - 字段映射红线：`.agents/rules/project-rules.md`
 - 通用 UI 样式：`ui-style-skill/SKILL.md` §4（主题变量，需与本 skill 同步）
-- 运行时配置：`src/config/CLAUDE.md`
+- 运行时配置：`src/config/AGENTS.md`

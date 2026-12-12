@@ -1,6 +1,6 @@
 # Project Rules
 
-> 来源：`AGENTS.md`、`CLAUDE.md`、`docs/guide/README.md`
+> 来源：`AGENTS.md`、`docs/guide/README.md`
 > 本文件是 shared 层通用版（技术栈用占位符）。接入后按 [CHECKLIST](../../CHECKLIST.md) 填占位符；具体技术栈约束由所选 flavor 注入。
 
 ## 技术栈

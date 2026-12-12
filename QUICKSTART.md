@@ -131,7 +131,7 @@ grep -rnE '<[A-Z][A-Z_]{2,}>' --include='*.md' --include='*.mdc' --include='*.ts
 
 ## 第 4 步：用 dev-* skills 触发 AI 工作流
 
-接入后，AI 工具（Claude Code / Codex / Trae / CodeBuddy）通过 **jt-\* 入口**触发流程：
+接入后，AI 工具（Claude Code / Codex / Trae / CodeBuddy）通过 **dev-\* 入口**触发流程：
 
 | 要做什么 | 入口 | 内部 workflow |
 |---------|------|--------------|
@@ -182,7 +182,7 @@ AI 会自动读 workflow + 对应 skill + 识别高风险链路，结束输出 S
 ### 验证接入成功
 ```bash
 pnpm check:adapters       # 应输出「全部 adapter 与单一事实源一致」
-ls .claude/skills/dev-*/   # 5 个主工作流 adapter（.agents/skills/ 下共 15+ 个 dev-* 为完整源，含 gate/Jira，属正常）
+ls .claude/skills/dev-*/   # 18 个 dev-* adapter 全部派生（含 gate / Jira 入口，属正常）
 ```
 
 随便跑一个 workflow（如 `dev-development`），确认 AI 能读到 skill 路由、无引用断裂。

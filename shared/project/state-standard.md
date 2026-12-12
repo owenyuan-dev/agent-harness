@@ -1,6 +1,6 @@
 # State Standard
 
-> 来源：`docs/guide/06-http-and-store.md`、`CLAUDE.md`、`src/store/CLAUDE.md`
+> 来源：`docs/guide/06-http-and-store.md`、`AGENTS.md`、`src/store/AGENTS.md`
 > 最后校准：2026-06-30
 
 ## 状态管理

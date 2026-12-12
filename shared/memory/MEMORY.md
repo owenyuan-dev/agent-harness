@@ -4,7 +4,7 @@
 
 <!-- 本文件是模板空索引。接入项目后，按下方分组沉淀 memory：
      每条格式「- [标题](<slug>.md) — 一句话 hook（踩坑根因 / 关键决策 / 架构状态）」。
-     memory 只记「git log / CLAUDE.md / 代码本身看不出，且未来会再用到」的 why。详见 memory-skill/SKILL.md §2。 -->
+     memory 只记「git log / AGENTS.md / 代码本身看不出，且未来会再用到」的 why。详见 memory-skill/SKILL.md §2。 -->
 
 ## AI 治理与流程
 

@@ -29,7 +29,7 @@
 | `refactor` | 结构 / 命名 / 抽象调整，既非新增也非修 bug | |
 | `perf` | 性能优化（包体 / 启动 / 渲染） | |
 | `style` | 格式 / 命名修正，不改逻辑 | 改了逻辑 → `fix` 或 `refactor` |
-| `docs` | 文档 / `CLAUDE.md` / `docs/guide` / `rules` | |
+| `docs` | 文档 / `AGENTS.md` / `docs/guide` / `rules` | |
 | `build` | 构建链（`vite-plugins`、`vite.config`、`scripts` 构建脚本、依赖） | 业务源码改动别用 `build` |
 | `chore` | 版本 bump、配置微调、杂务 | |
 | `ci` | CI 配置 | |
