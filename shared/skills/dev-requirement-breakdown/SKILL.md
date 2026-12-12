@@ -222,7 +222,7 @@ h3. 关联开发任务
 
 ### Step 8: 写入记忆
 
-将本次拆分的工时预估标准、Jira 配置信息写入项目记忆（`.agents/memory/`，项目记忆真源，见 `core/memory-skill/SKILL.md`；不写工具私有路径），下次复用。
+将本次拆分的工时预估标准、Jira 配置信息写入项目记忆（`.agents/memory/`，项目记忆真源，见 `core/governance-skill/references/memory-skill/memory-skill.md`；不写工具私有路径），下次复用。
 
 ## 注意事项
 

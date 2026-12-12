@@ -11,54 +11,55 @@
 shared/ 通用 skill 对所有项目生效
 ```
 
-## 2. 通用 skill 清单（shared/core）
+## 2. 通用 skill 清单（shared/core，13 个统一入口）
 
-| 类别 | skill | 何时读 |
+| 入口 | 覆盖 | 何时读 |
 |:--|:--|:--|
-| **工程思想** | `engineering-philosophy-skill` / `reusable-abstraction-skill` / `codebase-design-skill` | 全局资产准入、抽象时机、性能取舍、重构边界、组件与方法复用 |
-| **产品与需求** | `product-discovery-skill` / `grilling-skill` / `domain-modeling-skill` | 立项、竞品调研、MVP 砍范围、逐题盘问、领域建模 |
-| **AI 编排与治理** | `workflow-orchestration-skill` / `context-economy-skill` / `subagent-patterns-skill` / `handoff-skill` / `scheduled-audit-skill` / `memory-skill` / `architecture-audit-skill` / `migration-skill` | 六阶段编排、上下文预算、子代理委派、任务交接、周期巡检、记忆沉淀、架构体检、大规模迁移 |
-| **质量与测试** | `code-review-skill` / `review-skill` / `testing-skill` / `test-impact-skill` / `browser-qa-skill` / `quality-gates-skill` | 写完自审、PR 审查、测试策略、影响面分析、浏览器验收、CI 门禁 |
-| **安全与稳定** | `security-skill` / `resilience-observability-skill` / `performance-skill` | 高风险链路写码前基线、超时/重试/幂等/可观测三支柱、全栈性能 |
-| **设计与交互** | `design-taste-skill` / `design-analysis-skill` / `interaction-craft-skill` / `ui-verification-skill` / `ui-redesign-skill` | 无设计稿视觉基线、设计稿拆解、微交互与无障碍、视觉验收、存量 UI 翻新 |
-| **交付与 Git** | `git-commit-skill` / `git-mr-skill` / `git-test-reset-skill` / `git-release-merge-skill` / `release-skill` | 提交生成、MR、提测分支重置、生产合并、发布检查 |
-| **交付门禁** | `pre-development-review-skill` / `pre-test-check-skill` / `pre-release-review-skill` / `post-development-retrospective-skill` | DoR、提测 DoD、上线 Go/Hold/No-Go、无指责复盘 |
-| **接入与工具** | `project-bootstrap-skill` / `env-debug-skill` / `mcp-tools-skill` | 接入后生成项目事实源、环境排错、MCP 工具使用 |
+| `engineering-skill` | 工程哲学、抽象边界、代码库设计、组件复用 | 设计模式、封装时机、可维护性、重构边界 |
+| `product-skill` | 产品发现、竞品、MVP、盘问、领域建模 | 立项、需求澄清、领域语言 |
+| `agent-orchestration-skill` | 六阶段编排、上下文预算、子代理、交接 | 复杂任务、长会话、委派 |
+| `review-skill` | PR 审查、写完自审、风险清单 | 提交前、Review、合并前 |
+| `testing-skill` | 测试策略、影响面、质量门、浏览器验收 | 写测试、提测、QA |
+| `stability-skill` | 安全、超时重试幂等、可观测、性能 | 高风险链路、高并发、第三方集成 |
+| `design-skill` | 视觉基线、设计稿拆解、微交互、验收、翻新 | 页面/组件视觉与交互 |
+| `git-skill` | 提交、MR、提测分支、生产合并 | Git 操作与发布分支 |
+| `release-skill` | 发布检查、上线评审、回滚 | 上线与发布 |
+| `delivery-gates-skill` | DoR、提测 DoD、复盘 | 阶段门禁 |
+| `tooling-skill` | 项目事实、环境排错、MCP | 接入与工具问题 |
+| `governance-skill` | 记忆、架构体检、迁移、巡检 | 沉淀与治理 |
+| `api-skill` | 接口契约与请求层 | 接口设计与契约变更 |
+
+> 每个入口的正文在 `<entry>/references/<细分 skill>/<细分 skill>.md`；先读入口路由表，再按任务加载 1–2 份 reference。
 
 ## 3. 任务路由（通用）
 
-| 任务 | 必读 skill |
+| 任务 | 必读入口 |
 |:--|:--|
-| 产品立项 / 竞品调研 / MVP 砍范围 | `product-discovery-skill`、`grilling-skill` |
-| 需求分析 / 新功能 / PRD | `workflow-orchestration-skill`、`api-skill`（+ 所选 flavor 技能） |
-| BugFix | `review-skill`、`testing-skill`（+ 故障域对应技能） |
-| 重构 / 优化 | `workflow-orchestration-skill`、`review-skill`、`testing-skill`（+ 对象对应技能） |
-| PR Review | `review-skill`、`code-review-skill`、`testing-skill` |
-| 发布 | `release-skill`、`testing-skill`、`git-mr-skill`、`env-debug-skill`、`pre-release-review-skill`、`git-release-merge-skill` |
-| 开发前 / 提测前 / 上线前 / 复盘 | 对应 `pre-*` / `post-*` 门禁 skill |
-| 浏览器联调 / QA 验收 | `browser-qa-skill`、`testing-skill`（配套 `qa-verifier` 子代理） |
-| 记忆沉淀 / 踩坑归档 | `memory-skill`；测试避坑写入 `.agents/memory/testing-memory.md` |
+| 产品立项 / 竞品 / MVP | `product-skill` |
+| 需求分析 / 新功能 / PRD | `agent-orchestration-skill`、`api-skill` |
+| BugFix | `review-skill`、`testing-skill` |
+| 重构 / 优化 | `agent-orchestration-skill`、`review-skill`、`testing-skill` |
+| PR Review | `review-skill`、`testing-skill` |
+| 发布 | `release-skill`、`testing-skill`、`git-skill`、`tooling-skill` |
+| 开发前 / 提测前 / 上线前 / 复盘 | `delivery-gates-skill`（上线前叠加 `release-skill`） |
+| 浏览器联调 / QA 验收 | `testing-skill`（配套 `qa-verifier`） |
+| 记忆沉淀 / 踩坑归档 | `governance-skill`；测试避坑写入 `.agents/memory/testing-memory.md` |
 
 ## 4. 按对象补充
 
-| 对象 | 补充 skill |
+| 对象 | 补充入口 |
 |:--|:--|
-| 页面 / 路由 | 所选 flavor 的路由 skill |
-| 组件 / 方法封装 | `reusable-abstraction-skill`、`codebase-design-skill` |
-| 状态 / 缓存 | 所选 flavor 的状态 skill |
-| 样式 / 主题 | 所选 flavor 的 UI skill |
-| 接口 / 契约 | `api-skill`（+ 全栈契约 skill，如已装 `fullstack`） |
-| 平台能力 | 所选 flavor 的平台能力 skill |
-| 性能 | `performance-skill` |
-| 设计稿 / 视觉验收 | `design-analysis-skill`、`ui-verification-skill`、`mcp-tools-skill` |
-| 无设计稿视觉 / 微交互 | `design-taste-skill`、`interaction-craft-skill` |
-| 高稳定 / 高并发 / 第三方集成 | `resilience-observability-skill`、`security-skill`、`performance-skill` |
-| 存量 UI 审计 / 换肤 | `ui-redesign-skill` |
-| 高风险链路 | `security-skill`、`review-skill`、`testing-skill` |
+| 页面 / 路由 / 状态 / 样式 | 所选 flavor 的专项 skill |
+| 组件 / 方法封装 | `engineering-skill` |
+| 接口 / 契约 | `api-skill`（+ `fullstack` 契约 skill） |
+| 性能 / 稳定性 | `stability-skill` |
+| 设计稿 / 视觉验收 | `design-skill`、`tooling-skill` |
+| 存量 UI 审计 / 换肤 | `design-skill` |
+| 高风险链路 | `stability-skill`、`review-skill`、`testing-skill` |
 
 ## 5. 高风险任务额外要求
 
-涉及以下链路，必须额外读 `security-skill` + `review-skill` + `testing-skill`，并在输出含 `Risk Level / Impact Scope / Platform Risks / Tests / Human Review Focus`：
+涉及以下链路，必须额外读 `stability-skill` + `review-skill` + `testing-skill`，并在输出含 `Risk Level / Impact Scope / Platform Risks / Tests / Human Review Focus`：
 
 ```text
 登录 / 认证 / 权限
@@ -82,11 +83,11 @@ shared/ 通用 skill 对所有项目生效
 | 请求层 / API 模块 | `api-skill` |
 | 状态 / store | 所选 flavor 的状态 skill |
 | hooks / composables | 所选 flavor 的组合式 skill |
-| 组件 | `reusable-abstraction-skill`、`codebase-design-skill` |
+| 组件 | `engineering-skill` |
 | 页面 / 视图 | 所选 flavor 的路由 skill、UI skill |
 | 类型 / 生成物 | 不手改；改源头后重跑生成 |
-| 构建 / lint / CI 配置 | `quality-gates-skill` |
-| `.agents/memory/**` | `memory-skill` |
-| `.agents/agents/**` | `subagent-patterns-skill` |
+| 构建 / lint / CI 配置 | `testing-skill` |
+| `.agents/memory/**` | `governance-skill` |
+| `.agents/agents/**` | `agent-orchestration-skill` |
 
-命中多行取并集；涉及高风险链路强制追加 `security-skill` + `review-skill` + `testing-skill`。
+命中多行取并集；涉及高风险链路强制追加 `stability-skill` + `review-skill` + `testing-skill`。

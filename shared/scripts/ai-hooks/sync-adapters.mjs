@@ -31,11 +31,11 @@ const REQUIRE_TRAE = process.argv.includes('--require-trae');
 
 // 跨技术栈中性的必读核心 Skill 映射（具体语言栈由各项目的 flavor 按需挂载）
 const SKILL_MAP = {
-  'development': ['workflow-orchestration-skill', 'api-skill'],
+  'development': ['agent-orchestration-skill', 'api-skill'],
   'bugfix': ['review-skill', 'testing-skill'],
-  'refactor': ['workflow-orchestration-skill', 'review-skill', 'testing-skill'],
+  'refactor': ['agent-orchestration-skill', 'review-skill', 'testing-skill'],
   'pr-review': ['review-skill', 'testing-skill'],
-  'release': ['release-skill', 'testing-skill', 'git-mr-skill', 'env-debug-skill', 'pre-release-review-skill', 'git-release-merge-skill'],
+  'release': ['release-skill', 'testing-skill', 'git-skill', 'tooling-skill'],
 };
 
 const REQUIRED_KEYWORDS = ['generated-files-rules.md', 'High Risk'];

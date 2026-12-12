@@ -7,5 +7,5 @@ alwaysApply: false
 # Node.js 服务端编码规范路由
 
 1. 修改路由、业务逻辑、ORM 或队列 Worker 前必读 `.agents/skills/nodejs-fastify-nestjs-skill/SKILL.md`。
-2. 涉及 SQL 表结构、索引、迁移或事务锁时同步加载 `.agents/skills/relational-sql-migration-skill/SKILL.md`。
+2. 涉及 SQL 表结构、索引、迁移或事务锁时同步加载 `.agents/skills/core/governance-skill/references/migration-skill/migration-skill.md`。
 3. 涉及 Redis 缓存、Lua 限流或 BullMQ 异步任务时同步加载 `.agents/skills/redis-cache-queue-skill/SKILL.md`。

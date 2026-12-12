@@ -101,9 +101,9 @@
 4. **Java 企业后端（`flavors/backend-java/`）**
    - `java-<JAVA_FRAMEWORK>-skill.md`（<JAVA_RUNTIME> + <JAVA_FRAMEWORK> 3 四层与 DTO/VO/DO 隔离、雪花 Long 转 String、`<TX_ANNOTATION>` 四大失效与大事务红线、防 N+1、WebFlux SSE 透传）
 5. **数据库与缓存队列（`flavors/database/`）**
-   - `relational-sql-migration-skill/SKILL.md`（<RELATIONAL_DB>/<RELATIONAL_DB> 类型红线、Expand-Contract 零停机迁移、联合索引与 `EXPLAIN ANALYZE`、CAS/悲观锁与幂等唯一表、`<VECTOR_STORE>` HNSW）
+   - `governance-skill/references/migration-skill/migration-skill.md`（<RELATIONAL_DB>/<RELATIONAL_DB> 类型红线、Expand-Contract 零停机迁移、联合索引与 `EXPLAIN ANALYZE`、CAS/悲观锁与幂等唯一表、`<VECTOR_STORE>` HNSW）
    - `<CACHE_STORE>-cache-queue-skill.md`（穿透/击穿/雪崩与 AI 缓存租户隔离、**<CACHE_STORE> Lua 原子脚本取代非原子多步调用**、<QUEUE_LIB>/ARQ/Celery 极简 Payload 与消费幂等）
 6. **全栈跨端协同（`flavors/fullstack/`）**
    - `fullstack-contract-delivery-skill/SKILL.md`（契约先行垂直切片五步法、`int64` 全链路字符串化、零重命名胶水、`X-Request-ID` 贯通）
-   - `fullstack-auth-security-skill/SKILL.md`（双 Token 单飞并发防重刷、服务端派生 `tenant_id` 防水平越权 IDOR、Webhook RawBody 验签 + 事件表幂等、防 SSRF）
+   - `stability-skill/references/security-skill/security-skill.md`（双 Token 单飞并发防重刷、服务端派生 `tenant_id` 防水平越权 IDOR、Webhook RawBody 验签 + 事件表幂等、防 SSRF）
    - `fullstack-streaming-ai-skill/SKILL.md`（结构化 SSE JSON 事件帧契约、前端跨 chunk 行缓冲防 `JSON.parse` 崩溃、Nginx `proxy_buffering off` 必配清单、30s 同步流 vs `202` 异步队列选型边界）

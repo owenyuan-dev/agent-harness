@@ -18,7 +18,7 @@ color: cyan
 
 ## 工作方法
 
-1. 先读 `.agents/skills/core/context-economy-skill/SKILL.md` 的定位原则，用最少的读取覆盖目标
+1. 先读 `.agents/skills/core/agent-orchestration-skill/references/context-economy-skill/context-economy-skill.md` 的定位原则，用最少的读取覆盖目标
 2. grep/Glob 定位 → 精读关键文件片段 → 交叉验证（多关键词、多路径、产物对照）
 3. 结论必须标注**证据**（文件路径:行号）与**置信度**（确认/推测）；推测项说明验证路径
 4. 输出格式：结论摘要 → 明细表（路径:行号 + 说明）→ 假阳性排除记录 → 建议下一步

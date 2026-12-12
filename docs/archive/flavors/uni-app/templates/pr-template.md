@@ -1,6 +1,6 @@
 # `.agents/templates/pr-template.md`
 
-> Pull Request / Merge Request 描述模板。字段与 `.agents/skills/core/git-mr-skill/SKILL.md` 第 5 节、`.agents/skills/core/review-skill/SKILL.md` 对齐，可被 Codex / Claude / Trae adapter 直接引用。
+> Pull Request / Merge Request 描述模板。字段与 `.agents/skills/core/git-skill/references/git-mr-skill/git-mr-skill.md` 第 5 节、`.agents/skills/core/review-skill/SKILL.md` 对齐，可被 Codex / Claude / Trae adapter 直接引用。
 > 复制后替换 `<>` 占位符；不要硬编码版本号、负责人、环境地址。
 
 ---

@@ -67,9 +67,9 @@ gate 判 Go 后生产合并（git-release-merge-skill）
 
 ### 5.3 上线前审查 gate（pre-release-review）
 
-- 按 `.agents/skills/core/pre-release-review-skill/SKILL.md` 7 步执行：Bug 回归 / 发布就绪清单 / 端就绪矩阵（多端项目四端分别、admin 项目双平台×多项目×环境组合）/ 版本与环境配置核查 / 风险终评 / 回滚预案 / 分端（分平台）判定。
+- 按 `.agents/skills/core/release-skill/references/pre-release-review-skill/pre-release-review-skill.md` 7 步执行：Bug 回归 / 发布就绪清单 / 端就绪矩阵（多端项目四端分别、admin 项目双平台×多项目×环境组合）/ 版本与环境配置核查 / 风险终评 / 回滚预案 / 分端（分平台）判定。
 - **Go / Conditional Go** 才可发布；**No-Go / Kill** 禁止发布（Kill 回炉）。
-- 生产合并操作见 `.agents/skills/core/git-release-merge-skill/SKILL.md`（release 分支 → 生产分支）。
+- 生产合并操作见 `.agents/skills/core/git-skill/references/git-release-merge-skill/git-release-merge-skill.md`（release 分支 → 生产分支）。
 - H5 静态资源路径、登录回跳、支付回跳。
 - 发布后核心链路验证：打开、登录、接口、订单、支付、分享、埋点。
 - Aegis 初始化、用户标识、API 错误上报是否符合目标环境。

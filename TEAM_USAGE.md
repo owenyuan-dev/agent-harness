@@ -310,7 +310,7 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 
 ## 五、团队标配 MCP
 
-成员本机应安装以下 MCP，开发流程会自动调用（调用规范见 `.agents/skills/core/mcp-tools-skill/SKILL.md`）：
+成员本机应安装以下 MCP，开发流程会自动调用（调用规范见 `.agents/skills/core/tooling-skill/references/mcp-tools-skill/mcp-tools-skill.md`）：
 
 | MCP | 用途 | 何时用 |
 | --- | --- | --- |
@@ -334,7 +334,7 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 - 路由拦截、公共组件、项目配置、环境配置、构建发布脚本。
 - `<ROUTE_CONFIG_FILE>`、`<APP_MANIFEST_FILE>`、`config/projects/*`（<MULTI_PLATFORM_STACK> flavor；admin 对应路由表/环境配置源文件）。
 
-高风险链路写码前先读 `.agents/skills/core/security-skill/SKILL.md`；AI 不得对高风险内容做未经人工确认的大改。
+高风险链路写码前先读 `.agents/skills/core/stability-skill/references/security-skill/security-skill.md`；AI 不得对高风险内容做未经人工确认的大改。
 
 ---
 

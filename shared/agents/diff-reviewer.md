@@ -1,6 +1,6 @@
 ---
 name: diff-reviewer
-description: Use this agent to independently review a large diff, feature branch, or merge in an isolated context against the six dimensions of code-review-skill and the project's installed stack flavors. Returns severity-ranked findings.
+description: Use this agent to independently review a large diff, feature branch, or merge in an isolated context against the six dimensions of review-skill and the project's installed stack flavors. Returns severity-ranked findings.
 color: red
 ---
 
@@ -8,7 +8,7 @@ color: red
 
 ## 审查框架
 
-1. **六维通用审计**（对齐 `.agents/skills/core/code-review-skill/SKILL.md`）：`Security` / `Performance` / `Correctness` / `Maintainability` / `Testing` / `Accessibility & DX`，分级标注 `[CRITICAL]` / `[MAJOR]` / `[MINOR]` / `[NIT]`。
+1. **六维通用审计**（对齐 `.agents/skills/core/review-skill/references/code-review-skill/code-review-skill.md`）：`Security` / `Performance` / `Correctness` / `Maintainability` / `Testing` / `Accessibility & DX`，分级标注 `[CRITICAL]` / `[MAJOR]` / `[MINOR]` / `[NIT]`。
 2. **按 `.agents/stack-profile.json` 专项加查**：
    - **React / <META_FRAMEWORK>**：滥用 `useEffect` 派生状态、`'use client'` 边界上浮、串行 `await` 瀑布流、SSE 未 `abort()`。
    - **flavor 专属规范**：非约定脚本风格、条件编译漏端、生成物手改（如路由 / 类型 / Client）。

@@ -9,7 +9,7 @@
 1. **Prompt 会漂移** → 把约束写成 `AGENTS.md` + `.agents/rules`，由确定性脚本巡检失效路径与过期规则，而不是反复补提示词。
 2. **工具各有入口** → 只维护一份 `.agents/`，`setup-adapters` 派生四工具技能与子代理入口，`check:adapters` 校验不漂移。
 3. **上下文越堆越贵** → 按 `agentskills.io` 规范做渐进式披露：`SKILL.md` 只留触发与红线，长示例放 `references/`，按任务加载。
-4. **经验无法复利** → `.agents/memory/` 作为进 git 的踩坑账本，配合 `memory-skill` 与团队级 AI ROI 月报，把"这次怎么修好的"变成下次的默认约束。
+4. **经验无法复利** → `.agents/memory/` 作为进 git 的踩坑账本，配合 `governance-skill` 与团队级 AI ROI 月报，把"这次怎么修好的"变成下次的默认约束。
 
 一句话：**Agent = Model + Harness**。本仓提供的是 Harness。
 
@@ -41,7 +41,7 @@ npm run check:contract:sync   # 未启用契约同步时自动跳过
 ```text
 AGENTS.md                 唯一权威入口（根 + 模块级）
 .agents/
-  skills/                 42 个通用 skill + 18 个 dev-* 命令入口
+  skills/                 13 个通用入口 + 18 个 dev-* 命令入口（41 份 references）
   workflows/              六阶段交付流程（需求、开发、BugFix、重构、评审、发布）
   rules/                  高风险链路、生成物、平台与项目红线
   agents/                 planner / code-researcher / diff-reviewer / test-writer 等

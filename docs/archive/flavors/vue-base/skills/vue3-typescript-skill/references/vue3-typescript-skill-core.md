@@ -147,7 +147,7 @@ methods
 
 拆分判断：
 
-- 页面 template 过大，参考 `.agents/skills/core/component-skill/SKILL.md`。
+- 页面 template 过大，参考 `.agents/skills/core/engineering-skill/references/component-skill/component-skill.md`。
 - 页面逻辑过重，参考 `.agents/../../composables-skill/SKILL.md`。
 - 跨页面状态，参考 `.agents/../../pinia-skill/SKILL.md`。
 - 接口和错误处理，参考 `.agents/skills/core/api-skill/SKILL.md`。

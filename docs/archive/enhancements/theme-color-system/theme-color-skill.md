@@ -16,8 +16,8 @@
 ### 不适用
 
 - 通用 UI / 样式 / <UI_LIB> 用法 → `ui-style-skill/SKILL.md`
-- 设计稿拆解 → `design-analysis-skill/SKILL.md`
-- 像素级视觉验收 → `ui-verification-skill/SKILL.md`
+- 设计稿拆解 → `design-skill/references/design-analysis-skill/design-analysis-skill.md`
+- 像素级视觉验收 → `design-skill/references/ui-verification-skill/ui-verification-skill.md`
 
 ## 3. 架构总览（三层链路）
 

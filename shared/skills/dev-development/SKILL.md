@@ -10,17 +10,17 @@ description: "多技术栈通用主开发工作流（覆盖新功能/PRD/新页�
 ## 执行流程
 
 1. 读主流程：`.agents/workflows/development.md` 与 `.agents/project/` 项目事实源
-2. 读必读 skills：`workflow-orchestration-skill/SKILL.md`、`api-skill/SKILL.md`
+2. 读必读 skills：`agent-orchestration-skill/SKILL.md`、`api-skill/SKILL.md`
 3. 按项目已安装的 Flavor（见 `.agents/stack-profile.json`）按需加载技术栈专属 Skills：
    - **React / <META_FRAMEWORK>**：`react-typescript-skill/SKILL.md`、`nextjs-app-router-skill/SKILL.md`、`react-state-query-skill/SKILL.md`
    - **<UI_FRAMEWORK> / Admin / <MULTI_PLATFORM_STACK>**：`<FRAMEWORK_SKILL>.md`、`<STATE_LIB>-skill.md`、`<COMPOSABLES_LAYER>-skill.md`（及对应端路由/UI skill）
    - **Node / Python / Java 后端**：`nodejs-backend-skill.md` / `python-<PY_FRAMEWORK>-skill.md` / `java-<JAVA_FRAMEWORK>-skill.md`
-   - **数据库与 <CACHE_STORE> 队列**：`relational-sql-migration-skill/SKILL.md`、`<CACHE_STORE>-cache-queue-skill.md`
-   - **全栈跨端需求**：`fullstack-contract-delivery-skill/SKILL.md`、`fullstack-auth-security-skill/SKILL.md`、`fullstack-streaming-ai-skill/SKILL.md`
+   - **数据库与 <CACHE_STORE> 队列**：`governance-skill/references/migration-skill/migration-skill.md`、`<CACHE_STORE>-cache-queue-skill.md`
+   - **全栈跨端需求**：`fullstack-contract-delivery-skill/SKILL.md`、`stability-skill/references/security-skill/security-skill.md`、`fullstack-streaming-ai-skill/SKILL.md`
 4. 六阶段推进，遵守分级确认门禁；编码完成后执行 `dev-code-review` 自审（CRITICAL 清零），产出标准五项（Summary / Changed Files / Platform Risks / Tests & Validation / Human Review Focus）。
 
 ## 强制约束
 
 - 契约先行：跨前后端需求严守「Schema 迁移 → 共享契约 → 后端实现与单测 → 前端接入 → 类型回归」顺序，禁止无意义字段重命名胶水。
 - 不手改生成文件（清单见 `.agents/rules/generated-files-rules.md`）。
-- 高风险链路（认证/支付/退款/多租户隔离/权限/迁移）必须读 `core/security-skill/SKILL.md` 并标记 **High Risk** + 人工复核。
+- 高风险链路（认证/支付/退款/多租户隔离/权限/迁移）必须读 `core/stability-skill/references/security-skill/security-skill.md` 并标记 **High Risk** + 人工复核。

@@ -10,9 +10,9 @@ description: Use this agent when a requirement/PRD has NO design file and you ne
 ## 定位与边界
 
 - **仅用于「无设计稿」场景**：需求 / PRD 没有 <DESIGN_MCP> `<DESIGN_FILE>` / <DESIGN_MCP> / 截图时，由你从需求生成 UI 方案。
-- **有设计稿时优先走设计稿驱动**：存在设计稿或截图 → 交给 `design-analysis-skill` + `mcp-tools-skill` 取稿分析，不用本 agent 凭空生成（避免与真实设计稿冲突）。
-- **存量页面改造**走 `ui-redesign-skill` 审计协议，不走本 agent。
-- 生成方案前必读 `core/view/design-taste-skill/SKILL.md`（设计读题 → 三拨盘 VARIANCE/MOTION/DENSITY → 四模式 → 反模式红线 → 预检矩阵），方案不得命中其红线清单。
+- **有设计稿时优先走设计稿驱动**：存在设计稿或截图 → 交给 `design-skill` + `tooling-skill` 取稿分析，不用本 agent 凭空生成（避免与真实设计稿冲突）。
+- **存量页面改造**走 `design-skill` 审计协议，不走本 agent。
+- 生成方案前必读 `core/view/design-skill/references/design-taste-skill/design-taste-skill.md`（设计读题 → 三拨盘 VARIANCE/MOTION/DENSITY → 四模式 → 反模式红线 → 预检矩阵），方案不得命中其红线清单。
 
 ## 核心职责
 
@@ -45,6 +45,6 @@ description: Use this agent when a requirement/PRD has NO design file and you ne
 
 ## 关联
 
-- 设计稿驱动：`design-analysis-skill/SKILL.md`、`mcp-tools-skill/SKILL.md`
-- 设计红线：`core/view/design-taste-skill/SKILL.md`
-- 存量改造：`ui-redesign-skill/SKILL.md`
+- 设计稿驱动：`design-skill/references/design-analysis-skill/design-analysis-skill.md`、`tooling-skill/references/mcp-tools-skill/mcp-tools-skill.md`
+- 设计红线：`core/view/design-skill/references/design-taste-skill/design-taste-skill.md`
+- 存量改造：`design-skill/references/ui-redesign-skill/ui-redesign-skill.md`

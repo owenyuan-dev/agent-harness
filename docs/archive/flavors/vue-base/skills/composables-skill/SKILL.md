@@ -29,7 +29,7 @@ description: "Composables Skill — 本 Skill 用于规范组合式函数开发�
 
 - <BUSINESS_DOMAINS> 持久化、reset、全局状态 → `pinia-skill/SKILL.md`
 - 请求层封装与拦截器 → `api-skill/SKILL.md`
-- 组件定义与 Props / Emits → `component-skill/SKILL.md`
+- 组件定义与 Props / Emits → `engineering-skill/references/component-skill/component-skill.md`
 - 平台原生能力封装 → `nativebridge-skill/SKILL.md`
 
 ## 3. 目录归属

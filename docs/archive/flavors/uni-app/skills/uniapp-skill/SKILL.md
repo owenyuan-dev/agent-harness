@@ -22,7 +22,7 @@ metadata:
 相关 Skill：
 
 - Vue / TypeScript 基础：`.agents/../../../vue-base/skills/vue3-typescript-skill/SKILL.md`
-- 组件：`.agents/skills/core/component-skill/SKILL.md`
+- 组件：`.agents/skills/core/engineering-skill/references/component-skill/component-skill.md`
 - Hooks：`.agents/../../../vue-base/skills/composables-skill/SKILL.md`
 - API：`.agents/skills/core/api-skill/SKILL.md`
 - UI 样式：`.agents/skills/ui-style-skill/SKILL.md`
@@ -44,7 +44,7 @@ metadata:
 
 - 通用 Vue3 / TypeScript 语法与类型安全 → `vue3-typescript-skill/SKILL.md`
 - 原生平台能力调用（支付、分享、扫码、推送等）→ `nativebridge-skill/SKILL.md`
-- 组件归属与 Props / Emits / Slots → `component-skill/SKILL.md`
+- 组件归属与 Props / Emits / Slots → `engineering-skill/references/component-skill/component-skill.md`
 - 请求与接口类型 → `api-skill/SKILL.md`
 
 ## 3. 项目真实结构

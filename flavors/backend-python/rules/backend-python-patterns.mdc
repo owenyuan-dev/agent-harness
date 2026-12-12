@@ -8,4 +8,4 @@ alwaysApply: false
 
 1. 编写或审查 `.py` 服务端代码前必读 `.agents/skills/python-fastapi-skill/SKILL.md`。
 2. 严禁在 `async def` 路由或节点内直接调用同步阻塞库（如 `requests`、同步 `psycopg.connect`、大文件同步解析）。
-3. 涉及 SQL 建模、pgvector 索引或事务锁时同步读取 `.agents/skills/relational-sql-migration-skill/SKILL.md`。
+3. 涉及 SQL 建模、pgvector 索引或事务锁时同步读取 `.agents/skills/core/governance-skill/references/migration-skill/migration-skill.md`。
