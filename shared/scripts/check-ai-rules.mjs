@@ -120,6 +120,11 @@ function getPackageScripts() {
 }
 
 function main() {
+  // 母仓使用 shared/ 而非 .agents/；本巡检只针对 init 后的目标项目
+  if (!fs.existsSync(path.join(ROOT, '.agents')) && fs.existsSync(path.join(ROOT, 'shared', 'AGENTS.md'))) {
+    console.log('[check:rules] 母仓模式：路径巡检针对生成项目，跳过。');
+    return;
+  }
   const allow = loadAllowlist();
   // 脚手架模式：新接入项目的 .agents/project 尚未按实际重写，路径 / 脚本引用先按 warning 提示；
   // 删除 .agents/.scaffold 后自动转为硬门禁。
