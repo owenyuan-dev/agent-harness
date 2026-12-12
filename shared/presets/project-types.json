@@ -84,8 +84,9 @@
       "stackFlavors": ["react-nextjs"],
       "autoAttached": [],
       "maturity": "planned",
+      "installable": false,
       "recommended": false,
-      "note": "React 中后台推荐 Ant Design Pro（admin-antd-pro，规划于阶段 3）；当前先装 react-nextjs 提供 React/TS 基座。"
+      "note": "React 中后台推荐 Ant Design Pro（admin-antd-pro，规划于阶段 3）；该 flavor 尚未实现，本 preset 暂不可安装。可先用 frontend-web 或 frontend-ssr 获取 React/TS 基座。"
     },
     {
       "id": "backend-node",

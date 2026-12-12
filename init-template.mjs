@@ -218,7 +218,7 @@ async function main() {
   if (LIST_PRESETS) {
     console.log('=== 项目类型 × 客户端形态 → 技术栈 Preset ===');
     for (const p of presets) {
-      console.log(`\n  ${p.id} — ${p.label} [${p.maturity}${p.recommended ? ', 推荐' : ''}]`);
+      console.log(`\n  ${p.id} — ${p.label} [${p.maturity}${p.recommended ? ', 推荐' : ''}${p.installable === false ? ', 未实现·不可安装' : ''}]`);
       console.log(`     ${p.projectType} / ${p.clientForm}`);
       console.log(`     flavors: ${p.stackFlavors.join(', ')}${p.autoAttached?.length ? ` (+自动附带 ${p.autoAttached.join(', ')})` : ''}`);
       console.log(`     ${p.note}`);
@@ -248,6 +248,13 @@ async function main() {
   }
 
   function applyPreset(p) {
+    if (p.installable === false) {
+      const available = presets.filter(x => x.installable !== false).map(x => x.id);
+      console.error(`\n✗ preset "${p.id}" 尚未实现（${p.maturity}）：${p.note}`);
+      console.error(`  可安装的 preset: ${available.join(', ')}`);
+      rl.close();
+      process.exit(1);
+    }
     selected = [...p.stackFlavors];
     meta = { projectType: p.projectType, clientForm: p.clientForm, preset: p.id, maturity: p.maturity };
     if (p.maturity === 'planned') console.warn(`  ⚠ ${p.id} 标记为 planned：${p.note}`);
@@ -286,9 +293,10 @@ async function main() {
       const form = presetsDoc.clientForms[Number(formRaw) - 1];
       if (!form) { console.error('无效的客户端形态编号'); rl.close(); process.exit(1); }
       const match = presets.find(p => p.projectType === type.id && p.clientForm === form.id);
-      if (match) applyPreset(match);
+      if (match && match.installable !== false) applyPreset(match);
       else {
-        console.log(`  ℹ ${type.label} × ${form.label} 暂无 preset，回退到手动选 flavor。`);
+        if (match) console.log(`  ℹ ${match.id} 尚未实现（${match.maturity}），回退到手动选 flavor。`);
+        else console.log(`  ℹ ${type.label} × ${form.label} 暂无 preset，回退到手动选 flavor。`);
         selected = await manualSelect();
       }
     }
