@@ -26,6 +26,7 @@ const FORCE_HOOKS = ARGS.includes('--hooks');
 const NO_HOOKS = ARGS.includes('--no-hooks');
 const ENABLE_GIT_HOOKS = ARGS.includes('--git-hooks');
 const PRUNE_LEGACY = ARGS.includes('--prune-legacy');
+const SHOW_HELP = ARGS.includes('--help') || ARGS.includes('-h');
 const FLAVOR_ARG = ARGS.find(a => a.startsWith('--flavor='))?.slice('--flavor='.length);
 const ENH_ARG = ARGS.find(a => a.startsWith('--enhancement='))?.slice('--enhancement='.length);
 const PLUGIN_ARG = ARGS.find(a => a.startsWith('--plugin='))?.slice('--plugin='.length);
@@ -37,7 +38,7 @@ const OLD_MANIFEST = UPGRADE ? loadManifest() : null;
 const MANAGED_FILES = new Map();
 
 const VALID_PROFILES = new Set(['minimal', 'standard', 'full']);
-const VALID_TOOLS = new Set(['claude', 'codex', 'codebuddy', 'trae']);
+const VALID_TOOLS = new Set(['claude', 'codex', 'cursor', 'copilot', 'codebuddy', 'trae']);
 
 const MINIMAL_SKILLS = new Set([
   'dev-development',
@@ -320,6 +321,7 @@ function renderAgentsMd(flavors, plugins) {
     const nodeCmds = [
       '```bash',
       'node scripts/ai-hooks/setup-adapters.mjs   # 按 stack-profile.json 的 tools 按需派生工具入口（加 --sync-memory 镜像记忆）',
+      'node scripts/ai-hooks/doctor.mjs           # 一键体检（Node / AGENTS.md / Hooks / Adapter / 规则防漂移 / 契约）',
       'node scripts/ai-hooks/sync-adapters.mjs    # 校验 Adapter 一致性',
       'node scripts/check-ai-rules.mjs            # 校验规则防漂移',
       'node scripts/ai-roi-report.mjs             # 生成团队级 AI 效能 ROI 报告',
@@ -479,12 +481,16 @@ function copyFlavor(f, profile, tools) {
     const owned = s === 'project';
     copyEntry(path.join(base, s), path.join(TARGET, d), !UPGRADE, !owned);
   }
-  if (tools.includes('codebuddy')) {
+  if (tools.includes('codebuddy') || tools.includes('cursor')) {
     const rulesDir = path.join(base, 'rules');
     if (fs.existsSync(rulesDir)) {
       for (const entry of fs.readdirSync(rulesDir)) {
-        if (entry.endsWith('.mdc')) {
+        if (!entry.endsWith('.mdc')) continue;
+        if (tools.includes('codebuddy')) {
           copyEntry(path.join(rulesDir, entry), path.join(TARGET, '.codebuddy', 'rules', entry), !UPGRADE, true);
+        }
+        if (tools.includes('cursor')) {
+          copyEntry(path.join(rulesDir, entry), path.join(TARGET, '.cursor', 'rules', entry), !UPGRADE, true);
         }
       }
     }
@@ -719,6 +725,36 @@ function mergePackageJson(flavors, enhancements) {
 }
 
 async function main() {
+  if (SHOW_HELP) {
+    console.log(`ai-template — Multi-Stack AI Engineering Harness Generator (AAIF AGENTS.md + dev-*)
+
+用法：
+  ai-template <target-dir> [options]
+  node init-template.mjs <target-dir> [options]
+
+常用选项：
+  --preset=<id>              使用预置技术栈组合（见 --list-presets）
+  --flavor=<a,b,...>         手动指定技术栈（见 --list-flavors）
+  --profile=<level>          装配档位：minimal | standard（默认）| full
+  --tools=<a,b,...>          派生工具：claude（默认）, codex, cursor, copilot, codebuddy, trae
+  --plugin=<a,b,...>         可选插件：jira, github-issues（见 --list-plugins）
+  --enhancement=<a,...>      可选增强：multi-project-config
+  --hooks / --no-hooks       自动无损合并 .claude/settings.json 四阶段 Hooks（claude 默认开启）
+  --git-hooks                写入 .githooks/pre-commit（需配合 git config core.hooksPath .githooks）
+  --setup                    初始化后立即执行 setup-adapters 生成各端入口
+  --upgrade                  升级已有项目（保留 project / memory / changes / 自定义配置）
+  --prune-legacy             配合 --upgrade 清理旧版四层目录与扁平 Skill
+  --dry-run                  预览变更，不写盘
+  --force                    强制覆盖已存在文件
+  --yes, -y                  非交互模式
+  --list-presets             列出所有可用 Preset
+  --list-flavors             列出所有可用 Flavor
+  --list-plugins             列出所有可用 Plugin
+  -h, --help                 显示本帮助信息`);
+    rl.close();
+    return;
+  }
+
   const presetsDoc = loadPresets();
   const presets = presetsDoc.presets;
 

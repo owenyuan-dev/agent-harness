@@ -26,8 +26,11 @@ node init-template.mjs /path/to/your-project --preset=fullstack-react-node --pro
 # 完整治理档（追加 E2E 骨架、月度复盘模板与全套治理脚本）
 node init-template.mjs /path/to/your-project --preset=fullstack-react-node --profile=full --yes --setup
 
-# 按需启用多工具入口（默认仅 claude；可选 claude,codex,codebuddy,trae）
-node init-template.mjs /path/to/your-project --preset=fullstack-react-node --tools=claude,codex,codebuddy --yes --setup
+# 按需启用多工具入口（默认仅 claude；可选 claude,codex,cursor,copilot,codebuddy,trae）
+node init-template.mjs /path/to/your-project --preset=fullstack-react-node --tools=claude,codex,cursor,copilot --yes --setup
+
+# 免 clone 通过 npx 直跑
+npx github:<owner>/ai-template /path/to/your-project --preset=fullstack-react-node --yes --setup
 
 # 可选：写入 Git pre-commit 钩子（配合 git config core.hooksPath .githooks 生效）
 node init-template.mjs /path/to/your-project --preset=fullstack-react-node --git-hooks --yes --setup
@@ -72,6 +75,7 @@ node init-template.mjs --list-plugins
 ```bash
 cd /path/to/your-project
 npm run ai:setup-adapters   # 按 stack-profile.json 的 tools 派生工具入口（加 -- --sync-memory 镜像记忆）
+npm run ai:doctor           # 一键体检（Node / AGENTS.md / 四阶段 Hooks / Adapter / 规则防漂移）
 npm run check               # 校验 Adapter 一致性与规则防漂移
 ```
 
@@ -95,6 +99,8 @@ npm run check               # 校验 Adapter 一致性与规则防漂移
 | :--- | :--- | :--- |
 | **Claude Code** | `/dev-development` 或自然语言提及 `dev-development` | `--setup` 或 `npm run ai:setup-adapters` 自动派生 `.claude/skills/` 与 `.claude/agents/` |
 | **Codex** | 直接提及 `dev-development` 等工作流 | 原生直读根 `AGENTS.md` + `.agents/skills/`，免复制 |
+| **Cursor** | 自动应用 `.cursor/rules/ai-harness.mdc` 路由 | `--tools` 包含 `cursor` 时生成薄路由入口与栈 `.mdc` |
+| **GitHub Copilot** | 自动加载 `.github/copilot-instructions.md` | `--tools` 包含 `copilot` 时生成托管薄入口（不覆盖手写文件） |
 | **CodeBuddy** | 在对话中触发 `dev-*` Skill | 需在 `--tools` 中包含 `codebuddy`，由 `ai:setup-adapters` 同步 |
 | **Trae** | 在对话中触发 `dev-*` Skill | 需在 `--tools` 中包含 `trae`，由 `ai:setup-adapters` 同步 |
 

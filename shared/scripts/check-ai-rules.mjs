@@ -33,6 +33,7 @@ const ROOT_PREFIXES = [
   '.agents/',
   '.codebuddy/',
   '.claude/',
+  '.cursor/',
   '.trae/',
   'apps/',
   'packages/',

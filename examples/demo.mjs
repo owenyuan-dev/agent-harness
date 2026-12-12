@@ -57,10 +57,8 @@ writeFileSync(
 // 2. 接入 harness（默认 standard 档 + Claude Hooks 自动接线 + 派生入口）
 run('初始化 harness', process.execPath, [join(ROOT, 'init-template.mjs'), TARGET, `--preset=${PRESET}`, '--yes', '--setup'], ROOT);
 
-// 3. 自检（验证生成结果一致 / 规则防漂移 / 契约门禁 opt-in）
-run('Adapter 一致性', process.execPath, [join(TARGET, 'scripts', 'ai-hooks', 'sync-adapters.mjs')], TARGET);
-run('规则防漂移巡检', process.execPath, [join(TARGET, 'scripts', 'check-ai-rules.mjs')], TARGET);
-run('契约同步门禁（未启用软跳过）', process.execPath, [join(TARGET, 'scripts', 'contract-sync.mjs'), '--check'], TARGET);
+// 3. 自检（一键体检：Node / AGENTS.md / Hooks / Adapter / 规则防漂移 / 契约）
+run('一键体检（ai:doctor）', process.execPath, [join(TARGET, 'scripts', 'ai-hooks', 'doctor.mjs')], TARGET);
 
 if (!existsSync(join(TARGET, '.claude', 'settings.json'))) {
   console.error('✗ 缺少自动接线的 .claude/settings.json');

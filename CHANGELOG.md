@@ -15,7 +15,10 @@
 
 ### Added（Executable Harness 硬传感器 + 按需装配 + 零依赖单测）
 - **全链路确定性硬门禁**：新增 `pre-tool-guard.mjs`（PreToolUse 拦截危险 `rm -rf`、`git push --force`/直推主干、`--no-verify`、`publish`、`curl | bash` 与 `.env.prod*` 写入，默认接入 `.claude/settings.json`）；`post-edit-check.mjs` 与 `scan-sensitive.mjs` 共用 `lib/sensitive-patterns.mjs`，对 4 类红线（明文密钥、手改生成物、未带 `-- allow-destructive` 豁免的破坏性 DDL、`--strict-contract` 契约漂移）执行 `exit 2` 硬阻断；普通质量提示保持 `exit 0` 软告警（支持 `--warn-only` 降级）。
-- **按需装配与开箱接线**：`init-template.mjs` 新增 `--profile=minimal|standard|full`、`--tools=claude,codex,codebuddy,trae`（默认仅 `claude`，基于 `ADAPTER_REGISTRY` 按需派生并预留 Cursor/Copilot 扩展点）、默认无损合并 `.claude/settings.json` Hooks（支持 `--hooks` / `--no-hooks`）及可选 `--git-hooks`（`.githooks/pre-commit`）。
+- **按需装配、六工具生态与一键体检**：
+  - `init-template.mjs` 新增 `--profile=minimal|standard|full`、`--tools=claude,codex,cursor,copilot,codebuddy,trae`（默认仅 `claude`；`cursor` 生成 `.cursor/rules/ai-harness.mdc`，`copilot` 无损生成 `.github/copilot-instructions.md`）、`--help` 与 `package.json` `bin` 入口（支持 `npx github:<owner>/ai-template` 免 clone 直跑）。
+  - 新增 `scripts/ai-hooks/doctor.mjs`（`npm run ai:doctor`，支持 `--json`），一条命令体检 Node 版本、`AGENTS.md` 占位符、一级 Skills、四阶段 Hooks 接线、`sync-adapters`、`check-ai-rules` 与 `contract-sync`。
+  - 默认无损合并 `.claude/settings.json` 四阶段 Hooks（支持 `--hooks` / `--no-hooks`）及可选 `--git-hooks`（`.githooks/pre-commit`），升级支持 `--prune-legacy` 自动清理旧版四层残留。
 - **强化母仓校验门禁**：`check-skill-spec.mjs` 硬拦截二级嵌套与 `references/` 套娃；`check-links.mjs` 新增 `AGENTS.md` / `SKILL.md` 技能名路由校验；`sync-adapters.mjs` 全面对齐一级 AAIF Skill 与 `stack-profile.json` 配置工具。
 - **零依赖自动化单测**：新增 `tests/*.test.mjs`（Node 20+ 原生 `node:test`，13 项用例覆盖三档初始化、动态 `AGENTS.md`、无损 Hooks 合并、多工具按需派生、升级保留、硬阻断 Hooks 与契约同步），接入 `npm test` 与 GitHub Actions CI。
 
