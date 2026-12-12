@@ -13,7 +13,7 @@
 - 高风险链路（认证、越权、限流、支付幂等、队列状态机）提测前验证。
 - 不适用：
   - 代码静态评审与缺陷扫描 → `review-skill/SKILL.md`
-  - 交互式真浏览器页面巡检（Console / Network / 双视口）→ `testing-skill/references/browser-qa-skill/browser-qa-skill.md`（命令 `/dev-qa-verify`）
+  - 交互式真浏览器页面巡检（Console / Network / 双视口）→ `testing-skill/references/browser-qa-skill/browser-qa-skill.md`（命令 `/dev-test verify`）
   - 门禁与 CI 流水线配置 → `testing-skill/references/quality-gates-skill/quality-gates-skill.md`
 
 ## 3. 全栈四层测试金字塔（绝不混用）

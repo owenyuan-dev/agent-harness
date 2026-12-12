@@ -16,7 +16,7 @@ description: "TypeScript 全栈 Monorepo（Fastify 5 + Drizzle + Next.js 15 + Vi
 | **L1 单元测试** | `Vitest` (`pnpm test`) | `packages/*/src/*.test.ts`、`apps/api/src/**/*.test.ts` | 覆盖 Zod 契约、`parseSseBuffer`、单飞 401 锁、Redis Lua 配额逻辑 |
 | **L2 API 集成测试** | `Vitest` + Fastify `app.inject()` | `apps/api/src/modules/<domain>/*.test.ts` | 无端口极速调用 `buildApp()`，断言状态码、`x-request-id`、越权与幂等 |
 | **L3 确定性 E2E** | `@playwright/test` (`pnpm test:e2e`) | 根目录 `e2e/*.spec.ts` + `playwright.config.ts` | 只测 3–5 条核心主链路（Web PC/H5 + Admin SPA），复用 `e2e/.auth/*.json` |
-| **L4 AI 交互式验收** | **Playwright MCP** (`/dev-qa-verify`) | 随需触发 `qa-verifier` | 实时跑真页面、查 `browser_console_messages` / `browser_network_requests` / 双视口截图 |
+| **L4 AI 交互式验收** | **Playwright MCP** (`/dev-test verify`) | 随需触发 `qa-verifier` | 实时跑真页面、查 `browser_console_messages` / `browser_network_requests` / 双视口截图 |
 
 ## 2. Drizzle 幂等测试种子规范（`pnpm db:seed`）
 
@@ -34,5 +34,5 @@ description: "TypeScript 全栈 Monorepo（Fastify 5 + Drizzle + Next.js 15 + Vi
    - 将 `e2e/.auth/`、`playwright-report/`、`test-results/` 全部加入 `.gitignore`；
    - 通过 `auth.setup.ts` 登录一次写入 `storageState`，业务 E2E 用例直接复用，提速 3–5 倍。
 3. **何时用 Playwright MCP 而非手写 E2E**：
-   - 刚写完某个新页面、改完布局或排查前端报错时，先用 `/dev-qa-verify` 跑一遍 Playwright MCP 快速抓 Console + Network + 截图；
+   - 刚写完某个新页面、改完布局或排查前端报错时，先用 `/dev-test verify` 跑一遍 Playwright MCP 快速抓 Console + Network + 截图；
    - 确认交互定型后，再让 `test-writer` 补 1 条稳定简洁的 `e2e/*.spec.ts` 进 CI。

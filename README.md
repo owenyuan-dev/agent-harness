@@ -41,7 +41,7 @@ npm run check:contract:sync   # 未启用契约同步时自动跳过
 ```text
 AGENTS.md                 唯一权威入口（根 + 模块级）
 .agents/
-  skills/                 13 个通用入口 + 18 个 dev-* 命令入口（41 份 references）
+  skills/                 13 个通用入口 + 16 个 dev-* 命令入口（41 份 references）
   workflows/              六阶段交付流程（需求、开发、BugFix、重构、评审、发布）
   rules/                  高风险链路、生成物、平台与项目红线
   agents/                 planner / code-researcher / diff-reviewer / test-writer 等
@@ -70,7 +70,7 @@ scripts/                  零依赖 Node 脚本（门禁、同步、度量、契
 
 | 命令 | 作用 |
 |---|---|
-| `check:adapters` | 18 个 `dev-*` 在四工具端的一致性 |
+| `check:adapters` | 16 个 `dev-*` 在四工具端的一致性 |
 | `check:skills` | Agent Skills 目录结构、name、description、metadata |
 | `check:links` | Markdown 链接与反引号路径可达 |
 | `check:neutrality` | `shared/` 不混入具体技术栈 |

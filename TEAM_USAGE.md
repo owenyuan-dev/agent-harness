@@ -29,22 +29,22 @@
 | 阶段 | 主责 | Jira 状态 | 团队入口 | 关键产出 |
 | ---- | ---- | ---- | ---- | ---- |
 | ① 需求评审与任务拆分 | 产品评审 / 开发拆分 | — | `dev-pre-development-review`（DoR 评审）→ `dev-requirement-breakdown`（拆 Jira 子任务） | 迭代文件夹 00-05 + 前端开发/自测子任务（0.5～8h、含预估工时） |
-| ② 领取任务 | 前端开发 | 待处理 → 处理中 | `dev-jira-task`（WIP 检查 → `start`）+ 建分支 | 经办人指派本人、主/子任务切「处理中」、剩余工时确认、分支就绪 |
+| ② 领取任务 | 前端开发 | 待处理 → 处理中 | `dev-jira task`（WIP 检查 → `start`）+ 建分支 | 经办人指派本人、主/子任务切「处理中」、剩余工时确认、分支就绪 |
 | ③ 开发 | 前端开发 | 处理中 | `dev-development`（编码）→ `dev-code-review`（强制自审）；`dev-ponytail` 可叠加 | 代码 + 自测通过 + 评审通过；每日更新工时 |
-| ④ 提测 | 前端开发 | 处理中 → 提测 | `dev-pre-test-check`（gate 判 Go）→ `git-test-reset` → `dev-jira-submit-test`（dry-run 先行） | 自测报告 + 提测说明（环境/账号/回归点）+ Jira 转「提测」+ 群通知文案 |
+| ④ 提测 | 前端开发 | 处理中 → 提测 | `dev-pre-test-check`（gate 判 Go）→ `git-test-reset` → `dev-jira submit`（dry-run 先行） | 自测报告 + 提测说明（环境/账号/回归点）+ Jira 转「提测」+ 群通知文案 |
 | ⑤ 冒烟测试 + 设计师 UI 验收 | 前端开发 / 设计师 | 提测 | vitest 自动化 · `ui-verification` 配合 UI 走查；问题转 ⑥ | 冒烟部署通过 + UI 验收通过（UI 缺陷记 Jira） |
-| ⑥ 修复 Bug | 前端开发 | 修复中 → 提测 | `dev-bugfix` → 复审 + 回归 → `dev-jira-submit-test` 转回测试 | 修复 + 自测（含关联场景）+ 修复说明 |
+| ⑥ 修复 Bug | 前端开发 | 修复中 → 提测 | `dev-bugfix` → 复审 + 回归 → `dev-jira submit` 转回测试 | 修复 + 自测（含关联场景）+ 修复说明 |
 | ⑦ 验收与上线（+ 复盘） | 发布负责人 / 产品 | 提测 → 已完成/关闭 | `dev-release`；迭代复盘 `dev-post-development-retrospective` | 验收记录 + 发布报告 + 复盘沉淀 |
 
 三条贯穿全程的纪律（红线细则见「八」）：
 
-1. **状态先行**：`start` 是领取任务后的第一个动作，分支随后建（分支命名按团队规范 `feature/项目-模块-简述-Jira号`；子任务级细则见 `.agents/skills/dev-delivery-lifecycle/references/git_workflow.md`）。
+1. **状态先行**：`start` 是领取任务后的第一个动作，分支随后建（分支命名按团队规范 `feature/项目-模块-简述-Jira号`；子任务级细则见归档手册 `docs/archive/jira/delivery-lifecycle/references/git_workflow.md`）。
 2. **提交号纪律**：commit message 任务号前置（如 `TASK-XXXX-NN feat(order): ...`），工时建议与夜间归档都靠它匹配。
 3. **每日工时**：每天更新 Jira 剩余工时 / 已花工时；阻塞立即切「暂停」并 @ 相关人，不拖 deadline。
 
 ---
 
-## 二、选择哪个工作流（18 个 `dev-*`）
+## 二、选择哪个工作流（16 个 `dev-*`）
 
 | 我要做什么 | 团队使用入口 | 内部真源 | 适用场景 |
 | --- | --- | --- | --- |
@@ -54,164 +54,22 @@
 | Review 代码 / 提交前审查 / PR | `dev-pr-review` | `pr-review.md` | 检查当前 diff、本次提交、PR 风险、多端风险、缺失测试 |
 | 发布检查 | `dev-release` | `release.md` | Web / Node 发布、回滚方案；内置 pre-release 的 Go/Hold/No-Go 判定 |
 | 代码自审 / 安全性能审计 | `dev-code-review` | `review-skill` 的 code-review reference | 改完代码强制自审（6 维度 checklist）、PR 质量放大、安全/性能审计 |
-| Jira 需求完整交付（需求→编码→提测一条龙） | `dev-delivery-lifecycle` | 集成 requirement/development/ponytail/code-review | 从 Jira 父需求到交付的 6 阶段编排；只拆任务不编码走 `dev-requirement-breakdown` |
-| Jira 需求拆解（拆子任务+工时） | `dev-requirement-breakdown` | dev-delivery-lifecycle/references/ | 从 Jira 父需求和 Axure 原型拆开发/自测子任务与预估工时 |
+| 需求完整交付（需求→编码→提测） | `dev-delivery-lifecycle` | 集成 requirement/development/ponytail/code-review | 通用 6 阶段编排；只拆任务不编码走 `dev-requirement-breakdown` |
+| 需求拆解（拆子任务+工时） | `dev-requirement-breakdown` | `dev-requirement-breakdown/references/` | 从需求与原型拆开发/自测子任务与预估工时 |
 | 极简编码模式（可叠加） | `dev-ponytail` | 极简模式 | 写代码/重构/修 Bug 时追求最少代码与最短路径 |
 | 开发前评审（DoR gate） | `dev-pre-development-review` | `delivery-gates-skill` 的 DoR reference | PRD 评审 + 任务拆分 + 工时 + 风险，产出迭代文件夹 |
 | 提测前检查（DoD gate） | `dev-pre-test-check` | `delivery-gates-skill` 的 DoD reference | 自测后提测前对照验收标准输出 Go/Conditional Go/Hold |
-| 上线前审查（DoD gate） | `dev-pre-release-review` | `release-skill` 的 pre-release reference | Bug 回归 + 四端就绪分端 Go/Hold/No-Go/Kill（已并入 dev-release，本命令为单段入口） |
+| 上线前审查（DoD gate） | `dev-pre-release-review` | `release-skill` 的 pre-release reference | Bug 回归 + 就绪检查后的 Go/Hold/No-Go/Kill（已并入 dev-release，本命令为单段入口） |
 | 迭代复盘 | `dev-post-development-retrospective` | `delivery-gates-skill` 的 retrospective reference | blameless postmortem：偏差量化+5why 归因+经验沉淀 |
-| Jira 领任务 / 工时 / 暂停 | `dev-jira-task` | `jira-ops.md` | 领取任务切「处理中」、每日工时记录/补记建议、阻塞暂停标记 |
-| Jira 提测流转 | `dev-jira-submit-test` | `jira-ops.md` | 自测报告 + 一键提测（转「提测」+ 提测说明 + 群通知文案），dry-run 先行；前置须 pre-test-check 判 Go |
+| Jira 操作（领任务 / 工时 / 提测） | `dev-jira` | `jira-ops.md` | task：WIP 检查 / 领取 / 工时 / 暂停；submit：自测报告 + 提测流转，dry-run 先行 |
 
 命令 × 流程环节的完整映射见 `.agents/workflows/frontend-delivery-flow.md` §5。
 
 ---
 
-## 三、Jira 怎么用（对齐 <JIRA_TOOLKIT> 工具仓库）
+## 三、Jira 协作（可选）
 
-Jira 操作能力由独立工具仓库 **<JIRA_TOOLKIT>**（Python，零第三方依赖）提供，CLI 与 MCP 两条通道。操作层手册真源：`.agents/workflows/jira-ops.md`；工具侧安装与日常实战见工具仓库 `<JIRA_TOOLKIT>/docs/team-setup.md` 与 `USAGE_GUIDE.md`。
-
-### 3.1 通道约定：MCP 读、CLI 写
-
-| 通道 | 工具 / 命令 | 用途 | 权限 |
-| ---- | ---- | ---- | ---- |
-| MCP（个人全局注册 `<JIRA_TOOLKIT>` server） | `my_tasks` / `search` / `issue_info` / `wip_check` / `worklog_suggest` | 查任务、查详情、WIP 检查、工时补记建议 | 只读 / 建议 |
-| MCP | `log_worklog` / `add_comment` | 记工时、加评论（最小写单元） | 写，确认后调用 |
-| CLI | `start` / `submit-test` / `transition` / `create` 等 | 复合状态流转（MCP **有意不暴露**） | 写，人工确认后执行 |
-
-`start` / `submit-test` 等复合流转保持「CLI + 人工确认」路径，AI 不得代点；查询类任务 AI 可直接走 MCP。
-
-### 3.2 MCP 工具速查（7 个，前缀 `mcp__<JIRA_TOOLKIT>__`）
-
-| 工具 | 用途 | 关键参数 |
-| ---- | ---- | ---- |
-| `my_tasks` | 我的未关闭任务（按需求分组） | `work_dir` 可选 |
-| `search` | JQL 自定义搜索 | `jql`（必填） |
-| `issue_info` | 任务详情 + 子任务 + 工时 | `key`（必填） |
-| `wip_check` | 进行中任务是否超上限（≤2，修复中 Bug 不计） | — |
-| `worklog_suggest` | 工时补记建议（缺口=目标 8h−已记合计，按当天 Git 提交占比分配；**只建议不写入**） | `date` 可选 |
-| `log_worklog` | 记工时（写，确认后调用） | `key`、`time` 必填 |
-| `add_comment` | 加评论（写，确认后调用） | `key`、`text` 必填 |
-
-> MCP 调用传 `work_dir` = 项目根绝对路径（客户端 cwd 不在项目时切换工作根）。
-
-### 3.3 CLI 命令速查（按流程阶段）
-
-```bash
-# 已 pip install --user -e <工具仓库> 的成员：
-python -m jira_workflow <command> [args]
-# 未安装的成员：
-python "$JIRA_WORKFLOW/run.py" <command> [args]
-```
-
-| 流程阶段 | 敲 | 产出 |
-| ---- | ---- | ---- |
-| ① 拆分补建 | `create --project <KEY> --parent <KEY> --summary "【前端】... 模块" --estimate 4h`（强制校验标题前缀 + 0.5~8h + 必填预估；批量拆分走 `dev-requirement-breakdown`） | 开发/自测子任务 |
-| ② 领取任务 | `wip`（WIP 检查，处理中 ≤2）→ `start TASK-XXXX-NN`（未指派自动指派本人；子任务+主任务一起切「处理中」） | 状态就位 + WIP 无告警 |
-| ③ 开发每日 | `worklog TASK-XXXX-NN --time 2h --comment "..."`；忘了记？`worklog-suggest`（只建议不写入，确认后逐条执行） | 工时真实反映进度 |
-| ③ 阻塞 | `transition TASK-XXXX-NN --to 暂停 --comment "阻塞原因，@xxx"` + 同步发布负责人 | 状态暂停 + 备注 |
-| ④ 提测前置 | `selftest-report TASK-XXXX --run-checks`（Jira 子任务完成度 + Git 提交 + lint/type-check/test 实测；人工补判定后 `--comment` 发布 Jira 评论） | 自测报告 |
-| ④ 提测流转 | `submit-test TASK-XXXX --dry-run` 预演 → 确认无误去 `--dry-run` 正式执行（子任务关单 + Checklist 评论 + 主任务提测说明 + 转「提测」+ 群通知文案，四步自动完成） | Jira「提测」+ 群通知文案 |
-| ④ 仅说明 | `submit-note TASK-XXXX --comment`（不动状态） | 提测说明评论 |
-| ⑥ 修 Bug | `transition <BUG-KEY> --to 修复中` → 修复自测 → `submit-test <BUG-KEY>` 转回「提测」 | 状态流转 + 修复说明 |
-| ⑦ 验收关单 | `close-task <KEY>`（验收记录评论 + 转完成态；未完成子任务不代关） | 验收记录 |
-| 每日例程 | `morning-brief` + `team-report`（晨会）；`daily-report` + `worklog-suggest` + `nightly-review`（收尾） | 晨报 / 团队日报 / 夜间归档（个人全局需求，无 dev-* 入口，CLI 直用） |
-
-全部 23 个命令见工具仓库 `README.md`；查询命令均支持 `--json` 供脚本消费。
-
-### 3.4 Jira 状态流转速查
-
-| 状态 | 含义 | 下一步 |
-| ---- | ---- | ---- |
-| 待处理 | 已拆分待领取 | → 处理中 |
-| 处理中 | 开发中 | → 提测 |
-| 暂停 | 阻塞（不计未完成工时） | → 处理中 |
-| 提测 | 已交付测试 | 通过→已完成 / 有 Bug→修复中 |
-| 修复中 | 修复 Bug | → 提测（回归） |
-| 测试中 | 测试回归中 | → 已完成 |
-| 重新打开 | 回归未通过 | → 修复中 |
-| 已完成 / 关闭 | 验收通过上线 | —（归档） |
-
-状态名不匹配（Jira 工作流调整）时先 `transition --list` 查可用流转，不臆造状态。
-
-### 3.5 一次性配置（新成员 3 步 + MCP 注册）
-
-```bash
-# 1. 克隆工具仓库（团队共享；管理员维护 config.json）
-git clone <团队仓库地址> ~/tools/<JIRA_TOOLKIT>
-
-# 2. 个人凭据与配置放用户目录（对所有业务项目生效，不入库）
-mkdir ~/.<JIRA_TOOLKIT>
-cp ~/tools/<JIRA_TOOLKIT>/.env.example ~/.<JIRA_TOOLKIT>/.env            # 填 JIRA_TOKEN（PAT）
-cp ~/tools/<JIRA_TOOLKIT>/personal.example.json ~/.<JIRA_TOOLKIT>/personal.json  # 填用户名/姓名/git.repos
-
-# 3. 验证（在业务项目根执行，能看到任务列表即成功）
-python ~/tools/<JIRA_TOOLKIT>/run.py my-tasks
-
-# 可选：安装为全局命令
-pip install --user -e ~/tools/<JIRA_TOOLKIT>
-```
-
-**Token 获取**：Jira 头像 → 个人资料 → Personal Access Tokens → Create token（建议设长或不过期），立即复制写入 `~/.<JIRA_TOOLKIT>/.env` 的 `JIRA_TOKEN=`。PAT 即你的身份与权限；泄露/离职在同一页面 Revoke。
-
-**MCP 注册**（用户级注册一次，所有项目可用；AI 客户端的用户级 MCP 配置）：
-
-```json
-{
-  "mcpServers": {
-    "<JIRA_TOOLKIT>": {
-      "command": "python",
-      "args": ["<本机 <JIRA_TOOLKIT> 仓库路径>/run.py", "mcp-serve"]
-    }
-  }
-}
-```
-
-CodeBuddy 一行命令（用户级，路径按本机实际）：
-
-```bash
-codebuddy mcp add --scope user <JIRA_TOOLKIT> -- python <JIRA_CLI_PATH> mcp-serve
-```
-
-### 3.6 运行位置拆分
-
-| 命令类别 | 在哪运行 | 产出位置 |
-| ---- | ---- | ---- |
-| 查询 / 状态流转 / 提交归档 / 自测报告 | 工具仓库 ✅ 业务项目 ✅ | selftest 报告与归档产物落当前项目 |
-| 报表 / 整体分析（晨报/团队日报/日报/夜间梳理/周报/月报） | **仅工具仓库**（业务项目内运行会被拒绝并提示） | 工具仓库（推荐 `report.output_dir` 配全局绝对目录，如 `~/jira-reports/daily-reports`） |
-
-任务级命令（`start` / `worklog` / `submit-test` / `selftest-report`）在**项目根**执行（要读项目 Git 提交、跑 lint/type-check/test）。
-
-### 3.7 一个任务的完整生命周期（实战，8 步）
-
-以需求 `TASK-6497` 为例（真机走通记录，图文版见工具仓库 `USAGE_GUIDE.md`）：
-
-```bash
-# ① 建开发子任务 + 自测子任务（校验前缀/0.5~8h/经办人缺省=本人）
-python -m jira_workflow create --project TASK --parent TASK-6497 \
-    --summary "【前端】xxx开发 工作流模块" --estimate 4h
-python -m jira_workflow create --project TASK --parent TASK-6497 --type 测试子任务 \
-    --summary "【前端】xxx自测 工作流模块" --estimate 1h
-# ② WIP 检查 + 领取（start 子任务会连同主任务一起切「处理中」）
-python -m jira_workflow wip && python -m jira_workflow start TASK-XXXX-NN
-# ③ 开发中：记工时 / 阻塞标记
-python -m jira_workflow worklog TASK-XXXX-NN --time 3h --comment "..."
-# ④ 提测前：自测报告（业务项目内先过 /dev-pre-test-check 判 Go + git-test-reset）
-python -m jira_workflow selftest-report TASK-6497 --run-checks
-# ⑤ 提测：dry-run 预演 → 正式执行
-python -m jira_workflow submit-test TASK-6497 --dry-run
-python -m jira_workflow submit-test TASK-6497 \
-  --env "test 环境/分支" --account "test01/pwd/租户A" \
-  --changes "本次改了什么" --impact "影响范围" --regression "重点回归点" --tester "测试同学姓名"
-# ⑥ 修 Bug：transition --to 修复中 → 修复自测 → submit-test <BUG-KEY>
-# ⑦ 验收关单：close-task TASK-6497
-# ⑧ 仅发说明不动状态：submit-note TASK-6497 --comment
-```
-
-终态：主任务「提测」，开发/自测子任务「已完成」；群通知文案复制发群（@测试负责人，网页端评论补 @）。
-
----
+Jira 操作统一走 `dev-jira`（task / submit 两个模式），正文真源 `.agents/workflows/jira-ops.md`。完整团队手册（通道、MCP/CLI 命令、生命周期、报表）已归档到 `docs/archive/jira/team-usage-jira.md`；未接入 Jira 的项目跳过本节。
 
 ## 四、常用 Prompt 模板
 
@@ -222,7 +80,7 @@ python -m jira_workflow submit-test TASK-6497 \
 
 需求描述：
 目标用户：
-目标平台：H5 / mp-weixin / App / APP-HARMONY / mp-alipay / mp-toutiao（admin 项目写：浏览器 SPA）
+目标平台：<目标平台>（Web / 服务端 / 移动端，按项目实际填写）
 设计稿：<DESIGN_MCP> <DESIGN_FILE> / <DESIGN_MCP> 链接 / 截图（如有）
 接口文档：
 页面/组件/接口范围：
@@ -244,7 +102,7 @@ python -m jira_workflow submit-test TASK-6497 \
 影响平台：
 相关页面/模块：
 报错日志：
-Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
+Jira Bug 号：（修复后走 dev-jira submit 转回「提测」）
 ```
 
 ### 代码评审 / 提交前审查 / PR Review
@@ -290,7 +148,7 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 ### Jira 领任务 / 记工时 / 阻塞
 
 ```text
-请使用 dev-jira-task 工作流：
+请使用 dev-jira task 工作流：
 领取任务 TASK-XXXX-NN（先做 WIP 检查，确认后 start 切处理中）
 / 查我的任务 / 记工时 TASK-XXXX-NN 3h「做了什么」（或给我今天的工时补记建议）
 / TASK-XXXX-NN 阻塞了，切暂停并备注「原因，@相关人」
@@ -299,7 +157,7 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 ### Jira 提测流转
 
 ```text
-请使用 dev-jira-submit-test 工作流提测 TASK-XXXX：
+请使用 dev-jira submit 工作流提测 TASK-XXXX：
 先出 /dev-pre-test-check 判定（须 Go），生成自测报告（--run-checks），
 再 submit-test --dry-run 预演给我确认，确认后正式执行并给群通知文案。
 提测说明补充：环境 xxx / 账号 xxx / 变更 xxx / 影响范围 xxx / 回归点 xxx。
@@ -318,7 +176,7 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 | **<API_DOC_MCP>** | 接口文档 / 契约读取（site 见 `<API_DOC_SITE>`） | 接口接入联调、字段核对 |
 | **Context7** | 库 / 框架文档查询 | 引入新库、不确定 API、版本迁移 |
 | **<DESIGN_MCP>** | <DESIGN_MCP> 设计稿节点 / 样式 | 有 <DESIGN_MCP> 设计稿时（按需） |
-| **<JIRA_TOOLKIT>**（团队自研） | Jira 任务查询 / 工时建议 / 提测流转 | 领任务、记工时、提测（`dev-jira-*` 工作流自动调用；配置见本文 §3.5） |
+| **<JIRA_TOOLKIT>**（团队自研） | Jira 任务查询 / 工时建议 / 提测流转 | 领任务、记工时、提测（`dev-jira` 自动调用；配置见归档手册） |
 
 ---
 
@@ -339,7 +197,7 @@ Jira Bug 号：（修复后走 dev-jira-submit-test 转回「提测」）
 
 ## 七、不同 Agent 怎么接入
 
-> 以下以开发任务（`dev-development`）为例；其他任务把 `dev-development` 替换为对应入口（如 `dev-bugfix` / `dev-jira-task`）。
+> 以下以开发任务（`dev-development`）为例；其他任务把 `dev-development` 替换为对应入口（如 `dev-bugfix` / `dev-jira task`）。
 
 | Agent | 团队成员怎么用 | 是否需要额外初始化 |
 | --- | --- | --- |
