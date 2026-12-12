@@ -58,7 +58,7 @@
 
 ## Platform Risks
 
-<!-- 逐平台标注风险，未涉及写「不涉及」。重点：平台分支、window/document/localStorage 隔离、原生组件层级、页面生命周期/页面生命周期、鸿蒙 APP-HARMONY、<HTTP_LIB> 缓存、<STORE_LAYER> 租户隔离。 -->
+<!-- 逐平台标注风险，未涉及写「不涉及」。重点：平台分支、浏览器全局对象与本地存储 API 隔离、原生组件层级、页面生命周期/页面生命周期、鸿蒙 APP-HARMONY、<HTTP_LIB> 缓存、<STORE_LAYER> 租户隔离。 -->
 
 - H5：<风险或不涉及>
 - 微信小程序：<风险或不涉及>

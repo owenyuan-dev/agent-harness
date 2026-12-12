@@ -30,3 +30,6 @@ jobs:
 
       - name: Skill frontmatter 规范
         run: npm run check:skills
+
+      - name: shared/ 通用性门禁
+        run: npm run check:neutrality

@@ -21,7 +21,7 @@
 | 场景 | 项目上下文 | 配套 Rules / Skills |
 | --- | --- | --- |
 | API / HTTP | `api-standard.md` | `.agents/skills/core/api-skill.md`、`.agents/rules/high-risk-rules.md` |
-| <BUSINESS_DOMAINS> / 状态 | `state-standard.md` | `.agents/skills/core/pinia-skill.md`、`.agents/rules/high-risk-rules.md` |
+| <BUSINESS_DOMAINS> / 状态 | `state-standard.md` | `.agents/skills/core/<STATE_LIB>-skill.md`、`.agents/rules/high-risk-rules.md` |
 | 页面 / 模块 / 多端 | `folder-structure.md`、`platform-differences.md` | `.agents/skills/core/<FRAMEWORK>-skill.md`、`.agents/rules/platform-rules.md` |
 | UI / 组件 | `ui-standard.md` | `.agents/skills/ui-style-skill.md`、`.agents/skills/core/component-skill.md` |
 | 发布 / 环境 / 多项目 | `release-standard.md` | `.agents/skills/core/release-skill.md`、`enhancements/multi-project-config/`（若装） |
@@ -34,7 +34,7 @@
 | `project-overview.md` | 项目定位、技术栈、目标平台、核心模块和核心链路 |
 | `folder-structure.md` | 目录职责、主包/模块、生成文件源头 |
 | `api-standard.md` | <HTTP_LIB>、`src/http`、`src/api`、接口类型边界 |
-| `state-standard.md` | Pinia、`src/store`、`<STORE_LAYER>`、状态归属 |
+| `state-standard.md` | <STATE_LIB>、`src/store`、`<STORE_LAYER>`、状态归属 |
 | `ui-standard.md` | <UI_LIB>、<CSS_SOLUTION>、主题、安全区、组件边界 |
 | `platform-differences.md` | H5 / 小程序 / App / 鸿蒙差异与平台分支 |
 | `release-standard.md` | 多项目构建、环境、发布前检查 |

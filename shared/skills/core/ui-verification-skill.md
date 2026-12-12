@@ -10,7 +10,7 @@ description: "UI Verification Skill — 本 Skill 用于在页面或组件实现
 
 本 Skill 用于在页面或组件实现后，对照设计稿、原型、截图或 UI 分析清单进行视觉验收，产出可修复的问题清单。
 
-适用项目：Vue3 + TypeScript + <FRAMEWORK> + <UI_LIB> + <CSS_SOLUTION>。
+适用项目：<UI_FRAMEWORK> + TypeScript + <FRAMEWORK> + <UI_LIB> + <CSS_SOLUTION>。
 
 相关 Skill：
 

@@ -13,16 +13,16 @@ alwaysApply: true
 
 | 任务类型 | 团队使用入口 | 内部 Workflow | 必读 Skill |
 |----------|----------|----------|-----------|
-| 开发（新功能 / PRD / 新页面 / 新组件 / 接口 / 需求分析） | `dev-development` | `.agents/workflows/development.md` | workflow-orchestration, vue3-typescript, <FRAMEWORK>, api（+ 对象对应 skill） |
+| 开发（新功能 / PRD / 新页面 / 新组件 / 接口 / 需求分析） | `dev-development` | `.agents/workflows/development.md` | workflow-orchestration, <FRAMEWORK>, <FRAMEWORK>, api（+ 对象对应 skill） |
 | Bug 修复 | `dev-bugfix` | `.agents/workflows/bugfix.md` | review, testing（+ 问题对应 skill） |
-| 重构 / 优化（结构优化 / 性能优化 / 包体优化 / 流程优化） | `dev-refactor` | `.agents/workflows/refactor.md` | vue3-typescript, review, testing（+ 对象对应 skill） |
+| 重构 / 优化（结构优化 / 性能优化 / 包体优化 / 流程优化） | `dev-refactor` | `.agents/workflows/refactor.md` | <FRAMEWORK>, review, testing（+ 对象对应 skill） |
 | 代码评审 / 提交前审查 / PR Review | `dev-pr-review` | `.agents/workflows/pr-review.md` | review, testing（+ diff 对应 skill） |
 | 发布 | `dev-release` | `.agents/workflows/release.md` | release, testing, git-mr, env-debug, monitoring |
 
 ## CodeBuddy 用法示例
 
 ```text
-请使用 dev-development 工作流，基于 Vue3 + <FRAMEWORK> + <HTTP_LIB> 开发：...
+请使用 dev-development 工作流，基于 <UI_FRAMEWORK> + <FRAMEWORK> + <HTTP_LIB> 开发：...
 ```
 
 ## 执行约束

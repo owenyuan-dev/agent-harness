@@ -36,7 +36,7 @@ description: "Quality Gates Skill — 本 Skill 用于规范 AI 在质量门禁�
 已知现状：
 
 - `pnpm lint` 可运行全量 ESLint。
-- `pnpm type-check` 可运行 `vue-tsc --noEmit`。
+- `pnpm type-check` 可运行 `<TYPE_CHECKER> --noEmit`。
 - commitlint 已生效。
 - `lint-staged` 当前配置异常，实际未做暂存文件检查。
 - `.husky/pre-commit` 当前不存在。

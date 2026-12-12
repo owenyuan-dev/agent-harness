@@ -1,6 +1,6 @@
 ---
 name: dev-pr-review
-description: "Vue3 PR/合并前审查工作流（对照 PR diff 产出 Review Result + Merge Suggestion）。触发词：review、检查 PR、PR 审查、提交前审查、提交代码审查。（日常代码自审/安全性能审计走 dev-code-review。）"
+description: "<UI_FRAMEWORK> PR/合并前审查工作流（对照 PR diff 产出 Review Result + Merge Suggestion）。触发词：review、检查 PR、PR 审查、提交前审查、提交代码审查。（日常代码自审/安全性能审计走 dev-code-review。）"
 ---
 
 # PR Review（Tool adapter · 引用 .agents/workflows）
@@ -16,7 +16,7 @@ description: "Vue3 PR/合并前审查工作流（对照 PR diff 产出 Review Re
 
 ## 强制约束（技术栈对齐）
 
-> 具体技术栈由所选 flavor 注入（<FRAMEWORK>：Alova/<UI_LIB>/<CSS_SOLUTION>；admin-naive：axios 或 alova/naive-ui）。以下为跨场景通用约束。
+> 具体技术栈由所选 flavor 注入（<FRAMEWORK>：<HTTP_LIB>/<UI_LIB>/<CSS_SOLUTION>；admin-naive：axios 或 <HTTP_LIB>/<UI_LIB>）。以下为跨场景通用约束。
 
 - 统一请求层 `<HTTP_LIB>`（`<HTTP_LAYER>`）+ `src/api`、`src/hooks`、`src/store`（`<STORE_LAYER>`）、`src/typings`（+ `src/types` 自动生成）。
 - 不手改生成文件（清单见 `<GEN_FILES>` 与 `.agents/rules/generated-files-rules.md`）。

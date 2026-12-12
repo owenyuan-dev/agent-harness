@@ -1,6 +1,6 @@
 # `.agents/templates/test-plan-template.md`
 
-> 测试计划模板。本项目当前**未配置独立测试框架**（无 Vitest/Jest/Playwright），此模板用于规划手工测试与未来接入自动化时的范围。
+> 测试计划模板。本项目当前**未配置独立测试框架**（无 <TEST_RUNNER>/Jest/<BROWSER_MCP>），此模板用于规划手工测试与未来接入自动化时的范围。
 > 配套 `.agents/skills/core/testing-skill.md`、`.agents/workflows/development.md`、`.agents/workflows/bugfix.md`。
 
 ---
@@ -22,7 +22,7 @@
 
 ### Unit（单元测试）
 
-- 框架：<暂无 / Vitest（待引入）>
+- 框架：<暂无 / <TEST_RUNNER>（待引入）>
 - 覆盖范围：<utils / store / hooks / ...>
 - 运行命令：<`pnpm test` 或说明未配置>
 
@@ -32,7 +32,7 @@
 
 - 覆盖范围：<useXxx / usePaging / useInviteCodeFlow / CouponRedemption / ...>
 - 关键状态机：<loading / empty / error / success / 取消 / 重复点击>
-- 运行方式：<暂无 / Vitest + @vue/test-utils（待引入）>
+- 运行方式：<暂无 / <TEST_RUNNER> + @vue/test-utils（待引入）>
 
 ### Component（组件测试）
 
@@ -66,7 +66,7 @@
 ### 鸿蒙专项（app-harmony）
 
 - [ ] 平台分支标识 `APP-HARMONY` 生效
-- [ ] 无 `plus.*` / `document.*` / `window.*` 误用
+- [ ] 无 `<NATIVE_BRIDGE>.*` / `<BROWSER_GLOBAL>.*` / `<BROWSER_GLOBAL>.*` 误用
 - [ ] `<image>` 非 SVG
 - [ ] 第三方插件 `harmony` 字段兼容
 
@@ -92,7 +92,7 @@
 
 - [ ] `pnpm lint`
 - [ ] `pnpm type-check`
-- [ ] <`pnpm test` / `pnpm test:run` / `pnpm test:coverage`（若已引入 Vitest）>
+- [ ] <`pnpm test` / `pnpm test:run` / `pnpm test:coverage`（若已引入 <TEST_RUNNER>）>
 - [ ] <其他构建/平台验证命令>
 
 ## Residual Risk

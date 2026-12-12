@@ -7,7 +7,7 @@
 
 | 场景 | 读取 |
 | --- | --- |
-| 多端移动（uni-app flavor） | `.agents/rules/platform-rules.md`（被 uni flavor 版替换：平台分支表 / nativeBridge 收敛 / 多端禁止事项） |
+| 多端移动（<MULTI_PLATFORM_STACK> flavor） | `.agents/rules/platform-rules.md`（被 uni flavor 版替换：平台分支表 / nativeBridge 收敛 / 多端禁止事项） |
 | 管理后台（admin-naive flavor） | `web-platform-rules.md`（单端红线：浏览器 API 隔离 / SPA 路由兼容 / XSS/CSRF）+ `platform-rules-admin.md`（多后台维度，若适用） |
 
 ## 通用红线（所有 flavor）

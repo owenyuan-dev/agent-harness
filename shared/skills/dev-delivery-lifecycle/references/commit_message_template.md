@@ -33,9 +33,9 @@ notepad env/.jira.local
 
 ### 校验子任务
 
-方式 1：jira-workflow 工具（推荐，通道与凭据配置见 `.agents/workflows/jira-ops.md` §1/§5）
+方式 1：<JIRA_TOOLKIT> 工具（推荐，通道与凭据配置见 `.agents/workflows/jira-ops.md` §1/§5）
 ```bash
-python -m jira_workflow issue-info TASK-XXXX   # 或 MCP：mcp__jira-workflow__issue_info(key="TASK-XXXX")
+python -m jira_workflow issue-info TASK-XXXX   # 或 MCP：mcp__<JIRA_TOOLKIT>__issue_info(key="TASK-XXXX")
 ```
 
 方式 2：PowerShell 直接调用（需先加载本地配置）

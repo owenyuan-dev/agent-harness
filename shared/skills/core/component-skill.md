@@ -1,16 +1,16 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
 name: component-skill
-description: "Component Skill — 本 Skill 用于规范 Vue3 + <FRAMEWORK> 组件开发，重点约束组件归属、Props / Emits / Slots、样式隔离、多端兼容和公共组件风险。"
+description: "Component Skill — 本 Skill 用于规范 <UI_FRAMEWORK> + <FRAMEWORK> 组件开发，重点约束组件归属、Props / Emits / Slots、样式隔离、多端兼容和公共组件风险。"
 ---
 
 # Component Skill
 
 ## 1. Skill 目标
 
-本 Skill 用于规范 Vue3 + <FRAMEWORK> 组件开发，重点约束组件归属、Props / Emits / Slots、样式隔离、多端兼容和公共组件风险。
+本 Skill 用于规范 <UI_FRAMEWORK> + <FRAMEWORK> 组件开发，重点约束组件归属、Props / Emits / Slots、样式隔离、多端兼容和公共组件风险。
 
-适用项目：Vue3 + TypeScript + <FRAMEWORK> + <UI_LIB> + <CSS_SOLUTION>。
+适用项目：<UI_FRAMEWORK> + TypeScript + <FRAMEWORK> + <UI_LIB> + <CSS_SOLUTION>。
 
 ## 2. 适用场景
 
@@ -24,9 +24,9 @@ description: "Component Skill — 本 Skill 用于规范 Vue3 + <FRAMEWORK> 组�
 ### 不适用
 
 - 页面级生命周期、路由、模块归属 → `<FRAMEWORK>-skill.md`
-- 全局状态读写与持久化 → `pinia-skill.md`
+- 全局状态读写与持久化 → `<STATE_LIB>-skill.md`
 - 请求层封装与接口类型 → `api-skill.md`
-- 通用 Vue / TS 语法与类型安全 → `vue3-typescript-skill.md`
+- 通用 <UI_FRAMEWORK> / TS 语法与类型安全 → `<FRAMEWORK_SKILL>.md`
 
 ## 3. 组件归属
 
@@ -52,7 +52,7 @@ src/<MODULES>/<Package>/pages/<page>/components/
 
 ## 4. 编码规则
 
-- 使用 `<script setup lang="ts">`。
+- 使用 `<COMPONENT_SCRIPT_STYLE>`。
 - 使用 Composition API。
 - Props 必须定义类型。
 - Emits 必须定义类型。
@@ -120,8 +120,8 @@ const emit = defineEmits<{
 
 ## 8. 多端注意事项
 
-- 不在组件中直接使用 `window`、`document`、`localStorage`。
-- 不在组件中直接使用未隔离的 `wx.*`、`plus.*`。
+- 不在组件中直接使用 浏览器全局对象与本地存储 API。
+- 不在组件中直接使用未隔离的 `<PLATFORM_SDK>.*`、`<NATIVE_BRIDGE>.*`。
 - `<image>` 不使用 SVG。
 - 需要安全区时使用 `safe-area-inset-*` 或项目封装。
 - 小程序和 App 原生组件层级风险需要说明。
@@ -157,7 +157,7 @@ const emit = defineEmits<{
 
 ```text
 [ ] 组件归属是否正确
-[ ] 是否使用 <script setup lang="ts">
+[ ] 是否使用 <COMPONENT_SCRIPT_STYLE>
 [ ] Props / Emits 是否完整类型化
 [ ] 是否存在 any
 [ ] 公共组件是否直接请求接口

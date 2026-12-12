@@ -1,4 +1,4 @@
-# AI Hooks（Vue3 + `<FRAMEWORK>` + `<HTTP_LIB>` 自动门禁）
+# AI Hooks（<UI_FRAMEWORK> + `<FRAMEWORK>` + `<HTTP_LIB>` 自动门禁）
 
 > 本目录定义团队 AI Coding 工具（Claude Code / Codex / Trae）的 Hooks 规则。
 > Hooks 把 `.agents/rules`、`.agents/skills`、`.agents/workflows` 从「建议」升级为「自动门禁」。

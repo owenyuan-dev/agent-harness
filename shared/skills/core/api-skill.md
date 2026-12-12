@@ -36,7 +36,7 @@ AI 必须遵守：页面和组件不直接调用 `原生请求`，业务请求�
 
 ### 不适用
 
-- 状态管理与持久化 → `pinia-skill.md`
+- 状态管理与持久化 → `<STATE_LIB>-skill.md`
 - UI 层错误展示、空态、loading 样式 → `ui-style-skill.md`
 - 组件 Props / Emits / Slots 约束 → `component-skill.md`
 - 上传 / 下载的原生能力适配 → `nativebridge-skill.md`
@@ -102,7 +102,7 @@ src/http/tools/queryString.ts
 示例：
 
 ```ts
-import { http } from '@/http/alova'
+import { http } from '@/http/<HTTP_LIB>'
 import type { GoodsDetailVO } from '@/typings/mall'
 
 export function getGoodsDetail(id: string) {
@@ -291,7 +291,7 @@ UI 先行场景：接口未就绪时先在 `src/typings` 预定义类型，用�
 页面分页逻辑遵守：
 
 - `.agents/skills/core/<FRAMEWORK>-skill.md`
-- `.agents/skills/core/composables-skill.md`
+- `.agents/skills/core/<COMPOSABLES_LAYER>-skill.md`
 
 不要在 API 函数中写页面分页状态机。
 

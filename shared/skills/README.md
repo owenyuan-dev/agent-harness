@@ -7,8 +7,8 @@
 
 | 目标项目 | flavor | 必读场景 skill |
 |---------|--------|---------------|
-| 多端移动应用（H5/小程序/App/鸿蒙） | [flavors/uni-app/](../../flavors/uni-app/) | uniapp / nativebridge / ui-style(uview+UnoCSS) |
-| Vue3 管理后台（Naive UI） | [flavors/admin-naive/](../../flavors/admin-naive/) | naive-ui / vue-router / admin-layout / admin-table / admin-permission |
+| 多端移动应用（H5/小程序/App/鸿蒙） | [flavors/<MULTI_PLATFORM_STACK>/](../../flavors/<MULTI_PLATFORM_STACK>/) | <MULTI_PLATFORM_STACK> / nativebridge / ui-style(<UI_LIB>+UnoCSS) |
+| <UI_FRAMEWORK> 管理后台（<UI_LIB>） | [flavors/admin-naive/](../../flavors/admin-naive/) | <UI_LIB> / vue-router / admin-layout / admin-table / admin-permission |
 | 两者（monorepo） | 两个都装 | 按任务目标项目判断读哪套 |
 
 ## 2. skill 清单（按层级）
@@ -17,36 +17,36 @@
 |------|-------|-------------------|
 | AI 编排 | workflow-orchestration / context-economy / grilling / domain-modeling / codebase-design / architecture-audit / handoff / subagent-patterns / scheduled-audit / **memory** / **migration（大规模迁移/依赖升级专项）** | 双场景 |
 | **接入辅助** | **project-bootstrap**（接入后首次跑：自动分析项目 → 生成 `.agents/project/*` + 填占位符，配合 `scripts/scan-project.mjs`） | 双场景 |
-| 基础规范 | vue3-typescript / api / pinia / component / composables / review / code-review / testing / quality-gates / release / git-mr / **git-commit（提交生成与任务号校验）/ git-test-reset（提测 test 分支重置）/ git-release-merge（生产合并发布）** / env-debug / mcp-tools / performance / design-analysis / **design-taste（无设计稿 AI 视觉品味基线）** / ui-verification / **ui-redesign（存量 UI 审计/换肤/翻新协议）** / **security（高风险链路写码前基线）** | 双场景 |
+| 基础规范 | <FRAMEWORK> / api / <STATE_LIB> / component / <COMPOSABLES_LAYER> / review / code-review / testing / quality-gates / release / git-mr / **git-commit（提交生成与任务号校验）/ git-test-reset（提测 test 分支重置）/ git-release-merge（生产合并发布）** / env-debug / mcp-tools / performance / design-analysis / **design-taste（无设计稿 AI 视觉品味基线）** / ui-verification / **ui-redesign（存量 UI 审计/换肤/翻新协议）** / **security（高风险链路写码前基线）** | 双场景 |
 | 交付生命周期 gate | pre-development-review（DoR）/ pre-test-check（提测 DoD）/ pre-release-review（上线 DoD）/ post-development-retrospective（blameless 复盘）；命令入口 dev-pre-* / dev-post-* | 双场景 |
-| uni-app 专属 | uniapp / nativebridge / ui-style(uview 版) / **app-review（提审合规）/ privacy-doc（隐私文档）**（命令入口 dev-app-review） | **仅 uni-app**（在 flavors/uni-app/skills/） |
-| admin 专属 | naive-ui / vue-router / admin-layout / admin-table / admin-permission | **仅 admin-naive**（在 flavors/admin-naive/skills/） |
+| <MULTI_PLATFORM_STACK> 专属 | <MULTI_PLATFORM_STACK> / nativebridge / ui-style(<UI_LIB> 版) / **app-review（提审合规）/ privacy-doc（隐私文档）**（命令入口 dev-app-review） | **仅 <MULTI_PLATFORM_STACK>**（在 flavors/<MULTI_PLATFORM_STACK>/skills/） |
+| admin 专属 | <UI_LIB> / vue-router / admin-layout / admin-table / admin-permission | **仅 admin-naive**（在 flavors/admin-naive/skills/） |
 | 增强（可选） | <multi-project-config> / schema / theme-color / monitoring | 双场景，按需（在 enhancements/） |
-| Subagent 定义 | planner（`shared/agents/`）/ ui-ux-designer（`flavors/uni-app/agents/`，uni-app 专属） | 复杂任务 WBS / 无设计稿时生成 UI 方案；委派判定见 `subagent-patterns-skill.md` |
+| Subagent 定义 | planner（`shared/agents/`）/ ui-ux-designer（`flavors/<MULTI_PLATFORM_STACK>/agents/`，<MULTI_PLATFORM_STACK> 专属） | 复杂任务 WBS / 无设计稿时生成 UI 方案；委派判定见 `subagent-patterns-skill.md` |
 
 ## 3. 通用任务路由（双场景共用）
 
 | 任务 | 必读 shared skill |
 |------|------------------|
-| 需求分析 / 新功能 / PRD | workflow-orchestration、vue3-typescript、api（+ 对象对应 skill） |
+| 需求分析 / 新功能 / PRD | workflow-orchestration、<FRAMEWORK>、api（+ 对象对应 skill） |
 | BugFix | review、testing（+ 问题对应 skill） |
-| 重构 / 优化 | workflow-orchestration、vue3-typescript、review、testing（+ 对象对应 skill；存量 UI 视觉翻新 → ui-redesign） |
+| 重构 / 优化 | workflow-orchestration、<FRAMEWORK>、review、testing（+ 对象对应 skill；存量 UI 视觉翻新 → ui-redesign） |
 | PR Review | review、testing（+ diff 对应 skill） |
 | 发布 | release、testing、git-mr、env-debug（+ enhancement: monitoring） |
 | 开发前评审 / 提测前检查 / 上线前审查 / 迭代复盘 | pre-development-review / pre-test-check / pre-release-review / post-development-retrospective（命令：dev-pre-* / dev-post-*） |
-| Jira 领取任务 / 工时 / 提测流转 | dev-jira-task / dev-jira-submit-test（正文 `.agents/workflows/jira-ops.md`，依赖 jira-workflow 工具，未接入 Jira 的项目跳过） |
+| Jira 领取任务 / 工时 / 提测流转 | dev-jira-task / dev-jira-submit-test（正文 `.agents/workflows/jira-ops.md`，依赖 <JIRA_TOOLKIT> 工具，未接入 Jira 的项目跳过） |
 | 交付全流程横向导航 | `workflows/frontend-delivery-flow.md`（7 步 ①需求→⑦复盘 一图一表，新人 onboarding 读） |
 | 记忆沉淀 / 踩坑归档 | memory（写入规范，见 `core/memory-skill.md`）；过期清理联动 scheduled-audit |
 
 ### 按对象补充（任何 flavor）
 
-- 页面/路由：所选 flavor 的路由 skill（uniapp / vue-router）
+- 页面/路由：所选 flavor 的路由 skill（<MULTI_PLATFORM_STACK> / vue-router）
 - 组件：component
-- hooks / 组合状态：composables
-- store：pinia
-- 样式：所选 flavor 的 ui-style（uni-app）或 naive-ui（admin）
+- hooks / 组合状态：<COMPOSABLES_LAYER>
+- store：<STATE_LIB>
+- 样式：所选 flavor 的 ui-style（<MULTI_PLATFORM_STACK>）或 <UI_LIB>（admin）
 - 接口：api
-- 平台能力：nativebridge（仅 uni-app）
+- 平台能力：nativebridge（仅 <MULTI_PLATFORM_STACK>）
 - 性能：performance
 - 设计稿/视觉验收：design-analysis、ui-verification、mcp-tools
 - 无设计稿 AI 生成视觉：design-taste（本地化自 taste-skill + impeccable）
@@ -55,17 +55,17 @@
 
 ## 4. flavor 专属补充路由
 
-### uni-app flavor
-- 必读：uniapp / ui-style(uview+UnoCSS) / nativebridge
-- 多端差异 / 条件编译 → uniapp；平台能力（支付/扫码/分享）→ nativebridge
+### <MULTI_PLATFORM_STACK> flavor
+- 必读：<MULTI_PLATFORM_STACK> / ui-style(<UI_LIB>+UnoCSS) / nativebridge
+- 多端差异 / 条件编译 → <MULTI_PLATFORM_STACK>；平台能力（支付/扫码/分享）→ nativebridge
 - 生成文件 pages.json/manifest.json → rules/generated-files-rules
 
 ### admin-naive flavor
-- 必读：naive-ui / vue-router / admin-layout
+- 必读：<UI_LIB> / vue-router / admin-layout
 - 表单/表格 CRUD → admin-table；权限/菜单 → admin-permission
 - 路由 meta / 守卫 → vue-router；布局/标签页 → admin-layout
 - 多后台维度（admin/tenant 类）→ `rules/platform-rules-admin.md`；工程指南（骨架搭建）→ `docs-guide/`（4 篇）
-- **跳过**：uniapp / nativebridge / ui-style(uview 版)
+- **跳过**：<MULTI_PLATFORM_STACK> / nativebridge / ui-style(<UI_LIB> 版)
 
 ## 5. enhancement 触发（跨场景，按需）
 
@@ -91,12 +91,12 @@
 | 编辑路径模式 | 建议必读 skill |
 |-------------|---------------|
 | `<HTTP_LAYER>`、`src/api/**`、`src/services/**` | api |
-| `src/store/**` | pinia |
-| `src/hooks/**` | composables |
+| `src/store/**` | <STATE_LIB> |
+| `src/hooks/**` | <COMPOSABLES_LAYER> |
 | `src/components/**` | component |
-| `src/pages/**`、`src/views/**` | 所选 flavor 的路由 skill、ui-style（uni）/ naive-ui（admin） |
+| `src/pages/**`、`src/views/**` | 所选 flavor 的路由 skill、ui-style（uni）/ <UI_LIB>（admin） |
 | `src/router/**`、`src/layout/**`、`src/directives/**`（admin） | vue-router、admin-layout、admin-permission |
-| `src/utils/**` | nativebridge（uni-app）/ 对应业务 skill |
+| `src/utils/**` | nativebridge（<MULTI_PLATFORM_STACK>）/ 对应业务 skill |
 | `src/types/**` | 不手改（见 generated-files-rules）；改源后重跑生成 |
 | `*.config.ts`、`.husky/**`、`eslint.config.*`、`tsconfig.json` | quality-gates |
 | `.agents/memory/**`（写入 / 维护 memory） | memory |

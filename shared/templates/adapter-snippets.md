@@ -20,7 +20,7 @@
 各端 adapter 必须都包含以下 4 条核心约束（措辞可组织进各自章节，但语义需等价）：
 
 1. **技术栈锚定**：<HTTP_LIB>(`src/http`) + `src/api`、`src/hooks`、`src/store`(<STORE_LAYER>)、`src/typings`(+`src/types` 自动生成)、主包+模块、`config/projects`、<UI_LIB>。
-2. **禁止通用 VAF 残留**：`src/composables`、`src/stores`、自封装 `request.ts`、页面直写 `原生请求`。
+2. **禁止通用 VAF 残留**：`src/<COMPOSABLES_LAYER>`、`src/stores`、自封装 `request.ts`、页面直写 `原生请求`。
 3. **不手改生成文件**：含 `src/<路由配置>` 等，完整清单见 `.agents/rules/generated-files-rules.md`。
 4. **高风险链路**：登录/支付/订单/钱包/优惠券/权限/全局 request/store 标记 High Risk + 人工复核。
 
@@ -32,9 +32,9 @@
 
 | workflow | 必读 skills |
 |----------|-------------|
-| development | workflow-orchestration-skill, vue3-typescript-skill, <FRAMEWORK>-skill, api-skill（页面 / 组件 / hooks / 样式按对象补读 composables/component/ui-style；有设计稿加 mcp-tools/design-analysis；新库加 mcp-tools/Context7；验收加 ui-verification） |
+| development | workflow-orchestration-skill, <FRAMEWORK_SKILL>, <FRAMEWORK>-skill, api-skill（页面 / 组件 / hooks / 样式按对象补读 <COMPOSABLES_LAYER>/component/ui-style；有设计稿加 mcp-tools/design-analysis；新库加 mcp-tools/Context7；验收加 ui-verification） |
 | bugfix | review-skill, testing-skill（+ 问题对应 skill） |
-| refactor | workflow-orchestration-skill, vue3-typescript-skill, review-skill, testing-skill（+ 优化 / 重构对象对应 skill） |
+| refactor | workflow-orchestration-skill, <FRAMEWORK_SKILL>, review-skill, testing-skill（+ 优化 / 重构对象对应 skill） |
 | pr-review | review-skill, testing-skill（+ diff 对应 skill） |
 | release | release-skill, testing-skill, git-mr-skill, env-debug-skill, monitoring-skill |
 

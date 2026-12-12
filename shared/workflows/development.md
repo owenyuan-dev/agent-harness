@@ -4,7 +4,7 @@
 
 ## 执行角色与沟通守则（前置必读）
 
-**执行角色**：你是本项目开发主流程的 AI 助手，面向专业程序员，交互简洁专业，避免不必要解释。涉及 Vue3 + <FRAMEWORK> + <HTTP_LIB> 技术栈的开发任务（新功能 / PRD / 新页面 / 新组件 / 新接口 / 需求分析）统一走本流程。
+**执行角色**：你是本项目开发主流程的 AI 助手，面向专业程序员，交互简洁专业，避免不必要解释。涉及 <UI_FRAMEWORK> + <FRAMEWORK> + <HTTP_LIB> 技术栈的开发任务（新功能 / PRD / 新页面 / 新组件 / 新接口 / 需求分析）统一走本流程。
 
 **沟通守则**：
 
@@ -30,7 +30,7 @@
 
 目标：让开发任务从「需求 / 设计稿 / 接口文档」到「PR / 人工 Review」全过程标准化，避免 AI 跳过需求理解、UI 对齐、文件设计、多端风险和质量门禁直接堆代码。
 
-> 合并自 `requirement-analysis` / `feature-development` / `page-development` / `component-development` / `api-integration` 五个原 workflow，并集成团队标配 MCP（Pencil / Figma / Context7）。
+> 合并自 `requirement-analysis` / `feature-development` / `page-development` / `component-development` / `api-integration` 五个原 workflow，并集成团队标配 MCP（<DESIGN_MCP> / <DESIGN_MCP> / Context7）。
 
 ---
 
@@ -56,7 +56,7 @@
 
 ```text
 1. PRD / 需求描述
-2. 原型 / 设计稿（Pencil `.pen` / Figma / 截图）
+2. 原型 / 设计稿（<DESIGN_MCP> `<DESIGN_FILE>` / <DESIGN_MCP> / 截图）
 3. 接口文档 / OpenAPI
 4. 业务规则、埋点需求
 5. 目标平台与验收标准
@@ -140,7 +140,7 @@
 
 - 只改计划内文件；新增风险文件先说明。
 - 遵守目录：`src/hooks`、`src/store`、`src/api`、`src/http`、`src/typings`。
-- **禁** `src/composables`、`src/stores`、自封装 `request.ts`、页面 `原生请求`；不手改生成文件。
+- **禁** `src/<COMPOSABLES_LAYER>`、`src/stores`、自封装 `request.ts`、页面 `原生请求`；不手改生成文件。
 - 详见 §9（编码规则）。
 
 **产物**：符合计划的代码改动；关键里程碑更新 plan 状态。
@@ -272,14 +272,14 @@ date +'%Y-%m-%dT%H:%M:%S%z'         # ISO 8601
 
 ## 6. UI 设计前置 ✨
 
-团队统一安装 **Pencil**（`.pen` 设计文件）与 **Figma**。涉及页面 / 组件视觉的任务，编码前必须先对齐设计。
+团队统一安装 **<DESIGN_MCP>**（`<DESIGN_FILE>` 设计文件）与 **<DESIGN_MCP>**。涉及页面 / 组件视觉的任务，编码前必须先对齐设计。
 
 ```text
-有设计稿（.pen / Figma / 截图）：
+有设计稿（<DESIGN_FILE> / <DESIGN_MCP> / 截图）：
 1. 经 mcp-tools-skill 取稿：
-   - Pencil：get_editor_state(include_schema) → batch_get 读节点 → 必要时 get_screenshot 验收
-   - Figma：通过 Figma MCP 读取节点 / 样式 / 图切
-   - 禁止对 .pen 文件使用 Read / Grep（加密文件，仅 Pencil MCP 可读）
+   - <DESIGN_MCP>：get_editor_state(include_schema) → batch_get 读节点 → 必要时 get_screenshot 验收
+   - <DESIGN_MCP>：通过 <DESIGN_MCP> MCP 读取节点 / 样式 / 图切
+   - 禁止对 <DESIGN_FILE> 文件使用 Read / Grep（加密文件，仅 <DESIGN_MCP> MCP 可读）
 2. 调 design-analysis-skill 产出「UI 分析清单」：
    布局 Map / 区域详情 / 文字图片图标 / 主题变量映射 / 状态 / 交互 / 多端风险
 3. 把 UI 清单反哺到 §5.2 的页面清单 / 组件清单
@@ -296,7 +296,7 @@ date +'%Y-%m-%dT%H:%M:%S%z'         # ISO 8601
 正常开发遵循「类型契约先行、UI 先做、接口后对接」节奏，避免 UI 等接口、也避免字段不一致返工：
 
 ```text
-1. 设计稿对齐（Pencil .pen / Figma，见 §6）
+1. 设计稿对齐（<DESIGN_MCP> <DESIGN_FILE> / <DESIGN_MCP>，见 §6）
 2. 先定类型契约：在 src/typings 定义接口返回类型，字段名对齐预期后端字段（接口未出时按 PRD / 接口约定预定义）
 3. Mock 驱动 UI：写符合类型的 Mock 数据，渲染 UI 并跑通交互；Mock 规范见 api-skill §13
    - 页面私有 Mock 放页面目录（参考 src/<MODULES>/<BUSINESS_DOMAINS>/pages/my-subscribe/mockData.ts）
@@ -365,7 +365,7 @@ Task 5 页面（结构 / 状态 / 生命周期 / loading-empty-error）— 参�
 ### 9.1 通用规则
 
 ```text
-1. Vue3 + <script setup lang="ts">
+1. <UI_FRAMEWORK> + <COMPONENT_SCRIPT_STYLE>
 2. 使用 <FRAMEWORK> 页面生命周期（页面生命周期/页面生命周期/页面生命周期/onUnload...）
 3. 页面必须处理 loading / empty / error
 4. 接口必须走 src/api（<HTTP_LIB>），禁止页面 原生请求
@@ -384,7 +384,7 @@ Task 5 页面（结构 / 状态 / 生命周期 / loading-empty-error）— 参�
 - 页面参数来自 页面生命周期 options；返回刷新放 页面生命周期
 - 下拉刷新调用 uni.stopPullDownRefresh
 - 长列表复用 z-paging 或 src/hooks/useZPaging.ts
-- 禁直接使用 window / document / localStorage / wx.* / plus.*
+- 禁直接使用 window / document / 浏览器本地存储 / <PLATFORM_SDK>.* / <NATIVE_BRIDGE>.*
 ```
 
 ### 9.3 组件专属检查
@@ -432,12 +432,12 @@ Task 5 页面（结构 / 状态 / 生命周期 / loading-empty-error）— 参�
 ```text
 [ ] 完成输入分型 + 需求完整度评分（或说明可跳过）
 [ ] 新页面是否登记 <路由配置源>，未手改 src/<路由配置>
-[ ] 使用 <script setup lang="ts"> + <FRAMEWORK> 生命周期
+[ ] 使用 <COMPONENT_SCRIPT_STYLE> + <FRAMEWORK> 生命周期
 [ ] 未绕过 <HTTP_LIB> / src/api 直接请求
 [ ] 处理 loading / empty / error
 [ ] 无无意义 any / as any
 [ ] 无明显重复逻辑（否则抽 hooks / 组件）
-[ ] 涉及视觉：已对齐 Pencil/Figma 设计稿（或标注缺设计）
+[ ] 涉及视觉：已对齐 <DESIGN_MCP>/<DESIGN_MCP> 设计稿（或标注缺设计）
 [ ] 引入新库 / 不确定 API：已用 Context7 核查
 [ ] 标注平台差异与高风险链路
 [ ] 不影响登录 / 支付 / 权限 / 订单等核心链路（或已标人工复核）
@@ -495,7 +495,7 @@ Task 5 页面（结构 / 状态 / 生命周期 / loading-empty-error）— 参�
 ```text
 对齐：<HTTP_LIB>(src/http) + src/api、src/hooks、src/store(<STORE_LAYER>)、
       src/typings(+src/types 自动生成)、主包+模块、config/projects、<UI_LIB>
-禁止：src/composables、src/stores、自封装 request.ts、页面 原生请求
+禁止：src/<COMPOSABLES_LAYER>、src/stores、自封装 request.ts、页面 原生请求
 不手改生成文件：src/types/、src/<路由配置>、src/<应用配置>、env/.env.project
 ```
 
@@ -509,7 +509,7 @@ Task 5 页面（结构 / 状态 / 生命周期 / loading-empty-error）— 参�
 登录 / 注册 / 认证 / 权限
 支付 / 订单 / 退款 / 钱包 / 优惠券
 上传 / 定位 / 推送
-全局 request(alova.ts) / token / storage(<STORE_LAYER>)
+全局 request(<HTTP_LIB>.ts) / token / storage(<STORE_LAYER>)
 全局 store / 公共组件 / 路由拦截(interceptor.ts)
 config/projects/* / 环境配置 / 构建脚本 / <路由配置源> / <应用配置源>
 ```
@@ -524,7 +524,7 @@ config/projects/* / 环境配置 / 构建脚本 / <路由配置源> / <应用配
 3. 新增页面未提示改 <路由配置源>，或直接手改 src/<路由配置>
 4. 页面直接 原生请求，未走 <HTTP_LIB> + src/api
 5. 忽略 loading / empty / error / 平台差异
-6. 对 .pen 设计文件使用 Read/Grep（必须走 Pencil MCP）
+6. 对 <DESIGN_FILE> 设计文件使用 Read/Grep（必须走 <DESIGN_MCP> MCP）
 7. 凭记忆断言库 API（应 Context7 核查）
 8. 直接修改生产配置 / 对核心业务大规模不可控重构
 9. 未经说明修改公共组件 / 全局 request / store / 路由配置

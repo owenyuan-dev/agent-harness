@@ -1,16 +1,16 @@
 # `.agents/templates/store-template.md`
 
-> Pinia <BUSINESS_DOMAINS> 模板。配套 `.agents/skills/core/pinia-skill.md`、`.agents/project/state-standard.md`。
-> **技术栈对齐**：`src/store/`（单数，禁止 `src/stores`）、Setup <BUSINESS_DOMAINS>（composition API）、`src/enum/stores.ts` 集中管理 Pinia ID、持久化由 `src/store/<STORE_LAYER>.ts` 插件统一处理（按项目/租户隔离）。
+> <STATE_LIB> Store 模板。配套 `.agents/skills/core/<STATE_LIB>-skill.md`、`.agents/project/state-standard.md`。
+> **技术栈对齐**：`src/store/`（单数，禁止 `src/stores`）、Setup Store（composition API）、`src/enum/stores.ts` 集中管理 <STATE_LIB> ID、持久化由 `src/store/<STORE_LAYER>.ts` 插件统一处理（按项目/租户隔离）。
 > 复制为 `src/store/<module>.ts` 后替换 `<...>` 占位符。
 
-## Setup <BUSINESS_DOMAINS> 模板
+## Setup Store 模板
 
 ```ts
 import type { XxxItem, XxxDetail } from '@/typings/<module>';
 import { StoreName } from '@/enum/stores';
-import { defineStore } from 'pinia';
-import { computed, ref } from 'vue';
+import { defineStore } from '<STATE_LIB>';
+import { computed, ref } from '<UI_FRAMEWORK>';
 
 /**
  * <BUSINESS_DOMAINS> 说明：
@@ -83,9 +83,9 @@ export const useXxxStore = defineStore(StoreName.Xxx, () => {
 // <STORE_LAYER> 插件会根据配置自动读写 storage，key 带 project 前缀
 ```
 
-## Pinia ID（集中管理）
+## <STATE_LIB> ID（集中管理）
 
-> Pinia ID 统一在 `src/enum/stores.ts` 的 `StoreName` 枚举中定义（`jw-store-xxx`），**不要**在 defineStore 第一个参数写裸字符串。
+> <STATE_LIB> ID 统一在 `src/enum/stores.ts` 的 `StoreName` 枚举中定义（`jw-store-xxx`），**不要**在 defineStore 第一个参数写裸字符串。
 
 ```ts
 // src/enum/stores.ts（已有，新增 store 时在此追加）
@@ -98,7 +98,7 @@ export const enum StoreName {
 ## 页面 / hook 中使用
 
 ```ts
-import { storeToRefs } from 'pinia';
+import { storeToRefs } from '<STATE_LIB>';
 import { useXxxStore } from '@/store/<module>';
 
 const xxxStore = useXxxStore();
@@ -144,7 +144,7 @@ const { setList, reset } = xxxStore;
 
 ```text
 1. 禁止目录用 src/stores（通用 VAF 残留）；本项目是 src/store。
-2. 禁止用 Options API 写新 store；统一 Setup <BUSINESS_DOMAINS>（composition API）。
+2. 禁止用 Options API 写新 store；统一 Setup Store（composition API）。
 3. 禁止在 defineStore 写裸字符串 ID；用 src/enum/stores.ts 的 StoreName。
 4. 禁止把单页面 UI 状态（弹窗/loading/tab）放入全局 store。
 5. 禁止 store 直接承担复杂页面跳转 / UI 逻辑（复杂流程进 services/）。

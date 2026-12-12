@@ -17,7 +17,7 @@
 ```text
 ✅ 启用（warning，exit 0）
 - 扫 原生请求 直调
-- 扫 window/document/localStorage 未隔离
+- 扫 浏览器全局对象与本地存储 API 未隔离
 - 扫 any/as any 滥用
 - 扫新页面未配 <路由配置源>
 - 扫生成文件被手改（完整清单见 `.agents/rules/generated-files-rules.md`）

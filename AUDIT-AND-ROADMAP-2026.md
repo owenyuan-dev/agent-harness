@@ -2,7 +2,7 @@
 
 > **审查范围**：
 > 1. 实战最新端资产：`<WORK_REPO>/.agents` + `<WORK_REPO>/scripts`
-> 2. 团队资产集中母仓：`<MONOREPO_ROOT>`（含 `ai-template`、`<release-console>`、`<publisher>`、`jira-workflow`、`<image-tool>`、`<ios-publisher>`）
+> 2. 团队资产集中母仓：`<MONOREPO_ROOT>`（含 `ai-template`、`<release-console>`、`<publisher>`、`<JIRA_TOOLKIT>`、`<image-tool>`、`<ios-publisher>`）
 
 ---
 
@@ -16,8 +16,8 @@
 | **跨会话复利记忆（Compound Memory）** | `.agents/memory/` + `sync-memory.mjs` | Git 入库团队踩坑真源，并与 Claude 私有 `~/.claude/projects/.../memory` 双向同步防丢失 |
 | **研发全生命周期门禁（SDLC Gates）** | `pre-development-review` / `pre-test-check` / `test-impact` / `pre-release-review` / `post-development-retrospective` | 把 DoR / DoD / 影响面评估 / 无指责复盘全部标准化成可调用的 `dev-*` 技能链 |
 | **确定性规则巡检与棘轮门禁** | `<work-repo>/scripts/check-ai-rules.mjs` / `check-coverage-ratchet.ts` / `check-circular-ratchet.mjs` | 自动扫描 Markdown 文档中失效的代码路径、不存在的 `pnpm` 脚本与 >180 天过期规范 |
-| **Jira 读写权限分离工具链** | `packages/jira-workflow`（Python 零依赖 CLI + MCP） | **“MCP 只读查询、CLI 人工确认写状态（dry-run 先行）”** 的安全架构非常成熟（145 单测） |
-| **多端打包发布控制台** | `packages/<release-console>`（Fastify + Node SQLite + Vue3 RBAC） | 把 HBuilderX 打包、证书管理与多市场上架做成三角色权限解耦的内网 Web 平台 |
+| **Jira 读写权限分离工具链** | `packages/<JIRA_TOOLKIT>`（Python 零依赖 CLI + MCP） | **“MCP 只读查询、CLI 人工确认写状态（dry-run 先行）”** 的安全架构非常成熟（145 单测） |
+| **多端打包发布控制台** | `packages/<release-console>`（<NODE_FRAMEWORK> + Node SQLite + <UI_FRAMEWORK> RBAC） | 把 HBuilderX 打包、证书管理与多市场上架做成三角色权限解耦的内网 Web 平台 |
 
 ---
 
@@ -31,7 +31,7 @@
 2. **[Anthropic 官方技能仓 (`github.com/anthropics/skills`)](https://github.com/anthropics/skills)**
    - **核心借鉴点**：官方示范如何把“文档操作 + 确定性校验脚本”绑定在同一个 Skill 文件夹内（Process + Deterministic Script over Pure Text Prompt）。
 3. **[Vercel 官方前端与云原生技能包 (`github.com/vercel-labs/agent-skills`)](https://github.com/vercel-labs/agent-skills)**
-   - **核心借鉴点**：React 19 / Next.js 15 反 AI 俗气写法（消灭滥用 `useEffect` 算派生状态、消灭串行 `await` 瀑布流、RSC 叶子边界下沉）。本次新增的 `flavors/react-nextjs` 已直接吸收其核心规则。
+   - **核心借鉴点**：<UI_FRAMEWORK> / <META_FRAMEWORK> 反 AI 俗气写法（消灭滥用 `useEffect` 算派生状态、消灭串行 `await` 瀑布流、RSC 叶子边界下沉）。本次新增的 `flavors/react-nextjs` 已直接吸收其核心规则。
 
 ### 2. 三大现象级 AI 工程工作流开源项目
 4. **[Superpowers (`github.com/obra/superpowers`)](https://github.com/obra/superpowers)**
@@ -53,13 +53,13 @@
 - **问题实测**：根目录 `README.md` 指引运行 `pnpm --filter ai-template check:adapters`，实际运行报 `Exit status 1`（5 个 `.agents adapter 不存在`）。根因是 `shared/scripts/ai-hooks/sync-adapters.mjs` 硬编码查找 `ROOT/.agents/skills`，在集中源内路径实际是 `shared/skills`。
 - **已修复**：已在 `sync-adapters.mjs` 增加集中源与目标仓双路径自适应识别，现在自检秒过全绿。
 
-### 2. `shared/` 公共层仍残留“Vue3 / uni-app 单栈硬编码”，阻碍多栈通用化
+### 2. `shared/` 公共层仍残留“<UI_FRAMEWORK> / <MULTI_PLATFORM_STACK> 单栈硬编码”，阻碍多栈通用化
 - **代码证据**：
-  - `shared/AGENTS.md` 硬编码了 `vue3-typescript`、`vue-tsc`、`<script setup lang="ts">`；
-  - `shared/scripts/ai-hooks/sync-adapters.mjs` 的 `SKILL_MAP` 把 `vue3-typescript-skill` 写死为所有项目的 `development / refactor` 必读项；
-  - `shared/scripts/ai-hooks/post-edit-check.mjs`（L143–150, L180–185）仍无条件扫描 `window / document / localStorage` 报“跨端未隔离”以及扫描 `pages.config.ts`——**一旦装进 React Web 或 Node/Python 后端项目，每次改代码都会产生误报警**！
+  - `shared/AGENTS.md` 硬编码了 `<FRAMEWORK>`、`<TYPE_CHECKER>`、`<COMPONENT_SCRIPT_STYLE>`；
+  - `shared/scripts/ai-hooks/sync-adapters.mjs` 的 `SKILL_MAP` 把 `<FRAMEWORK_SKILL>` 写死为所有项目的 `development / refactor` 必读项；
+  - `shared/scripts/ai-hooks/post-edit-check.mjs`（L143–150, L180–185）仍无条件扫描 `window / document / 浏览器本地存储` 报“跨端未隔离”以及扫描 `<ROUTE_CONFIG_FILE>`——**一旦装进 React Web 或 Node/Python 后端项目，每次改代码都会产生误报警**！
   - `shared/.codebuddy-shared/` 内直接含 `vue-typescript-patterns.mdc`。
-- **下一步优化建议**：将 `vue3-typescript / pinia / composables` 从 `shared/` 下沉为 `flavor-vue-base`（或由 `stack-profile.json` 按已装 flavor 动态启用检查规则），让 `shared/` 纯粹保留与语言无关的六阶段 SDLC、Code Review、Security、Git/Release 与 Memory。
+- **下一步优化建议**：将 `<FRAMEWORK> / <STATE_LIB> / <COMPOSABLES_LAYER>` 从 `shared/` 下沉为 `flavor-vue-base`（或由 `stack-profile.json` 按已装 flavor 动态启用检查规则），让 `shared/` 纯粹保留与语言无关的六阶段 SDLC、Code Review、Security、Git/Release 与 Memory。
 
 ### 3. 实战仓 `<work-repo>` 与母仓 `<MONOREPO_ROOT>` 存在明显“反向版本漂移”
 - **差异盘点**：`<work-repo>` 在 2026 年 10–12 月进化的 4 项重要通用资产**尚未回流**到 `<MONOREPO_ROOT>`：
@@ -82,7 +82,7 @@
 - **优化建议**：结合 `git log`（统计含 `AI-Workflow: dev-*` trailer 或计划关联的提交占比、单次 PR 返工 commit 数）与 Jira 工作流数据（提测一次通过率、预估工时 vs 实际耗时偏差），生成 **团队级 AI 效能 ROI 月报**。
 
 ### 7. 开源发布前的目录卫生隔离
-- `<MONOREPO_ROOT>` 根下目前存有 `.claude/settings.local.json`、`.codebuddy/memory`、`.workbuddy/memory`、`.zcode/plans`、`packages/jira-workflow/config.json`、`packages/<miniapp-client>` 等本地或内部记录。对外做“团队 AI 门禁开源项目”时，务必只从 `packages/ai-template` 干净抽取独立公仓。
+- `<MONOREPO_ROOT>` 根下目前存有 `.claude/settings.local.json`、`.codebuddy/memory`、`.workbuddy/memory`、`.zcode/plans`、`packages/<JIRA_TOOLKIT>/config.json`、`packages/<miniapp-client>` 等本地或内部记录。对外做“团队 AI 门禁开源项目”时，务必只从 `packages/ai-template` 干净抽取独立公仓。
 
 ---
 
@@ -90,19 +90,19 @@
 
 已在 `flavors/` 下按 `agentskills.io` 高密度规范新增 **6 大场景层、11 个核心生产级 Skills、6 个 CodeBuddy 自动挂载 `.mdc` 规则**，并升级了 `init-template.mjs`（支持多选叠加与 `--flavor=... --yes` 非交互一键安装）：
 
-1. **React 19 + Next.js 15（`flavors/react-nextjs/`）**
+1. **<UI_FRAMEWORK> + <META_FRAMEWORK>（`flavors/react-nextjs/`）**
    - `react-typescript-skill.md`（反 `useEffect` 派生状态、对称清理、组合模式、严格 TS）
    - `nextjs-app-router-skill.md`（RSC 叶子边界、`Promise.all`/Suspense 防瀑布流、Server Actions 鉴权、SSE 流式 UI）
    - `react-state-query-skill.md`（TanStack Query v5 Key 工厂 + Zustand v5 SSR 防闪烁 + RHF/Zod 同源表单）
 2. **Node.js 后端（`flavors/backend-node/`）**
-   - `nodejs-fastify-nestjs-skill.md`（事件循环防阻塞、三层解耦、有界流式上传、事务外禁慢 RPC、SIGTERM 优雅停机）
+   - `nodejs-backend-skill.md`（事件循环防阻塞、三层解耦、有界流式上传、事务外禁慢 RPC、SIGTERM 优雅停机）
 3. **Python 后端与 AI 引擎（`flavors/backend-python/`）**
-   - `python-fastapi-skill.md`（`async def` 禁同步阻塞、`uv/ruff`、Pydantic v2 严格隔离、SSE `is_disconnected()` 断连止损、Text2SQL AST + 只读角色双保险）
+   - `python-<PY_FRAMEWORK>-skill.md`（`async def` 禁同步阻塞、`uv/ruff`、<SCHEMA_LIB> v2 严格隔离、SSE `is_disconnected()` 断连止损、Text2SQL AST + 只读角色双保险）
 4. **Java 企业后端（`flavors/backend-java/`）**
-   - `java-springboot-skill.md`（Java 21 + Spring Boot 3 四层与 DTO/VO/DO 隔离、雪花 Long 转 String、`@Transactional` 四大失效与大事务红线、防 N+1、WebFlux SSE 透传）
+   - `java-<JAVA_FRAMEWORK>-skill.md`（<JAVA_RUNTIME> + <JAVA_FRAMEWORK> 3 四层与 DTO/VO/DO 隔离、雪花 Long 转 String、`<TX_ANNOTATION>` 四大失效与大事务红线、防 N+1、WebFlux SSE 透传）
 5. **数据库与缓存队列（`flavors/database/`）**
-   - `relational-sql-migration-skill.md`（PostgreSQL/MySQL 类型红线、Expand-Contract 零停机迁移、联合索引与 `EXPLAIN ANALYZE`、CAS/悲观锁与幂等唯一表、`pgvector` HNSW）
-   - `redis-cache-queue-skill.md`（穿透/击穿/雪崩与 AI 缓存租户隔离、**Redis Lua 原子脚本取代非原子多步调用**、BullMQ/ARQ/Celery 极简 Payload 与消费幂等）
+   - `relational-sql-migration-skill.md`（<RELATIONAL_DB>/<RELATIONAL_DB> 类型红线、Expand-Contract 零停机迁移、联合索引与 `EXPLAIN ANALYZE`、CAS/悲观锁与幂等唯一表、`<VECTOR_STORE>` HNSW）
+   - `<CACHE_STORE>-cache-queue-skill.md`（穿透/击穿/雪崩与 AI 缓存租户隔离、**<CACHE_STORE> Lua 原子脚本取代非原子多步调用**、<QUEUE_LIB>/ARQ/Celery 极简 Payload 与消费幂等）
 6. **全栈跨端协同（`flavors/fullstack/`）**
    - `fullstack-contract-delivery-skill.md`（契约先行垂直切片五步法、`int64` 全链路字符串化、零重命名胶水、`X-Request-ID` 贯通）
    - `fullstack-auth-security-skill.md`（双 Token 单飞并发防重刷、服务端派生 `tenant_id` 防水平越权 IDOR、Webhook RawBody 验签 + 事件表幂等、防 SSRF）

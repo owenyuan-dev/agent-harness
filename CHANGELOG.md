@@ -10,8 +10,22 @@
 - `check-skill-spec.mjs`：frontmatter 三件套硬校验 + 行数软提醒，接入 `npm run check` 与 CI
 - 真 skill（core + flavor，共 63 个）补齐 `name` / `description` / `applicable_flavors`
 
+### Added（吸收生产项目实战沉淀）
+- `flavors/fullstack/skills/contract-sync-skill.md`：契约真源三层 + MANIFEST 锚定 + 四态 diff + wire 三红线的实战版规范
+- `shared/scripts/contract-check.mjs` + `contract-check.manifest.json`：枚举/字典四态 diff（一致/出入/子集视图/已知分歧），fail-loud exit 2/1，opt-in 空配置跳过；`check:contract` 已进目标项目 snippet
+- `shared/rules/memory-recall-rules.md`：显式 Grep 召回、不整读索引、**没有任何工具自动注入团队记忆**的真相
+- `shared/rules/runtime-verify-rules.md`：页面/交互类改动后 dev + 浏览器验证，启动前查端口不重复起
+- `shared/rules/planning-rules.md`：plan 分档硬规则 + 生命周期 + **SDD 可选（非强制）**的生产结论
+- `shared/agents/ui-ux-designer.md`：无设计稿场景的只读 UI 方案 agent（第 6 个 Subagent）
+- `shared/skills/STRUCTURE.md`：core skill 11 子目录分层蓝图（保留扁平文件名以兼容引用）
+- `.spec-workflow/` 增 proposal / spec-delta 模板、specs/INDEX、changes/README
+
 ### Changed
-- `post-edit-check.mjs`：`.vue` script-setup 检查改为仅 Vue 系 flavor 启用，消除 React Web / 后端项目误报
+- **通用化**：`shared/` 与根文档中约 90 个文件的具体框架 / 库 / 工具 / 路径写法改为 `<UPPER_SNAKE_CASE>` 占位符或抽象表述，消除 AUDIT §二.2 长期欠账；`flavors/` 栈专属内容保持不变
+- 新增 `check-neutrality.mjs` 通用性门禁（扫描 `shared/` 与根文档），接入 `npm run check` 与 CI
+- `post-edit-check.mjs`：组件脚本写法检查改为仅对应 flavor 启用，消除纯 Web / 后端项目误报
+- `shared/hooks/validation-checklist.md`：新增 **R 审查档**（审本次改动而非重跑全仓）+ 运行时验证与记忆召回联动
+- `shared/skills/core/memory-skill.md`：正文改为生产验证的**根因 / 修法 / 关联**三段式，纠正自动 recall 的错误认知
 - 文档接入 preset 用法（README / QUICKSTART）
 
 ## [0.2.0] - 2026-12-12

@@ -4,7 +4,7 @@
 
 ## 1. Workflow 目标
 
-本 Workflow 用于规范 Vue3 + <FRAMEWORK> + <HTTP_LIB> 项目的 Pull Request Review 流程。
+本 Workflow 用于规范 <UI_FRAMEWORK> + <FRAMEWORK> + <HTTP_LIB> 项目的 Pull Request Review 流程。
 
 目标是让 AI 在 PR 阶段帮助团队完成第一轮质量检查，提前发现明显问题，并输出统一格式的 Review 结果，提升协作效率。
 
@@ -54,7 +54,7 @@ AI Review 前需要尽量提供：
 ↓
 识别影响范围
 ↓
-检查 Vue 规范
+检查 <UI_FRAMEWORK> 规范
 ↓
 检查 <FRAMEWORK> 规范
 ↓
@@ -136,7 +136,7 @@ AI 需要按文件类型 Review。
 检查：
 
 ```text
-Vue3 规范
+<UI_FRAMEWORK> 规范
 TypeScript 类型
 页面生命周期
 组件职责
@@ -220,12 +220,12 @@ H5：
 - 是否使用浏览器专属 API
 
 微信小程序：
-- 是否有 wx.* 依赖
+- 是否有 <PLATFORM_SDK>.* 依赖
 - 是否有审核风险
 - 是否有原生组件层级风险
 
 App：
-- 是否有 plus.* 依赖
+- 是否有 <NATIVE_BRIDGE>.* 依赖
 - 是否有权限变化
 - 是否需要真机验证
 

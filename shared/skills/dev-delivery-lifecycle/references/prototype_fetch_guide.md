@@ -1,14 +1,14 @@
-# 内网原型抓取操作手册（playwright-mcp-server）
+# 内网原型抓取操作手册（<BROWSER_MCP>-mcp-server）
 
-> **用途**：当原型地址为内网 HTTP 地址（如 `http://<INTERNAL_HOST>:8080/...`），`web_fetch` 工具会自动将 HTTP 升级为 HTTPS 导致抓取失败，此时**必须**使用 `playwright-mcp-server` MCP 工具通过真实浏览器抓取原型内容。
+> **用途**：当原型地址为内网 HTTP 地址（如 `http://<INTERNAL_HOST>:8080/...`），`web_fetch` 工具会自动将 HTTP 升级为 HTTPS 导致抓取失败，此时**必须**使用 `<BROWSER_MCP>-mcp-server` MCP 工具通过真实浏览器抓取原型内容。
 >
-> **适用原型类型**：Axure RP、Figma（需登录）、墨刀、本地 HTML 等
+> **适用原型类型**：Axure RP、<DESIGN_MCP>（需登录）、墨刀、本地 HTML 等
 
 ---
 
 ## 0. 前置条件
 
-1. 已连接 `playwright-mcp-server` MCP 服务
+1. 已连接 `<BROWSER_MCP>-mcp-server` MCP 服务
 2. 浏览器可访问内网（同一网络环境）
 3. 原型地址可正常打开
 
@@ -21,16 +21,16 @@
 ```text
 Step 0: mcp_get_tool_description（批量获取工具 schema）
         ↓
-Step 1: playwright_navigate（导航到原型 URL）
+Step 1: <BROWSER_MCP>_navigate（导航到原型 URL）
         ↓
-Step 2: playwright_get_visible_text（获取顶层文本）
+Step 2: <BROWSER_MCP>_get_visible_text（获取顶层文本）
         ↓ 判断是否为 Axure（文本稀疏）
 Step 3a: 普通 HTML → 直接使用 Step 2 的文本
-Step 3b: Axure/iframe 内容 → playwright_evaluate（提取 iframe 内文本）
+Step 3b: Axure/iframe 内容 → <BROWSER_MCP>_evaluate（提取 iframe 内文本）
         ↓
-Step 4: playwright_screenshot（截图存档）
+Step 4: <BROWSER_MCP>_screenshot（截图存档）
         ↓ 多页面原型
-Step 5: playwright_click / playwright_navigate（切换页面，重复 Step 2-4）
+Step 5: <BROWSER_MCP>_click / <BROWSER_MCP>_navigate（切换页面，重复 Step 2-4）
 ```
 
 ---
@@ -41,12 +41,12 @@ Step 5: playwright_click / playwright_navigate（切换页面，重复 Step 2-4�
 
 ```text
 mcp_get_tool_description({
-  toolRequests: "[['playwright-mcp-server','playwright_navigate'],
-                  ['playwright-mcp-server','playwright_get_visible_text'],
-                  ['playwright-mcp-server','playwright_get_visible_html'],
-                  ['playwright-mcp-server','playwright_evaluate'],
-                  ['playwright-mcp-server','playwright_screenshot'],
-                  ['playwright-mcp-server','playwright_click']]"
+  toolRequests: "[['<BROWSER_MCP>-mcp-server','<BROWSER_MCP>_navigate'],
+                  ['<BROWSER_MCP>-mcp-server','<BROWSER_MCP>_get_visible_text'],
+                  ['<BROWSER_MCP>-mcp-server','<BROWSER_MCP>_get_visible_html'],
+                  ['<BROWSER_MCP>-mcp-server','<BROWSER_MCP>_evaluate'],
+                  ['<BROWSER_MCP>-mcp-server','<BROWSER_MCP>_screenshot'],
+                  ['<BROWSER_MCP>-mcp-server','<BROWSER_MCP>_click']]"
 })
 ```
 
@@ -58,8 +58,8 @@ mcp_get_tool_description({
 
 ```text
 mcp_call_tool({
-  serverName: "playwright-mcp-server",
-  toolName: "playwright_navigate",
+  serverName: "<BROWSER_MCP>-mcp-server",
+  toolName: "<BROWSER_MCP>_navigate",
   arguments: {
     "url": "http://<INTERNAL_HOST>:8080/SAAS/.../page.html",
     "waitUntil": "networkidle",
@@ -79,8 +79,8 @@ mcp_call_tool({
 
 ```text
 mcp_call_tool({
-  serverName: "playwright-mcp-server",
-  toolName: "playwright_get_visible_text",
+  serverName: "<BROWSER_MCP>-mcp-server",
+  toolName: "<BROWSER_MCP>_get_visible_text",
   arguments: {}
 })
 ```
@@ -102,12 +102,12 @@ mcp_call_tool({
 JSON.stringify(Array.from(document.querySelectorAll('iframe')).map(f => ({id: f.id, name: f.name, src: f.src})))
 ```
 
-> ⚠️ **常见错误**：在 `playwright_evaluate` 的 script 中使用 `return` 会报错 `Illegal return statement`。必须使用**表达式形式**（最后一行作为返回值）。
+> ⚠️ **常见错误**：在 `<BROWSER_MCP>_evaluate` 的 script 中使用 `return` 会报错 `Illegal return statement`。必须使用**表达式形式**（最后一行作为返回值）。
 
 ```text
 mcp_call_tool({
-  serverName: "playwright-mcp-server",
-  toolName: "playwright_evaluate",
+  serverName: "<BROWSER_MCP>-mcp-server",
+  toolName: "<BROWSER_MCP>_evaluate",
   arguments: {
     "script": "JSON.stringify(Array.from(document.querySelectorAll('iframe')).map(f => ({id: f.id, name: f.name, src: f.src})))"
   }
@@ -126,8 +126,8 @@ const f = document.getElementById('mainFrame');
 
 ```text
 mcp_call_tool({
-  serverName: "playwright-mcp-server",
-  toolName: "playwright_evaluate",
+  serverName: "<BROWSER_MCP>-mcp-server",
+  toolName: "<BROWSER_MCP>_evaluate",
   arguments: {
     "script": "const f = document.getElementById('mainFrame'); (f.contentDocument || f.contentWindow.document).body.innerText"
   }
@@ -149,8 +149,8 @@ mcp_call_tool({
 
 ```text
 mcp_call_tool({
-  serverName: "playwright-mcp-server",
-  toolName: "playwright_get_visible_html",
+  serverName: "<BROWSER_MCP>-mcp-server",
+  toolName: "<BROWSER_MCP>_get_visible_html",
   arguments: {"cleanHtml": true, "maxLength": 5000}
 })
 ```
@@ -175,8 +175,8 @@ JSON.stringify(
 
 ```text
 mcp_call_tool({
-  serverName: "playwright-mcp-server",
-  toolName: "playwright_screenshot",
+  serverName: "<BROWSER_MCP>-mcp-server",
+  toolName: "<BROWSER_MCP>_screenshot",
   arguments: {
     "name": "原型页面名",
     "fullPage": true,
@@ -207,8 +207,8 @@ Axure URL 的 hash 格式：`#id={pageId}&p={pageName}&g={序号}`
 
 ```text
 mcp_call_tool({
-  serverName: "playwright-mcp-server",
-  toolName: "playwright_navigate",
+  serverName: "<BROWSER_MCP>-mcp-server",
+  toolName: "<BROWSER_MCP>_navigate",
   arguments: {
     "url": "http://<INTERNAL_HOST>:8080/.../#id=需求说明页id&p=需求说明&g=1",
     "waitUntil": "networkidle"
@@ -222,13 +222,13 @@ Axure 左侧站点树节点可通过 CSS 选择器点击：
 
 ```text
 mcp_call_tool({
-  serverName: "playwright-mcp-server",
-  toolName: "playwright_click",
+  serverName: "<BROWSER_MCP>-mcp-server",
+  toolName: "<BROWSER_MCP>_click",
   arguments: {"selector": ".sitemapPageLink[pageName='需求说明']"}
 })
 ```
 
-> 站点树选择器可能因 Axure 版本不同而变化，建议先用 `playwright_get_visible_html` 查看站点树结构。
+> 站点树选择器可能因 Axure 版本不同而变化，建议先用 `<BROWSER_MCP>_get_visible_html` 查看站点树结构。
 
 ### 7.3 遍历策略
 
@@ -252,25 +252,25 @@ mcp_call_tool({
 mcp_get_tool_description({toolRequests: "[[...6个工具...]]"})
 
 # Step 1: 导航
-mcp_call_tool(playwright_navigate, {url: "http://<INTERNAL_HOST>:8080/SAAS/.../#id=byc6n6&p=抽奖活动&g=1", waitUntil: "networkidle", timeout: 30000})
+mcp_call_tool(<BROWSER_MCP>_navigate, {url: "http://<INTERNAL_HOST>:8080/SAAS/.../#id=byc6n6&p=抽奖活动&g=1", waitUntil: "networkidle", timeout: 30000})
 
 # Step 2: 获取顶层文本（稀疏 → 判定为 Axure）
-mcp_call_tool(playwright_get_visible_text, {})
+mcp_call_tool(<BROWSER_MCP>_get_visible_text, {})
 # 返回: "CLOSE\n抽奖活动\n(2 of 3)\n..." → 文本稀疏
 
 # Step 3b: 提取 iframe
-mcp_call_tool(playwright_evaluate, {script: "JSON.stringify(Array.from(document.querySelectorAll('iframe')).map(f=>({id:f.id,name:f.name,src:f.src})))"})
+mcp_call_tool(<BROWSER_MCP>_evaluate, {script: "JSON.stringify(Array.from(document.querySelectorAll('iframe')).map(f=>({id:f.id,name:f.name,src:f.src})))"})
 # 返回: "[{\"id\":\"mainFrame\",...}]"
 
-mcp_call_tool(playwright_evaluate, {script: "const f=document.getElementById('mainFrame');(f.contentDocument||f.contentWindow.document).body.innerText"})
+mcp_call_tool(<BROWSER_MCP>_evaluate, {script: "const f=document.getElementById('mainFrame');(f.contentDocument||f.contentWindow.document).body.innerText"})
 # 返回: "有门槛\n消费满\n元\n件\n观看时长\n直播间满足观看条件，可参与抽奖\n...实物奖品\n优惠券\n现金红包\n..."
 
 # Step 4: 截图
-mcp_call_tool(playwright_screenshot, {name: "lottery_activity", fullPage: true, savePng: true})
+mcp_call_tool(<BROWSER_MCP>_screenshot, {name: "lottery_activity", fullPage: true, savePng: true})
 
 # Step 5: 遍历其他页面（需求说明页 g=1, APP端 g=3 等）
-mcp_call_tool(playwright_navigate, {url: "http://<INTERNAL_HOST>:8080/.../#id=需求说明&p=需求说明&g=1"})
-mcp_call_tool(playwright_evaluate, {script: "const f=document.getElementById('mainFrame');(f.contentDocument||f.contentWindow.document).body.innerText"})
+mcp_call_tool(<BROWSER_MCP>_navigate, {url: "http://<INTERNAL_HOST>:8080/.../#id=需求说明&p=需求说明&g=1"})
+mcp_call_tool(<BROWSER_MCP>_evaluate, {script: "const f=document.getElementById('mainFrame');(f.contentDocument||f.contentWindow.document).body.innerText"})
 # ... 重复
 ```
 
@@ -299,19 +299,19 @@ mcp_call_tool(playwright_evaluate, {script: "const f=document.getElementById('ma
 
 | 问题 | 原因 | 解决方案 |
 |------|------|---------|
-| `web_fetch` 返回 "fetch failed" | HTTP 被强制升级为 HTTPS，内网 IP 无 HTTPS | 改用 playwright-mcp-server |
-| `playwright_evaluate` 报 "Illegal return statement" | script 中使用了 `return` | 改为表达式形式，最后一行作为返回值 |
-| `playwright_get_visible_text` 返回稀疏文本 | Axure 内容在 iframe 内 | 使用 `playwright_evaluate` 提取 `mainFrame` iframe 内容 |
+| `web_fetch` 返回 "fetch failed" | HTTP 被强制升级为 HTTPS，内网 IP 无 HTTPS | 改用 <BROWSER_MCP>-mcp-server |
+| `<BROWSER_MCP>_evaluate` 报 "Illegal return statement" | script 中使用了 `return` | 改为表达式形式，最后一行作为返回值 |
+| `<BROWSER_MCP>_get_visible_text` 返回稀疏文本 | Axure 内容在 iframe 内 | 使用 `<BROWSER_MCP>_evaluate` 提取 `mainFrame` iframe 内容 |
 | iframe `src` 为 `about:blank` | Axure 动态渲染，src 不反映真实地址 | 正常现象，通过 `contentDocument.body.innerText` 仍可获取内容 |
 | 导航超时 | Axure 资源加载慢 | 增加 `timeout` 到 60000ms |
-| 站点树点击无效 | CSS 选择器不匹配 | 先用 `playwright_get_visible_html` 查看站点树 DOM 结构 |
+| 站点树点击无效 | CSS 选择器不匹配 | 先用 `<BROWSER_MCP>_get_visible_html` 查看站点树 DOM 结构 |
 | 截图无法被 AI 读取 | 模型不支持图片输入 | 截图主要用于人工对照和交付报告附件，AI 依赖文本提取 |
 
 ---
 
 ## 11. 与其他抓取方式的对比
 
-| 维度 | web_fetch | playwright-mcp-server | Python parse_prototype.py |
+| 维度 | web_fetch | <BROWSER_MCP>-mcp-server | Python parse_prototype.py |
 |------|-----------|----------------------|--------------------------|
 | HTTP 内网地址 | ❌ 强制升级 HTTPS 失败 | ✅ 真实浏览器，支持 HTTP | ✅ 需配置代理或内网访问 |
 | HTTPS 公网地址 | ✅ | ✅ | ✅ |
@@ -322,4 +322,4 @@ mcp_call_tool(playwright_evaluate, {script: "const f=document.getElementById('ma
 | 速度 | ⚡ 最快 | 🐢 较慢（浏览器启动） | ⚡ 快 |
 | **推荐场景** | 公网静态页面 | **内网原型/需登录/Dynamic** | 批量处理本地 HTML |
 
-**决策原则**：内网 HTTP 地址 → **必选 playwright-mcp-server**
+**决策原则**：内网 HTTP 地址 → **必选 <BROWSER_MCP>-mcp-server**

@@ -30,7 +30,7 @@ init 后 `.agents/project/` 是骨架占位（含源项目示例，已部分占�
 按需填：
 - [ ] `state-standard.md` — 状态层（`<STORE_LAYER>`）
 - [ ] `ui-standard.md` — UI 库 / 样式约定（`<UI_LIB>`）
-- [ ] `platform-differences.md` — 平台差异 / 条件编译（uni-app 场景；admin 跳过）
+- [ ] `platform-differences.md` — 平台差异 / 条件编译（<MULTI_PLATFORM_STACK> 场景；admin 跳过）
 - [ ] `release-standard.md` — 发布流程（多项目时配合 multi-project 增强）
 
 > 💡 模板零运行时依赖（ai-hooks 纯 Node 内置，skills/workflows 是文档），**无需 `pnpm install` 模板本身**。各 flavor 的 `package.json.snippet` 是依赖建议清单，按需手动加到你项目的 `package.json`。
@@ -45,21 +45,21 @@ init 后 `.agents/project/` 是骨架占位（含源项目示例，已部分占�
 
 ### 技术栈核心
 
-- [ ] `<HTTP_LIB>` — 请求库名（如 `Alova` / `axios`）
-- [ ] `<HTTP_LAYER>` — 请求层实例路径（如 `src/http/alova.ts` / `src/api/request.ts`）
+- [ ] `<HTTP_LIB>` — 请求库名（如 `<HTTP_LIB>` / `axios`）
+- [ ] `<HTTP_LAYER>` — 请求层实例路径（如 `src/http/<HTTP_LIB>.ts` / `src/api/request.ts`）
 - [ ] `<HTTP_CALLER>` — 业务调用形式（如 `http.Get<T>` / `request.get<T>`）
-- [ ] `<UI_LIB>` — UI 组件库名（如 `uview-plus` / `naive-ui`）
+- [ ] `<UI_LIB>` — UI 组件库名（如 `<UI_LIB>` / `<UI_LIB>`）
 - [ ] `<UI_LIB_PREFIX>` — 组件前缀（如 `up-` / `N`）
-- [ ] `<STORE_LAYER>` — 持久化层方案（如 `uniStorage` / `pinia-persistedstate` / `localStorage`）
-- [ ] `<FRAMEWORK>` — 框架名（如 `uni-app`；admin Web 项目填 `vue-router SPA` 或删去相关句）
+- [ ] `<STORE_LAYER>` — 持久化层方案（如 `uniStorage` / `<STATE_LIB>-persistedstate` / `浏览器本地存储`）
+- [ ] `<FRAMEWORK>` — 框架名（如 `<MULTI_PLATFORM_STACK>`；admin Web 项目填 `vue-router SPA` 或删去相关句）
 - [ ] `<CSS_SOLUTION>` — 样式方案（如 `UnoCSS 原子类` / `SCSS`）
-- [ ] `<NAVBAR>` — uni-app 导航栏组件名（如 `up-navbar`；admin 项目删去相关句）
+- [ ] `<NAVBAR>` — <MULTI_PLATFORM_STACK> 导航栏组件名（如 `up-navbar`；admin 项目删去相关句）
 
 ### 项目事实
 
 - [ ] `<PROJECT_NAME>` — 项目名（project-overview 项目定位）
 - [ ] `<BUSINESS_DOMAINS>` — 你的业务模块/分包名清单（用于 api-skill 的 API 文件示例、git-mr 的 scope 白名单、subagent 委派示例）
-- [ ] `<MODULES>` — 模块/分包目录名（如 `subPackages`；folder-structure 与 rules 引用）
+- [ ] `<MODULES>` — 模块/分包目录名（如 `<SUBPACKAGE_DIR>`；folder-structure 与 rules 引用）
 - [ ] `<GEN_FILES>` — 你的生成文件清单（除模板默认的，补充项目特有的）
 - [ ] `<PLATFORMS>` — 目标平台清单（如 `H5/MP-WEIXIN/APP-PLUS` / `浏览器 SPA`）
 
@@ -71,19 +71,19 @@ init 后 `.agents/project/` 是骨架占位（含源项目示例，已部分占�
 
 ## 二、flavor 专属（只填你选中的那个）
 
-### (A) uni-app flavor
+### (A) <MULTI_PLATFORM_STACK> flavor
 
 - [ ] `<ROUTING>` = `pages.json + uni.*`
 - [ ] 分包清单（主包 + N 个分包，对应 `config/sub-packages.ts` 或等价物）
 - [ ] 多端验证矩阵（H5 / 微信小程序 / App / 鸿蒙 / 支付宝 / 抖音，按实际启用）
 - [ ] 平台能力 adapter 清单（支付/分享/扫码/上传/推送，哪些已封装到 nativeBridge）
-- [ ] 页面/应用配置源：参考 `flavors/uni-app/project/` 的 pages.config.ts.example / manifest.config.ts.example / uno.config.ts.example 复制到项目根并替换占位
+- [ ] 页面/应用配置源：参考 `flavors/<MULTI_PLATFORM_STACK>/project/` 的 <ROUTE_CONFIG_FILE>.example / <APP_MANIFEST_FILE>.example / uno.config.ts.example 复制到项目根并替换占位
 
 ### (B) admin-naive flavor
 
 **通用**
 - [ ] `<ROUTING>` = `vue-router`（确认 history / hash 模式；**选定后锁定**，见 vue-router-skill §3）
-- [ ] 请求层决策：axios 还是 alova（填 `<HTTP_LIB>`）
+- [ ] 请求层决策：axios 还是 <HTTP_LIB>（填 `<HTTP_LIB>`）
 - [ ] 样式方案决策：SCSS / CSS Module / 其他（本 flavor 不引入 UnoCSS）
 - [ ] Layout 目录名：`src/layout/`（单数）还是 `src/layouts/`（admin-layout-skill §3）
 
@@ -126,13 +126,13 @@ init 后 `.agents/project/` 是骨架占位（含源项目示例，已部分占�
 - [ ] `<BRAND_COLOR>` — 品牌主色（每项目一个，如 `#25C7A5`）
 - [ ] 预设清单（预设名 → 主色映射）
 - [ ] 32 token 封闭色板：文字 4 档 / 边框 3 档 / 背景 / 状态色（按项目确认）
-- [ ] 暗黑策略（uni-app：uview-plus setConfig；admin：NConfigProvider.theme）
-- [ ] uni-app 适配段确认（--up-* 桥接）/ admin 适配段确认（NConfigProvider overrides）
+- [ ] 暗黑策略（<MULTI_PLATFORM_STACK>：<UI_LIB> setConfig；admin：NConfigProvider.theme）
+- [ ] <MULTI_PLATFORM_STACK> 适配段确认（--up-* 桥接）/ admin 适配段确认（NConfigProvider overrides）
 
 ### monitoring（错误监控 + 性能 + 埋点）⛔ 历史参考
 
-- [ ] `<ERROR_SDK>` — 错误监控 SDK（uni-app：Aegis / Sentry-capacitor；admin：Sentry）
-- [ ] `<WEB_VITALS_LIB>` — 性能指标库（admin：web-vitals；uni-app 多端需另选）
+- [ ] `<ERROR_SDK>` — 错误监控 SDK（<MULTI_PLATFORM_STACK>：Aegis / Sentry-capacitor；admin：Sentry）
+- [ ] `<WEB_VITALS_LIB>` — 性能指标库（admin：web-vitals；<MULTI_PLATFORM_STACK> 多端需另选）
 - [ ] `<BIZ_TRACK_SCHEMA>` — 业务埋点事件协议（事件名 / 参数 / 触发时机）
 - [ ] `<BIZ_USER_SCOPE>` — 业务用户标识字段（如 <BIZ_USER_ID> 的语义）
 - [ ] `<MONITOR_LAYER>` — 监控层路径（如 `src/utils/monitor/`）

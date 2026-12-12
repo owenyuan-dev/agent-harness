@@ -8,11 +8,20 @@
 校验按「何时全量、何时增量」分级，避免每次改码都跑全量 lint/type-check/test 导致多任务并行卡顿：
 
 - **L0 执行中（改码循环内）— 零 CLI 校验**：不跑 lint / type-check / test / 构建；依赖 IDE 诊断 + post-edit-check 静态规则 + AI 自查。构建验证仅限用户明确要求或改动涉及构建链路。
-- **L1 任务收尾（默认档，本次有代码改动）— 只跑增量**：`pnpm exec eslint <改动文件>`（秒级）+ 项目可用的增量测试（如 `test:related`）；类型增量可选（类型/逻辑复杂时）；**不跑全量**；多命令串行不并行（防卡顿）。
+- **L1 任务收尾（默认档，本次有代码改动）— 只跑增量**：`pnpm exec eslint <改动文件>`（秒级）+ 项目可用的增量测试（如 `test:related`）；类型增量可选（类型/逻辑复杂时）；页面 / 交互 / 样式 / 路由 / 请求对接类改动**必做运行时验证**（见 `.agents/rules/runtime-verify-rules.md`）；**不跑全量**；多命令串行不并行（防卡顿）。
 - **L2a 提交档（触发词：提交 / commit）— 增量，分钟内**：类型增量检查必跑（`pnpm type-check` 或项目的增量类型命令）；lint / spec 若已由 pre-commit 的 lint-staged 自动兜底，AI 不必主动重复，报告注明「L2a，lint/spec 走 hook」。
-- **L2b 全量档（触发词：审查 / 检查 / 自审 / code review / 提测 / 上线 / release / PR review；流程节点 pr-review / pre-test-check / release / jira-submit-test）**：全量 `pnpm lint` + 全量 `pnpm test`（未配置测试框架的项目以 lint + type-check + 自测 Checklist 替代）+ 类型增量；构建按对应 workflow；两次连续任务的同一预存失败可引用上轮结果（注明出处）。
+- **R 审查档（触发词：审查 / 检查 / 自审 / code review / review / PR 阅读）— 审本次改动，不是重跑全仓**：
+  - 先取范围（项目的 `review:scope` 或 git diff + 域分布 + 高风险面 + 契约层）。
+  - 三圈阅读：① 本次 diff 逐行 → ② 一跳关联（被改模块引用方 + 对应 spec 是否仍成立）→ ③ 全仓仅在命中高风险 / 契约层时扩到引用面。
+  - 校验只用增量（`check:changed` + `test:changed`，契约层/复杂逻辑再加 `type-check:changed`）；**不跑全量 lint / test**——CI 已按路径分流承担全量。
+  - 两次连续任务的同一预存失败可引用上轮结果（注明出处）。
+- **L2b 全量档（触发词：提测 / 上线 / release / 合并前最终判定；流程节点 dev-pre-test-check / dev-release / dev-jira-submit-test）**：全量 `pnpm lint` + 全量 `pnpm test`（未配置测试框架的项目以 lint + type-check + 自测 Checklist 替代）+ 类型增量；构建按对应 workflow；两次连续任务的同一预存失败可引用上轮结果（注明出处）。
 
 **不可降级例外**：命中类型契约层（`src/typings/` / `src/api/` / `src/types/` / 请求层目录）时，即使 L1 也必须跑全量 `pnpm type-check` 并修复全部使用方。
+
+**dev server 进程纪律**（运行时验证联动）：启动前先查端口，已有实例直接复用、不重复启动（重复进程树可达数 GB）；需要启动时用后台任务方式、日志落文件；不是自己拉起的实例用完不要关，确需停止时只停自己那一个。详见 `.agents/rules/runtime-verify-rules.md`。
+
+**记忆召回**：任务开始时按 `.agents/rules/memory-recall-rules.md` 显式 Grep 检索记忆；**不要整读 `MEMORY.md`**，也没有任何工具会自动注入团队记忆。
 
 ## 标准输出五项（必检）
 
@@ -21,7 +30,7 @@ AI 结束任务前，输出必须包含以下五项。`stop-validate.mjs` 扫描
 - [ ] **Summary** — 改动摘要
 - [ ] **Changed Files** — 变更文件清单
 - [ ] **Platform Risks** — 平台风险（多端项目列受影响平台；Web 单端项目写「无跨端影响」或浏览器兼容性风险）
-- [ ] **Tests / Validation** — 测试与验证情况（按上方「分级校验策略」执行并**注明档位** L1/L2a/L2b；未配置测试框架时至少 `pnpm lint` + `pnpm type-check` + 关键路径手测）
+- [ ] **Tests / Validation** — 测试与验证情况（按上方「分级校验策略」执行并**注明档位** L0/L1/L2a/R/L2b；L1 写明增量命令与结果，页面/交互类写明 dev 实例 + 浏览器验证了哪些页面、结果如何，没做要写原因；R/L2b 写明审查/全量命令与结果；契约层例外须注明全量 type-check 结果）
 - [ ] **Human Review Focus** — 人工复核重点
 
 > 若缺失：AI 不应直接结束，应继续补充。
@@ -71,7 +80,7 @@ AI 结束任务前，输出必须包含以下五项。`stop-validate.mjs` 扫描
 `post-edit-check.mjs` 在文件编辑后扫描（git diff 变更文件）：
 
 - [ ] 页面是否直连原生请求 API（须走 `<HTTP_LIB>` + `src/api`）
-- [ ] `window` / `document` / `localStorage` 是否平台分支隔离
+- [ ] `window` / `document` / `浏览器本地存储` 是否平台分支隔离
 - [ ] 是否出现无意义 `any` / `as any`
 - [ ] 新页面是否登记 `<路由配置源>`（新增 `src/pages/**` 或 `src/<MODULES>/**/pages/**` 时）
 - [ ] 生成文件是否被手改（完整清单见 `.agents/rules/generated-files-rules.md`）

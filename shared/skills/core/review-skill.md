@@ -49,7 +49,7 @@ P3 Minor:
 1. 需求和 PR 背景是否完整。
 2. Diff 是否符合目标。
 3. 是否涉及高风险业务或文件。
-4. Vue3 / TypeScript 规范。
+4. <UI_FRAMEWORK> / TypeScript 规范。
 5. <FRAMEWORK> 生命周期、导航、平台分支。
 6. API / HTTP / <BUSINESS_DOMAINS> / Service 层级。
 7. 页面状态：loading、empty、error、refresh、pagination。
@@ -66,7 +66,7 @@ P3 Minor:
 
 - 登录、认证、权限。
 - 支付、订单、退款、钱包、优惠券。
-- 全局 request(`alova.ts`)、token、storage(`<STORE_LAYER>`)。
+- 全局 request(`<HTTP_LIB>.ts`)、token、storage(`<STORE_LAYER>`)。
 - 全局 store、路由拦截(`interceptor.ts`)、公共组件、平台 adapter/nativeBridge。
 - `<路由配置源>`、`<应用配置源>`、`config/projects/*`。
 - 环境、构建、发布脚本。

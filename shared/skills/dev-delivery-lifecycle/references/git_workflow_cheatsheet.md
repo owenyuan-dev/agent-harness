@@ -124,7 +124,7 @@ feature/{PARENT_KEY}-{TASK_INDEX}-{short-name}
 |------|------|
 | 支付相关 | `fix(pay): TASK-4902-05 修复支付回调\n\n⚠️ High Risk: 金融操作` |
 | 提现/钱包 | `feat(wallet): TASK-4902-10 提现功能\n\n⚠️ High Risk: 金融操作` |
-| 全局请求层 | `refactor(http): TASK-4902-08 alova优化\n\n⚠️ High Risk: 全局请求` |
+| 全局请求层 | `refactor(http): TASK-4902-08 <HTTP_LIB>优化\n\n⚠️ High Risk: 全局请求` |
 | 权限管理 | `feat(auth): TASK-4902-12 角色管理\n\n⚠️ High Risk: 权限配置` |
 
 ---

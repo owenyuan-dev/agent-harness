@@ -1,5 +1,5 @@
 ---
-applicable_flavors: [uni-app, admin-naive]
+applicable_flavors: [<MULTI_PLATFORM_STACK>, admin-naive]
 name: code-review-skill
 description: "Code Review Skill（通用代码审查方法论） — 系统化的代码审查方法论，覆盖 6 个维度（Security / Performance / Correctness / Maintainability / Testing / Accessibility），配合三遍扫描法和严重级别分类。本 Skill 是 通用…"
 ---
@@ -68,7 +68,7 @@ description: "Code Review Skill（通用代码审查方法论） — 系统化�
 - [ ] **Memory Leaks** — 事件监听器、订阅、定时器和间隔在卸载/销毁时清理
 - [ ] **Bundle Size** — 新依赖可 tree-shake；大库动态加载；不为单个函数导入整个库
 - [ ] **Lazy Loading** — 重型组件、路由和折叠以下内容使用懒加载/代码分割
-- [ ] **Caching Strategy** — 昂贵计算和 API 响应使用适当缓存（memoization、HTTP 缓存头、Redis）
+- [ ] **Caching Strategy** — 昂贵计算和 API 响应使用适当缓存（memoization、HTTP 缓存头、<CACHE_STORE>）
 - [ ] **Database Indexing** — 查询过滤/排序在索引列上；新查询已用 EXPLAIN 检查
 - [ ] **Pagination** — 列表端点和查询使用分页或基于游标的获取；无无界 SELECT *
 - [ ] **Async Operations** — 长时间运行任务卸载到后台作业或队列，而非阻塞请求线程

@@ -90,7 +90,7 @@ description: "Codebase Design Skill（深模块设计词汇） — 本地化自 
 ## 7. 与项目衔接
 
 - 组件设计：与 `component-skill.md` 配合，公共组件接口用深模块原则。
-- Hook 设计：与 `composables-skill.md` 配合，hook 返回值即接口，追求小而深。
+- Hook 设计：与 `<COMPOSABLES_LAYER>-skill.md` 配合，hook 返回值即接口，追求小而深。
 - 测试：与 `testing-skill.md` 配合，"接口即测试面"指导可测性。
 - 术语统一：项目代码与文档统一用本表术语，避免 component / service / API / boundary 混用造成歧义。
 

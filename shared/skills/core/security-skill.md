@@ -15,7 +15,7 @@ applicable_flavors: [<FRAMEWORK>]
 - 写码后：由 `code-review-skill` 的 Security 维度 + `testing-skill.md` 自审兜底。
 - 审计：定期对照 `scheduled-audit-skill.md` 的依赖安全巡检执行。
 
-> 借鉴来源：OWASP ASVS 4.0 / MASVS 2.0 / 腾讯安全编码规范 / 小程序安全合规要求。落地到本项目技术栈（uni-app + Vue3 + TS + Alova + 腾讯云）。
+> 借鉴来源：OWASP ASVS 4.0 / MASVS 2.0 / 腾讯安全编码规范 / 小程序安全合规要求。落地到本项目技术栈（<MULTI_PLATFORM_STACK> + <UI_FRAMEWORK> + TS + <HTTP_LIB> + 腾讯云）。
 
 ## 2. 触发词
 
@@ -58,7 +58,7 @@ applicable_flavors: [<FRAMEWORK>]
 ### 4.4 密钥 / 证书 / 配置
 
 - AppID / 微信 / 支付宝密钥 / iOS 描述文件 / Android keystore / 支付密钥：**禁止入库**，走环境变量 / 构建期注入（`config/projects` 与 `env/`）。
-- `manifest.config.ts` 的 signingConfigs 由 HBuilderX 维护本机绝对路径 + 加密密码，**不提交明文**。
+- `<APP_MANIFEST_FILE>` 的 signingConfigs 由 HBuilderX 维护本机绝对路径 + 加密密码，**不提交明文**。
 - 前端能拿到的密钥（如地图 AK）只用于非敏感场景；服务端密钥必须在后端，禁止下发前端。
 
 ### 4.5 App / 平台安全

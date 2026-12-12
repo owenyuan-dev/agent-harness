@@ -22,10 +22,10 @@
 | `src/pages/` | 主包页面，只放启动必需和高频入口（含 WebView 协议页等公共页） |
 | `src/<MODULES>/` | 业务模块（7 个，见下表） |
 | `src/components/` | 跨模块、跨业务域复用组件 |
-| `src/hooks/` | 全局复用 hooks（禁用 `src/composables`） |
+| `src/hooks/` | 全局复用 hooks（禁用 `src/<COMPOSABLES_LAYER>`） |
 | `src/api/` | API 函数定义（<HTTP_LIB>） |
 | `src/http/` | <HTTP_LIB> 请求实例 |
-| `src/store/` | Pinia store（<STORE_LAYER> 持久化；目录名单复数按项目登记统一：uni 惯例 `src/store`，部分 admin 项目用 `src/stores/modules`，全项目勿混用） |
+| `src/store/` | <STATE_LIB> store（<STORE_LAYER> 持久化；目录名单复数按项目登记统一：uni 惯例 `src/store`，部分 admin 项目用 `src/stores/modules`，全项目勿混用） |
 | `src/services/` | 业务服务编排（认证 / IM / 埋点 track / 分享 / 微信SDK） |
 | `src/schema/` | 配置驱动渲染（blockRegistry 三层字段 + codegen 生成覆盖页 `index.<project>.vue`） |
 | `src/config/` | 运行时配置（主题 / API / 图片路径） |
@@ -35,7 +35,7 @@
 | `src/types/` | 自动生成类型，禁手改 |
 | `src/enum/` | 全局枚举（含 StoreName 命名空间） |
 | `src/style/` | 全局样式（`_theme.scss` 封闭色板 + `_tokens.scss` `$ui-*` 别名） |
-| `src/layouts/` | 布局组件（default.vue slot 透传） |
+| `src/layouts/` | 布局组件（default.<UI_FRAMEWORK> slot 透传） |
 | `src/tabbar/` | 自定义底部导航栏 |
 | `src/<MODULES>/<BUSINESS_DOMAINS>/<THIRD_PARTY_IM_SDK>/` | 腾讯云 IM UI 组件（第三方，禁手改，2026-07-05 由主包 `src/<THIRD_PARTY_IM_SDK>/` 迁入 <BUSINESS_DOMAINS> 模块） |
 | `src/uni_modules/` | <FRAMEWORK> 插件 |

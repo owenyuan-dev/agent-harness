@@ -10,11 +10,11 @@ description: "Design Analysis Skill — 本 Skill 用于把设计稿、原型、
 
 本 Skill 用于把设计稿、原型、截图或 UI 描述转化为可开发、可验收的 UI 分析清单，避免页面开发时只凭印象实现。
 
-适用项目：Vue3 + TypeScript + <FRAMEWORK> + <UI_LIB> + <CSS_SOLUTION>。
+适用项目：<UI_FRAMEWORK> + TypeScript + <FRAMEWORK> + <UI_LIB> + <CSS_SOLUTION>。
 
 相关 Skill：
 
-- 设计稿取稿（Pencil `.pen` / Figma）：`.agents/skills/core/mcp-tools-skill.md`
+- 设计稿取稿（<DESIGN_MCP> `<DESIGN_FILE>` / <DESIGN_MCP>）：`.agents/skills/core/mcp-tools-skill.md`
 - 页面 / 模块 / 生命周期：`.agents/skills/core/<FRAMEWORK>-skill.md`
 - 组件拆分：`.agents/skills/core/component-skill.md`
 - 样式和主题变量：`.agents/skills/ui-style-skill.md`
@@ -44,12 +44,12 @@ description: "Design Analysis Skill — 本 Skill 用于把设计稿、原型、
 
 ## 4. 工作流程
 
-### 4.0 取稿（Pencil / Figma）
+### 4.0 取稿（<DESIGN_MCP> / <DESIGN_MCP>）
 
 设计稿来源与取稿统一走 `mcp-tools-skill`：
 
-- Pencil `.pen`：`get_editor_state(include_schema: true)` → `batch_get` 读取节点（加密文件，禁 Read/Grep）。
-- Figma：Figma MCP 读取节点 / 样式 token / 图切。
+- <DESIGN_MCP> `<DESIGN_FILE>`：`get_editor_state(include_schema: true)` → `batch_get` 读取节点（加密文件，禁 Read/Grep）。
+- <DESIGN_MCP>：<DESIGN_MCP> MCP 读取节点 / 样式 token / 图切。
 - 截图 / 原型：直接进入 4.1 分析。
 - 取稿后按 4.1 - 4.4 分析，产出 UI 清单供 `development.md` 消费。
 

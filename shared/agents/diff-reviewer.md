@@ -10,10 +10,10 @@ color: red
 
 1. **六维通用审计**（对齐 `.agents/skills/core/code-review-skill.md`）：`Security` / `Performance` / `Correctness` / `Maintainability` / `Testing` / `Accessibility & DX`，分级标注 `[CRITICAL]` / `[MAJOR]` / `[MINOR]` / `[NIT]`。
 2. **按 `.agents/stack-profile.json` 专项加查**：
-   - **React / Next.js**：滥用 `useEffect` 派生状态、`'use client'` 边界上浮、串行 `await` 瀑布流、SSE 未 `abort()`。
-   - **Vue / uni-app**：非 `<script setup lang="ts">`、`#ifdef` 漏端（尤其鸿蒙/小程序）、生成物 `pages.json` 手改。
+   - **React / <META_FRAMEWORK>**：滥用 `useEffect` 派生状态、`'use client'` 边界上浮、串行 `await` 瀑布流、SSE 未 `abort()`。
+   - **<UI_FRAMEWORK> / <MULTI_PLATFORM_STACK>**：非 `<COMPONENT_SCRIPT_STYLE>`、`<CONDITIONAL_COMPILE>` 漏端（尤其鸿蒙/小程序）、生成物 `pages.json` 手改。
    - **后端（Node / Python / Java）**：事件循环同步阻塞、事务内调慢速外部 RPC/LLM、N+1 循环查库、无锁并发改余额/退款、缺少 `tenant_id` 行级过滤（IDOR）。
-   - **数据库与缓存**：破坏性删改列未走 Expand-Contract、Redis 多步非原子操作未用 Lua、缺少复合索引。
+   - **数据库与缓存**：破坏性删改列未走 Expand-Contract、<CACHE_STORE> 多步非原子操作未用 Lua、缺少复合索引。
 
 ## 输出规范与红线
 

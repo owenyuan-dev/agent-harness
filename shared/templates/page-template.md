@@ -16,7 +16,7 @@
 <template>
   <view class="page-template">
     <!-- 导航栏：优先 <UI_LIB> <NAVBAR> -->
-    <<NAVBAR> title="页面标题" :placeholder="true" @leftClick="onBack" />
+    <NAVBAR> title="页面标题" :placeholder="true" @leftClick="onBack" />
 
     <!-- Loading 状态 -->
     <view v-if="loading" class="page-template__loading">
@@ -41,9 +41,9 @@
   </view>
 </template>
 
-<script setup lang="ts">
+<COMPONENT_SCRIPT_STYLE>
 import { 页面生命周期, onPullDownRefresh, onReachBottom, 页面生命周期, onUnload } from '@dcloudio/<FRAMEWORK>';
-import { computed, ref } from 'vue';
+import { computed, ref } from '<UI_FRAMEWORK>';
 // import { getXxxDetail } from '@/api/<module>';
 // import type { XxxDetailVO } from '@/typings/<module>';
 
@@ -200,7 +200,7 @@ function cleanup() {
 3. 禁止页面写大量复杂业务逻辑；复杂逻辑进 src/hooks 或 src/services。
 4. 禁止散落 storage key；状态走 src/store（<STORE_LAYER> 统一隔离）。
 5. 禁止直接写生产接口地址。
-6. 禁止默认使用 window / document / localStorage（平台分支隔离）。
+6. 禁止默认使用 window / document / 浏览器本地存储（平台分支隔离）。
 7. 禁止不处理 loading / empty / error。
 8. 禁止导航栏不用 <NAVBAR> 自定义第三方导航栏。
 9. 禁止硬编码颜色（`#fff`/`#333`/`#666`/`#999`/`#f8f8f8`），用 `$ui-*` 别名或 `var(--color-*)`。

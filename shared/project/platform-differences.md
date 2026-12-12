@@ -10,12 +10,12 @@
 | H5 | `H5` | 浏览器能力、微信 JS-SDK、URL 跳转差异 |
 | 微信小程序 | `MP-WEIXIN` | 登录、支付、分享、小程序跳转需开发者工具和真机验证；**禁 `<component :is>`**（Schema 渲染用静态 v-if，mp 编译器无法静态分析动态组件） |
 | Android/iOS | `APP-PLUS` | 不包含鸿蒙 |
-| 鸿蒙 App | `APP-HARMONY` | 不假设 `plus.*` 可用 |
+| 鸿蒙 App | `APP-HARMONY` | 不假设 `<NATIVE_BRIDGE>.*` 可用 |
 | 全部 App | `APP` | 包含 Android/iOS/鸿蒙 |
 | 支付宝小程序 | `MP-ALIPAY` | 覆盖薄弱，发布前专项回归 |
 | 抖音小程序 | `MP-TOUTIAO` | 覆盖薄弱，发布前专项回归 |
 
-> 接入者：按目标项目实际启用的平台裁剪本表（示例为 uni-app 全端清单；仅 H5/微信的项目删去未启用行）。条件编译只支持 `\|\|` 不支持 `&&`；iOS/Android 不用条件编译区分（用 `uni.getSystemInfoSync().platform`）。
+> 接入者：按目标项目实际启用的平台裁剪本表（示例为 <MULTI_PLATFORM_STACK> 全端清单；仅 H5/微信的项目删去未启用行）。条件编译只支持 `\|\|` 不支持 `&&`；iOS/Android 不用条件编译区分（用 `uni.getSystemInfoSync().platform`）。
 
 ## 平台能力收敛
 

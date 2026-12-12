@@ -22,7 +22,7 @@ description: "Workflow Orchestration Skill — 本 Skill 用于规范 AI 在项�
 
 ### 不适用
 
-- 具体技术实现规范（Vue 语法、组件、API、样式等）→ 对应专项 core skill
+- 具体技术实现规范（<UI_FRAMEWORK> 语法、组件、API、样式等）→ 对应专项 core skill
 - 代码正确性评审 → `review-skill.md`
 - 发布检查与回归 → `release-skill.md`、`testing-skill.md`
 - 本 Skill 只管「任务推进节奏」，不定义业务实现细节
@@ -181,7 +181,7 @@ description: "Workflow Orchestration Skill — 本 Skill 用于规范 AI 在项�
 ```text
 [ ] 只改计划内文件；新增风险文件前先说明
 [ ] 遵守项目目录：`src/hooks`、`src/store`、`src/api`、`src/http`、`src/typings`
-[ ] 不引入 `src/composables`、`src/stores`、自封装 `request.ts`、页面 `原生请求`
+[ ] 不引入 `src/<COMPOSABLES_LAYER>`、`src/stores`、自封装 `request.ts`、页面 `原生请求`
 [ ] 不手改 `src/types/`、`src/<路由配置>`、`src/<应用配置>`、`env/.env.project`
 [ ] 关键里程碑更新 plan 状态；没有 plan 的任务在回复中说明进度
 ```

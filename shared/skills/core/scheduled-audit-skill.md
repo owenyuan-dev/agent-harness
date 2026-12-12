@@ -51,7 +51,7 @@ description: "Scheduled Audit Skill — 本 Skill 定义周期性 / 手动巡检
 
 | 维度 | 命令 | 说明 |
 | --- | --- | --- |
-| 类型检查 | `pnpm type-check` | 全量 `vue-tsc --noEmit` |
+| 类型检查 | `pnpm type-check` | 全量 `<TYPE_CHECKER> --noEmit` |
 | 规范检查 | `pnpm lint` | 全量 ESLint，非 lint-staged |
 | adapter 一致性 | `pnpm check:adapters` | 校验 `.agents` 路由与两端 adapter 同步 |
 | AI 度量复盘 | `pnpm ai:metrics [--month=YYYY-MM]` | 读 `.agents/metrics/ai-events.log` 出月报 |
