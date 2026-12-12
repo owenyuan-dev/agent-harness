@@ -61,7 +61,7 @@
 - [x] 根文档 11 → 8；`CHECKLIST` 移入 `docs/`，`DIFF-EXAMPLES` / `AUDIT` 归档
 - [x] `.spec-workflow`、3 个 enhancement、`STRUCTURE.md` 归档
 - [x] 非首版 flavor 归档：`uni-app` / `admin-naive` / `vue-base` → `docs/archive/flavors/`
-- [ ] 平台差异表去重；重复长句 166 → ≤40
+- [x] 平台差异表去重（`project/platform-differences.md` 只留事实、`rules/platform-rules.md` 只留红线）；重复长句实测 16 ≤ 40
 - 验收：Markdown 16.6k（≤16k 基本达成）；`shared/skills` 10.2k（未达 7k）
 
 ### 批次 2 进展（2026-12-12）
@@ -70,7 +70,8 @@
 - 归档目录：`docs/archive/spec-workflow/`、`docs/archive/enhancements/{schema-rendering,theme-color-system,monitoring}/`、`docs/archive/{STRUCTURE,DIFF-EXAMPLES,AUDIT-AND-ROADMAP-2026}.md`。
 - 体积：27.8k → 16.6k（-40%）；SKILL.md 88 → 44（13 个统一入口 + 41 份 references）。
 - 入口合并：core 42 → 13；正文移入 `references/<name>/<name>.md`；dev-* 必读映射与路由 README 同步。
-- 剩余：`shared/skills` 约 10.4k 行（正文保留，未达 7k）；平台差异表去重与重复长句压缩未做。
+- 平台差异：`platform-differences.md` 改为中性模板（平台清单 / 收敛链路 / 回归矩阵），`platform-rules.md` 只保留红线与事实源指针；重复长句 16 条（目标 ≤40）。
+- 剩余：`shared/skills` 约 10.4k 行（正文按设计保留，未达 7k）。
 
 ### Skill 入口合并（已执行）
 > 原则：保留正文到 `references/`，只合并触发入口与路由；`dev-*` 命令入口保持不变，避免破坏 18 个用户可见工作流。

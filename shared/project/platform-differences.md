@@ -1,54 +1,38 @@
 # Platform Differences
 
-> 来源：`docs/guide/04-multi-platform-adapter.md`、`docs/guide/11-multi-platform-diff-matrix.md`
-> 最后校准：2026-06-30
+> 目标项目的平台差异事实源：只记录「哪个平台、有什么差异、要验证什么」。
+> 禁止事项与红线统一放在 `.agents/rules/platform-rules.md`，本文件不重复维护。
+> 最后校准：YYYY-MM-DD
 
-## 平台分支标识
+## 1. 平台清单
 
-| 平台 | 标识 | 注意 |
-| --- | --- | --- |
-| H5 | `H5` | 浏览器能力、微信 JS-SDK、URL 跳转差异 |
-| 微信小程序 | `MP-WEIXIN` | 登录、支付、分享、小程序跳转需开发者工具和真机验证；**禁 `<component :is>`**（Schema 渲染用静态 v-if，mp 编译器无法静态分析动态组件） |
-| Android/iOS | `APP-PLUS` | 不包含鸿蒙 |
-| 鸿蒙 App | `APP-HARMONY` | 不假设 `<NATIVE_BRIDGE>.*` 可用 |
-| 全部 App | `APP` | 包含 Android/iOS/鸿蒙 |
-| 支付宝小程序 | `MP-ALIPAY` | 覆盖薄弱，发布前专项回归 |
-| 抖音小程序 | `MP-TOUTIAO` | 覆盖薄弱，发布前专项回归 |
+| 平台 | 标识 / 条件 | 关键差异 | 验证方式 |
+| --- | --- | --- | --- |
+| `<PLATFORM_A>` | `<PLATFORM_FLAG_A>` | `<DIFF_A>` | `<VERIFY_A>` |
+| `<PLATFORM_B>` | `<PLATFORM_FLAG_B>` | `<DIFF_B>` | `<VERIFY_B>` |
 
-> 接入者：按目标项目实际启用的平台裁剪本表（示例为 <MULTI_PLATFORM_STACK> 全端清单；仅 H5/微信的项目删去未启用行）。条件编译只支持 `\|\|` 不支持 `&&`；iOS/Android 不用条件编译区分（用 `uni.getSystemInfoSync().platform`）。
+> 按目标项目实际启用的平台增删行；未启用平台不要保留空行。
 
-## 平台能力收敛
+## 2. 平台能力收敛
 
-平台能力不要散落在页面、hooks、组件、store、API 中。推荐链路：
+平台专属能力禁止散落在页面、组件、hooks、store 与 API 中，统一走：
 
 ```text
-page
-→ hooks
-→ services
-→ nativeBridge / adapter
+page → hooks → services → <PLATFORM_ADAPTER>
 ```
 
-优先收敛到：
+优先收敛目录：`<ADAPTER_DIR>` / `<SERVICE_DIR>` / `<PERMISSION_LAYER>`。
 
-- `src/utils/nativeBridge/`
-- `src/services/`
-- `src/utils/permissionInterceptor.ts`
-- 已有平台 adapter
-
-## 验证重点
+## 3. 回归矩阵
 
 | 能力 | 必验平台 |
 | --- | --- |
-| 登录/登出 | H5、微信、App、支付宝、抖音、鸿蒙 |
-| 支付 | H5、微信、App、支付宝、抖音；鸿蒙视能力验证 |
-| 分享 | 微信、App、H5 兜底、支付宝/抖音专项 |
-| 扫码 | 微信、支付宝、抖音、App、鸿蒙 |
-| 上传/相册 | H5、微信、App、支付宝 |
-| 包体 | 微信、App、支付宝 |
+| 登录 / 登出 | `<PLATFORMS_LOGIN>` |
+| 支付 | `<PLATFORMS_PAY>` |
+| 分享 | `<PLATFORMS_SHARE>` |
+| 上传 / 相册 | `<PLATFORMS_UPLOAD>` |
 
-## 规则引用
+## 4. 引用
 
-- 平台 API、平台分支、条件编译、图片格式等红线见 `.agents/rules/platform-rules.md`。
-- 支付、分享、扫码、上传、定位、推送等高风险能力见 `.agents/rules/high-risk-rules.md`。
-
-本文件只记录平台差异事实和验证矩阵；禁止事项以 rules 为准，避免重复维护。
+- 平台 API、条件编译、平台分支红线：`.agents/rules/platform-rules.md`
+- 支付、上传、推送等高风险能力：`.agents/rules/high-risk-rules.md`
