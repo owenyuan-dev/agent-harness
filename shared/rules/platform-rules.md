@@ -12,7 +12,7 @@
 
 ## 通用红线（所有 flavor）
 
-- 平台 / 环境专属 API 不散落在页面、组件、hooks、store、API 中，统一收敛到封装层（uni：`src/utils/nativeBridge/`；admin：`src/utils/web/`），推荐链路 `page → hooks → services → adapter/封装层`。
+- 平台 / 环境专属 API 不散落在页面、组件、hooks、store、API 中，统一收敛到封装层（`<PLATFORM_ADAPTER_DIR>`），链路为 `page → hooks → services → adapter`；项目实际目录以 `.agents/project/platform-differences.md` 为准。
 - 不假设「一个平台能跑，其他平台就能跑」；发布前必须填平台回归矩阵。
 - 涉及平台差异的改动，输出必须含 Platform Risks（列出受影响平台）。
 - 多项目 / 多品牌构建差异不属于平台维度，统一走 `enhancements/multi-project-config/`（若装）。
