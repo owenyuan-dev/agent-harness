@@ -1,0 +1,13 @@
+---
+alwaysApply: true
+---
+
+# Vue 3 + Naive UI 中后台与挂件路由索引
+
+> 根 `AGENTS.md` 与 `.agents/` 是唯一权威源。本文件仅作 CodeBuddy 场景索引。
+
+编写或审查 `.vue`、Pinia Store、Vue Router、Naive UI 页面或嵌入式 Widget 时必读：
+
+- `.agents/skills/vue3-typescript-skill/SKILL.md`
+- `.agents/skills/naive-ui-admin-skill/SKILL.md`
+- `.agents/skills/engineering-craft/SKILL.md`

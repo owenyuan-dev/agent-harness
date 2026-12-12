@@ -41,8 +41,10 @@
 
 ## 5. 治理与门禁命令
 
+<!-- GOV_COMMANDS_START -->
 ```bash
 npm run ai:setup-adapters   # 按 stack-profile.json 的 tools 按需派生工具入口（加 -- --sync-memory 镜像记忆）
 npm run check               # 校验 Adapter 一致性与规则防漂移
 npm run ai:roi              # 生成团队级 AI 效能 ROI 报告（一次通过率 / 交付周期 / 硬拦截率）
 ```
+<!-- GOV_COMMANDS_END -->

@@ -26,7 +26,8 @@ git status --short
 ### 2. 运行无损升级
 
 ```bash
-node /path/to/ai-template/init-template.mjs /path/to/your-project --upgrade --yes --setup
+# 从旧版四层结构升级并自动清理废弃目录/旧 dev-* 命令（保留 project / memory / changes / 插件）
+node /path/to/ai-template/init-template.mjs /path/to/your-project --upgrade --prune-legacy --yes --setup
 ```
 
 升级脚本行为：

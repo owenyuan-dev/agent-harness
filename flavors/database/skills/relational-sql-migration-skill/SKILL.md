@@ -1,6 +1,6 @@
 ---
 name: relational-sql-migration-skill
-description: Use when designing PostgreSQL or MySQL schemas, writing Prisma/Alembic/Flyway migrations, optimizing slow SQL queries and composite indexes, implementing money/inventory concurrency locks, or configuring pgvector indexes.
+description: Use when designing PostgreSQL or MySQL schemas, writing Drizzle/Prisma/Alembic/Flyway migrations, optimizing slow SQL queries and composite indexes, implementing money/inventory concurrency locks, or configuring pgvector indexes.
 metadata:
   applicable_flavors: "database,backend-node,backend-python,backend-java,fullstack"
 ---
@@ -17,7 +17,7 @@ metadata:
 
 ## 2. 零停机平滑迁移（Expand-Contract 铁律）
 
-- **生产环境严禁手敲 DDL 改表或用 `prisma db push` 直推生产**：一切表结构变更必须通过版本化迁移工具（Prisma Migrate / Alembic / Flyway）纳入 Git 评审。
+- **生产环境严禁手敲 DDL 改表或用 `drizzle-kit push` / `prisma db push` 直推生产**：一切表结构变更必须通过版本化迁移工具（Drizzle Migrate `drizzle-kit generate` / Prisma Migrate / Alembic / Flyway）生成 SQL 并纳入 Git 评审。
 - **不停机删改列三步走（Expand → Migrate → Contract）**：
   1. **Expand**：先新增可空列或带默认值新列（PostgreSQL 大表加外键/索引须评估锁表影响，大表建索引使用 `CREATE INDEX CONCURRENTLY`）；
   2. **Migrate**：发布兼容新旧列的代码并回填历史数据；

@@ -97,3 +97,26 @@ test('warns on `as any` without blocking (exit 0)', () => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('blocks destructive DDL under drizzle/ and warns on Java WebFlux .block() under gateway-java/', () => {
+  const dir = setupGitFixture();
+  try {
+    fs.mkdirSync(path.join(dir, 'drizzle'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'drizzle', '0001_drop.sql'), 'ALTER TABLE items DROP COLUMN legacy;\n');
+    const ddl = runPostEdit(dir);
+    assert.equal(ddl.status, 2);
+    assert.match(ddl.stderr, /破坏性DDL/);
+
+    fs.rmSync(path.join(dir, 'drizzle', '0001_drop.sql'));
+    fs.mkdirSync(path.join(dir, 'gateway-java', 'src'), { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, 'gateway-java', 'src', 'Proxy.java'),
+      'public class Proxy { Mono<String> run() { return Mono.just("x"); } String bad() { return run().block(); } }\n',
+    );
+    const webflux = runPostEdit(dir);
+    assert.equal(webflux.status, 0);
+    assert.match(webflux.stderr, /WebFlux阻塞/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

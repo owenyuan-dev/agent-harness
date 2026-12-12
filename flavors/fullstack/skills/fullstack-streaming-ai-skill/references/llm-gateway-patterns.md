@@ -24,11 +24,11 @@ interface LlmGateway {
 - 只降级一次，记录 `primary -> fallback` 与原因。
 - 流式已输出部分内容后失败：不要静默重放，向客户端发 `error` 帧并结束。
 
-## 3. 结构化输出
+## 3. 结构化输出与状态图编排
 
-1. 用 schema 约束输出（Zod/JSON Schema），不要靠提示词“请返回 JSON”。
-2. 解析失败允许一次修复重试；仍失败返回可读错误，不把原始模型文本直接透传。
-3. 流式结构化输出要逐块校验可合并性，最终整体再校验一次。
+1. 用 schema 约束输出（Zod/JSON Schema），不要靠提示词“请返回 JSON”；在 Node AI SDK 中优先使用类型化结构输出接口（`streamText` / `generateObject` + Zod），解析失败允许一次修复重试；仍失败返回可读错误，不把原始模型文本直接透传。
+2. 流式结构化输出要逐块校验可合并性，最终整体再校验一次。
+3. 多步 Agent 状态图（LangGraph.js / LangGraph Python）必须配置 `recursionLimit`、单节点超时与持久化 Checkpointer（如 `PostgresSaver`），并用 `(tenantId, threadId)` 隔离会话状态。
 
 ## 4. 成本与日志
 

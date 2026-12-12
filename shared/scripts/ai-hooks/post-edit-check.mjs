@@ -51,7 +51,7 @@ function readRel(relPath) {
   }
 }
 
-const SCAN_PREFIXES = ['src/', 'apps/', 'packages/', 'server/', 'web/', 'mcp_server/', 'migrations/', 'prisma/', 'db/'];
+const SCAN_PREFIXES = ['src/', 'apps/', 'packages/', 'server/', 'web/', 'mcp_server/', 'gateway-java/', 'eval/', 'migrations/', 'prisma/', 'drizzle/', 'db/'];
 const SECRET_SKIP_RE = /(?:^|\/)(?:sensitive-patterns\.mjs|.*\.example|.*\.md|.*\.lock)$|\.test\.|\.spec\./i;
 
 function norm(f) {
@@ -196,6 +196,15 @@ function main() {
         rule: 'python-async-blocking',
         file: n,
         msg: `[异步阻塞] ${n}：async 中使用同步 requests/time.sleep，请改用异步客户端 / asyncio.sleep`,
+      });
+    }
+
+    if (/\.java$/.test(n) && /\b(?:Mono|Flux|ServerSentEvent)\b/.test(content) && /\.block\s*\(/.test(content)) {
+      warnings.push({
+        level: 'warning',
+        rule: 'java-webflux-blocking',
+        file: n,
+        msg: `[WebFlux阻塞] ${n}：响应式链路中检测到 .block()，禁止阻塞 Reactor 事件循环线程`,
       });
     }
 
