@@ -514,6 +514,12 @@ function copyPlugin(p) {
 function wireClaudeHooks() {
   const settingsPath = path.join(TARGET, '.claude', 'settings.json');
   const desired = {
+    PreToolUse: [
+      {
+        matcher: 'Bash|Edit|Write|MultiEdit',
+        hooks: [{ type: 'command', command: 'node scripts/ai-hooks/pre-tool-guard.mjs' }],
+      },
+    ],
     UserPromptSubmit: [
       {
         hooks: [{ type: 'command', command: 'node scripts/ai-hooks/scan-sensitive.mjs' }],

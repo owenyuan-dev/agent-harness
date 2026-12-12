@@ -29,7 +29,7 @@
 
 ## 三、确认确定性硬门禁已生效
 
-- [ ] 检查 `.claude/settings.json` 已无损接入 3 条 Hooks（`UserPromptSubmit` → `scan-sensitive.mjs`、`PostToolUse` → `post-edit-check.mjs`、`Stop` → `stop-validate.mjs`）。
+- [ ] 检查 `.claude/settings.json` 已无损接入 4 条 Hooks（`PreToolUse` → `pre-tool-guard.mjs`、`UserPromptSubmit` → `scan-sensitive.mjs`、`PostToolUse` → `post-edit-check.mjs`、`Stop` → `stop-validate.mjs`）。
 - [ ] 若使用 Git 提交前拦截（初始化传 `--git-hooks`），执行：
   ```bash
   git config core.hooksPath .githooks

@@ -83,6 +83,7 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 
 | 机制 / 命令 | 作用 |
 | :--- | :--- |
+| `pre-tool-guard.mjs` | **Hard Block (`exit 2`)**：工具调用前拦截 `rm -rf /`、`git push --force`、直推受保护主干、`--no-verify`、`npm publish`、`curl \| bash` 与写入 `.env.prod*` |
 | `post-edit-check.mjs` | **Hard Block (`exit 2`)**：明文密钥、手改生成物、未带 `-- allow-destructive` 豁免的破坏性 DDL、严格模式契约漂移；**Warn (`exit 0`)**：`as any`、异步阻塞、High Risk 链路提醒 |
 | `scan-sensitive.mjs` | **Hard Block (`exit 2`)**：拦截含真实密钥 / 私钥 / 生产凭证的 Prompt |
 | `npm run check:adapters` | 一级 AAIF Skill 与各派生端一致性校验 |
