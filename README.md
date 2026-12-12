@@ -52,6 +52,7 @@ flavors/                  首版 4 个已验证技术栈
   react-nextjs/ backend-node/ database/ fullstack/
 enhancements/             multi-project-config（可选）
 plugins/                  jira 任务系统适配（可选，默认不装；`--plugin=jira`）
+starters/                 fullstack-saas Monorepo 蓝图（可选）
 scripts/                  零依赖 Node 脚本（门禁、同步、度量、契约）
 ```
 
@@ -59,7 +60,7 @@ scripts/                  零依赖 Node 脚本（门禁、同步、度量、契
 
 | Flavor | 覆盖 |
 |---|---|
-| `react-nextjs` | React 19 / Next.js 15 App Router、TanStack Query、Zustand、严格 TS |
+| `react-nextjs` | React 19 / Next.js 16 App Router、TanStack Query、Zustand、严格 TS |
 | `backend-node` | Fastify 5 / NestJS、BullMQ、TypeScript |
 | `database` | PostgreSQL / MySQL / pgvector、Redis Lua 与队列 |
 | `fullstack` | 契约同步、双 Token 鉴权、SSE 流式 AI、全栈测试 |
@@ -95,6 +96,7 @@ scripts/                  零依赖 Node 脚本（门禁、同步、度量、契
 - [docs/CHECKLIST.md](./docs/CHECKLIST.md) — 项目事实与占位符清单
 - [docs/MIGRATION-2026.md](./docs/MIGRATION-2026.md) — 从 CLAUDE.md / 扁平 skill / 旧 flavor 迁移
 - [flavors/README.md](./flavors/README.md) — flavor 矩阵与组合配方
+- [starters/fullstack-saas/README.md](./starters/fullstack-saas/README.md) — 可选 Monorepo starter 蓝图
 - [CONTRIBUTING.md](./CONTRIBUTING.md) / [SECURITY.md](./SECURITY.md) / [CHANGELOG.md](./CHANGELOG.md)
 
 ## 状态

@@ -12,6 +12,12 @@
 - Jira 一条龙归档到 `docs/archive/jira/`；Jira 改为可选插件 `plugins/jira`（`--plugin=jira`），核心新增中性 `dev-task` + `task-ops` 适配层
 - `dev-jira-task` + `dev-jira-submit-test` 合并为插件内 `dev-jira`；`dev-test-impact` + `dev-qa-verify` 合并为 `dev-test`（默认 dev-* 16）
 
+### Added（吸收真实项目实践）
+- 新增开发计划、模板反哺、本地开发发布、env、e2e 五类模板
+- 新增 API Client 单飞/SSE、LLM 网关降级、SSRF/SSE 安全、Node 后端硬化四份 references
+- 新增 `starters/fullstack-saas/` Monorepo 蓝图（turbo/biome/e2e/infra/env，不含业务代码）
+- 版本基线更新：React 19 / Next 16 / Tailwind 4 / Zod 4 / AI SDK 7 / Vite 8 / Vitest 5 / Biome 2
+
 ### Added
 - `shared/presets/project-types.json`：项目类型 × 客户端形态 → 技术栈 preset 决策矩阵（13 个 preset，标注 verified / reference / planned）
 - `init-template.mjs`：两步向导 + `--preset` / `--list-presets` / `--list-flavors`；`stack-profile.json` 增 `projectType` / `clientForm` / `preset` / `maturity`

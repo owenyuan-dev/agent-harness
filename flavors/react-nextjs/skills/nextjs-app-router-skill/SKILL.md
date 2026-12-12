@@ -1,11 +1,11 @@
 ---
 name: nextjs-app-router-skill
-description: Use when building or reviewing Next.js 14/15 App Router pages, layouts, Server Components, Client boundaries, Server Actions, Route Handlers, Middleware, or SSE AI streaming UI.
+description: Use when building or reviewing Next.js 14/15/16 App Router pages, layouts, Server Components, Client boundaries, Server Actions, Route Handlers, Middleware, or SSE AI streaming UI.
 metadata:
   applicable_flavors: "react-nextjs,fullstack"
 ---
 
-# Next.js 15 App Router 生产架构规范
+# Next.js 16 App Router 生产架构规范
 
 ## 1. Server / Client 组件边界铁律
 
@@ -21,7 +21,7 @@ metadata:
 
 - **并行取数**：同一页面互不依赖的多个异步请求必须使用 `const [user, spaces] = await Promise.all([getUser(), getSpaces()])`，禁止连续串行 `await`。
 - **Suspense 渐进流式渲染**：慢速数据块（如统计图表、AI 推荐）拆分独立异步 Server Component 并包 `<Suspense fallback={<Skeleton />}>` 或路由级 `loading.tsx`，确保首屏核心框架 < 200ms 秒开。
-- **Next.js 15 异步动态 API 注意事项**：在 Next.js 15 中 `params`、`searchParams`、`cookies()`、`headers()` 均为异步 Promise，必须 `const { id } = await params` 解包，勿按旧版同步属性直接读取。
+- **Next.js 16 异步动态 API 注意事项**：在 Next.js 16 中 `params`、`searchParams`、`cookies()`、`headers()` 均为异步 Promise，必须 `const { id } = await params` 解包，勿按旧版同步属性直接读取。
 
 ## 3. Server Actions、Route Handlers 与 Middleware 规范
 

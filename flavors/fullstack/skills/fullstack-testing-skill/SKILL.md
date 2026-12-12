@@ -2,7 +2,7 @@
 metadata:
   applicable_flavors: "fullstack"
 name: fullstack-testing-skill
-description: "TypeScript 全栈 Monorepo（Fastify 5 + Drizzle + Next.js 15 + Vite Admin）自动化测试实战规范：Vitest + app.inject() + Playwright E2E + Playwright MCP + Drizzle 幂等 Seed。"
+description: "TypeScript 全栈 Monorepo（Fastify 5 + Drizzle + Next.js 16 + Vite Admin）自动化测试实战规范：Vitest + app.inject() + Playwright E2E + Playwright MCP + Drizzle 幂等 Seed。"
 ---
 
 # Full-Stack TypeScript 自动化测试实战指南

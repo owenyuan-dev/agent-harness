@@ -51,3 +51,7 @@ data: {"threadId":"th_123","usage":{"inputTokens":820,"outputTokens":310,"latenc
 
 - **交互耗时 ≤ 30s 且用户盯屏实时阅读**（对话、单组闪卡/考题流式生成）→ 走 **POST + SSE 流式响应**。
 - **后台重处理 > 30s 或用户可能刷新/离开页面**（百页 PDF OCR 解析、长音视频转写、批量评测）→ 必须走 **HTTP `202 Accepted` 秒回 `{ jobId, status: "PENDING" }` + 后台队列（BullMQ / ARQ）+ 状态持久化 + SSE/轮询进度**，确保用户刷新页面后任务不丢、进度无缝续接。
+
+## 参考
+
+- `references/llm-gateway-patterns.md` — 多模型超时/降级、结构化输出校验、成本日志与流式取消。

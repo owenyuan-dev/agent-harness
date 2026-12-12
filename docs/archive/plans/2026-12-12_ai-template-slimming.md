@@ -123,3 +123,8 @@ core：41 → 13；flavor：28 → 约 13（每个 flavor 1–3 个入口）。�
 - 核心新增 `dev-task` + `shared/workflows/task-ops.md` + `shared/project/task-system.md`，把任务系统操作抽象为 provider 契约。
 - Jira 资产移入 `plugins/jira/`（dev-jira / jira-ops / scripts / README）；`init-template` 增加 `--plugin=jira` 与 `--list-plugins`，默认不安装。
 - 默认 dev-* 16 个（含 dev-task）；安装 Jira 插件后 17 个。
+
+### 吸收真实项目实践（2026-12-12）
+- P0：新增 development-plan / template-evolution-backlog / local-dev-and-deploy / env / e2e 模板；版本基线更新到 React 19 / Next 16 / Tailwind 4 / Zod 4 / AI SDK 7 / Vite 8 / Vitest 5 / Biome 2。
+- P1：新增 API Client 单飞/SSE、LLM 网关降级、SSRF/SSE 安全、Node 后端硬化四份 references。
+- P2：新增 `starters/fullstack-saas/` 蓝图（turbo/biome/e2e/infra/env，不含业务代码），并明确 starter 与母仓边界。
