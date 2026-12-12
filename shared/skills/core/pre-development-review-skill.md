@@ -1,6 +1,7 @@
 ---
 name: pre-development-review
 description: 开发前分析评审技能。对 PRD/需求文档结合目标项目代码做开发前评审，产出迭代文件夹系列文档（文档AI评审/任务拆分/工时/风险/多端上架）+ 纠正回路。触发词：开发前评审、需求评审、PRD评审、开发前分析、迭代分析、技术评审。
+applicable_flavors: [<FRAMEWORK>]
 ---
 
 # 开发前分析评审（Pre-Development Review）

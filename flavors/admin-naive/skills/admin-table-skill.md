@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [admin-naive]
+name: admin-table-skill
+description: "Admin Table Skill — 管理后台列表页 CRUD 标准结构（搜索表单 + NDataTable + 分页 + 弹窗编辑）。§3 项目占位由接入者按实际回填。"
 ---
 # Admin Table Skill
 

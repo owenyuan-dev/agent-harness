@@ -2,9 +2,9 @@
 /**
  * post-edit-check.mjs — 多技术栈自适应 PostToolUse Hook（读取 .agents/stack-profile.json）
  *
- * 按当前仓库安装的 flavors 动态启用规则（消除纯 Web / React / 后端仓库误报 uni-app 规则的问题）：
+ * 按 stack-profile 的 flavors / projectType / clientForm 动态启用规则（消除纯 Web / React / 后端仓库误报）：
  *   - 通用：禁止手改生成物、禁止无意义 `as any`、高风险链路改动提示
- *   - Vue 栈（vue-base/admin-naive/uni-app）：`.vue` 必须 `<script setup lang="ts">`
+ *   - Vue 栈（vue-base/admin-naive/uni-app）：`.vue` 必须 `<script setup lang="ts">`（非 Vue 栈跳过）
  *   - uni-app 专属：禁止直连 `uni.request`、`window/document/localStorage` 未隔离、新增页面漏改 `pages.config.ts`
  *   - Python 后端（backend-python）：检测 `async def` 内疑似同步 `requests.` / `time.sleep(` 调用
  */
@@ -18,14 +18,13 @@ import { recordEvents } from './lib/metrics.mjs';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
 
-function loadFlavors() {
+function loadProfile() {
   const profilePath = join(ROOT, '.agents', 'stack-profile.json');
-  if (!existsSync(profilePath)) return new Set();
+  if (!existsSync(profilePath)) return {};
   try {
-    const data = JSON.parse(readFileSync(profilePath, 'utf8'));
-    return new Set(data.flavors ?? []);
+    return JSON.parse(readFileSync(profilePath, 'utf8'));
   } catch {
-    return new Set();
+    return {};
   }
 }
 
@@ -84,8 +83,11 @@ function main() {
   const files = getChangedFiles();
   if (files.length === 0) process.exit(0);
 
-  const flavors = loadFlavors();
+  const profile = loadProfile();
+  const flavors = new Set(profile.flavors ?? []);
   const hasUniApp = flavors.has('uni-app');
+  // 只有装了 Vue 系 flavor 才检查 .vue 写法；纯 React Web / 后端项目不误报
+  const hasVue = ['vue-base', 'admin-naive', 'uni-app'].some(f => flavors.has(f));
   const violations = [];
 
   for (const f of files) {
@@ -108,7 +110,7 @@ function main() {
       violations.push({ rule: 'as-any', file: n, msg: `[TS类型] ${n}：检测到 \`as any\`，请使用精确类型或 Zod 收窄` });
     }
 
-    if (f.endsWith('.vue') && !content.includes('<script setup lang="ts">')) {
+    if (hasVue && f.endsWith('.vue') && !content.includes('<script setup lang="ts">')) {
       violations.push({ rule: 'script-setup-lang-ts', file: n, msg: `[Vue3] ${n}：应使用 <script setup lang="ts">` });
     }
 

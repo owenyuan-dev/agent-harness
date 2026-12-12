@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: performance-skill
+description: "Performance Skill — 本 Skill 用于约束 AI 在 <FRAMEWORK> 多端项目中识别和优化性能风险，重点覆盖首屏、包体、长列表、图片、请求、渲染和平台差异。"
 ---
 
 # Performance Skill

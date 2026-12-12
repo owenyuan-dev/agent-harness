@@ -1,6 +1,7 @@
 ---
 name: dev-app-review
 description: "本项目 App 提审合规检查命令入口。路由到 skills/app-review-skill.md 知识库（iOS/微信小程序/鸿蒙/Android 四平台资质清单 + 拒审规避策略 + 法规审查框架 PIPL/GB35273/164号文）。适用于提审前资质核验、拒审风险排查、上架合规检查。触发词：提审、上架、拒审、拒审风险、资质合规、应用商店审核、app review、苹果审核、微信小程序审核、鸿蒙审核、双清单、164号文。"
+applicable_flavors: [uni-app]
 ---
 
 # App Review（命令入口 · 引用 skills/app-review-skill）

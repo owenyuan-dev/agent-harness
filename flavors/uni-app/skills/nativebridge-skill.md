@@ -1,3 +1,8 @@
+---
+name: nativebridge-skill
+description: "NativeBridge Skill — 本 Skill 用于规范平台能力适配，要求 AI 将登录、支付、分享、扫码、权限、剪贴板、上传、App 更新、推送等多端差异收敛到 adapter / nativeBridge，而不是散落在页面、组件、hooks、store、API 中。"
+applicable_flavors: [uni-app]
+---
 # NativeBridge Skill
 
 ## 1. Skill 目标

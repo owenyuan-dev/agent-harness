@@ -2,6 +2,7 @@
 name: git-release-merge
 description: 生产分支合并发布 git 操作（整迭代 sprint→prod/部分需求 feature→prod/cherry-pick/打 tag/同步 dev/hotfix 合回+回流活跃 sprint），与 release-skill 检查层互补。触发：发布合并、prod 分支、打 tag、hotfix 合回、cherry-pick
 freedom: low
+applicable_flavors: [<FRAMEWORK>]
 ---
 
 # Git Release Merge Skill

@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [admin-naive]
+name: naive-ui-skill
+description: "Naive UI Skill — Vue3 管理后台的 Naive UI 组件使用规范。§3 项目占位由接入者按实际回填。"
 ---
 # Naive UI Skill
 

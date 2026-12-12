@@ -1,3 +1,8 @@
+---
+name: ui-style-skill
+description: "UI Style Skill — 本 Skill 用于规范 UniApp 页面和组件的 UI、样式、组件库使用、多端视觉兼容和可维护性。"
+applicable_flavors: [uni-app]
+---
 # UI Style Skill
 
 ## 1. Skill 目标

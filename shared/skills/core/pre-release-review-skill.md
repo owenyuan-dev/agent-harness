@@ -1,6 +1,7 @@
 ---
 name: pre-release-review
 description: 上线前审查对比技能。Bug修复完成后、上线前，对照开发前评审+提测结果+上架清单，核查Bug回归/上架增量/多端就绪/版本号证书/风险终评/回滚预案，给出分端 Go/No-Go 判定。触发词：上线前审查、上线前对比、发布前审查、上线门禁、release审查、发版前检查。
+applicable_flavors: [<FRAMEWORK>]
 ---
 
 # 上线前审查对比（Pre-Release Review）

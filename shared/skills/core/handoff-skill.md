@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: handoff-skill
+description: "Handoff Skill（会话交接） — 本地化自 Matt Pocock handoff。把当前会话压缩成交接文档，供下一个会话 / agent 继续。"
 ---
 
 # Handoff Skill（会话交接）

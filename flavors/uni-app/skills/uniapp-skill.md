@@ -1,3 +1,8 @@
+---
+name: uniapp-skill
+description: "UniApp Skill — 本 Skill 用于规范 AI 在本项目中处理 UniApp 页面、分包、生命周期、路由、跨端适配、平台能力和生成配置相关任务。"
+applicable_flavors: [uni-app]
+---
 # UniApp Skill
 
 ## 1. Skill 目标

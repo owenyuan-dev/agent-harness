@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: quality-gates-skill
+description: "Quality Gates Skill — 本 Skill 用于规范 AI 在质量门禁、lint、type-check、pre-commit、CI、规则收紧相关任务中的行为。目标是让规范真正进入提交和 CI，而不是停留在文档。"
 ---
 
 # Quality Gates Skill

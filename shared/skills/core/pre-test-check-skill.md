@@ -1,6 +1,7 @@
 ---
 name: pre-test-check
 description: 提测前检查对比技能。自测完成后、提测前，对照开发前评审计划与验收标准，核查范围完成度/验收达标/风险闭环/自测覆盖/接口契约，给出 Go/No-Go 判定与阻断项清单。触发词：提测前检查、提测前对比、提测门禁、提测评审、测试准入、提测检查。
+applicable_flavors: [<FRAMEWORK>]
 ---
 
 # 提测前检查对比（Pre-Test Check）

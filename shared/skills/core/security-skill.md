@@ -2,6 +2,7 @@
 name: security
 description: 安全编码基线专项（写码前遵循）：认证授权/数据安全/供应链/密钥证书/App加固/支付安全，覆盖登录支付钱包优惠券权限等高风险链路。触发：安全审计/安全审查/密钥管理/防重放/越权/脱敏/提审合规安全项。
 freedom: medium
+applicable_flavors: [<FRAMEWORK>]
 ---
 
 # Security Skill（安全编码基线专项）

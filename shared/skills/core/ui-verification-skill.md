@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: ui-verification-skill
+description: "UI Verification Skill — 本 Skill 用于在页面或组件实现后，对照设计稿、原型、截图或 UI 分析清单进行视觉验收，产出可修复的问题清单。"
 ---
 
 # UI Verification Skill

@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [uni-app, admin-naive]
+name: domain-modeling-skill
+description: "Domain Modeling Skill（领域建模） — 本地化自 Matt Pocock domain-modeling。主动维护项目领域语言（CONTEXT.md）与架构决策记录（ADR）。"
 ---
 
 # Domain Modeling Skill（领域建模）

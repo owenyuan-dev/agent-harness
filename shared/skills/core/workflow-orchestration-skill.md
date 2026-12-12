@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: workflow-orchestration-skill
+description: "Workflow Orchestration Skill — 本 Skill 用于规范 AI 在项目任务中的通用编排方式：先判断任务类型和需求完整度，再选择 .agents/workflows/ 中的项目 workflow，最后按「研究 -> 构思 -> 计划 -> 执行 -> 优化 -> 评审」推进。"
 ---
 
 # Workflow Orchestration Skill

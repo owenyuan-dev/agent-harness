@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: api-skill
+description: "API Skill — 本 Skill 用于规范本项目 API 接口封装、<HTTP_LIB> 请求调用、接口类型、错误处理、Token 链路、上传下载、分页和 API Review。"
 ---
 
 # API Skill

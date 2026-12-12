@@ -1,6 +1,7 @@
 ---
 name: post-development-retrospective
 description: 开发后复盘技能。对照开发前计划与实际实现，做偏差分析/问题归因(5why)/经验沉淀/改进backlog，产出复盘报告+纠正回路。触发词：开发后复盘、迭代复盘、项目复盘、经验总结、post-mortem、回顾。
+applicable_flavors: [<FRAMEWORK>]
 ---
 
 # 开发后复盘（Post-Development Retrospective）

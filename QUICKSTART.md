@@ -6,33 +6,44 @@
 
 ## 前置条件
 
-- 目标项目是 **Vue3 项目**（uni-app 移动端 / Naive UI 管理后台 / 两者 monorepo）。
-- 已装 **Node.js ≥ 20** 与 **pnpm ≥ 9**。
-- 本模板位于 ``（monorepo 内）；可直接指向目标项目，或把整个包拷到任意位置后按实际路径调用。
+- 目标项目可以是**前端 / 后端 / 全栈**任意形态，技术栈由下方 preset 矩阵决定。
+- 已装 **Node.js ≥ 20**（脚本仅用 Node 内置模块，无需第三方运行时依赖）。
+- 本模板仓库可直接指向目标项目；也可把整个仓库拷到任意位置后按实际路径调用。
 
 ---
 
-## 第 1 步：运行初始化（选 flavor + enhancement，自动合并）
+## 第 1 步：运行初始化（选 preset 或 flavor，自动合并）
 
 ```bash
-# 方式 A：模板在本项目，指向目标项目
+# 交互式两步向导：先选项目类型，再选客户端形态
 node init-template.mjs /path/to/your-project
 
-# 方式 B：模板拷到了目标项目附近
-node ./init-template.mjs /path/to/your-project
+# 直接指定 preset（推荐，可复现）
+node init-template.mjs /path/to/your-project --preset=fullstack-react-node
 
-# 预览（不写盘）
+# 高级：直接选 flavor（逗号分隔）
+node init-template.mjs /path/to/your-project --flavor=react-nextjs,backend-node,database,fullstack
+
+# 预览 / 列举
 node init-template.mjs /path/to/your-project --dry-run
+node init-template.mjs --list-presets
+node init-template.mjs --list-flavors
 ```
+
+`--preset` 的二维矩阵定义在 `.agents/presets/project-types.json`（项目类型 × 客户端形态），每项标注 `verified` / `reference` / `planned` 成熟度。首版推荐：
+`fullstack-react-node`（`react-nextjs + backend-node + database + fullstack`，已验证无冲突）。
 
 交互式选择：
 
 | 提示 | 选项 | 怎么选 |
 |------|------|--------|
-| **flavor** | `1` uni-app / `2` admin-naive / `3` 两者 | 按目标项目类型。移动端选 1，后台选 2，monorepo 选 3 |
-| **enhancement ×1** | y/n | 仅 multi-project-config；单项目全 n。schema/theme/monitoring 为历史参考，不在 init 选项 |
+| **1/2 项目类型** | 前端 / 后端 / 全栈 / 数据密集型 | 决定技术栈大类 |
+| **2/2 客户端形态** | 多端 / 小程序 / PC 中后台 / Web / SSR / 桌面 | 与项目类型交叉定位 preset；无匹配时回退手动选 flavor |
+| **enhancement** | y/n | 仅 multi-project-config；单项目选 n |
 | **确认** | y/n | y 开始拷贝 |
 | **跑 setup-adapters** | y/n | y 立即生成工具入口（也可第 2 步手动跑） |
+
+> `--yes` 且未指定 preset/flavor 时，默认采用 `fullstack-react-node`。
 
 **init 自动做的事**：
 1. 拷 `shared/`（总是）→ 目标项目 `AGENTS.md`（主入口）+ `.agents/` + `scripts/ai-hooks/` + `.codex/` + `.codebuddy/rules/`

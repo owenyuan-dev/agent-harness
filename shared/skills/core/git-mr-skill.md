@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: git-mr-skill
+description: "Git MR Skill — 本 Skill 用于规范 AI 参与分支、提交、MR 描述、Code Review 响应和发布分支协作，确保 AI 产出符合团队 Git 工作流。"
 ---
 
 # Git MR Skill

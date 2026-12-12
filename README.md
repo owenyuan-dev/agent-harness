@@ -22,6 +22,10 @@
 ## 一键接入任意项目
 
 ```bash
+# 推荐：用 preset 二维矩阵（项目类型 × 客户端形态）一键选栈
+node init-template.mjs /abs/path/to/<app-name> --preset=fullstack-react-node --yes --setup
+node init-template.mjs --list-presets    # 查看全部 preset 与成熟度
+
 # 示例 1：Next.js 15 + Node Fastify 全栈 AI SaaS（如 <app-name>）
 node init-template.mjs /abs/path/to/<app-name> \
   --flavor=react-nextjs,backend-node,database,fullstack --yes --setup

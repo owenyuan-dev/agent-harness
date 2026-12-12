@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: design-analysis-skill
+description: "Design Analysis Skill — 本 Skill 用于把设计稿、原型、截图或 UI 描述转化为可开发、可验收的 UI 分析清单，避免页面开发时只凭印象实现。"
 ---
 
 # Design Analysis Skill

@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: composables-skill
+description: "Composables Skill — 本 Skill 用于规范组合式函数开发，确保页面复杂状态、请求编排、副作用清理和可复用业务逻辑从页面中抽离，并保持类型安全。"
 ---
 
 # Composables Skill

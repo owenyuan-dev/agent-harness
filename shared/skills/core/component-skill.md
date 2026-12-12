@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: component-skill
+description: "Component Skill — 本 Skill 用于规范 Vue3 + <FRAMEWORK> 组件开发，重点约束组件归属、Props / Emits / Slots、样式隔离、多端兼容和公共组件风险。"
 ---
 
 # Component Skill

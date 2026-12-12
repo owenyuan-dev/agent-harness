@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: architecture-audit-skill
+description: "Architecture Audit Skill（架构体检） — 本地化自 Matt Pocock improve-codebase-architecture。扫描\"深模块化\"机会，产出可视化体检报告供人工抉择。"
 ---
 
 # Architecture Audit Skill（架构体检）

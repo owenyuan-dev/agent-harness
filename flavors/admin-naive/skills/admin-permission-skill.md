@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [admin-naive]
+name: admin-permission-skill
+description: "Admin Permission Skill — 管理后台权限规范（路由守卫 + 路由地图权限过滤 + 菜单生成 + 按钮级指令）。§3 项目占位由接入者按实际回填。"
 ---
 # Admin Permission Skill
 

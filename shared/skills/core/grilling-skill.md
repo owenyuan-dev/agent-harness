@@ -1,5 +1,7 @@
 ---
 applicable_flavors: [<FRAMEWORK>, admin-naive]
+name: grilling-skill
+description: "Grilling Skill（逐题盘问） — 本地化自 Matt Pocock grilling。编码前压力测试一个方案 / 设计 / 计划，沿决策树逐节点达成共识。"
 ---
 
 # Grilling Skill（逐题盘问）
