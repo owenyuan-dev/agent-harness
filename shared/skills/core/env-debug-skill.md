@@ -11,7 +11,7 @@ applicable_flavors: [<FRAMEWORK>, admin-naive]
 关联文档：
 
 - `docs/guide/14-env-and-debug.md`
-- `docs/guide/10-saas-config.md`
+- `docs/guide/10-<multi-project-config>.md`
 - `.agents/skills/core/api-skill.md`
 - `.agents/skills/core/release-skill.md`
 
@@ -29,7 +29,7 @@ applicable_flavors: [<FRAMEWORK>, admin-naive]
 ### 不适用
 
 - 代码正确性评审 → `review-skill.md`
-- 多项目 / 租户配置变更 → `saas-config-skill.md`
+- 多项目 / 租户配置变更 → `<multi-project-config>-skill.md`
 - 发布检查与回滚 → `release-skill.md`
 
 ## 3. 配置体系

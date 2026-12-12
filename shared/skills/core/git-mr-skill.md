@@ -81,7 +81,7 @@ feat fix perf refactor style test docs build ci chore revert
 scope 建议：
 
 ```text
-mall jtlive life mine store message http hooks components services track im pay auth saas qianyueji schema harmony guide
+mall <LIVE_MODULE> life mine store message http hooks components services track im pay auth saas <PROJECT_A> schema harmony guide
 ```
 
 示例：

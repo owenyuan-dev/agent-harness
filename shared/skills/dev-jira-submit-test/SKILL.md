@@ -12,9 +12,9 @@ description: "Jira 提测状态流转（阶段④）：自测报告生成 → �
 
 1. 读主流程：`.agents/workflows/jira-ops.md`（§3.1 提测四步链红线）
 2. **前置确认（不可跳）**：`pre-test-check` gate 已判 Go（Hold/No-Go 禁止提测）且 `git-test-reset` 已完成——未满足先回 `/dev-pre-test-check`，本入口不代判质量
-3. 自测报告：`selftest-report SAAS-XXXX --run-checks`（Jira 子任务完成度 + Git 提交 + lint/type-check/test 实测），用户补人工判定后 `--comment` 发布
-4. 提测流转：`submit-test SAAS-XXXX --dry-run` 预演 → 用户确认输出无误 → 正式执行 → 群通知文案交用户发群（@测试负责人）
-5. 仅需说明不动状态时用 `submit-note SAAS-XXXX --comment`
+3. 自测报告：`selftest-report TASK-XXXX --run-checks`（Jira 子任务完成度 + Git 提交 + lint/type-check/test 实测），用户补人工判定后 `--comment` 发布
+4. 提测流转：`submit-test TASK-XXXX --dry-run` 预演 → 用户确认输出无误 → 正式执行 → 群通知文案交用户发群（@测试负责人）
+5. 仅需说明不动状态时用 `submit-note TASK-XXXX --comment`
 
 ## 强制约束
 

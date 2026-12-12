@@ -159,7 +159,7 @@ P2：
 
 - ESLint `no-restricted-globals` 已配 `warn` 起步（2026-07-06），拦截 `wx`/`plus`/`window`/`document` 裸用，见源项目「13 质量门禁」§5 阶段 1（该文档未随模板分发）。
 - `#ifdef APP-PLUS` 内合法的 `plus.*` 调用会被误报（ESLint 不识别条件编译），用 `// eslint-disable-next-line no-restricted-globals -- 说明` 行级豁免；阶段 2 迁入子域后移除。
-- 第三方 SDK（`lite-chat.js`/`livecore-*`/`TUIKit/**`/`renderVideoSlot.js`）已加入 ESLint `ignores`。
+- 第三方 SDK（`lite-chat.js`/`<LIVE_CORE>-*`/`TUIKit/**`/`renderVideoSlot.js`）已加入 ESLint `ignores`。
 - 阶段 2/3 nativeBridge 迁移完成后，规则升 `error`（前置：本节进度表所有子域「迁移」列 ✅）。
 
 ## 7. 输出格式

@@ -1,6 +1,6 @@
 # Release Standard
 
-> 来源：`CLAUDE.md`、`docs/guide/10-saas-config.md`、`docs/guide/12-git-workflow.md`、`docs/guide/14-env-and-debug.md`
+> 来源：`CLAUDE.md`、`docs/guide/10-<multi-project-config>.md`、`docs/guide/12-git-workflow.md`、`docs/guide/14-env-and-debug.md`
 > 最后校准：2026-06-30
 
 ## 多项目构建
@@ -9,7 +9,7 @@
 
 当前项目配置（目录化，每项目 `index.ts` + `app.ts` + `assets/` + `schemas/`）：
 
-- `config/projects/saas/`（<PROJECT_NAMES>，默认 green）
+- `config/projects/<PROJECT_A>/`（<PROJECT_NAMES>，默认 green）
 - `config/projects/<PROJECT_NAMES>/`（<PROJECT_NAMES>，blue）
 
 项目解析优先级：

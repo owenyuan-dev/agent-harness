@@ -230,7 +230,7 @@ L.push(`**筛选作者**: ${extraInfo.author}`);
     L.push('');
     L.push('1. **使用标准化提交助手**');
     L.push('   ```bash');
-    L.push('   pnpm commit:helper --task SAAS-XXXX-NN');
+    L.push('   pnpm commit:helper --task TASK-XXXX-NN');
     L.push('   ```');
     L.push('');
     L.push('2. **Code Review 时强制检查**');

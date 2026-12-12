@@ -11,9 +11,9 @@ description: "Jira 领取任务与状态操作（阶段②）：WIP 检查、领
 ## 执行流程
 
 1. 读主流程：`.agents/workflows/jira-ops.md`（§1 通道约定、§2 命令速查、§3 串接红线）
-2. 领取任务链：`wip_check`（MCP）确认 WIP ≤2 → `start SAAS-XXXX-NN`（CLI，确认后执行）→ 提醒建分支 `feature/vx.y/SAAS-XXXX-NN-desc`
+2. 领取任务链：`wip_check`（MCP）确认 WIP ≤2 → `start TASK-XXXX-NN`（CLI，确认后执行）→ 提醒建分支 `feature/vx.y/TASK-XXXX-NN-desc`
 3. 工时链：优先 `worklog_suggest`（MCP，只读建议）→ 用户逐条确认后 `worklog`（CLI）或 `log_worklog`（MCP 最小写）
-4. 阻塞链：`transition --to 暂停 --comment 原因`（CLI）+ 提醒 @ 相关人并同步前端经理
+4. 阻塞链：`transition --to 暂停 --comment 原因`（CLI）+ 提醒 @ 相关人并同步发布负责人
 
 ## 强制约束
 

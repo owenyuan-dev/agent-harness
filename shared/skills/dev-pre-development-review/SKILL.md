@@ -7,7 +7,7 @@ description: "开发前评审命令入口（DoR）。路由到 core/pre-developm
 
 > 薄入口：开发前评审方法论正文统一在 `.agents/skills/core/pre-development-review-skill.md`。本 adapter 提供 `/dev-pre-development-review` 命令入口与触发词路由，不重复方法论正文。
 >
-> 与其他 `dev-*` adapter 路由到 `.agents/workflows/*` 不同，本 adapter 路由到 `core/pre-development-review-skill.md`——因为开发前评审是通用方法论（DoR），归 core 层。首次实战 `STR-SAAS-002-v3.1.45-开发前分析`。
+> 与其他 `dev-*` adapter 路由到 `.agents/workflows/*` 不同，本 adapter 路由到 `core/pre-development-review-skill.md`——因为开发前评审是通用方法论（DoR），归 core 层。首次实战 `STR-TASK-002-v3.1.45-开发前分析`。
 
 ## 执行流程
 

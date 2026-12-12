@@ -48,7 +48,7 @@
 ```text
 src/pages/                         主包页面（含 WebView 协议页等公共页）
 src/subPackages/Mall/pages/        商城分包
-src/subPackages/JTLive/pages/      直播分包（含直播广场/直播数据/我的直播，原 LiveBroadcast 已并入）
+src/subPackages/<LIVE_MODULE>/pages/      直播分包（含直播广场/直播数据/我的直播，原 LiveBroadcast 已并入）
 src/subPackages/Life/              生活分包（短视频/文章）
 src/subPackages/Mine/              我的分包（个人中心）
 src/subPackages/Store/             门店分包（直播运营/核销/客户/员工/营销）
@@ -101,7 +101,7 @@ AI 必须遵守：
    是 → src/subPackages/Mall/
 
 3. 是否直播间、回放、课程房间？
-   是 → src/subPackages/JTLive/
+   是 → src/subPackages/<LIVE_MODULE>/
 
 4. 是否短视频、图文内容详情？
    是 → src/subPackages/Life/

@@ -1,29 +1,29 @@
 # 团队 AI 工程资产全景诊断、行业对标与多栈演进报告（2026.12）
 
 > **审查范围**：
-> 1. 实战最新端资产：`/Users/yosan/Desktop/yosan-code2/gongzuo/.agents` + `/Users/yosan/Desktop/yosan-code2/gongzuo/scripts`
-> 2. 团队资产集中母仓：`/Users/yosan/Desktop/yosan-code2/ai-template-master`（含 `ai-template`、`app-release-center`、`app-publisher`、`jira-workflow`、`image-compressor`、`ios-upload-tool`）
+> 1. 实战最新端资产：`<WORK_REPO>/.agents` + `<WORK_REPO>/scripts`
+> 2. 团队资产集中母仓：`<MONOREPO_ROOT>`（含 `ai-template`、`<release-console>`、`<publisher>`、`jira-workflow`、`<image-tool>`、`<ios-publisher>`）
 
 ---
 
 ## 一、 现状资产盘点与真实含金量评估
 
-你手里的这套团队 AI 协作体系，**绝不是市面上烂大街的“Prompt 收藏夹”**，而是已经在 15 人业务研发里闭环验证过的 **Harness Engineering（AI 工程操作系统）**：
+这套 AI 协作体系**不是市面上烂大街的“Prompt 收藏夹”**，而是一套经过真实业务研发反复验证的 **Harness Engineering（AI 工程操作系统）**：
 
 | 模块 | 载体位置 | 达到行业领先水平的亮点 |
 | :--- | :--- | :--- |
-| **单一事实源 + 五工具适配** | `.agents/` + `setup-adapters.mjs` / `sync-adapters.mjs` | 一份 `.agents/` 正文同步派生 Claude Code、Cursor、Codex、CodeBuddy、Trae 入口，带一致性门禁校验 |
+| **单一事实源 + 四工具适配** | `AGENTS.md` + `.agents/` + `setup-adapters.mjs` / `sync-adapters.mjs` | 以 `AGENTS.md` 为主、一份 `.agents/` 正文同步派生 Claude Code、Codex、CodeBuddy、Trae 入口，带一致性门禁校验 |
 | **跨会话复利记忆（Compound Memory）** | `.agents/memory/` + `sync-memory.mjs` | Git 入库团队踩坑真源，并与 Claude 私有 `~/.claude/projects/.../memory` 双向同步防丢失 |
 | **研发全生命周期门禁（SDLC Gates）** | `pre-development-review` / `pre-test-check` / `test-impact` / `pre-release-review` / `post-development-retrospective` | 把 DoR / DoD / 影响面评估 / 无指责复盘全部标准化成可调用的 `dev-*` 技能链 |
-| **确定性规则巡检与棘轮门禁** | `gongzuo/scripts/check-ai-rules.mjs` / `check-coverage-ratchet.ts` / `check-circular-ratchet.mjs` | 自动扫描 Markdown 文档中失效的代码路径、不存在的 `pnpm` 脚本与 >180 天过期规范 |
+| **确定性规则巡检与棘轮门禁** | `<work-repo>/scripts/check-ai-rules.mjs` / `check-coverage-ratchet.ts` / `check-circular-ratchet.mjs` | 自动扫描 Markdown 文档中失效的代码路径、不存在的 `pnpm` 脚本与 >180 天过期规范 |
 | **Jira 读写权限分离工具链** | `packages/jira-workflow`（Python 零依赖 CLI + MCP） | **“MCP 只读查询、CLI 人工确认写状态（dry-run 先行）”** 的安全架构非常成熟（145 单测） |
-| **多端打包发布控制台** | `packages/app-release-center`（Fastify + Node SQLite + Vue3 RBAC） | 把 HBuilderX 打包、证书管理与多市场上架做成三角色权限解耦的内网 Web 平台 |
+| **多端打包发布控制台** | `packages/<release-console>`（Fastify + Node SQLite + Vue3 RBAC） | 把 HBuilderX 打包、证书管理与多市场上架做成三角色权限解耦的内网 Web 平台 |
 
 ---
 
 ## 二、 2025–2026 必看对标开源项目、标准规范与工程博客
 
-为了把这套资产打磨成**既能支撑多栈团队、又能脱敏开源吸粉（及转化企业内训副业）**的标杆作品，建议重点对标以下 7 个业界核心资料：
+为了把这套资产打磨成**既能支撑多栈团队、又能开放给社区复用**的标杆作品，建议重点对标以下 7 个业界核心资料：
 
 ### 1. 开放标准与官方技能库
 1. **[Agent Skills 开放标准 (`agentskills.io`)](https://agentskills.io)**
@@ -58,16 +58,16 @@
   - `shared/AGENTS.md` 硬编码了 `vue3-typescript`、`vue-tsc`、`<script setup lang="ts">`；
   - `shared/scripts/ai-hooks/sync-adapters.mjs` 的 `SKILL_MAP` 把 `vue3-typescript-skill` 写死为所有项目的 `development / refactor` 必读项；
   - `shared/scripts/ai-hooks/post-edit-check.mjs`（L143–150, L180–185）仍无条件扫描 `window / document / localStorage` 报“跨端未隔离”以及扫描 `pages.config.ts`——**一旦装进 React Web 或 Node/Python 后端项目，每次改代码都会产生误报警**！
-  - `shared/.codebuddy-cursor-shared/` 内直接含 `vue-typescript-patterns.mdc`。
+  - `shared/.codebuddy-shared/` 内直接含 `vue-typescript-patterns.mdc`。
 - **下一步优化建议**：将 `vue3-typescript / pinia / composables` 从 `shared/` 下沉为 `flavor-vue-base`（或由 `stack-profile.json` 按已装 flavor 动态启用检查规则），让 `shared/` 纯粹保留与语言无关的六阶段 SDLC、Code Review、Security、Git/Release 与 Memory。
 
-### 3. 实战仓 `gongzuo` 与母仓 `ai-template-master` 存在明显“反向版本漂移”
-- **差异盘点**：`gongzuo` 在 2026 年 10–12 月进化的 4 项重要通用资产**尚未回流**到 `ai-template-master`：
-  1. `gongzuo/.agents/skills/core/` 已按 **11 个职责子目录**（`governance/`, `delivery-gate/`, `quality/`, `compliance/` 等）清晰分层，而 `ai-template-master` 的 `shared/skills/core/` 仍是 36 个扁平文件堆叠；
-  2. `gongzuo/scripts/check-ai-rules.mjs`（规则文本路径/脚本/校准日期自动防漂移脚本）未入母仓；
+### 3. 实战仓 `<work-repo>` 与母仓 `<MONOREPO_ROOT>` 存在明显“反向版本漂移”
+- **差异盘点**：`<work-repo>` 在 2026 年 10–12 月进化的 4 项重要通用资产**尚未回流**到 `<MONOREPO_ROOT>`：
+  1. `<work-repo>/.agents/skills/core/` 已按 **11 个职责子目录**（`governance/`, `delivery-gate/`, `quality/`, `compliance/` 等）清晰分层，而 `<MONOREPO_ROOT>` 的 `shared/skills/core/` 仍是 36 个扁平文件堆叠；
+  2. `<work-repo>/scripts/check-ai-rules.mjs`（规则文本路径/脚本/校准日期自动防漂移脚本）未入母仓；
   3. `dev-test-impact`（AI 扫描 Git Diff 自动产出测试重点与回归清单）未入母仓；
-  4. `gongzuo/.agents/agents/` 已扩充至 **6 个专业 Subagent**（新增 `code-researcher`, `diff-reviewer`, `docs-sync-auditor`, `test-writer`），而母仓 `shared/agents/` 仍只有 `planner` 1 个。
-- **下一步优化建议**：将上述 4 项去业务词脱敏后统一回流 `ai-template-master/packages/ai-template/shared/`。
+  4. `<work-repo>/.agents/agents/` 已扩充至 **6 个专业 Subagent**（新增 `code-researcher`, `diff-reviewer`, `docs-sync-auditor`, `test-writer`），而母仓 `shared/agents/` 仍只有 `planner` 1 个。
+- **下一步优化建议**：将上述 4 项去业务词脱敏后统一回流 `<MONOREPO_ROOT>/shared/`。
 
 ### 4. 部分早期 Core Skill 单文件过重，尚未对齐渐进式披露（Progressive Disclosure）
 - **问题**：早期 `core/*.md` 缺少标准 `name` + `description` frontmatter，且个别文件超 350 行混杂大段示例。
@@ -78,17 +78,17 @@
 - **优化建议**：保持风格/规范类为 `warning (exit 0)` 不打断心流，但将**三大致命红线设为 `PreCommit / CI Hard Block (exit 1)`**：① 明文密钥/私钥泄露；② 生成物文件被手改；③ 生产数据库迁移含未加豁免标记的破坏性 `DROP TABLE / DROP COLUMN`。
 
 ### 6. AI 度量脚本（`ai-metrics.mjs`）单机孤岛 & 偏重“违规统计”
-- **问题**：`.agents/metrics/ai-events.log` 被 gitignore 留在个人电脑，无法一键汇聚 15 人团队总账；且目前只统计违规触发数。
-- **优化建议**：结合 `git log`（统计含 `AI-Workflow: dev-*` trailer 或计划关联的提交占比、单次 PR 返工 commit 数）与 `jira-workflow`（提测一次通过率、预估工时 vs 实际耗时偏差），生成真正能写进晋升 PPT 和对外商业培训案例的 **团队级 AI 效能 ROI 月报**。
+- **问题**：`.agents/metrics/ai-events.log` 被 gitignore 留在个人电脑，无法一键汇聚团队总账；且目前只统计违规触发数。
+- **优化建议**：结合 `git log`（统计含 `AI-Workflow: dev-*` trailer 或计划关联的提交占比、单次 PR 返工 commit 数）与 Jira 工作流数据（提测一次通过率、预估工时 vs 实际耗时偏差），生成 **团队级 AI 效能 ROI 月报**。
 
 ### 7. 开源发布前的目录卫生隔离
-- `ai-template-master` 根下目前存有 `.claude/settings.local.json`、`.codebuddy/memory`、`.workbuddy/memory`、`.zcode/plans`、`packages/jira-workflow/config.json`、`packages/client-miniapp` 等本地或内部记录。对外做“团队 AI 门禁开源项目”时，务必只从 `packages/ai-template` 干净抽取独立公仓。
+- `<MONOREPO_ROOT>` 根下目前存有 `.claude/settings.local.json`、`.codebuddy/memory`、`.workbuddy/memory`、`.zcode/plans`、`packages/jira-workflow/config.json`、`packages/<miniapp-client>` 等本地或内部记录。对外做“团队 AI 门禁开源项目”时，务必只从 `packages/ai-template` 干净抽取独立公仓。
 
 ---
 
 ## 四、 本次已为你补齐的多技术栈 Flavors & Skills 清单
 
-已在 `packages/ai-template/flavors/` 下按 `agentskills.io` 高密度规范新增 **6 大场景层、11 个核心生产级 Skills、6 个 Cursor/CodeBuddy 自动挂载 `.mdc` 规则**，并升级了 `init-template.mjs`（支持多选叠加与 `--flavor=... --yes` 非交互一键安装）：
+已在 `flavors/` 下按 `agentskills.io` 高密度规范新增 **6 大场景层、11 个核心生产级 Skills、6 个 CodeBuddy 自动挂载 `.mdc` 规则**，并升级了 `init-template.mjs`（支持多选叠加与 `--flavor=... --yes` 非交互一键安装）：
 
 1. **React 19 + Next.js 15（`flavors/react-nextjs/`）**
    - `react-typescript-skill.md`（反 `useEffect` 派生状态、对称清理、组合模式、严格 TS）

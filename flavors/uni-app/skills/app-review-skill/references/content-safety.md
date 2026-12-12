@@ -1,7 +1,7 @@
 # 内容安全与 UGC 审核（横切合规）
 
 > **校验日期**: 2026-08-13
-> 适用：直播 / IM / 短剧等含用户生成内容（UGC）场景的提审合规。本项目 JTLive 直播 + Message IM + Life 短剧均为 UGC 大户。
+> 适用：直播 / IM / 短剧等含用户生成内容（UGC）场景的提审合规。本项目 <LIVE_MODULE> 直播 + Message IM + Life 短剧均为 UGC 大户。
 > ⚠️ 规则会变，超 6 个月须核对官方源。
 
 ---
@@ -43,9 +43,9 @@
 
 | 维度 | 现状 | 状态 |
 |------|------|------|
-| IM 文本敏感词 | 腾讯云 IM **云端审核**（`livecore-core/.../useComment.ts` 处理报错 80001「评论包含敏感词汇」；`useChatInput.ts` 屏蔽词替换 `*`） | ✅ 依赖 IM 云端 |
+| IM 文本敏感词 | 腾讯云 IM **云端审核**（`<LIVE_CORE>-core/.../useComment.ts` 处理报错 80001「评论包含敏感词汇」；`useChatInput.ts` 屏蔽词替换 `*`） | ✅ 依赖 IM 云端 |
 | 微信原生内容安全接口 | **未接入** `msgSecCheck`/`imgSecCheck`（grep 零命中） | ⚠️ 小程序图文 UGC 需评估补 |
-| 直播间举报 | `livecore-ui/components/features/Interaction/ReportPopup/`（Feedback/FeedbackOther）+ MorePopup/LiveRoomPopupContent 入口 | ✅ 已有 |
+| 直播间举报 | `<LIVE_CORE>-ui/components/features/Interaction/ReportPopup/`（Feedback/FeedbackOther）+ MorePopup/LiveRoomPopupContent 入口 | ✅ 已有 |
 | IM 消息举报 | TUIKit message-list 自带（第三方库） | ✅ |
 | 直播内容审核 | 依赖腾讯云直播/IM 后台配置（鉴黄/鉴暴） | ⚠️ 待确认后台开启 |
 | 违法信息处置闭环 | 待核实 | ⚠️ |

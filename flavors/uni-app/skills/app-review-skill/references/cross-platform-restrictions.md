@@ -93,7 +93,7 @@ Apple 4.8 条款要求：若 App 使用第三方/社交登录设置或验证用�
 | PrivacyInfo.xcprivacy（iOS） | ⚠️ 待接入（iOS 提审前） |
 | 虚拟支付（微信） | ✅ 当前实物电商不涉及；若加虚拟商品须接入 |
 | 后台自启动（Android） | ⚠️ 待审计 manifest 监听 |
-| 权限说明（Android） | ✅ qianyueji app.ts 范本 |
+| 权限说明（Android） | ✅ <PROJECT_A> app.ts 范本 |
 
 ## 6. 源
 - App Store 审核指南：https://developer.apple.com/cn/app-store/review/guidelines/

@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  harness-gate:
+    name: Adapter 一致性 / 多栈合并 / 开源脱敏
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Adapter 一致性
+        run: npm run check:adapters
+
+      - name: 多栈 smoke init（react-nextjs + backend-node + database + fullstack）
+        run: node init-template.mjs "$RUNNER_TEMP/smoke-test" --flavor=react-nextjs,backend-node,database,fullstack --dry-run --yes
+
+      - name: 开源脱敏硬门禁
+        run: npm run check:hygiene

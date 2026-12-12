@@ -18,7 +18,7 @@ freedom: medium
 
 | 输入 | 来源 | 示例 |
 |------|------|------|
-| 项目名单 | 用户指定 / `--all`（全 5 项目） | `qianyueji` / `saas qianyueji` / `all` |
+| 项目名单 | 用户指定 / `--all`（全 5 项目） | `<PROJECT_A>` / `saas <PROJECT_A>` / `all` |
 | 文档类型 | `privacy-policy` / `user-agreement` / `both` | `both` |
 | 目标平台 | `ios` / `android` / `mp` / `harmony` / `all`（默认综合清单） | `all` |
 
@@ -40,7 +40,7 @@ freedom: medium
    - 框架 SDK 基准（HBuilderX 注入 7 项，对照 app-review-skill `code-compliance-check.md`「项目实际 SDK 清单」）
 5. 占位符替换（按 references/placeholder-spec.md 映射表逐项替换）
 6. md 定稿 → 输出 local/privacy-docs/{name}/{doc}.md
-7. 套 html 蓝本（config/templates/privacy/html-blueprint/{doc}.qianyueji.html）
+7. 套 html 蓝本（config/templates/privacy/html-blueprint/{doc}.<PROJECT_A>.html）
    → 按 references/html-style-guide.md 的 md 元素 → html class 映射渲染正文，保留蓝本 CSS
    → 输出 local/privacy-docs/{name}/{doc}.html
 8. 生成末尾自动跑 pnpm check:privacy（校验占位残留/URL一致性/SDK对齐）

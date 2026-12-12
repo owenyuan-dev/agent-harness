@@ -11,7 +11,7 @@
 | <THIRD_PARTY_LIVE_SDK> Lite | 直播核心能力集成模板 | `src/<MODULES>/<BUSINESS_DOMAINS>/` |
 | 直播广场 | 直播列表和推荐入口 | `src/<MODULES>/<BUSINESS_DOMAINS>/`（原 LiveBroadcast 已并入） |
 | 直播数据 | 主播或运营侧数据查看 | `src/<MODULES>/<BUSINESS_DOMAINS>/`、`src/<MODULES>/<BUSINESS_DOMAINS>/` |
-| 埋点（原 CLS） | 直播、曝光、行为日志上报 | `src/services/track/`（接口 `/api/dw/eventBatch`） |
+| 埋点（原 CLS） | 直播、曝光、行为日志上报 | `src/services/<biz-track>/`（接口 `/api/dw/eventBatch`） |
 
 ## 电商
 

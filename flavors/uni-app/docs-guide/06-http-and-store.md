@@ -111,7 +111,7 @@ export function getGoodsDetail(id: string) {
 
 持久化由 `src/store/uniStorage.ts` 统一插件管理，**核心是多项目数据隔离**：
 
-- 存储 key = `${__RUNTIME_CONFIG__.project}_${storeId}`，前缀为当前项目标识（saas/qianyueji）。
+- 存储 key = `${__RUNTIME_CONFIG__.project}_${storeId}`，前缀为当前项目标识（<PROJECT_A>/<PROJECT_A>）。
 - **同一设备切换租户/项目不会串数据**，这是 SaaS 多端共存的基础，不要绕过插件自行 `uni.setStorageSync` 写业务状态。
 - `token`、`user` 两个 store 由其**自行管理持久化**（`SELF_MANAGED_STORE_IDS`），插件跳过，避免与其他状态耦合。
 

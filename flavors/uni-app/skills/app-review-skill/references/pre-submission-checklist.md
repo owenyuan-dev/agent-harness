@@ -18,8 +18,8 @@
 
 ### 1.2 隐私文档
 
-- [ ] 隐私政策 + 用户协议已生成（`privacy-doc-skill` 产物 `local/privacy-docs/{project}/`）⚠️ 仅 qianyueji 有
-- [ ] 双清单（已收集信息 + 第三方共享）已生成 ⚠️ 仅 qianyueji 有
+- [ ] 隐私政策 + 用户协议已生成（`privacy-doc-skill` 产物 `local/privacy-docs/{project}/`）⚠️ 仅 <PROJECT_A> 有
+- [ ] 双清单（已收集信息 + 第三方共享）已生成 ⚠️ 仅 <PROJECT_A> 有
 - [ ] `agreement.privacyPolicyUrl` / `userAgreementUrl` 线上可访问
 - [ ] `collectionScopes` 显式声明（非默认全量，避虚报）
 - [ ] SDK 清单与实际集成一致（对照 `code-compliance-check.md` SDK 基准，补 Aegis 等）⚠️ 当前漏报
@@ -36,14 +36,14 @@
 - [ ] 后台「用户隐私保护指引」声明所有隐私接口（errno 112 排查 → memory `mp-privacy-errno-112`）
 - [ ] 服务器域名 / 业务域名已配（`apiBaseUrl` / `httpUrlPrefix` / `agreement`）
 - [ ] 服务类目与功能匹配（直播电商选对应类目 + 资质）
-- [ ] `--review` 审核包裁剪充分（entertainment / short-play 排除；JTLive 不裁）
+- [ ] `--review` 审核包裁剪充分（entertainment / short-play 排除；<LIVE_MODULE> 不裁）
 - [ ] 主包 < 2MB（`pnpm build:{project}:mp` 检查产物）
 - [ ] UGC 举报入口齐全 → `content-safety.md`
 - [ ] [人工] 真机预览 + 体验版全链路
 
 ## 3. iOS 专项
 
-- [ ] `Info.plist` 隐私描述贴合业务（`NSXxxUsageDescription` 非套话，见 `qianyueji/app.ts` 范式）
+- [ ] `Info.plist` 隐私描述贴合业务（`NSXxxUsageDescription` 非套话，见 `<PROJECT_A>/app.ts` 范式）
 - [ ] `PrivacyInfo.xcprivacy` 宿主清单接入（✅ 模板已创建 `config/templates/PrivacyInfo.xcprivacy` 2026-08-13；⏳ 待 HBuilderX 离线打包拷入 iOS 工程根生效，见 `platform-ios.md §3.2`）
 - [ ] 截图 / 描述与实际一致
 - [ ] 测试账号备好（审核备注提供）

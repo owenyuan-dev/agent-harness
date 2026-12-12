@@ -35,7 +35,7 @@ notepad env/.jira.local
 
 方式 1：jira-workflow 工具（推荐，通道与凭据配置见 `.agents/workflows/jira-ops.md` §1/§5）
 ```bash
-python -m jira_workflow issue-info SAAS-XXXX   # 或 MCP：mcp__jira-workflow__issue_info(key="SAAS-XXXX")
+python -m jira_workflow issue-info TASK-XXXX   # 或 MCP：mcp__jira-workflow__issue_info(key="TASK-XXXX")
 ```
 
 方式 2：PowerShell 直接调用（需先加载本地配置）
@@ -47,7 +47,7 @@ Get-Content env/.jira.local | ForEach-Object {
     }
 }
 $h=@{Authorization="Bearer $env:JIRA_TOKEN"}
-(Invoke-RestMethod -Uri "$env:JIRA_BASE_URL/rest/api/2/issue/SAAS-XXXX?fields=subtasks" -Headers $h).fields.subtasks | Select-Object key, @{n='summary';e={$_.fields.summary}}
+(Invoke-RestMethod -Uri "$env:JIRA_BASE_URL/rest/api/2/issue/TASK-XXXX?fields=subtasks" -Headers $h).fields.subtasks | Select-Object key, @{n='summary';e={$_.fields.summary}}
 ```
 
 ---
@@ -69,13 +69,13 @@ $h=@{Authorization="Bearer $env:JIRA_TOKEN"}
 
 | 字段 | 必填 | 说明 | 示例 |
 |------|------|------|------|
-| `SUBTASK_KEY` | ✅ | Jira 子任务编号（**必须前置**） | SAAS-4945 |
+| `SUBTASK_KEY` | ✅ | Jira 子任务编号（**必须前置**） | TASK-4945 |
 | `type` | ✅ | commitlint 枚举类型（单一） | feat / fix / refactor / perf / style / test / docs / build / chore / revert |
 | `scope` | ❌ | 模块/作用域（小写） | marketing / order / user / auth / mall / common |
 | 简短描述 | ✅ | 不超 50 字符，动词开头 | 类型契约扩展 |
 | 改动说明 | ❌ | 列出关键改动点 | - 新增 CASH_RED_PACKET 枚举 |
-| 关联父需求 | ✅ | Jira 父需求编号 | SAAS-4743 |
-| 子任务 | ✅ | 本次提交关联的所有子任务编号 | SAAS-4945 SAAS-4946 |
+| 关联父需求 | ✅ | Jira 父需求编号 | TASK-4743 |
+| 子任务 | ✅ | 本次提交关联的所有子任务编号 | TASK-4945 TASK-4946 |
 
 ### type 枚举（与 commitlint.config.js 一致）
 
@@ -100,47 +100,47 @@ $h=@{Authorization="Bearer $env:JIRA_TOKEN"}
 ### 示例1：单子任务提交
 
 ```
-SAAS-4945 feat(marketing): 类型契约扩展
+TASK-4945 feat(marketing): 类型契约扩展
 
 - MarketingAwardTypeEnum 新增 CASH_RED_PACKET=3
 - conditionRule 新增 watchTime 字段
 - 新增 CashRedPacketOption 类型
 
-关联父需求: SAAS-4743
-子任务: SAAS-4945
+关联父需求: TASK-4743
+子任务: TASK-4945
 ```
 
 ### 示例2：多子任务合并提交（紧密关联任务单分支场景）
 
 ```
-SAAS-4947,SAAS-4948 feat(marketing): 条件门槛多选与现金红包奖品
+TASK-4947,TASK-4948 feat(marketing): 条件门槛多选与现金红包奖品
 
 - 条件门槛改为多选(消费满+观看时长)
 - 奖品设置新增现金红包类型
 - buildDTO/fillForm/校验扩展
 
-关联父需求: SAAS-4743
-子任务: SAAS-4947 SAAS-4948
+关联父需求: TASK-4743
+子任务: TASK-4947 TASK-4948
 ```
 
 ### 示例3：Bug 修复
 
 ```
-SAAS-4951 fix(marketing): 修复观看时长回显丢失问题
+TASK-4951 fix(marketing): 修复观看时长回显丢失问题
 
 编辑回显时 watchTime 未正确映射到 NTimePicker
 
-关联父需求: SAAS-4743
-子任务: SAAS-4951
+关联父需求: TASK-4743
+子任务: TASK-4951
 ```
 
 ### 示例4：无 scope（跨模块/通用）
 
 ```
-SAAS-4960 refactor: 统一 ID 字段为 string 类型
+TASK-4960 refactor: 统一 ID 字段为 string 类型
 
-关联父需求: SAAS-4743
-子任务: SAAS-4960
+关联父需求: TASK-4743
+子任务: TASK-4960
 ```
 
 ---
@@ -149,19 +149,19 @@ SAAS-4960 refactor: 统一 ID 字段为 string 类型
 
 ```
 # ❌ 任务号后置（husky headerPattern 解析失败，提交被拒）
-feat(marketing): SAAS-4945 类型契约扩展
+feat(marketing): TASK-4945 类型契约扩展
 
 # ❌ 缺少子任务编号（warning，建议补充）
 feat(marketing): 实现现金红包功能
 
 # ❌ 缺少 type
-SAAS-4945 类型契约扩展
+TASK-4945 类型契约扩展
 
 # ❌ 描述过于简略
-SAAS-4945 fix: bug
+TASK-4945 fix: bug
 
 # ❌ 未关联父需求
-SAAS-4945 feat(marketing): 类型契约扩展
+TASK-4945 feat(marketing): 类型契约扩展
 
 - 新增枚举
 ```
@@ -173,18 +173,18 @@ SAAS-4945 feat(marketing): 类型契约扩展
 ### 方式1：直接使用模板（推荐）
 
 ```bash
-git commit -m "SAAS-4945 feat(marketing): 类型契约扩展" \
+git commit -m "TASK-4945 feat(marketing): 类型契约扩展" \
   -m "- MarketingAwardTypeEnum 新增 CASH_RED_PACKET=3" \
   -m "- conditionRule 新增 watchTime 字段" \
-  -m "关联父需求: SAAS-4743" \
-  -m "子任务: SAAS-4945"
+  -m "关联父需求: TASK-4743" \
+  -m "子任务: TASK-4945"
 ```
 
 ### 方式2：使用提交助手脚本
 
 ```bash
 pnpm commit:helper \
-  --task SAAS-4945 --type feat --scope marketing "类型契约扩展"
+  --task TASK-4945 --type feat --scope marketing "类型契约扩展"
 ```
 
 ### 方式3：配置 git commit 模板（可选）
@@ -208,7 +208,7 @@ pnpm commit:tracker scan --count 20
 pnpm commit:tracker report
 ```
 
-合规标准：Commit Message 必须包含 `SAAS-XXXX` 格式的子任务编号。
+合规标准：Commit Message 必须包含 `TASK-XXXX` 格式的子任务编号。
 
 ---
 

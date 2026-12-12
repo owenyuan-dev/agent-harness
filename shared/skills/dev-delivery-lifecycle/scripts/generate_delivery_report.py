@@ -10,7 +10,7 @@ Jira Delivery Lifecycle - 交付报告生成器
 
 用法:
     python generate_delivery_report.py \
-        --parent SAAS-XXXX \
+        --parent TASK-XXXX \
         --tasks-json tasks_result.json \
         --cr-report code_review.md \
         --output delivery_report.md
@@ -379,18 +379,18 @@ def main():
         epilog="""
 示例:
   python generate_delivery_report.py \\
-      --parent SAAS-4902 \\
+      --parent TASK-4902 \\
       --tasks-json tasks_result.json \\
       --cr-report code_review.md \\
       --changed-files changed_files.json \\
       --output delivery_report.md
 
 交互模式:
-  python generate_delivery_report.py --parent SAAS-4902 --interactive
+  python generate_delivery_report.py --parent TASK-4902 --interactive
         """
     )
     
-    parser.add_argument('--parent', required=True, help='需求编号 (SAAS-XXXX)')
+    parser.add_argument('--parent', required=True, help='需求编号 (TASK-XXXX)')
     parser.add_argument('--developer', '-d', help='开发者姓名', default='')
     parser.add_argument('--tasks-json', help='任务数据JSON文件')
     parser.add_argument('--cr-report', help='Code Review报告文件')

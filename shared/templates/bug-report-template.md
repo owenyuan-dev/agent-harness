@@ -32,7 +32,7 @@
 | 维度 | 值 |
 |------|------|
 | 平台 | <H5 / mp-weixin / App Android / App iOS / 鸿蒙 / 支付宝 / 抖音> |
-| 项目 | <saas / qianyueji>（见 `config/projects/`） |
+| 项目 | <saas / <PROJECT_A>>（见 `config/projects/`） |
 | 环境 | <development / test / production> |
 | 版本 | <App/小程序/代码版本号> |
 | 设备 | <机型 / 系统版本> |

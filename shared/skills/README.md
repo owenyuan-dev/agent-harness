@@ -21,7 +21,7 @@
 | 交付生命周期 gate | pre-development-review（DoR）/ pre-test-check（提测 DoD）/ pre-release-review（上线 DoD）/ post-development-retrospective（blameless 复盘）；命令入口 dev-pre-* / dev-post-* | 双场景 |
 | uni-app 专属 | uniapp / nativebridge / ui-style(uview 版) / **app-review（提审合规）/ privacy-doc（隐私文档）**（命令入口 dev-app-review） | **仅 uni-app**（在 flavors/uni-app/skills/） |
 | admin 专属 | naive-ui / vue-router / admin-layout / admin-table / admin-permission | **仅 admin-naive**（在 flavors/admin-naive/skills/） |
-| 增强（可选） | saas-config / schema / theme-color / monitoring | 双场景，按需（在 enhancements/） |
+| 增强（可选） | <multi-project-config> / schema / theme-color / monitoring | 双场景，按需（在 enhancements/） |
 | Subagent 定义 | planner（`shared/agents/`）/ ui-ux-designer（`flavors/uni-app/agents/`，uni-app 专属） | 复杂任务 WBS / 无设计稿时生成 UI 方案；委派判定见 `subagent-patterns-skill.md` |
 
 ## 3. 通用任务路由（双场景共用）
@@ -71,7 +71,7 @@
 
 | 触发条件 | enhancement | skill |
 |---------|------------|-------|
-| 多品牌/多租户/多项目构建 | [multi-project-config](../../enhancements/multi-project-config/) | saas-config |
+| 多品牌/多租户/多项目构建 | [multi-project-config](../../enhancements/multi-project-config/) | <multi-project-config> |
 | 项目内有自研低代码/配置驱动渲染 | [schema-rendering](../../enhancements/schema-rendering/) | schema |
 | 多主题色预设/暗黑模式体系 | [theme-color-system](../../enhancements/theme-color-system/) | theme-color |
 | 错误监控 + 性能 + 业务埋点 | [monitoring](../../enhancements/monitoring/) | monitoring |

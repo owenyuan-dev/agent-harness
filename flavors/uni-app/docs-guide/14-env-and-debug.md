@@ -12,7 +12,7 @@
 | 层 | 位置 | 作用 |
 |----|------|------|
 | 通用环境 | `env/.env` / `.env.development` / `.env.test` / `.env.production` | 所有项目共用的环境变量 |
-| 项目配置 | `config/projects/*.ts`（saas/qianyueji） | 按租户定制：API/主题/包名/微信 AppId 等 |
+| 项目配置 | `config/projects/*.ts`（<PROJECT_A>/<PROJECT_A>） | 按租户定制：API/主题/包名/微信 AppId 等 |
 | 自动生成 | `env/.env.project` | 交互选择后缓存，**勿手改** |
 
 优先级：`UNI_CUSTOM_SCRIPT` > `VITE_APP_THEME` > `.env.project` > 默认 saas（详见源项目「10 SaaS 配置」文档）。
@@ -42,7 +42,7 @@ pnpm dev:saas:app       # 开发
 
 环境差异由 `--mode test|production` 控制，对应 `env/.env.test` / `.env.production` 覆盖 `.env`。
 
-> 生产构建务必使用 `build:*` 或明确带 `--mode production` 的命令，不要用默认 dev 构建发版。当前租户快捷命令以 `dev:saas` / `build:saas`、`dev:qianyueji` / `build:qianyueji` 为准。
+> 生产构建务必使用 `build:*` 或明确带 `--mode production` 的命令，不要用默认 dev 构建发版。当前租户快捷命令以 `dev:saas` / `build:saas`、`dev:<PROJECT_A>` / `build:<PROJECT_A>` 为准。
 
 ---
 

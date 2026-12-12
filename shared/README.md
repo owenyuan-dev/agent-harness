@@ -22,7 +22,7 @@
 | `scripts/ai-hooks/` | 6 脚本 + lib（sync/setup/metrics/scan/post-edit/stop + lib/metrics） | ★ 纯 Node 内置零依赖，直迁 |
 | `AGENTS.md` | AI 路由入口（技术栈占位符） | 泛化 |
 | `.codex/hooks.json` | Codex hook 注册 | 直迁 |
-| `.codebuddy-cursor-shared/` | codebuddy + cursor 共用 mdc（4 个） | ts-id/vue-ts 直迁；dev-workflow/project_rules 泛化（flavor 的 mdc 由 init 一并分发到 `.codebuddy/rules` + `.cursor/rules`） |
+| `.codebuddy-shared/` | CodeBuddy 共用 mdc（4 个） | ts-id/vue-ts 直迁；dev-workflow/project_rules 泛化（flavor 的 mdc 由 init 一并分发到 `.codebuddy/rules`） |
 
 ## 通用 skill 清单（core/）
 
@@ -32,7 +32,7 @@
 
 **不在此层（移 flavor）**：uniapp、nativebridge、ui-style（uview 版）→ 见 [flavors/uni-app/skills/](../flavors/uni-app/skills/)。
 
-**不在此层（移 enhancement）**：saas-config、schema、theme-color、monitoring → 见 [../enhancements/](../enhancements/)。
+**不在此层（移 enhancement）**：<multi-project-config>、schema、theme-color、monitoring → 见 [../enhancements/](../enhancements/)。
 
 ## applicable_flavors frontmatter
 

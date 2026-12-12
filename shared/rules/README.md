@@ -65,8 +65,8 @@ Rules 用来解决这些问题：
 - 页面：主包在 `src/pages/`；模块在 `src/<MODULES>/*/pages/`（7 个模块：<BUSINESS_DOMAINS>/<BUSINESS_DOMAINS>/<BUSINESS_DOMAINS>/<BUSINESS_DOMAINS>/<BUSINESS_DOMAINS>/<BUSINESS_DOMAINS>/<BUSINESS_DOMAINS>，单一事实源 `config/sub-packages.ts`；<BUSINESS_DOMAINS> 为共享静态资源模块，不可裁剪）。
 - 样式与 UI：优先 <UI_LIB>（**导航栏必须 `<NAVBAR>`**）、<CSS_SOLUTION>、项目主题变量；**禁硬编码颜色**（`#fff`/`#333`/`#666`/`#999`/`#f8f8f8`），用 `$ui-*` 别名或 `var(--color-*)`（封闭色板见 `src/style/_theme.scss`）。
 - Schema 渲染：`src/schema/` 配置驱动（blockRegistry + codegen 覆盖页 `index.<project>.vue`，禁手改）；mp 禁 `<component :is>` 用静态 v-if。
-- 埋点：`src/services/track/`（原 `cls/` 已迁移），接口 `/api/dw/eventBatch`。
-- 多项目：配置源在 `config/projects/{saas,qianyueji}/`（目录化），不要把租户差异写死到页面。
+- 埋点：`src/services/<biz-track>/`（原 `cls/` 已迁移），接口 `/api/dw/eventBatch`。
+- 多项目：配置源在 `config/projects/{saas,<PROJECT_A>}/`（目录化），不要把租户差异写死到页面。
 - 禁止通用 VAF 残留：不要新建 `src/composables`、`src/stores`、自封装 `request.ts`，页面不要直写 `原生请求`。
 
 ## 维护原则

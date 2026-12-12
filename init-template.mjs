@@ -87,10 +87,9 @@ function copyShared() {
     copyEntry(path.join(ROOT, 'shared', s), path.join(TARGET, d));
   }
   copyEntry(path.join(ROOT, 'shared', '.agents-README.md'), path.join(TARGET, '.agents', 'README.md'));
-  const mdc = path.join(ROOT, 'shared', '.codebuddy-cursor-shared');
+  const mdc = path.join(ROOT, 'shared', '.codebuddy-shared');
   if (fs.existsSync(mdc)) {
     copyEntry(mdc, path.join(TARGET, '.codebuddy', 'rules'));
-    copyEntry(mdc, path.join(TARGET, '.cursor', 'rules'));
   }
 }
 
@@ -112,7 +111,6 @@ function copyFlavor(f) {
     for (const entry of fs.readdirSync(rulesDir)) {
       if (entry.endsWith('.mdc')) {
         copyEntry(path.join(rulesDir, entry), path.join(TARGET, '.codebuddy', 'rules', entry), true);
-        copyEntry(path.join(rulesDir, entry), path.join(TARGET, '.cursor', 'rules', entry), true);
       }
     }
   }
@@ -183,7 +181,7 @@ function mergePackageJson(flavors, enhancements) {
 
 async function main() {
   console.log('═════════════════════════════════════════════════════');
-  console.log(' AI Engineering Harness Template (AGENTS.md + dev-*)');
+  console.log(' Multi-Stack Harness Generator (AGENTS.md + dev-*)');
   console.log('═════════════════════════════════════════════════════');
   console.log(`目标仓库: ${TARGET}`);
   console.log(`运行模式: ${DRY_RUN ? '预览(dry-run)' : '实写'}${FORCE ? ' + 强制覆盖' : ''}${YES ? ' + 非交互(--yes)' : ''}\n`);

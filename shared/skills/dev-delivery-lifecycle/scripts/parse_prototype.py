@@ -584,7 +584,7 @@ def main():
 示例:
   # 从URL解析
   python parse_prototype.py \\
-      --url http://172.16.10.52:8080/xxx.html \\
+      --url http://<INTERNAL_HOST>:8080/xxx.html \\
       --output analysis.md
 
   # 从本地文件解析

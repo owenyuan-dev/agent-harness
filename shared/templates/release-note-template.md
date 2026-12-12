@@ -10,7 +10,7 @@
 | 维度 | 值 |
 |------|------|
 | 版本号 | <x.y.z> |
-| 项目 | <saas / qianyueji>（见 `config/projects/`） |
+| 项目 | <saas / <PROJECT_A>>（见 `config/projects/`） |
 | 发布平台 | <H5 / mp-weixin / App Android / App iOS / 鸿蒙 / 支付宝 / 抖音> |
 | 发布环境 | <test / production> |
 | 发布时间 | <YYYY-MM-DD> |

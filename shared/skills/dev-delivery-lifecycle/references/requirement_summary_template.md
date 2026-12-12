@@ -8,7 +8,7 @@
 ## 模板
 
 ```markdown
-## 📌 需求点总结（SAAS-XXXX）
+## 📌 需求点总结（TASK-XXXX）
 
 > 来源：{原型地址/Jira} | 抓取方式：{playwright-mcp-server/Python/Jira} | 页面数：{N}
 

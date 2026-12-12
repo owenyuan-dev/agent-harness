@@ -104,7 +104,7 @@ Skill 与 Subagent 是两层不同机制：
 | ZCode | `Agent` 工具（`subagent_type`，如 `Explore`） | `Explore` 为只读搜索 agent，适合本 skill 大部分场景 |
 | Claude Code | Task tool / subagent / agent team | subagent 同步、agent team 异步 |
 | CodeBuddy | `task` 工具（`subagent_name`，项目内置 6 个：`planner` / `ui-ux-designer` / `code-researcher` / `diff-reviewer` / `docs-sync-auditor` / `test-writer`） | `code-explorer` 为 CodeBuddy **内置**只读探索 agent（与项目 `code-researcher` 定位相邻）；项目内置 agent 分工见 §5 |
-| Cursor / 其他 | 按工具自身机制 | 原则一致：独立上下文、只返回结论 |
+| 其他工具 | 按工具自身机制 | 原则一致：独立上下文、只返回结论 |
 
 具体语法以当前所用工具为准；本 skill 只约束「判定与 prompt 规范」，不绑定单一工具语法。
 

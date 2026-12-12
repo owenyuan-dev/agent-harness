@@ -95,7 +95,7 @@ admin-naive 适配段：NConfigProvider overrides + darkTheme，CSS 变量同步
 **项目特定原文**（绑死 Aegis + CLS + 直播业务）：
 ```md
 错误监控用 Aegis（aegis-uniapp-sdk），CLS 采集性能。
-直播埋点：src/services/track/ 的 watchReportService，watchSessionId / customerOwnerId / 直播广场曝光批量上报。
+直播埋点：src/services/<biz-track>/ 的 <BIZ_TRACK_SERVICE>，<BIZ_SESSION_ID> / <BIZ_USER_ID> / 直播广场曝光批量上报。
 重试退避 [2,4,8,16,32]s，TTL 24h，上限 200 条。
 ```
 
@@ -107,7 +107,7 @@ admin-naive 适配段：NConfigProvider overrides + darkTheme，CSS 变量同步
   - 业务埋点：<BIZ_TRACK_SCHEMA>（事件名 / 参数 / 触发时机，接入者填协议）
 
 上报策略（通用）：采样率 / 节流 / 离线队列 / 重试退避 / TTL / 批量上限。
-业务用户标识：<BIZ_USER_SCOPE>（如 customerOwnerId 的语义，接入者填）。
+业务用户标识：<BIZ_USER_SCOPE>（如 <BIZ_USER_ID> 的语义，接入者填）。
 ```
 
 **改造要点**：SDK 名/业务字段 → 占位符；直播特定埋点 → 占位符；**保留**三通道架构 + 上报策略方法论。

@@ -13,7 +13,7 @@
 
 | 模式 | 适用 | 机制 | 参考源 |
 |------|------|------|--------|
-| **A. env 双维度矩阵** | Web 后台 / 同构产物多品牌 | `env/` 目录多 env 文件；vite `loadEnv` 按 `VITE_PROJECT`（+ 可叠加 `VITE_PLATFORM_TYPE` 等第二维度）读配置；构建命令矩阵 `{dev|build}[:<project>][:<env>][:<platform>]` 由 package.json scripts 直排或脚本生成 | 管理后台项目（admin/tenant 平台 × saas/品牌 项目双维度） |
+| **A. env 双维度矩阵** | Web 后台 / 同构产物多品牌 | `env/` 目录多 env 文件；vite `loadEnv` 按 `VITE_PROJECT`（+ 可叠加 `VITE_PLATFORM_TYPE` 等第二维度）读配置；构建命令矩阵 `{dev|build}[:<project>][:<env>][:<platform>]` 由 package.json scripts 直排或脚本生成 | 管理后台项目（admin/tenant 平台 × <PROJECT_A>/品牌 项目双维度） |
 | **B. config/projects 目录化 + codegen** | 多端 App / 差异重的项目 | `config/projects/<name>/` 目录化配置（`index.ts` 聚合 + `app.ts` App 原生 + `assets/` 图标）；`configCache: Record<ProjectName, ProjectConfig>` 编译期守卫（缺/多 key 编译报错）；命令多时用 `gen:scripts` codegen 生成 `dev:{name}:{platform}` 全组合 | 多端移动项目（uni-app） |
 
 两模式共同红线：**项目差异全部收敛到配置源，禁止业务代码写项目 if 分支**；构建产物正确性靠命令矩阵 + 编译期守卫，不靠人工记忆。
@@ -26,7 +26,7 @@
 
 ## skill
 
-- [saas-config-skill.md](./saas-config-skill.md) — 多项目配置机制 / 构建期切换 / configCache / 模式 A 实施步骤 / 新增项目步骤（模式 B）。
+- [<multi-project-config>-skill.md](./<multi-project-config>-skill.md) — 多项目配置机制 / 构建期切换 / configCache / 模式 A 实施步骤 / 新增项目步骤（模式 B）。
 
 ## 接入 checklist
 
@@ -39,6 +39,6 @@
 
 ## 去项目特定要点
 
-本包从源项目 saas-config 抽取，已去除：具体项目名（qianyueji/追伴 → `<PROJECT_NAMES>`）、易宝支付特定配置、具体 endpoint。保留「多项目配置机制 / 构建期切换 / 缓存骨架」通用方法论。
+本包从源项目 <multi-project-config> 抽取，已去除：具体项目名（<PROJECT_A>/<PROJECT_B> → `<PROJECT_NAMES>`）、<PAYMENT_PROVIDER>特定配置、具体 endpoint。保留「多项目配置机制 / 构建期切换 / 缓存骨架」通用方法论。
 
 > 注：skill 内仍以 `saas` 作为示例项目标识（SaaS 是通用概念词），接入时替换为你的实际项目名。

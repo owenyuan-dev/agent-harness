@@ -1,6 +1,6 @@
 # 样式 / 主题规则索引（admin-naive）
 
-`.agents/` 是唯一维护源。本文件只作为 CodeBuddy / Cursor 入口索引，不维护独立样式规范。
+`AGENTS.md` + `.agents/` 是唯一维护源。本文件只作为 CodeBuddy 入口索引，不维护独立样式规范。
 
 处理样式、组件 UI、主题任务时必须读取：
 

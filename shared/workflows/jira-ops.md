@@ -40,12 +40,12 @@ python "$JIRA_WORKFLOW/run.py" <command> [args]
 
 | 流程阶段 | 敲 | 产出 |
 | ---- | ---- | ---- |
-| ② 领取任务 | `wip`（WIP 检查，处理中 ≤2）→ `start SAAS-XXXX-NN`（子任务+主任务一起切「处理中」） | 状态就位 + WIP 无告警 |
+| ② 领取任务 | `wip`（WIP 检查，处理中 ≤2）→ `start TASK-XXXX-NN`（子任务+主任务一起切「处理中」） | 状态就位 + WIP 无告警 |
 | ③ 开发每日 | `worklog <KEY> --time 2h`；或 `worklog-suggest`（缺口按当天 Git 提交占比分配，只建议不写入） | 工时真实反映进度 |
-| ③ 阻塞 | `transition SAAS-XXXX --to 暂停 --comment "阻塞原因"` | 状态暂停 + 备注 |
-| ④ 提测前置 | `selftest-report SAAS-XXXX --run-checks`（Jira 子任务完成度 + Git 提交 + lint/type-check/test 实测；本地报告为临时产物，发布 Jira 后即删） | 自测报告（发布到 Jira 评论） |
-| ④ 提测流转 | `submit-test SAAS-XXXX --dry-run` 预演 → 确认后去掉 `--dry-run` 执行 | 自测子任务关单 + Checklist 评论 + 主任务提测说明评论 + 转「提测」+ 群通知文案 |
-| ④ 仅说明 | `submit-note SAAS-XXXX --comment`（不动状态） | 提测说明评论 |
+| ③ 阻塞 | `transition TASK-XXXX --to 暂停 --comment "阻塞原因"` | 状态暂停 + 备注 |
+| ④ 提测前置 | `selftest-report TASK-XXXX --run-checks`（Jira 子任务完成度 + Git 提交 + lint/type-check/test 实测；本地报告为临时产物，发布 Jira 后即删） | 自测报告（发布到 Jira 评论） |
+| ④ 提测流转 | `submit-test TASK-XXXX --dry-run` 预演 → 确认后去掉 `--dry-run` 执行 | 自测子任务关单 + Checklist 评论 + 主任务提测说明评论 + 转「提测」+ 群通知文案 |
+| ④ 仅说明 | `submit-note TASK-XXXX --comment`（不动状态） | 提测说明评论 |
 | ⑥ 修 Bug | `transition <BUG-KEY> --to 修复中` → 修完 `submit-test <BUG-KEY>` 转回「提测」 | 状态流转 + 修复说明 |
 | 每日例程 | `morning-brief` + `team-report`（晨会）；`daily-report` + `worklog-suggest` + `nightly-review`（收尾） | 晨报 / 团队日报 / 夜间归档（**全局需求，无 dev-* 入口，CLI 直用**；报表跨项目汇总不落业务项目，见 §1 执行位置） |
 
@@ -58,9 +58,9 @@ python "$JIRA_WORKFLOW/run.py" <command> [args]
 1. **提测四步链**（对应 `frontend-delivery-flow.md` §2④）：
    `pre-test-check` gate 判 **Go** → `git-test-reset`（reset test 分支部署）→ `submit-test --dry-run` 预演 → 正式 `submit-test`。
    gate 判 Hold/No-Go **禁止**调 `submit-test`；先 gate 后流转，质量判定与状态操作分离。
-2. **编码前置**：无 Jira 子任务禁编码（`dev-delivery-lifecycle` Phase 4 门禁）；`start` 是领取任务后的第一个动作（状态先行，分支随后建 `feature/vx.y/SAAS-XXXX-NN-desc`）。
+2. **编码前置**：无 Jira 子任务禁编码（`dev-delivery-lifecycle` Phase 4 门禁）；`start` 是领取任务后的第一个动作（状态先行，分支随后建 `feature/vx.y/TASK-XXXX-NN-desc`）。
 3. **工时红线**：每日更新剩余工时；`worklog-suggest` 只建议，**确认后才**逐条执行/经 `log_worklog` 写入。阻塞立即 `transition --to 暂停` + @ 相关人，不拖 deadline。
-4. **提交号纪律**：commit message 任务号前置（`SAAS-XXXX-NN feat(...)`），`nightly-review` 归档与 `worklog-suggest` 分配均依赖提交号匹配。
+4. **提交号纪律**：commit message 任务号前置（`TASK-XXXX-NN feat(...)`），`nightly-review` 归档与 `worklog-suggest` 分配均依赖提交号匹配。
 5. **冒烟/UI（⑤）不在本 workflow**：Jira 转「提测」后，冒烟部署与设计师走查按 `frontend-delivery-flow.md` §2⑤ 执行；群通知文案由 `submit-test` 自动产出（含 @测试负责人）。
 
 ---
@@ -80,22 +80,22 @@ python "$JIRA_WORKFLOW/run.py" <command> [args]
 - **凭据缺失**（`~/.jira-workflow/.env` 无 token）：命令会在 stderr 提示，不进入任何写操作。
 - **状态名不匹配**（Jira 工作流调整）：`transition --list` 查可用流转后再操作。
 
-## 6. 实战样例（SAAS-6497 全流程真机记录，2026-08-14）
+## 6. 实战样例（TASK-6497 全流程真机记录，2026-08-14）
 
 ```bash
 # ① 拆分：开发子任务 + 自测子任务（校验前缀/0.5~8h/经办人缺省=本人）
-python -m jira_workflow create --project SAAS --parent SAAS-6497 --summary "【前端】... 工作流模块" --estimate 4h   # → SAAS-6498
-python -m jira_workflow create --project SAAS --parent SAAS-6497 --type 测试子任务 --summary "【前端】...自测 工作流模块" --estimate 1h  # → SAAS-6499
+python -m jira_workflow create --project TASK --parent TASK-6497 --summary "【前端】... 工作流模块" --estimate 4h   # → TASK-6498
+python -m jira_workflow create --project TASK --parent TASK-6497 --type 测试子任务 --summary "【前端】...自测 工作流模块" --estimate 1h  # → TASK-6499
 # ② 领取（未指派自动指派本人；start 子任务会连同主任务一起切「处理中」，无需再单独 start 主任务）
-python -m jira_workflow wip && python -m jira_workflow start SAAS-6498 && python -m jira_workflow start SAAS-6499
+python -m jira_workflow wip && python -m jira_workflow start TASK-6498 && python -m jira_workflow start TASK-6499
 # ③ 工时
-python -m jira_workflow worklog SAAS-6498 --time 3h --comment "..."
+python -m jira_workflow worklog TASK-6498 --time 3h --comment "..."
 # ④ 自测报告（含 lint/type-check/test 实测；人工补判定后 --comment 发布）
-python -m jira_workflow selftest-report SAAS-6497 --run-checks
+python -m jira_workflow selftest-report TASK-6497 --run-checks
 # ⑤ 提测：业务项目内先过 /dev-pre-test-check 判 Go + git-test-reset，再：
-python -m jira_workflow submit-test SAAS-6497 --dry-run
-python -m jira_workflow submit-test SAAS-6497 --env "..." --changes "..." --regression "..."
-# 终态：SAAS-6497「提测」，SAAS-6498/6499「已完成」；群通知文案复制发群（网页端评论补 @）
+python -m jira_workflow submit-test TASK-6497 --dry-run
+python -m jira_workflow submit-test TASK-6497 --env "..." --changes "..." --regression "..."
+# 终态：TASK-6497「提测」，TASK-6498/6499「已完成」；群通知文案复制发群（网页端评论补 @）
 ```
 
 > 图文完整版（含各步真实输出）见**工具仓库根目录** `USAGE_GUIDE.md`「一个任务的完整生命周期」（注意：非本项目的同名 `USAGE_GUIDE.md`）。

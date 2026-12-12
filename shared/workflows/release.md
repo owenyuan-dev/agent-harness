@@ -18,7 +18,7 @@
 ## 3. 输入材料
 
 - 版本号。
-- 发布项目：saas / zhuiban / yangwei / 其他。
+- 发布项目：saas / <PROJECT_B> / <PROJECT_C> / 其他。
 - 发布平台。
 - 合并 PR 或提交范围。
 - 测试报告。
@@ -51,7 +51,7 @@ gate 判 Go 后生产合并（git-release-merge-skill）
 
 ### 5.1 强制约束（技术栈对齐）
 
-- 请求层 <HTTP_LIB>（`<HTTP_LAYER>` + `src/api/*.ts`）、状态 `src/store/`（<STORE_LAYER>）、主包 + 模块（7 个，单一事实源 `config/sub-packages.ts`）、多项目 `config/projects/{saas,qianyueji}/`。
+- 请求层 <HTTP_LIB>（`<HTTP_LAYER>` + `src/api/*.ts`）、状态 `src/store/`（<STORE_LAYER>）、主包 + 模块（7 个，单一事实源 `config/sub-packages.ts`）、多项目 `config/projects/{saas,<PROJECT_A>}/`。
 - **禁止**通用 VAF 残留：`src/composables`、`src/stores`、自封装 `request.ts`、页面直写 `原生请求`。
 - **不手改生成文件**：含 `src/<路由配置>`、`src/<应用配置>`、`config/registry.autogen.ts`、schema 覆盖页等，完整清单见 `.agents/rules/generated-files-rules.md`。
 - 发布涉及登录/支付/订单/钱包/优惠券/权限/全局 request/store/App 权限/小程序配置/发布脚本时，标记 High Risk + 人工复核（见 `.agents/rules/high-risk-rules.md`）。
@@ -73,7 +73,7 @@ gate 判 Go 后生产合并（git-release-merge-skill）
 - H5 静态资源路径、登录回跳、支付回跳。
 - 发布后核心链路验证：打开、登录、接口、订单、支付、分享、埋点。
 - Aegis 初始化、用户标识、API 错误上报是否符合目标环境。
-- track / eventBatch 埋点 endpoint、弱网重试、失败降级是否正常（埋点统一在 `src/services/track/`，原 `cls/` 已迁移）。
+- track / eventBatch 埋点 endpoint、弱网重试、失败降级是否正常（埋点统一在 `src/services/<biz-track>/`，原 `cls/` 已迁移）。
 - 埋点和错误日志是否完成敏感信息脱敏，不上报 token、手机号等隐私数据。
 
 ## 6. 输出格式

@@ -42,9 +42,9 @@ subPackagePlugins liveRoomPlugin → 直播组件插件（仅小程序）
 # —— 以上原派生源（sdkConfigs + modules）。以下补充派生源（2026-08-13 补全，原仅上述源致 Aegis/tt-wechat-pro 漏报）——
 environments.{mode}.aegisId              → 腾讯 Aegis 前端监控（aegisId 非空才列，**易漏**）
 package.json @tencentcloud/chat-uikit-uniapp → 腾讯云 IM SDK
-package.json @tencentcloud/roomkit-web-vue3  → 腾讯直播 roomkit/livecore
+package.json @tencentcloud/roomkit-web-vue3  → 腾讯直播 roomkit/<LIVE_CORE>
 uni_modules/tt-wechat-pro                → 微信支付 UTS 插件（oauth 已覆盖登录分享，此处补支付能力）
-uni_modules/uni-requestMerchantTransfer  → 微信商户转账 UTS 插件（易宝支付通道，按需列）
+uni_modules/uni-requestMerchantTransfer  → 微信商户转账 UTS 插件（<PAYMENT_PROVIDER>通道，按需列）
 ```
 
 **框架 SDK 基准**（HBuilderX 云打包固定注入，不从项目配置派生，须按基准列入双清单）：uni-app DCloud 运行时 / weexSDK / fresco / glide / gif-drawable / fastjson / 移动安全联盟 OAID。完整基准表见 `app-review-skill/references/code-compliance-check.md`「项目实际 SDK 清单」（单一事实源：框架 + 应用 + 鸿蒙三组）。
@@ -59,7 +59,7 @@ uni_modules/uni-requestMerchantTransfer  → 微信商户转账 UTS 插件（易
 | 收集信息 | 设备标识 / 位置 / 账号信息 / ... |
 | 隐私政策链接 | 官方链接；缺失标 ⚠️ 待补 |
 
-> ⚠️ 腾讯云 IM SDK（TUIKit）虽在 `subPackages/Message/TUIKit`，属第三方 SDK，须列入清单。易宝支付（yeepay）属支付通道，按需列。
+> ⚠️ 腾讯云 IM SDK（TUIKit）虽在 `subPackages/Message/TUIKit`，属第三方 SDK，须列入清单。<PAYMENT_PROVIDER>（yeepay）属支付通道，按需列。
 
 ## 3. `{{collectionItems}}` 裁剪协议
 

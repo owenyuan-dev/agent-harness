@@ -5,7 +5,7 @@ description: 开发前分析评审技能。对 PRD/需求文档结合目标项�
 
 # 开发前分析评审（Pre-Development Review）
 
-> 通用方法论 · 首次实战：`STR-SAAS-002-v3.1.45-开发前分析/`（2026-08-12）· ✅ 已接入 `shared/skills/README.md 路由表` 路由（adapter：`dev-pre-development-review`）
+> 通用方法论 · 首次实战：`STR-TASK-002-v3.1.45-开发前分析/`（2026-08-12）· ✅ 已接入 `shared/skills/README.md 路由表` 路由（adapter：`dev-pre-development-review`）
 
 ## 1. 适用场景与触发词
 
@@ -147,7 +147,7 @@ flowchart LR
 
 - **最小输入**：PRD（HTML）+ 目标项目 + 范围澄清（聚焦端 + 辅助范围）
 - **输出**：迭代文件夹 8-10 份文档 + `_corrections.md`
-- **首次实战参考**：`.agents/plans/archive/iterations/STR-SAAS-002-v3.1.45-开发前分析/`（已 finalized + 归档，2026-08-13）
+- **首次实战参考**：`.agents/plans/archive/iterations/STR-TASK-002-v3.1.45-开发前分析/`（已 finalized + 归档，2026-08-13）
 
 ---
 

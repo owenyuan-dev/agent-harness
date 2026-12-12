@@ -8,7 +8,7 @@
 
 - 目标项目是 **Vue3 项目**（uni-app 移动端 / Naive UI 管理后台 / 两者 monorepo）。
 - 已装 **Node.js ≥ 20** 与 **pnpm ≥ 9**。
-- 本模板位于 `packages/ai-template/`（monorepo 内）；可直接指向目标项目，或把整个包拷到任意位置后按实际路径调用。
+- 本模板位于 ``（monorepo 内）；可直接指向目标项目，或把整个包拷到任意位置后按实际路径调用。
 
 ---
 
@@ -16,13 +16,13 @@
 
 ```bash
 # 方式 A：模板在本项目，指向目标项目
-node packages/ai-template/init-template.mjs /path/to/your-project
+node init-template.mjs /path/to/your-project
 
 # 方式 B：模板拷到了目标项目附近
-node ./packages/ai-template/init-template.mjs /path/to/your-project
+node ./init-template.mjs /path/to/your-project
 
 # 预览（不写盘）
-node packages/ai-template/init-template.mjs /path/to/your-project --dry-run
+node init-template.mjs /path/to/your-project --dry-run
 ```
 
 交互式选择：
@@ -35,8 +35,8 @@ node packages/ai-template/init-template.mjs /path/to/your-project --dry-run
 | **跑 setup-adapters** | y/n | y 立即生成工具入口（也可第 2 步手动跑） |
 
 **init 自动做的事**：
-1. 拷 `shared/`（总是）→ 目标项目 `.agents/` + `AGENTS.md` + `scripts/ai-hooks/` + `.codex/` + `.codebuddy/rules/` + `.cursor/rules/`
-2. 拷选中 flavor → 补场景专属 skill / rules / project 占位 / mdc（flavor 的 `rules/*.mdc` 同时分发到 `.codebuddy/rules` 与 `.cursor/rules`，作为 CodeBuddy/Cursor 场景路由索引）
+1. 拷 `shared/`（总是）→ 目标项目 `AGENTS.md`（主入口）+ `.agents/` + `scripts/ai-hooks/` + `.codex/` + `.codebuddy/rules/`
+2. 拷选中 flavor → 补场景专属 skill / rules / project 占位 / mdc（flavor 的 `rules/*.mdc` 分发到 `.codebuddy/rules`，作为 CodeBuddy 场景路由索引）
 3. 拷选中 enhancement → 补可选能力
 4. 合并各 `package.json.snippet` 到目标 `package.json`（scripts + devDependencies，默认不覆盖已有）
 5. 留下 `CHECKLIST.md` 引导填占位符
@@ -154,7 +154,7 @@ AI 会自动读 workflow + 对应 skill + 识别高风险链路，结束输出 S
 
 | 场景 | 命令 |
 |------|------|
-| 初始化模板到目标项目 | `node packages/ai-template/init-template.mjs /path/to/project` |
+| 初始化模板到目标项目 | `node init-template.mjs /path/to/project` |
 | 预览（不写盘） | 加 `--dry-run` |
 | 强制覆盖已存在文件 | 加 `--force` |
 | 生成 dev-* 工具入口 | `pnpm ai:setup-adapters` |
@@ -192,7 +192,7 @@ ls .claude/skills/dev-*/   # 5 个主工作流 adapter（.agents/skills/ 下共 
 
 ### 纯 admin-naive 后台（最常见）
 ```bash
-node packages/ai-template/init-template.mjs ./my-admin
+node init-template.mjs ./my-admin
 # 选 2（admin-naive），enhancement 全 n，确认 y，setup-adapters y
 cd my-admin
 pnpm install
@@ -203,7 +203,7 @@ pnpm check:adapters
 
 ### uni-app 多端移动应用
 ```bash
-node packages/ai-template/init-template.mjs ./my-app
+node init-template.mjs ./my-app
 # 选 1（uni-app），enhancement 按需，确认 y
 cd my-app && pnpm install
 # 填 CHECKLIST（HTTP_LIB=Alova / UI_LIB=uview-plus / STORE_LAYER=uniStorage）
@@ -212,7 +212,7 @@ pnpm check:adapters
 
 ### 多品牌（需 multi-project 增强）
 ```bash
-node packages/ai-template/init-template.mjs ./multi-brand-app
+node init-template.mjs ./multi-brand-app
 # 选 1（uni-app），enhancement: multi-project-config=y，其余按需
 cd multi-brand-app && pnpm install
 # 填 CHECKLIST + enhancement 的 PROJECT_NAMES

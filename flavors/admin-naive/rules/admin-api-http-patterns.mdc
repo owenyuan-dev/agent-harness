@@ -4,7 +4,7 @@ globs: src/api/**,src/services/**,src/http/**
 
 # API / HTTP 规则索引（admin-naive）
 
-`.agents/` 是唯一维护源。本文件只作为 CodeBuddy / Cursor 入口索引，不维护独立 API 规范。
+`AGENTS.md` + `.agents/` 是唯一维护源。本文件只作为 CodeBuddy 入口索引，不维护独立 API 规范。
 
 处理 API / HTTP 相关任务时必须读取：
 

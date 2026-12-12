@@ -6,8 +6,8 @@ Jira 子任务批量创建脚本
   1. 直接在代码中修改 CONFIG 和 TASKS 后运行
   2. 或通过命令行参数调用
 
-  python create_jira_subtasks.py --jira-url http://192.168.0.69:8080 \
-    --token YOUR_TOKEN --parent SAAS-4902 --project SAAS \
+  python create_jira_subtasks.py --jira-url http://<INTERNAL_HOST>:8080 \
+    --token YOUR_TOKEN --parent TASK-4902 --project TASK \
     --issuetype-id 10200 --tasks-json tasks.json
 
 tasks.json 格式:
@@ -154,7 +154,7 @@ def main():
     parser = argparse.ArgumentParser(description="批量创建 Jira 子任务")
     parser.add_argument("--jira-url", required=True, help="Jira 服务地址")
     parser.add_argument("--token", required=True, help="Jira Bearer Token")
-    parser.add_argument("--parent", required=True, help="父任务 key (如 SAAS-4902)")
+    parser.add_argument("--parent", required=True, help="父任务 key (如 TASK-4902)")
     parser.add_argument("--project", required=True, help="项目 key (如 SAAS)")
     parser.add_argument("--issuetype-id", required=True, help="Issue 类型 ID")
     parser.add_argument("--tasks-json", help="任务 JSON 文件路径")

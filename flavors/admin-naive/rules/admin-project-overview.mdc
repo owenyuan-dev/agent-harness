@@ -4,7 +4,7 @@ alwaysApply: true
 
 # 项目规则索引（admin-naive）
 
-`.agents/` 是团队 AI 工作流和项目规则的唯一维护源。本文件保留 `alwaysApply`，只负责把 CodeBuddy / Cursor 引导到统一入口。
+`AGENTS.md` + `.agents/` 是团队 AI 工作流和项目规则的唯一维护源。本文件保留 `alwaysApply`，只负责把 CodeBuddy 引导到统一入口。
 
 ## 项目说明（占位，接入者按实际改写）
 

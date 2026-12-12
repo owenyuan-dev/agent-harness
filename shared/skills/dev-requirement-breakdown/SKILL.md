@@ -12,9 +12,9 @@ agent_created: true
 
 ## 前置条件
 
-- Jira 服务地址（内网，如 `http://192.168.0.69:8080`）
+- Jira 服务地址（内网，如 `http://<INTERNAL_HOST>:8080`）
 - Jira Bearer Token（用户提供）
-- 原型服务地址（内网，如 `http://172.16.10.52:8080`）
+- 原型服务地址（内网，如 `http://<INTERNAL_HOST>:8080`）
 - 内网 IP 已加入 WorkBuddy 安全白名单（设置 → 安全中心 → 网络安全）
 
 ## Issue 类型（SAAS 项目）
@@ -96,10 +96,10 @@ h3. 验收标准
 
 ```bash
 python3 scripts/create_jira_subtasks.py \
-  --jira-url http://192.168.0.69:8080 \
+  --jira-url http://<INTERNAL_HOST>:8080 \
   --token {TOKEN} \
-  --parent SAAS-XXXX \
-  --project SAAS \
+  --parent TASK-XXXX \
+  --project TASK \
   --issuetype-id 10200 \
   --tasks-json tasks.json
 ```
@@ -116,7 +116,7 @@ Content-Type: application/json
 {
   "fields": {
     "project": {"key": "SAAS"},
-    "parent": {"key": "SAAS-XXXX"},
+    "parent": {"key": "TASK-XXXX"},
     "issuetype": {"id": "10200"},
     "summary": "[前端] 任务标题",
     "description": "任务描述（Jira wiki markup）"

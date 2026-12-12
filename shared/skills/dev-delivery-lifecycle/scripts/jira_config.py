@@ -86,7 +86,7 @@ def get_jira_config() -> Optional[JiraConfig]:
         return None
 
     return JiraConfig(
-        base_url=config.get('JIRA_BASE_URL', 'http://192.168.0.69:8080').rstrip('/'),
+        base_url=config.get('JIRA_BASE_URL', 'http://<INTERNAL_HOST>:8080').rstrip('/'),
         token=token,
         project_key=config.get('JIRA_PROJECT_KEY', 'SAAS'),
     )

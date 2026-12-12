@@ -12,7 +12,7 @@ applicable_flavors: [uni-app, admin-naive]
 
 - 同一类坑被不同人/不同工具/不同会话重复踩；
 - Claude 换机器即丢全部记忆；
-- 团队其他工具（Codex/Trae/CodeBuddy/Cursor）看不到经验。
+- 团队其他工具（Codex/Trae/CodeBuddy）看不到经验。
 
 ## 2. 适用场景（何时存）
 
