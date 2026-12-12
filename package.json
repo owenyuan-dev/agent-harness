@@ -1,0 +1,27 @@
+{
+  "name": "ai-template",
+  "version": "0.2.0",
+  "description": "多技术栈 AI 团队协作工程底座（Vue3/uni-app/React/Next.js + Node/Python/Java + PostgreSQL/Redis + 全栈协同）",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "init": "node init-template.mjs",
+    "check:adapters": "node shared/scripts/ai-hooks/sync-adapters.mjs",
+    "ai:setup-adapters": "node shared/scripts/ai-hooks/setup-adapters.mjs"
+  },
+  "keywords": [
+    "ai",
+    "harness",
+    "skills",
+    "vue3",
+    "react",
+    "nextjs",
+    "fastapi",
+    "springboot",
+    "nodejs",
+    "fullstack",
+    "agents"
+  ],
+  "license": "MIT",
+  "devDependencies": {}
+}

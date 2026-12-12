@@ -1,0 +1,61 @@
+---
+alwaysApply: true
+---
+
+# 项目规则索引
+
+`.agents/` 是团队 AI 工作流和项目规则的唯一维护源。本文件保留 `alwaysApply`，只负责把 CodeBuddy 引导到统一入口。
+
+## 项目说明
+
+- 技术栈：Vue 3 + TypeScript + uni-app + Alova + uview-plus。
+- 请求层：统一走 Alova(`src/http`) + `src/api`，禁止页面直写 `uni.request`。
+- 状态：使用 `src/store`，持久化以 `uniStorage` 为准；禁止通用 VAF 残留 `src/stores`。
+- Hooks：项目使用 `src/hooks`，禁止新增通用 VAF 残留 `src/composables`。
+- 手写类型放 `src/typings/`；生成类型和生成配置不手改，完整清单见 `.agents/rules/generated-files-rules.md`。
+- 多项目配置位于 `config/projects/*`，涉及发布、环境、权限、页面配置时标记 High Risk。
+
+## CodeBuddy 必读入口
+
+开始任何任务前必须读取或遵守：
+
+- `.codebuddy/rules/project_rules.md`
+- `.agents/rules/README.md`
+- `.agents/rules/project-rules.md`
+- `.agents/project/README.md`
+- `.agents/project/project-overview.md`
+- `.agents/skills/README.md`（skill 路由）
+- `CHECKLIST.md`（接入与校验清单）
+- `AGENTS.md`
+
+## Workflow Router
+
+| 任务类型 | CodeBuddy skill / 团队入口 | 内部 Workflow | 必读 Skill |
+| --- | --- | --- | --- |
+| 开发（新功能 / PRD / 新页面 / 新组件 / 接口 / 需求分析） | `dev-development` | `.agents/workflows/development.md` | workflow-orchestration, vue3-typescript, uniapp, api（+ 对象对应 skill） |
+| Bug 修复 | `dev-bugfix` | `.agents/workflows/bugfix.md` | review, testing（+ 问题对应 skill） |
+| 重构 / 优化（结构优化 / 性能优化 / 包体优化 / 流程优化） | `dev-refactor` | `.agents/workflows/refactor.md` | vue3-typescript, review, testing（+ 对象对应 skill） |
+| 代码评审 / 提交前审查 / PR Review | `dev-pr-review` | `.agents/workflows/pr-review.md` | review, testing（+ diff 对应 skill） |
+| 发布 | `dev-release` | `.agents/workflows/release.md` | release, testing, git-mr, env-debug, monitoring |
+
+CodeBuddy 可直接使用 `.codebuddy/skills/dev-*` 项目 skill 入口；这些入口由 `.agents/skills/dev-*` 生成，不手改。
+
+按任务类型选择 `dev-*` 工作流后，再读取对应：
+
+- `.agents/workflows/<workflow>.md`
+- `.agents/skills/core/*.md`
+- `.agents/rules/*.md`（按任务命中范围）
+- `.agents/project/*.md`（按模块命中范围）
+
+最终产出必须包含：
+
+- Summary
+- Changed Files
+- Platform Risks
+- Tests / Validation
+- Human Review Focus
+
+冲突处理：
+
+- `.codebuddy/rules/*.mdc` 与 `.agents/` 冲突时，以 `.agents/` 为准。
+- 代码事实与文档冲突时，以代码事实为准，并在输出中提示需要修正文档。

@@ -1,0 +1,23 @@
+---
+globs: src/api/*.ts,src/http/*.ts
+---
+
+# API / HTTP 规则索引
+
+`.agents/` 是唯一维护源。本文件只作为 CodeBuddy 入口索引，不维护独立 API 规范。
+
+处理 API / HTTP 相关任务时必须读取：
+
+- `.agents/workflows/development.md`
+- `.agents/rules/project-rules.md`
+- `.agents/rules/generated-files-rules.md`
+- `.agents/skills/core/api-skill.md`
+- `.agents/project/api-standard.md`
+- `.agents/rules/high-risk-rules.md`
+
+硬性约束：
+
+- 统一使用 Alova(`src/http`) + `src/api`。
+- 禁止新增自封装 `request.ts`。
+- 禁止页面直接写 `uni.request`。
+- 不手改 `src/types/`，接口类型更新走 `pnpm openapi`。
