@@ -1,32 +1,21 @@
 #!/usr/bin/env node
 /**
- * post-edit-check.mjs — 多技术栈自适应 PostToolUse Hook（读取 .agents/stack-profile.json）
+ * post-edit-check.mjs — 多技术栈自适应 PostToolUse Hook
  *
- * 按 stack-profile 的 flavors / projectType / clientForm 动态启用规则（消除纯 Web / React / 后端仓库误报）：
- *   - 通用：禁止手改生成物、禁止无意义 `as any`、高风险链路改动提示
- *   - Vue 栈（vue-base/admin-naive/uni-app）：`.vue` 必须 `<script setup lang="ts">`（非 Vue 栈跳过）
- *   - uni-app 专属：禁止直连 `uni.request`、`window/document/localStorage` 未隔离、新增页面漏改 `pages.config.ts`
- *   - Python 后端（backend-python）：检测 `async def` 内疑似同步 `requests.` / `time.sleep(` 调用
+ * 所有具体框架标识符来自 .agents/presets/flavor-patterns.json，按 stack-profile.flavors 合并。
+ * 未安装对应 flavor 时该规则不启用，消除纯 Web / 后端仓库误报。
+ * 通用规则（生成物手改 / as any / 高风险链路）始终启用。
  */
 import { execSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { recordEvents } from './lib/metrics.mjs';
+import { loadStackPatterns } from './lib/stack-patterns.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
-
-function loadProfile() {
-  const profilePath = join(ROOT, '.agents', 'stack-profile.json');
-  if (!existsSync(profilePath)) return {};
-  try {
-    return JSON.parse(readFileSync(profilePath, 'utf8'));
-  } catch {
-    return {};
-  }
-}
 
 function runGit(args) {
   try {
@@ -47,30 +36,16 @@ function getChangedFiles() {
 
 function readFile(relPath) {
   try {
-    return readFileSync(relPath, 'utf8');
+    return readFileSync(relPath, 'utf-8');
   } catch {
     return '';
   }
 }
 
-const GENERATED_FILES = ['src/pages.json', 'pages.json', 'src/manifest.json', 'manifest.json'];
-const GENERATED_DIRS = ['src/generated/', 'packages/contract/dist/'];
-const HIGH_RISK_KEYWORDS = ['pay', 'stripe', 'webhook', 'refund', 'order', 'wallet', 'auth', 'token', 'permission', 'quota', 'sql_guard'];
 const SCAN_PREFIXES = ['src/', 'apps/', 'packages/', 'server/', 'web/', 'mcp_server/'];
 
 function norm(f) {
   return f.replace(/\\/g, '/');
-}
-
-function isGenerated(f) {
-  const n = norm(f);
-  return GENERATED_FILES.includes(n) || GENERATED_DIRS.some(d => n.startsWith(d));
-}
-
-function isHighRisk(f) {
-  const n = norm(f).toLowerCase();
-  if (n.includes('migrations/') || n.endsWith('schema.prisma') || n.endsWith('.sql')) return true;
-  return HIGH_RISK_KEYWORDS.some(k => n.includes(k));
 }
 
 function isScannable(f) {
@@ -79,76 +54,99 @@ function isScannable(f) {
   return SCAN_PREFIXES.some(p => n.startsWith(p));
 }
 
+function escapeRe(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 function main() {
   const files = getChangedFiles();
   if (files.length === 0) process.exit(0);
 
-  const profile = loadProfile();
-  const flavors = new Set(profile.flavors ?? []);
-  const hasUniApp = flavors.has('uni-app');
-  // 只有装了 Vue 系 flavor 才检查 .vue 写法；纯 React Web / 后端项目不误报
-  const hasVue = ['vue-base', 'admin-naive', 'uni-app'].some(f => flavors.has(f));
+  const patterns = loadStackPatterns(ROOT);
   const violations = [];
+  const codeFiles = files.filter(isScannable);
 
   for (const f of files) {
-    if (isGenerated(f)) {
+    const n = norm(f);
+    // 通用：生成物禁手改（具体清单由 flavor 注入）
+    if (patterns.generatedFiles.some(g => n.includes(g))) {
       violations.push({
         rule: '生成文件手改',
-        file: norm(f),
-        msg: `[生成文件] ${norm(f)}：禁止直接手改，请修改源定义后重跑生成脚本`,
+        file: n,
+        msg: `[生成文件] ${n}：禁止直接手改，请修改源定义后重跑生成脚本`,
       });
     }
   }
 
-  const codeFiles = files.filter(isScannable);
   for (const f of codeFiles) {
     const content = readFile(f);
     if (!content) continue;
     const n = norm(f);
 
-    if ((f.endsWith('.ts') || f.endsWith('.tsx') || f.endsWith('.vue')) && /\bas\s+any\b/.test(content)) {
-      violations.push({ rule: 'as-any', file: n, msg: `[TS类型] ${n}：检测到 \`as any\`，请使用精确类型或 Zod 收窄` });
+    // 通用：禁止无意义 as any
+    if (/\.(ts|tsx|js|jsx)$/.test(n) && /\bas\s+any\b/.test(content)) {
+      violations.push({ rule: 'as-any', file: n, msg: `[类型] ${n}：检测到 \`as any\`，请使用精确类型或收窄` });
     }
 
-    if (hasVue && f.endsWith('.vue') && !content.includes('<script setup lang="ts">')) {
-      violations.push({ rule: 'script-setup-lang-ts', file: n, msg: `[Vue3] ${n}：应使用 <script setup lang="ts">` });
+    // 配置驱动：组件脚本写法（仅装了对应组件栈时）
+    if (patterns.componentExt && n.endsWith(patterns.componentExt) && patterns.componentScriptStyle
+        && !content.includes(patterns.componentScriptStyle)) {
+      violations.push({
+        rule: 'component-script-style',
+        file: n,
+        msg: `[组件规范] ${n}：应使用 ${patterns.componentScriptStyle}`,
+      });
     }
 
-    if (hasUniApp && (f.endsWith('.vue') || f.endsWith('.ts'))) {
-      if (/uni\.request\s*\(/.test(content)) {
-        violations.push({ rule: 'uni.request', file: n, msg: `[跨端请求] ${n}：禁止页面直连 uni.request` });
+    // 配置驱动：禁止页面直连平台请求 API
+    for (const src of patterns.forbiddenDirectApis) {
+      if (new RegExp(src).test(content)) {
+        violations.push({ rule: 'forbidden-direct-api', file: n, msg: `[跨层调用] ${n}：禁止页面直连底层请求 API（${src}）` });
       }
-      if (/(?<!\/\/.*)\b(?:window|document|localStorage)\b/.test(content) && !n.includes('nativeBridge')) {
-        violations.push({ rule: '浏览器API未隔离', file: n, msg: `[跨端兼容] ${n}：检测到 window/document/localStorage，需条件编译隔离` });
+    }
+
+    // 配置驱动：平台专属全局对象必须隔离
+    if (patterns.browserGlobals.length) {
+      const bridge = patterns.nativeBridgeDir ? patterns.nativeBridgeDir : '__no_native_bridge__';
+      for (const g of patterns.browserGlobals) {
+        if (new RegExp(`\\b${escapeRe(g)}\\b`).test(content) && !n.includes(bridge)) {
+          violations.push({
+            rule: 'platform-global-not-isolated',
+            file: n,
+            msg: `[平台兼容] ${n}：检测到 ${g}，需在能力收敛层隔离`,
+          });
+        }
       }
     }
 
-    if (f.endsWith('.py') && /async\s+def\s+/.test(content) && /\b(?:requests\.(?:get|post|put|delete)|time\.sleep)\s*\(/.test(content)) {
+    // 通用：异步函数内同步阻塞调用
+    if (/\.py$/.test(n) && /async\s+def\s+/.test(content) && /\b(?:requests\.(?:get|post|put|delete)|time\.sleep)\s*\(/.test(content)) {
       violations.push({
         rule: 'python-async-blocking',
         file: n,
-        msg: `[Python异步阻塞] ${n}：检测到 async 文件中使用同步 requests/time.sleep，请改用 httpx.AsyncClient / asyncio.sleep`,
+        msg: `[异步阻塞] ${n}：async 中使用同步 requests/time.sleep，请改用异步客户端 / asyncio.sleep`,
       });
     }
-  }
 
-  if (hasUniApp) {
-    const pageFiles = codeFiles.filter(f => /(?:^|\/)(?:pages|subPackages)[\\/].*\.vue$/.test(norm(f)));
-    if (pageFiles.length > 0 && !files.some(f => norm(f).endsWith('pages.config.ts'))) {
+    // 配置驱动：高风险链路（迁移目录 / ORM 文件 / SQL）
+    if (patterns.migrationDirs.some(d => n.includes(d)) || patterns.ormExts.some(e => n.endsWith(e)) || n.endsWith('.sql')) {
       violations.push({
-        rule: '页面未配pages.config.ts',
-        msg: `[uni-app路由] 新增/改动页面 ${pageFiles.length} 个，请确认是否需同步登记 pages.config.ts`,
+        rule: 'High Risk',
+        file: n,
+        msg: `[High Risk] ${n}：命中迁移 / SQL / ORM 链路，交付时标记 High Risk 并列出验证与人工复核重点。`,
       });
     }
   }
 
-  const highRiskFiles = files.filter(isHighRisk);
-  if (highRiskFiles.length > 0) {
-    violations.push({
-      rule: 'High Risk',
-      detail: highRiskFiles.map(norm).join(','),
-      msg: `[High Risk] 命中高风险模块（认证/支付/限流/SQL/迁移）：\n${highRiskFiles.map(f => `    - ${norm(f)}`).join('\n')}\n  交付时请标记 High Risk 并列出测试与人工复核重点。`,
-    });
+  // 配置驱动：新增页面是否登记路由配置源
+  if (patterns.pageDirs.length && patterns.routeConfigFiles.length) {
+    const pageFiles = codeFiles.filter(f => patterns.pageDirs.some(d => norm(f).includes(d)) && /\.vue$|\.nvue$|\.tsx?$/.test(norm(f)));
+    if (pageFiles.length > 0 && !files.some(f => patterns.routeConfigFiles.some(rc => norm(f).endsWith(rc)))) {
+      violations.push({
+        rule: '页面未登记路由配置源',
+        msg: `[路由] 新增/改动页面 ${pageFiles.length} 个，请确认是否需同步登记 ${patterns.routeConfigFiles.join(' / ')}`,
+      });
+    }
   }
 
   recordEvents('PostToolUse', violations.map(v => ({ rule: v.rule, file: v.file, detail: v.detail })));
