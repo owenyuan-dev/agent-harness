@@ -1,0 +1,81 @@
+# 二次定制与扩展指南（Extending `ai-template`）
+
+> 分为两部分：**① 在你自己的业务项目里无冲突定制**（不影响未来 `--upgrade`）；**② 向 `ai-template` 母仓新增 Flavor / Skill / Plugin**。
+
+---
+
+## 一、在业务项目内无冲突定制（推荐做法）
+
+### 1. 项目专属约束放哪最安全？
+- **常规约定、命令与生成物清单** → 写进 `.agents/project/overview.md` 和 `.agents/project/conventions.md`（升级永不覆盖）。
+- **踩坑教训与“为什么这么写”** → 写进 `.agents/memory/MEMORY.md` 与主题记忆文件（升级永不覆盖）。
+- **模块级专属约束（Monorepo 子应用差异）** → 在子目录建嵌套 `AGENTS.md`（如 `apps/admin/AGENTS.md`），遵循就近覆盖原则，不污染根目录。
+
+### 2. 新增业务私有 Skill（不改模板托管 Skill）
+直接在 `.agents/skills/<your-domain-skill>/SKILL.md` 新建一级目录即可，不要直接修改模板自带的托管文件：
+
+```yaml
+---
+name: billing-domain-skill
+description: "计费域业务规则、账单状态机与对账红线。触发词：账单、发票、结算、对账。"
+metadata:
+  applicable_flavors: "all"
+---
+
+# 计费域业务规范（控制在 150 行以内）
+...
+```
+
+新建后运行 `npm run ai:setup-adapters`（或 `node scripts/ai-hooks/setup-adapters.mjs`），新 Skill 会自动同步到 `.claude/skills/` 并通过 `sync-adapters` 校验；未来 `--upgrade` 也不会删除或覆盖你的私有 Skill。
+
+### 3. 自定义项目专属 Hooks
+直接在 `.claude/settings.json` 中追加你自己的 Hook 命令，未来执行 `init-template --upgrade` 会无损保留你原有的配置与自定义 Hook。
+
+### 4. 为项目补充自定义 Hook 检测模式
+在 `.agents/stack-profile.json` 中增加 `stackPatterns` 字段，即可在不改脚本源码的前提下追加生成物拦截或迁移目录：
+
+```json
+{
+  "stackPatterns": {
+    "generatedFiles": ["src/generated/openapi.ts"],
+    "migrationDirs": ["migrations/", "db/migrations/"]
+  }
+}
+```
+
+---
+
+## 二、向 `ai-template` 母仓贡献新能力
+
+### 1. 新增一个技术栈 Flavor（以 `flavors/<stack>/` 为例）
+
+1. 创建目录与一级 Skill：
+   ```text
+   flavors/<stack>/
+     README.md
+     rules/<stack>-patterns.mdc       # CodeBuddy 轻量索引（仅写路由，不写正文）
+     skills/<stack>-skill/
+       SKILL.md                       # 必填 name / description / metadata.applicable_flavors，≤200 行
+       references/<topic>.md          # 可选，必须单层扁平
+   ```
+2. 在 [init-template.mjs](../init-template.mjs) 的 `FLAVOR_OPTIONS` 登记该 Flavor。
+3. 在 [shared/presets/flavor-patterns.json](../shared/presets/flavor-patterns.json) 登记识别签名与确定性规则模式（如 `generatedFiles`、`migrationDirs`）。
+4. 在 [shared/presets/project-types.json](../shared/presets/project-types.json) 登记对应 Preset（如适用），并更新 [flavors/README.md](../flavors/README.md)。
+5. 运行全量自检与单测：
+   ```bash
+   npm run check:all
+   node init-template.mjs /tmp/smoke-new --flavor=<stack> --dry-run --yes
+   ```
+
+### 2. 新增一个任务系统 Plugin（`plugins/<provider>/`）
+
+参考 [plugins/github-issues/README.md](../plugins/github-issues/README.md) 与 [shared/skills/dev-task/SKILL.md](../shared/skills/dev-task/SKILL.md) 契约：
+1. 在 `plugins/<provider>/skills/dev-<provider>/SKILL.md` 实现读写分离、确认门禁、dry-run 与降级清单；
+2. 在 `init-template.mjs` 的 `PLUGIN_OPTIONS` 注册插件名；
+3. 在 `tests/init-template.test.mjs` 补充安装与 `--upgrade` 保留测试。
+
+### 3. 向 `shared/` 新增或修改规范的红线
+
+- **绝对保持语言中立**：`shared/` 中禁止出现具体框架/库名（由 `npm run check:neutrality` 硬拦截）与公司内部信息（由 `npm run check:hygiene` 硬拦截）。
+- **一级平铺 & 扁平 references**：禁止新建二级分组目录或 `references/<sub-dir>/`（由 `npm run check:skills` 硬拦截）。
+- **确定性脚本必须带单测**：修改或新增 `shared/scripts/` 逻辑时，必须在 `tests/*.test.mjs` 使用 Node 20+ 原生 `node:test` 补齐自动化测试。

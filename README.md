@@ -98,7 +98,10 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 
 ## 文档导航
 
-- [QUICKSTART.md](./QUICKSTART.md) — 10 分钟接入与装配选项速查
+- [QUICKSTART.md](./QUICKSTART.md) — 3 步快速接入与装配参数速查
+- [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) — Harness 架构原理、AAIF 渐进披露与四阶段确定性 Hooks 闭环
+- [docs/PLAYBOOK.md](./docs/PLAYBOOK.md) — 5 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级）
+- [docs/EXTENDING.md](./docs/EXTENDING.md) — 项目内无冲突定制与母仓 Flavor / Plugin 扩展指南
 - [TEAM_USAGE.md](./TEAM_USAGE.md) — 团队研发日常协作手册
 - [docs/CHECKLIST.md](./docs/CHECKLIST.md) — 接入检查与项目事实源清单
 - [docs/MIGRATION-2026.md](./docs/MIGRATION-2026.md) — 旧版模板升级与 `archive/v1-legacy` 归档找回指南

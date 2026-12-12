@@ -120,3 +120,11 @@ node /path/to/ai-template/init-template.mjs /path/to/your-project --upgrade --ye
 | Claude Code 找不到 `/dev-development` | 运行 `npm run ai:setup-adapters` 生成 `.claude/skills/` |
 | `check:adapters` 报漂移 | 编辑 `.agents/skills/` 后未重新同步派生端，运行 `npm run ai:setup-adapters` 即可 |
 | 升级或历史归档栈找回 | 旧版架构迁移与归档栈检出方法见 [docs/MIGRATION-2026.md](./docs/MIGRATION-2026.md) |
+
+---
+
+## 下一步学习与进阶文档
+
+- 想理解设计原理与四阶段 Hooks 闭环 → [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
+- 想直接照抄日常开发 / 排错 / 迁移 / 升级剧本 → [docs/PLAYBOOK.md](./docs/PLAYBOOK.md)
+- 想在项目内加私有 Skill 或给母仓扩展新 Flavor → [docs/EXTENDING.md](./docs/EXTENDING.md)
