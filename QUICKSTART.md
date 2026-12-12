@@ -182,7 +182,7 @@ AI 会自动读 workflow + 对应 skill + 识别高风险链路，结束输出 S
 ### 验证接入成功
 ```bash
 pnpm check:adapters       # 应输出「全部 adapter 与单一事实源一致」
-ls .claude/skills/dev-*/   # 18 个 dev-* adapter 全部派生（含 gate / Jira 入口，属正常）
+ls .claude/skills/dev-*/   # 16 个 dev-* adapter 全部派生（含 gate / Jira 入口，属正常）
 ```
 
 随便跑一个 workflow（如 `dev-development`），确认 AI 能读到 skill 路由、无引用断裂。

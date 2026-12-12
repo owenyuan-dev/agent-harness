@@ -8,7 +8,7 @@
 
 关联文档（分支模型单一事实源）：
 
-- 项目 Git 分支规范（模板默认见 dev-delivery-lifecycle/references/git_workflow.md，接入项目可替换为本项目规范文档）
+- 项目 Git 分支规范（见 `.agents/project/release-standard.md`，接入项目按实际维护）
 - `.agents/skills/core/release-skill/SKILL.md` — 发布检查 / Changelog / 回滚方案（检查层）
 - `.agents/skills/core/git-skill/references/git-test-reset-skill/git-test-reset-skill.md` — test 提测重置（接力步骤③、hotfix 回流后重新提测）
 - `.agents/skills/core/git-skill/references/git-mr-skill/git-mr-skill.md` — MR 描述 / Review 响应

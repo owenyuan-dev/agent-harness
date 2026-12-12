@@ -8,7 +8,7 @@
 
 关联文档（分支模型单一事实源）：
 
-- 项目 Git 分支规范（模板默认见 dev-delivery-lifecycle/references/git_workflow.md，接入项目可替换为本项目规范文档）
+- 项目 Git 分支规范（见 `.agents/project/release-standard.md`，接入项目按实际维护）
 - `.agents/skills/core/git-skill/references/git-mr-skill/git-mr-skill.md` — 分支命名 / MR 描述
 - `.agents/skills/core/git-skill/references/git-release-merge-skill/git-release-merge-skill.md` — 生产分支合并发布（接力步骤①上线侧）
 - `.agents/skills/core/release-skill/SKILL.md` — 发布检查层

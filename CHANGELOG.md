@@ -9,6 +9,7 @@
 - 首版收敛 4 个已验证 flavor：`react-nextjs` / `backend-node` / `database` / `fullstack`；`uni-app` / `admin-naive` / `vue-base` 归档
 - `CLAUDE.md` 引用统一为根/模块级 `AGENTS.md`；根文档 11 → 8，历史资产移入 `docs/archive/`
 - `init-template.mjs` 增加 `--upgrade` / `.template-version` / `.scaffold`；`contract-sync` 未启用时软跳过；memory 镜像改 opt-in
+- Jira 一条龙归档到 `docs/archive/jira/`；`dev-jira-task` + `dev-jira-submit-test` 合并为 `dev-jira`，`dev-test-impact` + `dev-qa-verify` 合并为 `dev-test`（dev-* 18 → 16）
 
 ### Added
 - `shared/presets/project-types.json`：项目类型 × 客户端形态 → 技术栈 preset 决策矩阵（13 个 preset，标注 verified / reference / planned）

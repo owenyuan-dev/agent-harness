@@ -2,71 +2,28 @@
 name: dev-delivery-lifecycle
 metadata:
   freedom: "medium"
-description: Jira 需求交付全流程编排（需求→检查→拆分→编码→验证→交付 6 阶段），集成 dev-requirement-breakdown/dev-development/dev-ponytail/dev-code-review/dev-bugfix。触发：需求交付/拆分开发/需求到代码/Jira交付/原型转任务/完整交付。
+description: "需求交付全流程编排（需求→检查→拆分→编码→验证→交付 6 阶段）。通用版不绑定 Jira；Jira 一条龙已归档到 docs/archive/jira/。触发：需求交付、完整交付、需求到代码、原型转任务。"
 ---
 
-# Jira 需求交付全流程技能 (Jira Delivery Lifecycle)
+# 交付生命周期（通用 6 阶段）
 
-> **版本**: 1.6.0
-> **依赖技能**: `dev-requirement-breakdown` + `dev-development` + `dev-ponytail` + `dev-code-review` + `dev-bugfix`
-> **Jira 操作层**: 查询 / 建单 / 状态流转统一走 **<JIRA_TOOLKIT>**（MCP 读 + CLI 写，通道与凭据约定见 `.agents/workflows/jira-ops.md`；本技能内的 Jira 操作细节见 [references/jira-ops-integration.md](references/jira-ops-integration.md)）
-> **编码哲学**: 🐴 **Ponytail 极简主义**（Phase 4 自动启用）
+> 旧 Jira 专用版（含原型抓取、Jira 建单、工时与提测脚本）已归档到 `docs/archive/jira/delivery-lifecycle/`。
+> 本入口保持技术栈与工具中性，只负责阶段编排与门禁衔接。
 
----
+## 阶段与路由
 
-## 目录
+| 阶段 | 目标 | 使用入口 | 产出 |
+| --- | --- | --- | --- |
+| 1 需求获取 | 明确问题、用户与边界 | `dev-product-discovery` / `dev-requirement-breakdown` | 需求摘要、范围与验收标准 |
+| 2 需求检查 | 查漏、评估业务风险 | 人工 + `dev-pre-development-review` | 风险清单、待确认项 |
+| 3 任务拆分 | 拆成可交付的小任务 | `dev-requirement-breakdown` | 任务列表、依赖、预估 |
+| 4 编码实现 | 按任务落地 | `dev-development`（可叠加 `dev-ponytail`） | 代码、单测、自测记录 |
+| 5 质量验证 | 证明可提测 | `dev-code-review` → `dev-pre-test-check` → `dev-test impact` / `dev-test verify` | CRITICAL 清零、Go/Hold 判定、回归清单 |
+| 6 交付准备 | 可上线、可回滚 | `dev-release` → `dev-post-development-retrospective` | 发布说明、回滚方案、复盘 |
 
-- 技能概述 → 完整工作流（6 阶段）→ 详细执行步骤（Phase 1-6）→ 文件结构 → 技能关系 → 快速开始 → 注意事项 → 成功案例 → 版本历史
+## 编排纪律
 
----
-
-## 📋 技能概述
-
-本技能实现从 **Jira 需求 → 原型分析 → 任务拆分 → 编码实现 → 自测验证 → Code Review → 人工自测 → 交付** 的完整闭环流程。
-
-### 核心价值
-
-| 痛点 | 解决方案 |
-|------|---------|
-| 原型与需求对不齐 | 原型内容逐项核对检查清单 |
-| 任务拆分遗漏 | 标准化拆分模板 + 业务闭环检查 |
-| 开发过程无标准 | 强制走 dev-development 工作流 |
-| **代码过度设计** | 🐴 **Ponytail 极简主义**（懒惰阶梯 + 项目优先级） |
-| 质量无保障 | Code Review + 自测 Checklist 双重保障 |
-| 交付标准模糊 | 明确的交付标准文档 |
-
----
-
-## 🔄 完整工作流（6阶段）
-
-```
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│  Phase 1:       │───▶│  Phase 2:       │───▶│  Phase 3:       │
-│  需求获取与分析  │    │  原型检查与      │    │  任务拆分与      │
-│                 │    │  业务风险评估     │    │  创建           │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-        │                       │                       │
-        ▼                       ▼                       ▼
-   输入:                    检查:                   输出:
-   · Jira地址               · 需求闭环              · 开发子任务列表
-   · 原型地址               · 业务风险              · 工时预估
-                           · 业务标准              · 自测任务
-                                                   · Jira子任务链接
-┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
-│  Phase 4:       │───▶│  Phase 5:       │───▶│  Phase 6:       │
-│  编码实现        │    │  质量验证        │    │  交付准备        │
-│                 │    │                 │    │                 │
-└─────────────────┘    └─────────────────┘    └─────────────────┘
-        │                       │                       │
-        ▼                       ▼                       ▼
-   执行:                   验证:                   产出:
-   · dev-development        · 自测Checklist         · 交付报告
-   · 按任务编码            · Code Review           · 人工自测指引
-   · 单元测试              · Lint/TypeCheck        · 风险说明
-```
-
----
-
----
-
-> **详细规范**：完整章节（实现细节 / 示例 / 边界）见 [references/SKILL-core.md](references/SKILL-core.md)，按需读取，不要整篇加载。
+1. **阶段不可倒置**：没有验收标准不进拆分；没有自测不进提测；没有 Go 判定不发布。
+2. **每阶段有显式产出**：口头确认不算，产出落入 `.agents/plans/active/` 或项目文档。
+3. **高风险提前标记**：认证、支付、数据迁移、全局请求层在阶段 1 就标记，阶段 5 必须叠加安全与测试复核。
+4. **工具可替换**：Jira、原型工具、任务系统都只是输入输出适配层，不进入通用流程正文。

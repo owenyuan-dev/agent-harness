@@ -2,7 +2,7 @@
 
 # Jira 操作自动化（状态流转 / 工时 / 报告）
 
-> **定位**：本 workflow 是 `dev-jira-task` / `dev-jira-submit-test` 两命令的正文真源（单一源），兼全局每日例程 CLI 用法手册。职责 = Jira **操作层**：领取任务切状态、每日工时、提测状态流转、自测报告、晨报/日报（全局）。需求拆分与交付编排方法论仍在 `dev-requirement-breakdown` / `dev-delivery-lifecycle`，质量 gate 仍在 `pre-test-check` 等 delivery-gate skill（边界见 §4）。
+> **定位**：本 workflow 是 `dev-jira` 的 task / submit 两个模式的正文真源（单一源），兼全局每日例程 CLI 用法手册。职责 = Jira **操作层**：领取任务切状态、每日工时、提测状态流转、自测报告、晨报/日报（全局）。需求拆分与交付编排方法论仍在 `dev-requirement-breakdown` / `dev-delivery-lifecycle`，质量 gate 仍在 `pre-test-check` 等 delivery-gate skill（边界见 §4）。
 >
 > 依赖：外部工具仓库 **<JIRA_TOOLKIT>**（独立 Python 仓库，零第三方依赖）提供 CLI + MCP 两种通道。成员一次性配置见其 `../../TEAM_USAGE.md`（凭据放 `~/.<JIRA_TOOLKIT>/`，不进本仓库）。
 >
@@ -69,8 +69,8 @@ python "$JIRA_WORKFLOW/run.py" <command> [args]
 
 | 场景 | 易混 | 切分 |
 | ---- | ---- | ---- |
-| 建 Jira 子任务 | `dev-jira-*` / `dev-requirement-breakdown` / `dev-delivery-lifecycle` | 拆分方法论与批量建单归后两者；`create` 命令仅做单条补建（0.5~8h 校验、必填预估） |
-| 提测 | `pre-test-check` / `git-test-reset` / `dev-jira-*` | gate 判定 / git 操作 / Jira 状态流转，三段分离（§3.1） |
+| 建 Jira 子任务 | `dev-jira` / `dev-requirement-breakdown` / `dev-delivery-lifecycle` | 拆分方法论与批量建单归后两者；`create` 命令仅做单条补建（0.5~8h 校验、必填预估） |
+| 提测 | `pre-test-check` / `git-test-reset` / `dev-jira` | gate 判定 / git 操作 / Jira 状态流转，三段分离（§3.1） |
 | 工时估算 | `estimation_standards` / `worklog-suggest` | 事前估算（条目级/迭代级）归 dev-* 方法论；事后补记建议归本 workflow |
 | 复盘 | `dev-post-development-retrospective` / `week-report` | 归因复盘 vs 工时数据统计（后者为前者供数） |
 

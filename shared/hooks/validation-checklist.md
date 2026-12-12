@@ -15,7 +15,7 @@
   - 三圈阅读：① 本次 diff 逐行 → ② 一跳关联（被改模块引用方 + 对应 spec 是否仍成立）→ ③ 全仓仅在命中高风险 / 契约层时扩到引用面。
   - 校验只用增量（`check:changed` + `test:changed`，契约层/复杂逻辑再加 `type-check:changed`）；**不跑全量 lint / test**——CI 已按路径分流承担全量。
   - 两次连续任务的同一预存失败可引用上轮结果（注明出处）。
-- **L2b 全量档（触发词：提测 / 上线 / release / 合并前最终判定；流程节点 dev-pre-test-check / dev-release / dev-jira-submit-test）**：全量 `pnpm lint` + 全量 `pnpm test`（未配置测试框架的项目以 lint + type-check + 自测 Checklist 替代）+ 类型增量；构建按对应 workflow；两次连续任务的同一预存失败可引用上轮结果（注明出处）。
+- **L2b 全量档（触发词：提测 / 上线 / release / 合并前最终判定；流程节点 dev-pre-test-check / dev-release / dev-jira submit）**：全量 `pnpm lint` + 全量 `pnpm test`（未配置测试框架的项目以 lint + type-check + 自测 Checklist 替代）+ 类型增量；构建按对应 workflow；两次连续任务的同一预存失败可引用上轮结果（注明出处）。
 
 **不可降级例外**：命中类型契约层（`src/typings/` / `src/api/` / `src/types/` / 请求层目录）时，即使 L1 也必须跑全量 `pnpm type-check` 并修复全部使用方。
 

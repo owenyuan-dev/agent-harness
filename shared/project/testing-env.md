@@ -46,5 +46,5 @@ pnpm db:seed
 2. **常用测试命令**：
    - L1/L2 单测与接口集成：`pnpm test`
    - L3 确定性 E2E：`pnpm test:e2e`
-   - L4 交互式浏览器验收：触发 `/dev-qa-verify` 或委派 `qa-verifier`
+   - L4 交互式浏览器验收：触发 `/dev-test verify` 或委派 `qa-verifier`
 3. **测试专用辅助接口红线**：如项目提供重置配额/清理测试数据的内部辅助端点，必须强校验 `NODE_ENV !== "production"`，生产环境严禁注册。

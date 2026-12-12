@@ -20,10 +20,11 @@
 | **极简主义编码约束（防过度设计）** | `dev-ponytail` | `.agents/skills/dev-ponytail/SKILL.md` |
 | **开发前技术评审（DoR Gate）** | `dev-pre-development-review` | `.agents/skills/core/delivery-gates-skill/references/pre-development-review-skill/pre-development-review-skill.md` |
 | **提测前准入检查（DoD Gate）** | `dev-pre-test-check` | `.agents/skills/core/delivery-gates-skill/references/pre-test-check-skill/pre-test-check-skill.md` |
-| **提测影响面与回归重点清单** | `dev-test-impact` | `.agents/skills/core/testing-skill/references/test-impact-skill/test-impact-skill.md` |
+| **测试影响面 / 浏览器验收** | `dev-test` | `.agents/skills/core/testing-skill/references/`（impact / verify 两个模式） |
 | **上线前门禁审查（Go / Hold / No-Go）** | `dev-pre-release-review` | `.agents/skills/core/release-skill/references/pre-release-review-skill/pre-release-review-skill.md` |
 | **迭代无指责复盘（Postmortem）** | `dev-post-development-retrospective` | `.agents/skills/core/delivery-gates-skill/references/post-development-retrospective-skill/post-development-retrospective-skill.md` |
 | **全周期交付编排 / 需求拆解** | `dev-delivery-lifecycle` / `dev-requirement-breakdown` | `.agents/skills/dev-delivery-lifecycle/SKILL.md` |
+| **Jira 操作（领任务 / 工时 / 提测）** | `dev-jira` | `.agents/workflows/jira-ops.md` |
 
 ## 3. 按技术栈 Flavor 动态挂载的专项规范（见 `.agents/stack-profile.json`）
 
