@@ -2,7 +2,7 @@
 
 本文件记录 `ai-template` 母仓自身的版本变化。格式参考 [Keep a Changelog](https://keepachangelog.com/)，版本遵循 [SemVer](https://semver.org/)。
 
-## [0.3.0] - 2026-12-12
+## [0.3.0] - 2026-12-13
 
 ### Changed（2026 AAIF 原生正交架构升级）
 - **打破四层套娃 → AAIF 双层正交**：移除重复的 `shared/rules/`、`shared/workflows/`、`shared/hooks/` 与 `shared/skills/core/` 二级嵌套，所有 Skill 统一一级平铺到 `shared/skills/<name>/SKILL.md`（原生兼容 AAIF / Claude Code / Codex / OpenCode 自动发现），`references/` 严格单层扁平。
@@ -10,17 +10,19 @@
   - `dev-*` 工作流从 16 收敛为 **9 个正交命令**（`dev-discover` / `dev-development` / `dev-bugfix` / `dev-refactor` / `dev-review` / `dev-test` / `dev-gate` / `dev-release` / `dev-task`）。
   - 通用领域 Skill 从 13 收敛为 **6 个高密度自包含包**（`engineering-craft` / `stability-security` / `testing-qa` / `design-craft` / `git-delivery` / `memory-governance`）。
   - `shared/project/` 11 → **4 份高维护率事实源**（`overview.md` / `conventions.md` / `testing-env.md` / `task-system.md`）；`shared/templates/` 18 → 精简高频模板；`shared/plans/` 升级为轻量 Spec 变更目录 `shared/changes/`。
-- **动态渲染根 `AGENTS.md`**：`init-template.mjs` 按实装 Flavors / Plugins 动态填充 `<!-- STACK_SKILLS_START --> ... <!-- STACK_SKILLS_END -->` 精确路径，彻底清零占位符断链与错名引用。
+- **动态渲染根 `AGENTS.md`**：`init-template.mjs` 按实装 Flavors / Enhancements / Plugins 动态填充 `<!-- STACK_SKILLS_START --> ... <!-- STACK_SKILLS_END -->` 精确路径，彻底清零占位符断链与错名引用。
 - **仓库本体减重**：创建 Git 标签 `archive/v1-legacy` 完整留底历史归档，从 `main` 移除 138 文件 / 15.6k 行的 `docs/archive/`，更新 `docs/MIGRATION-2026.md` 找回指南。
 
-### Added（Executable Harness 硬传感器 + 按需装配 + 零依赖单测）
-- **全链路确定性硬门禁**：新增 `pre-tool-guard.mjs`（PreToolUse 拦截危险 `rm -rf`、`git push --force`/直推主干、`--no-verify`、`publish`、`curl | bash` 与 `.env.prod*` 写入，默认接入 `.claude/settings.json`）；`post-edit-check.mjs` 与 `scan-sensitive.mjs` 共用 `lib/sensitive-patterns.mjs`，对 4 类红线（明文密钥、手改生成物、未带 `-- allow-destructive` 豁免的破坏性 DDL、`--strict-contract` 契约漂移）执行 `exit 2` 硬阻断；普通质量提示保持 `exit 0` 软告警（支持 `--warn-only` 降级）。
+### Added（Executable Harness 硬传感器 + 5 大增强包 + 按需装配 + 零依赖单测）
+- **4 个新可选增强包（共 5 包）**：新增 `i18n`（多语言文案治理 + 开关门控硬编码检测）、`theme`（语义 Design Tokens + 开关门控散色检测）、`seo`（元数据/OG/爬虫协议治理）与 `ai-safety`（Prompt 防注入、结构化校验、Token 成本预算与日志脱敏），与原有 `multi-project-config` 组成完整按需增强层。
+- **全链路确定性硬门禁**：新增 `pre-tool-guard.mjs`（PreToolUse 拦截危险 `rm -rf`、`git push --force`/直推主干、`--no-verify`、`publish`、`curl | bash` 与 `.env.prod*` 写入，默认接入 `.claude/settings.json`）；`post-edit-check.mjs` 与 `scan-sensitive.mjs` 共用 `lib/sensitive-patterns.mjs`，对 4 类红线（明文密钥、手改生成物、未带 `-- allow-destructive` 豁免的破坏性 DDL、`--strict-contract` 契约漂移）执行 `exit 2` 硬阻断；普通质量提示保持 `exit 0` 软告警（支持 `--warn-only` 降级），并修复 `contract-check.mjs` 根目录定位与虚拟环境静态检查适配。
+- **多栈实战反哺与学习文档**：新增轻量 `vue-admin` Flavor，并在各技术栈专项 Skill 中吸收多端全栈、流式 SSE、反应式网关、只读 SQL 守卫、MCP 桥接与端到端测试模板的实战避坑；补齐架构原理（`docs/ARCHITECTURE.md`）、实战剧本（`docs/PLAYBOOK.md`）与二次扩展（`docs/EXTENDING.md`）三份学习指南。
 - **按需装配、六工具生态与一键体检**：
   - `init-template.mjs` 新增 `--profile=minimal|standard|full`、`--tools=claude,codex,cursor,copilot,codebuddy,trae`（默认仅 `claude`；`cursor` 生成 `.cursor/rules/ai-harness.mdc`，`copilot` 无损生成 `.github/copilot-instructions.md`）、`--help` 与 `package.json` `bin` 入口（支持 `npx github:<owner>/ai-template` 免 clone 直跑）。
   - 新增 `scripts/ai-hooks/doctor.mjs`（`npm run ai:doctor`，支持 `--json`），一条命令体检 Node 版本、`AGENTS.md` 占位符、一级 Skills、四阶段 Hooks 接线、`sync-adapters`、`check-ai-rules` 与 `contract-sync`。
   - 默认无损合并 `.claude/settings.json` 四阶段 Hooks（支持 `--hooks` / `--no-hooks`）及可选 `--git-hooks`（`.githooks/pre-commit`），升级支持 `--prune-legacy` 自动清理旧版四层残留。
 - **强化母仓校验门禁**：`check-skill-spec.mjs` 硬拦截二级嵌套与 `references/` 套娃；`check-links.mjs` 新增 `AGENTS.md` / `SKILL.md` 技能名路由校验；`sync-adapters.mjs` 全面对齐一级 AAIF Skill 与 `stack-profile.json` 配置工具。
-- **零依赖自动化单测**：新增 `tests/*.test.mjs`（Node 20+ 原生 `node:test`，13 项用例覆盖三档初始化、动态 `AGENTS.md`、无损 Hooks 合并、多工具按需派生、升级保留、硬阻断 Hooks 与契约同步），接入 `npm test` 与 GitHub Actions CI。
+- **零依赖自动化单测**：新增 `tests/*.test.mjs`（Node 20+ 原生 `node:test`，**27 项用例全绿**，覆盖三档初始化、动态 `AGENTS.md`、无损 Hooks 合并、多工具按需派生、升级保留、增强包装配、硬阻断 Hooks 与契约同步），接入 `npm test` 与 GitHub Actions CI。
 
 ## [Unreleased]
 
