@@ -31,7 +31,7 @@ metadata:
 
 - **严禁循环查库（N+1 问题）**：禁止在 `for` 循环中逐条调用 `mapper.selectById`；必须收集 ID 集合后分批（每批 ≤ 500）`selectBatchIds` 并在内存转 `Map` 组装；JPA 关联关系一律显式 `FetchType.LAZY` 并用 `@EntityGraph` / `JOIN FETCH` 按需抓取。
 - **分页安全上限**：列表接口必须强制校验 `pageSize <= 100`，防止恶意传入 `pageSize=1000000` 打崩 JVM 堆内存。
-- **WebFlux AI 网关透传（与 Python AI 引擎协同时）**：透传下游 `text/event-stream` 流式响应必须使用非阻塞 `WebClient` 返回 `Flux<ServerSentEvent<String>>`，严禁在 Reactor 线程内调用 `.block()`。
+- **WebFlux AI 网关透传（与 Python AI 引擎协同时）**：透传下游 `text/event-stream` 流式响应必须使用非阻塞 `WebClient` 返回 `Flux<ServerSentEvent<String>>`，严禁在 Reactor 线程内调用 `.block()`；若 WebFlux 应用混用阻塞 JDBC / `@Transactional` 短事务（如悲观锁审批落库），必须显式切换至 `Schedulers.boundedElastic()` 且在事务提交后再调用下游 `WebClient`。
 
 ## 4. 全局异常处理与日志追踪
 - 统一由 `@RestControllerAdvice` 捕获 `MethodArgumentNotValidException`、业务 `BizException(ErrorCode)` 与兜底 `Exception`，响应体统一带 `code / message / data / traceId`（通过 MDC 透传 `X-Request-ID`）。
