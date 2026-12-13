@@ -25,6 +25,9 @@ node init-template.mjs /abs/path/to/your-app --preset=fullstack-react-node --pro
 # 按需启用多工具入口（支持 claude / codex / cursor / copilot / codebuddy / trae）
 node init-template.mjs /abs/path/to/your-app --preset=fullstack-react-node --tools=claude,codex,cursor,copilot --yes --setup
 
+# 按需叠加可选增强包（i18n / theme / seo / ai-safety / multi-project-config）
+node init-template.mjs /abs/path/to/your-app --preset=fullstack-react-node --enhancement=i18n,theme,seo,ai-safety --yes --setup
+
 # 免 clone 通过 npx 直跑（已配置 package.json bin 入口）
 npx github:<owner>/ai-template /abs/path/to/your-app --preset=fullstack-react-node --yes --setup
 
@@ -62,8 +65,8 @@ AGENTS.md                 唯一权威总入口（≤50 行，动态渲染实装
   changes/                轻量 Spec 变更目录（中大/高风险任务按需创建 proposal.md + tasks.md）
   templates/              高频工程文档模板（standard 6 份 / full 追加 E2E 与复盘演进模板）
   presets/                栈识别与确定性 Hook 规则模式配置
-flavors/                  首版 4 个已验证技术栈（react-nextjs / backend-node / database / fullstack）+ Python / Java
-enhancements/             multi-project-config（多品牌构建期配置，可选）
+flavors/                  7 个技术栈 Flavor（react-nextjs / vue-admin / backend-node / backend-python / backend-java / database / fullstack）
+enhancements/             5 个可选增强包（i18n / theme / seo / ai-safety / multi-project-config）
 plugins/                  任务系统适配：jira / github-issues（可选，默认不装）
 starters/                 fullstack-saas Monorepo 蓝图（可选）
 scripts/                  零依赖 Node 脚本（硬门禁 Hooks、按需 Adapter、契约同步、ROI 度量）
@@ -80,8 +83,20 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 | `database` | PostgreSQL / MySQL / pgvector、Drizzle / Prisma 迁移、Redis Lua 与队列 |
 | `fullstack` | 契约同步、双 Token 鉴权、SSE 流式 AI（AI SDK / LangGraph）、全栈测试 |
 
-`backend-python`（FastAPI / Hybrid RAG / FastMCP / LangGraph HITL / Eval）与 `backend-java`（Spring Boot 3 / WebFlux）保留可安装。
+`backend-python`（FastAPI / Hybrid RAG / FastMCP / LangGraph HITL / Eval）与 `backend-java`（Spring Boot 3 / WebFlux）已实战验证并内置可安装。
 旧版 `uni-app`、`admin-naive`、`vue-base` 及历史归档保留在 Git 标签 `archive/v1-legacy`，找回方式见 [docs/MIGRATION-2026.md](./docs/MIGRATION-2026.md)。
+
+## 可选增强包（Enhancements）
+
+| Enhancement | 定位与能力 |
+| :--- | :--- |
+| `i18n` | 多语言词典与零硬编码治理（`i18n-governance` Skill + 开关门控 `PostToolUse` 硬编码检测） |
+| `theme` | 浅色/深色语义 Design Tokens 治理（`theme-governance` Skill + 开关门控散色检测） |
+| `seo` | 公网 Web/SaaS 落地页 SEO、OG 社交卡片、`robots`/`sitemap` 与后台 `noindex` 治理 |
+| `ai-safety` | 大模型/RAG/Agent 安全治理（Prompt 防注入、结构化输出校验、Token 预算熔断与脱敏日志） |
+| `multi-project-config` | 单仓库多品牌 / 多项目构建期配置治理 |
+
+详见 [enhancements/README.md](./enhancements/README.md)。
 
 ## 确定性门禁与硬传感器
 
@@ -110,6 +125,7 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 - [docs/CHECKLIST.md](./docs/CHECKLIST.md) — 接入检查与项目事实源清单
 - [docs/MIGRATION-2026.md](./docs/MIGRATION-2026.md) — 旧版模板升级与 `archive/v1-legacy` 归档找回指南
 - [flavors/README.md](./flavors/README.md) — Flavor 矩阵与组合配方
+- [enhancements/README.md](./enhancements/README.md) — 5 大可选增强包说明与启用条件
 - [starters/fullstack-saas/README.md](./starters/fullstack-saas/README.md) — 可选 Monorepo Starter 蓝图
 - [CONTRIBUTING.md](./CONTRIBUTING.md) / [SECURITY.md](./SECURITY.md) / [CHANGELOG.md](./CHANGELOG.md)
 
