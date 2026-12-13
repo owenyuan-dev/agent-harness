@@ -267,3 +267,19 @@ test('theme hardcoded color check stays silent by default and activates only whe
     fs.rmSync(dirOn, { recursive: true, force: true });
   }
 });
+
+test('ignores Python .venv, __pycache__, and pytest test files for secret scanning', () => {
+  const dir = setupGitFixture();
+  try {
+    const fakeKey = 'AKIA' + '1234567890ABCDEF';
+    fs.mkdirSync(path.join(dir, 'apps', 'py-svc', '.venv', 'lib'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'apps', 'py-svc', '.venv', 'lib', 'mod.py'), `KEY = "${fakeKey}"\n`);
+    fs.mkdirSync(path.join(dir, 'apps', 'py-svc', 'tests'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'apps', 'py-svc', 'tests', 'test_auth.py'), `KEY = "${fakeKey}"\n`);
+
+    const res = runPostEdit(dir);
+    assert.equal(res.status, 0, `expected exit 0, got ${res.status}\nstderr=${res.stderr}`);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
