@@ -13,7 +13,7 @@
 | 子目录 / 文件 | 内容 | 说明 |
 | :--- | :--- | :--- |
 | `AGENTS.md` | 目标项目根入口模板（≤50 行） | `init-template.mjs` 动态填充已装 Flavor 精确路径 |
-| `skills/dev-*/` | 9 个正交工作流 Skill | `discover` / `development` / `bugfix` / `refactor` / `review` / `test` / `gate` / `release` / `task` |
+| `skills/dev-*/` | 10 个正交工作流 Skill | `discover` / `development` / `bugfix` / `refactor` / `review` / `test` / `gate` / `release` / `task` / `orchestrate` |
 | `skills/<domain>/` | 6 个高密度通用领域 Skill | `engineering-craft` / `stability-security` / `testing-qa` / `design-craft` / `git-delivery` / `memory-governance` |
 | `agents/` | 8 个独立上下文子代理 | `planner` / `code-researcher` / `diff-reviewer` / `docs-sync-auditor` / `test-writer` / `product-researcher` / `qa-verifier` / `ui-ux-designer` |
 | `project/` | 4 份高维护率项目事实源模板 | `overview.md` / `conventions.md` / `testing-env.md` / `task-system.md`（升级保留） |

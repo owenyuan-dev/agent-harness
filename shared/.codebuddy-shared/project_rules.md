@@ -7,7 +7,7 @@ alwaysApply: true
 > 根 `AGENTS.md` 与 `.agents/` 是团队 AI 工程底座的唯一权威源。CodeBuddy 仅做入口路由，不复制规则正文。
 > `.codebuddy/skills/*` 由 `npm run ai:setup-adapters` 从 `.agents/skills/` 派生，禁止手改。
 
-## AI Workflow Router（9 个正交 `dev-*` Skills）
+## AI Workflow Router（10 个正交 `dev-*` Skills）
 
 | 任务类型 | Skill 入口 | 定位 |
 | :--- | :--- | :--- |
@@ -20,6 +20,7 @@ alwaysApply: true
 | 研发四阶段门禁 | `.agents/skills/dev-gate/SKILL.md` | `dor` / `dod` / `release` / `retro` |
 | 发版与上线检查 | `.agents/skills/dev-release/SKILL.md` | 门禁 → 构建冒烟 → 合并打标 |
 | 任务系统操作 | `.agents/skills/dev-task/SKILL.md` | Provider 契约入口 |
+| 多 Agent 编排 / 并行派发 | `.agents/skills/dev-orchestrate/SKILL.md` | 主控 + Worker / 任务 DAG / 证据验收 |
 
 ## 执行约束
 

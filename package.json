@@ -18,6 +18,7 @@
     "check:presets": "node check-presets.mjs",
     "check:starters": "node check-starters.mjs",
     "ai:roi": "node shared/scripts/ai-roi-report.mjs",
+    "ai:install-global-skills": "node shared/scripts/install-global-skills.mjs",
     "sync:contract": "node shared/scripts/contract-sync.mjs",
     "check:contract:sync": "node shared/scripts/contract-sync.mjs --check",
     "check": "npm run check:adapters && npm run check:hygiene && npm run check:skills && npm run check:neutrality && npm run check:links && npm run check:presets && npm run check:starters",

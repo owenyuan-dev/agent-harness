@@ -66,6 +66,10 @@ const FULL_ONLY_SCRIPTS = new Set([
   'contract-check.manifest.json',
 ]);
 
+const MOTHER_REPO_ONLY_SCRIPTS = new Set([
+  'install-global-skills.mjs',
+]);
+
 const FLAVOR_OPTIONS = [
   { key: '1', name: 'react-nextjs', desc: 'React 19 + Next.js 16 / Vite SPA（App Router + TanStack Query + Zustand）' },
   { key: '2', name: 'vue-admin', desc: 'Vue 3.5 + Naive UI 中后台与 Shadow DOM 可嵌入挂件（Pinia + Alova）' },
@@ -458,6 +462,7 @@ function copyShared(profile, tools, flavors, plugins, enhancements = []) {
   // 9. Scripts（按 profile 裁剪治理脚本，硬门禁 Hooks 全档标配）
   const scriptsSrc = path.join(ROOT, 'shared', 'scripts');
   for (const entry of fs.readdirSync(scriptsSrc, { withFileTypes: true })) {
+    if (MOTHER_REPO_ONLY_SCRIPTS.has(entry.name)) continue;
     if (profile === 'minimal') {
       if (entry.name === 'ai-hooks' || entry.name === 'check-ai-rules.mjs' || entry.name.startsWith('contract-sync.')) {
         copyEntry(path.join(scriptsSrc, entry.name), path.join(TARGET, 'scripts', entry.name), false, true);

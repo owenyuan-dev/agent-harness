@@ -97,3 +97,17 @@ node /path/to/ai-template/init-template.mjs /path/to/your-project --upgrade --pr
 - 升级后运行：
   - Node 根仓：`npm run check`
   - 非 Node 根仓（Python / Java）：`node scripts/ai-hooks/sync-adapters.mjs && node scripts/check-ai-rules.mjs`
+
+---
+
+## 剧本 6：多 Agent 并行编排
+
+1. 主控用 `dev-discover`（`breakdown`）把需求拆成 `docs/plans/<date-feature>/tasks.md` 任务 DAG，并写好 `task-specs/`。
+2. 过 `dev-gate`（`dor`）后按 DAG 分批派发 worker（同批 ≤4）：搜索只读共享，开发各开独立 worktree，测试与评审用独立会话。
+3. worker 回报后主控核对证据；缺证据用 `send` 返工，`[CRITICAL]` 未清零不合入。
+4. 全部通过后由 `dev-gate`（`dod`）出具 `acceptance.md`，再进入 `dev-release`。
+
+```text
+请使用 dev-orchestrate：按 docs/plans/<feature>/tasks.md 派发任务，改代码的 worker 使用独立 worktree，
+完成后逐条核对 AC 证据并输出 acceptance.md。
+```

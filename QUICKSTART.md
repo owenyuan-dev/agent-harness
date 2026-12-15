@@ -79,7 +79,9 @@ npm run ai:doctor           # 一键体检（Node / AGENTS.md / 四阶段 Hooks 
 npm run check               # 校验 Adapter 一致性与规则防漂移
 ```
 
-### 9 个正交 `dev-*` 工作流速查
+> 可选全局复用：`npm run ai:install-global-skills` 把通用 Skill 软链到 `~/.agents/skills`、`~/.claude/skills`、`~/.codebuddy/skills`，详见 [docs/EXTERNAL-SKILLS.md](./docs/EXTERNAL-SKILLS.md)。
+
+### 10 个正交 `dev-*` 工作流速查
 
 | 任务场景 | 入口 Skill | 说明 |
 | :--- | :--- | :--- |
@@ -92,6 +94,7 @@ npm run check               # 校验 Adapter 一致性与规则防漂移
 | 研发四阶段质量门禁 | `dev-gate` | `dor` / `dod` / `release` / `retro` |
 | 发版与上线检查 | `dev-release` | 门禁 → 构建冒烟 → 合并打标 → 回滚预案 |
 | 任务系统操作 | `dev-task` | Provider 契约入口（默认人工清单，插件可扩展） |
+| 多 Agent 编排 / 并行开发 | `dev-orchestrate` | 角色分工 / 任务 DAG / 交叉评审 / 证据验收 |
 
 ### 各 AI 工具调用方式
 
