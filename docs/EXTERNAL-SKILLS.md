@@ -40,9 +40,33 @@
 | `npm run ai:install-global-skills -- --targets=agents,claude` | 仅安装到指定目标（`agents` / `claude` / `codebuddy`） |
 | `npm run ai:install-global-skills -- --home=/custom/home` | 指定家目录（测试或多用户机器） |
 | `npm run ai:install-global-skills -- --source=<dir> --skills=<name>` | 指定单个 Skill 源目录（仅能与单个 `--skills` 搭配） |
+| `npm run ai:install-global-skills -- --list` | 只读查看三个目标的安装状态，不创建目录、不写文件 |
+| `npm run ai:install-global-skills -- --list --json` | 只读状态以 JSON 输出 `{ ok, entries }` |
 | `npm run ai:install-global-skills -- --json` | 以 JSON 输出 `{ ok, actions }` |
 
 > 带值参数（`--targets`、`--home`、`--skills`、`--source`）的 `--key=value` 与 `--key value` 两种写法均可。
+
+## 只读状态查看（--list）
+
+`--list` 只做检查，**不创建目录、不写文件、不备份**，退出码恒为 0（参数用法错误除外）。每个 Skill 在三个目标各输出一行文本：
+
+```text
+<state> <target> <skill> <path>
+```
+
+`--list --json` 输出 `{ ok: true, entries: [{ target, skill, state, path }] }`，不追加其它字段。
+
+| 状态 | 判定条件 |
+| :--- | :--- |
+| `installed` | 目标是指向当前判定基准源目录的软链，且该源 `SKILL.md` frontmatter 的 `name` 与 Skill 名一致 |
+| `copied` | 目标是真实目录，且其 `SKILL.md` frontmatter 的 `name` 与 Skill 名一致（典型为 `--copy` 安装） |
+| `missing` | 目标不存在 |
+| `foreign` | 目标存在，但不是指向基准源的软链，或 `SKILL.md` 的 `name` 不匹配 |
+| `dangling` | 目标是软链，但其指向的目标不存在（悬空软链） |
+
+**判定基准**是脚本所在 checkout 的 `shared/skills`（用 `--source` 时改为该源目录），不是当前工作目录。因此在另一个 worktree、生成项目或其它机器上查看时，`foreign` 往往只说明基准不同：请用 `--source` 指向实际安装源，或回到安装源 checkout 执行。出现 `foreign` 时脚本会在 stderr 打一行提示，但不会改变退出码或 JSON 结构。
+
+`--list` 为只读操作，与 `--uninstall`、`--force` 互斥，组合使用退出 2；`--uninstall` 与 `--force` 同样互斥。
 
 ## 全局路由（关键）
 
@@ -61,13 +85,13 @@
 
 - 同名优先级因 CLI 而异：**Claude Code 全局同名会覆盖项目内 Skill**；**CodeBuddy 与 Codex 则是项目级优先 / 与全局并存**（具体以各 CLI 文档为准）。
 - 因此**全局只放通用稳定版**；项目需要定制就**另起新名**，不要与全局同名。
-- 冲突（目标已存在且不是指向源的软链）时，默认**只输出 `planned` 动作并退出 1**，不会出现 `installed`；加 `--force` 才会备份并落盘。
+- 冲突（目标已存在且不是指向源的软链）时，默认**冲突项输出 `planned`、已就绪项输出 `skipped`，整体退出 1**，不会出现 `installed`；加 `--force` 才会备份并落盘。
 
 ## 动作、JSON 与退出码
 
-- 动作语义：`installed`（新装）、`updated`（`--copy` 刷新真实目录）、`skipped`（已就绪或无需处理）、`removed`（`--uninstall` 删除软链）、`backed-up`（冲突 / 刷新前备份）、`planned`（仅计划、未落盘，冲突或错误时输出）。
+- 动作语义：`installed`（新装）、`updated`（`--copy` 刷新真实目录）、`skipped`（已就绪或无需处理）、`removed`（`--uninstall` 删除软链）、`backed-up`（冲突 / 刷新前备份）、`planned`（仅计划、未落盘，仅冲突或错误项输出）。
 - `--json` 输出结构：`{ ok, actions: [{ target, skill, action, path, source }] }`（有告警 / 错误时附带 `warnings` / `errors`）。
-- 退出码：`0` 成功；`1` 校验失败 / 冲突 / 部分失败；`2` 用法错误（未知参数、缺值等）。
+- 退出码：`0` 成功；`1` 校验失败 / 冲突 / 部分失败；`2` 用法错误（未知参数、缺值、`--list` 与 `--uninstall`/`--force` 互斥、`--uninstall` 与 `--force` 互斥、`--source` 指向安装目标等）。
 
 ## 升级与回滚
 

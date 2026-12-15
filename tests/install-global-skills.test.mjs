@@ -61,6 +61,22 @@ function assertRealHomeUntouched() {
   }
 }
 
+function snapshotTree(root) {
+  if (!fs.existsSync(root)) return null;
+  const entries = [];
+  const walk = (dir) => {
+    for (const dirent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, dirent.name);
+      const stat = fs.lstatSync(full);
+      if (stat.isSymbolicLink()) entries.push(`${full}\tlink\t${fs.readlinkSync(full)}`);
+      else if (stat.isDirectory()) { entries.push(`${full}\tdir`); walk(full); }
+      else entries.push(`${full}\tfile\t${fs.readFileSync(full, 'utf-8')}`);
+    }
+  };
+  walk(root);
+  return entries.sort();
+}
+
 test('installs symlinks into all three default targets', () => {
   const sandbox = makeSandbox();
   try {
@@ -375,6 +391,238 @@ test('explains it only works from the mother repo when shared/skills is absent',
     assert.equal(result.status, 1, `expected exit 1, got ${result.status}\nstdout=${result.stdout}`);
     assert.match(result.stderr, /仅母仓可用/);
     assert.match(result.stderr, /--source/);
+    assertRealHomeUntouched();
+  } finally {
+    fs.rmSync(sandbox.base, { recursive: true, force: true });
+  }
+});
+
+test('--list reports installed without changing the filesystem', () => {
+  const sandbox = makeSandbox();
+  try {
+    assert.equal(run(sandbox, baseArgs(sandbox)).status, 0);
+    const before = snapshotTree(sandbox.home);
+
+    const result = run(sandbox, baseArgs(sandbox, ['--list']));
+    assert.equal(result.status, 0, `expected exit 0\nstderr=${result.stderr}`);
+    const lines = outputLines(result);
+    assert.equal(lines.length, 3);
+    for (const target of Object.keys(TARGET_ROOTS)) {
+      assert.equal(lines.includes(`installed ${target} ${SKILL} ${destFor(sandbox, target)}`), true, `missing installed line for ${target}`);
+    }
+    assert.deepEqual(snapshotTree(sandbox.home), before, '--list must be read-only');
+    assertRealHomeUntouched();
+  } finally {
+    fs.rmSync(sandbox.base, { recursive: true, force: true });
+  }
+});
+
+test('--list --json reports missing on a fresh home and creates nothing', () => {
+  const sandbox = makeSandbox();
+  try {
+    const result = run(sandbox, baseArgs(sandbox, ['--list', '--json']));
+    assert.equal(result.status, 0, `expected exit 0\nstderr=${result.stderr}`);
+    const payload = JSON.parse(result.stdout);
+    assert.equal(payload.ok, true);
+    assert.equal(Array.isArray(payload.entries), true);
+    assert.equal(payload.entries.length, 3);
+    for (const entry of payload.entries) {
+      assert.deepEqual(Object.keys(entry).sort(), ['path', 'skill', 'state', 'target']);
+      assert.equal(entry.skill, SKILL);
+      assert.equal(entry.state, 'missing');
+      assert.equal(entry.path, destFor(sandbox, entry.target));
+    }
+    assert.equal(fs.existsSync(sandbox.home), false, '--list must not create the home directory');
+    assertRealHomeUntouched();
+  } finally {
+    fs.rmSync(sandbox.base, { recursive: true, force: true });
+  }
+});
+
+test('--list marks real dirs and external links as foreign', () => {
+  const sandbox = makeSandbox();
+  try {
+    const realDir = destFor(sandbox, 'agents');
+    fs.mkdirSync(realDir, { recursive: true });
+    const external = path.join(sandbox.base, 'external-skill');
+    fs.mkdirSync(external, { recursive: true });
+    fs.mkdirSync(path.dirname(destFor(sandbox, 'claude')), { recursive: true });
+    fs.symlinkSync(external, destFor(sandbox, 'claude'), 'dir');
+    const before = snapshotTree(sandbox.home);
+
+    const result = run(sandbox, baseArgs(sandbox, ['--list', '--json']));
+    assert.equal(result.status, 0, `expected exit 0\nstderr=${result.stderr}`);
+    const states = Object.fromEntries(JSON.parse(result.stdout).entries.map((entry) => [entry.target, entry.state]));
+    assert.deepEqual(states, { agents: 'foreign', claude: 'foreign', codebuddy: 'missing' });
+    assert.match(result.stderr, /判定基准/, 'foreign must explain the checkout baseline');
+    assert.match(result.stderr, /--source/, 'foreign must point at --source');
+    assert.deepEqual(snapshotTree(sandbox.home), before, '--list must be read-only');
+    assertRealHomeUntouched();
+  } finally {
+    fs.rmSync(sandbox.base, { recursive: true, force: true });
+  }
+});
+
+test('--list is mutually exclusive with --uninstall and --force', () => {
+  const sandbox = makeSandbox();
+  try {
+    for (const flag of ['--uninstall', '--force']) {
+      const result = run(sandbox, baseArgs(sandbox, ['--list', flag]));
+      assert.equal(result.status, 2, `expected exit 2 for ${flag}, got ${result.status}\nstdout=${result.stdout}`);
+      assert.match(result.stderr, /互斥/, `stderr must explain the conflict for ${flag}`);
+      assert.equal(result.stdout, '', 'no list output on usage error');
+    }
+    assert.equal(fs.existsSync(sandbox.home), false, 'usage errors must not touch the filesystem');
+    assertRealHomeUntouched();
+  } finally {
+    fs.rmSync(sandbox.base, { recursive: true, force: true });
+  }
+});
+
+test('--list reports dangling for a symlink whose target is gone', () => {
+  const sandbox = makeSandbox();
+  try {
+    const dest = destFor(sandbox, 'agents');
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.symlinkSync(path.join(sandbox.base, 'gone'), dest, 'dir');
+    const before = snapshotTree(sandbox.home);
+
+    const text = run(sandbox, baseArgs(sandbox, ['--list']));
+    assert.equal(text.status, 0, `expected exit 0\nstderr=${text.stderr}`);
+    assert.equal(text.stderr, '', 'dangling is not foreign and must not warn');
+    const lines = outputLines(text);
+    assert.equal(lines.length, 3);
+    assert.equal(lines.includes(`dangling agents ${SKILL} ${dest}`), true, 'text output must include state target skill path');
+    assert.equal(lines.some((line) => line.startsWith('installed ')), false, 'dangling must never be installed');
+
+    const json = run(sandbox, baseArgs(sandbox, ['--list', '--json']));
+    assert.equal(json.status, 0, `expected exit 0\nstderr=${json.stderr}`);
+    const states = Object.fromEntries(JSON.parse(json.stdout).entries.map((entry) => [entry.target, entry.state]));
+    assert.deepEqual(states, { agents: 'dangling', claude: 'missing', codebuddy: 'missing' });
+    assert.deepEqual(snapshotTree(sandbox.home), before, '--list must be read-only');
+    assertRealHomeUntouched();
+  } finally {
+    fs.rmSync(sandbox.base, { recursive: true, force: true });
+  }
+});
+
+test('--list distinguishes copied from foreign by SKILL.md name', () => {
+  const sandbox = makeSandbox();
+  try {
+    assert.equal(run(sandbox, baseArgs(sandbox, ['--copy'])).status, 0);
+
+    const copied = run(sandbox, baseArgs(sandbox, ['--list', '--json']));
+    assert.equal(copied.status, 0, `expected exit 0\nstderr=${copied.stderr}`);
+    const copiedStates = Object.fromEntries(JSON.parse(copied.stdout).entries.map((entry) => [entry.target, entry.state]));
+    assert.deepEqual(copiedStates, { agents: 'copied', claude: 'copied', codebuddy: 'copied' });
+
+    fs.writeFileSync(path.join(destFor(sandbox, 'agents'), 'SKILL.md'), '---\nname: other-skill\n---\n');
+    const mismatched = run(sandbox, baseArgs(sandbox, ['--list', '--json']));
+    assert.equal(mismatched.status, 0, `expected exit 0\nstderr=${mismatched.stderr}`);
+    const mismatchedStates = Object.fromEntries(JSON.parse(mismatched.stdout).entries.map((entry) => [entry.target, entry.state]));
+    assert.deepEqual(mismatchedStates, { agents: 'foreign', claude: 'copied', codebuddy: 'copied' });
+    assert.match(mismatched.stderr, /判定基准/);
+    assertRealHomeUntouched();
+  } finally {
+    fs.rmSync(sandbox.base, { recursive: true, force: true });
+  }
+});
+
+test('--list treats an external link with a matching name as foreign', () => {
+  const sandbox = makeSandbox();
+  try {
+    const external = path.join(sandbox.base, 'external-skill');
+    fs.mkdirSync(external, { recursive: true });
+    fs.writeFileSync(path.join(external, 'SKILL.md'), '---\nname: demo-skill\n---\n');
+    const dest = destFor(sandbox, 'agents');
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.symlinkSync(external, dest, 'dir');
+
+    const json = run(sandbox, baseArgs(sandbox, ['--list', '--json']));
+    assert.equal(json.status, 0, `expected exit 0\nstderr=${json.stderr}`);
+    const states = Object.fromEntries(JSON.parse(json.stdout).entries.map((entry) => [entry.target, entry.state]));
+    assert.deepEqual(states, { agents: 'foreign', claude: 'missing', codebuddy: 'missing' });
+    assertRealHomeUntouched();
+  } finally {
+    fs.rmSync(sandbox.base, { recursive: true, force: true });
+  }
+});
+
+test('--list requires a matching SKILL.md name on links to the source', () => {
+  const sandbox = makeSandbox();
+  try {
+    assert.equal(run(sandbox, baseArgs(sandbox)).status, 0);
+    fs.writeFileSync(path.join(sandbox.source, 'SKILL.md'), '---\nname: other-skill\n---\n');
+
+    const json = run(sandbox, baseArgs(sandbox, ['--list', '--json']));
+    assert.equal(json.status, 0, `expected exit 0\nstderr=${json.stderr}`);
+    const states = Object.fromEntries(JSON.parse(json.stdout).entries.map((entry) => [entry.target, entry.state]));
+    assert.deepEqual(states, { agents: 'foreign', claude: 'foreign', codebuddy: 'foreign' });
+    assert.match(json.stderr, /判定基准/);
+    assertRealHomeUntouched();
+  } finally {
+    fs.rmSync(sandbox.base, { recursive: true, force: true });
+  }
+});
+
+test('--uninstall and --force are mutually exclusive', () => {
+  const sandbox = makeSandbox();
+  try {
+    const result = run(sandbox, baseArgs(sandbox, ['--uninstall', '--force']));
+    assert.equal(result.status, 2, `expected exit 2, got ${result.status}\nstdout=${result.stdout}`);
+    assert.match(result.stderr, /互斥/);
+    assert.equal(fs.existsSync(sandbox.home), false, 'usage errors must not touch the filesystem');
+    assertRealHomeUntouched();
+  } finally {
+    fs.rmSync(sandbox.base, { recursive: true, force: true });
+  }
+});
+
+test('--source resolving to an install target exits 2 without moving the source', () => {
+  const sandbox = makeSandbox();
+  try {
+    const dest = destFor(sandbox, 'agents');
+    fs.mkdirSync(dest, { recursive: true });
+    fs.writeFileSync(path.join(dest, 'SKILL.md'), '---\nname: demo-skill\n---\n');
+    const alias = path.join(sandbox.base, 'source-alias');
+    fs.symlinkSync(dest, alias, 'dir');
+
+    const result = run(sandbox, [`--skills=${SKILL}`, `--source=${alias}`, `--home=${sandbox.home}`, '--targets=agents']);
+    assert.equal(result.status, 2, `expected exit 2, got ${result.status}\nstdout=${result.stdout}`);
+    assert.match(result.stderr, /--source 不能指向安装目标路径/);
+    assert.match(result.stderr, /覆盖源目录/);
+    assert.equal(fs.existsSync(path.join(dest, 'SKILL.md')), true, 'source must survive');
+    assertRealHomeUntouched();
+  } finally {
+    fs.rmSync(sandbox.base, { recursive: true, force: true });
+  }
+});
+
+test('conflicts keep ready targets skipped and only block the conflict', () => {
+  const sandbox = makeSandbox();
+  try {
+    assert.equal(run(sandbox, baseArgs(sandbox, ['--targets=agents,claude'])).status, 0);
+    const blocker = destFor(sandbox, 'codebuddy');
+    fs.mkdirSync(blocker, { recursive: true });
+    fs.writeFileSync(path.join(blocker, 'marker.txt'), 'keep me\n');
+
+    const result = run(sandbox, baseArgs(sandbox));
+    assert.equal(result.status, 1, `expected exit 1, got ${result.status}\nstdout=${result.stdout}`);
+    const lines = outputLines(result);
+    assert.equal(lines.some((line) => line.startsWith('skipped agents ')), true, 'ready target must stay skipped');
+    assert.equal(lines.some((line) => line.startsWith('skipped claude ')), true, 'ready target must stay skipped');
+    assert.equal(lines.some((line) => line.startsWith('planned codebuddy ')), true, 'conflict must be planned');
+    assert.equal(lines.some((line) => line.startsWith('installed ')), false, 'no partial installs expected');
+    assert.equal(fs.readFileSync(path.join(blocker, 'marker.txt'), 'utf-8'), 'keep me\n');
+
+    const json = run(sandbox, baseArgs(sandbox, ['--json']));
+    assert.equal(json.status, 1);
+    const actions = JSON.parse(json.stdout).actions;
+    assert.deepEqual(actions.map((item) => [item.target, item.action]), [
+      ['agents', 'skipped'],
+      ['claude', 'skipped'],
+      ['codebuddy', 'planned'],
+    ]);
     assertRealHomeUntouched();
   } finally {
     fs.rmSync(sandbox.base, { recursive: true, force: true });
