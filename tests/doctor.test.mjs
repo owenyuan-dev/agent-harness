@@ -58,3 +58,38 @@ test('doctor detects broken AGENTS.md placeholder and exits 1', () => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('doctor flags dangling skill symlinks and counts valid ones', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-doctor-links-'));
+  try {
+    execFileSync(process.execPath, [INIT_SCRIPT, dir, '--preset=frontend-web', '--yes', '--setup'], {
+      cwd: ROOT,
+      stdio: 'pipe',
+    });
+    const skillsDir = path.join(dir, '.agents', 'skills');
+    const doctor = path.join(dir, 'scripts', 'ai-hooks', 'doctor.mjs');
+
+    // valid symlink: replace a real skill directory with a link to another skill
+    fs.rmSync(path.join(skillsDir, 'dev-test'), { recursive: true, force: true });
+    fs.symlinkSync(path.join(skillsDir, 'dev-review'), path.join(skillsDir, 'dev-test'), 'dir');
+
+    // Adapter 一致性可能因替换 Skill 而失败，这里只断言软链检查本身通过
+    const ok = spawnSync(process.execPath, [doctor, '--json'], { cwd: dir, encoding: 'utf-8' });
+    const okReport = JSON.parse(ok.stdout);
+    const okLinks = okReport.checks.find(c => c.id === 'skill-links');
+    assert.equal(okLinks?.status, 'pass');
+
+    // dangling symlink must fail the check
+    fs.rmSync(path.join(skillsDir, 'dev-test'), { recursive: true, force: true });
+    fs.symlinkSync(path.join(dir, 'missing-target'), path.join(skillsDir, 'dev-test'), 'dir');
+
+    const bad = spawnSync(process.execPath, [doctor, '--json'], { cwd: dir, encoding: 'utf-8' });
+    assert.equal(bad.status, 1);
+    const badReport = JSON.parse(bad.stdout);
+    const badLinks = badReport.checks.find(c => c.id === 'skill-links');
+    assert.equal(badLinks?.status, 'fail');
+    assert.match(badLinks.detail, /dev-test/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
