@@ -4,6 +4,7 @@
  *
  * 默认创建指向仓库源目录的绝对路径软链；--copy 改为递归复制。
  * 零依赖：仅使用 node:fs / node:path / node:os / node:process，无 child_process 与网络。
+ * --list 为只读状态查看：不创建目录、不写文件，也不与 --uninstall/--force 同用。
  *
  * 用法: node shared/scripts/install-global-skills.mjs [options]
  * 带值选项同时支持 --key=value 与 --key value 两种写法。
@@ -42,15 +43,20 @@ function usage() {
     '  --copy             复制目录而非创建软链；真实目录目标会备份后刷新',
     '  --force            冲突时先备份到 ~/.<target>-skill-backups 再替换',
     '  --uninstall        仅删除指向本仓库源的软链',
+    '  --list             只读列出各 target 状态（installed|copied|missing|foreign|dangling）',
     '  --dry-run          只打印将执行的动作，不产生任何变更',
-    '  --json             以 JSON 输出 { ok, actions }',
+    '  --json             以 JSON 输出 { ok, actions }；配合 --list 时输出 { ok, entries }',
     '  --help             打印本帮助',
+    '',
+    '--list 判定基准：脚本所在 checkout 的 shared/skills（或 --source 指定的源目录）。',
+    '跨 worktree / 生成项目查看时，请用 --source 指定源目录，或回到安装源 checkout 执行。',
+    '--list 与 --uninstall / --force 互斥；--uninstall 与 --force 也互斥。',
     '',
     '示例:',
     '  node shared/scripts/install-global-skills.mjs --skills=dev-orchestrate --targets=agents,claude',
     '  node shared/scripts/install-global-skills.mjs --skills dev-orchestrate --targets agents,claude --dry-run',
     '',
-    '退出码: 0 成功；1 校验/冲突/部分失败；2 用法错误',
+    '退出码: 0 成功；1 校验/冲突/部分失败；2 用法错误（含参数互斥）',
     '',
   ].join('\n');
 }
@@ -64,12 +70,13 @@ function parseArgs(argv) {
     copy: false,
     force: false,
     uninstall: false,
+    list: false,
     dryRun: false,
     json: false,
     help: false,
   };
   const valued = new Set(['skills', 'targets', 'home', 'source']);
-  const flags = new Set(['copy', 'force', 'uninstall', 'json', 'help']);
+  const flags = new Set(['copy', 'force', 'uninstall', 'list', 'json', 'help']);
 
   for (let index = 0; index < argv.length; index += 1) {
     const raw = argv[index];
@@ -126,11 +133,29 @@ function resolveConfig(opts) {
   if (opts.source && skills.length !== 1) {
     throw new UsageError('--source 只能与单个 --skills 搭配使用');
   }
+  if (opts.uninstall && opts.force) {
+    throw new UsageError('--uninstall 与 --force 互斥：--uninstall 只删除自有软链，不会备份或替换目标');
+  }
+  if (opts.list && (opts.uninstall || opts.force)) {
+    const conflicts = [opts.uninstall ? '--uninstall' : null, opts.force ? '--force' : null].filter(Boolean).join(' 和 ');
+    throw new UsageError(`--list 与 ${conflicts} 互斥：--list 只读查看状态，不会安装、备份或删除任何目标`);
+  }
   const home = path.resolve(opts.home ?? os.homedir());
   const sources = new Map(skills.map((skill) => [
     skill,
     opts.source ? path.resolve(opts.source) : path.join(SHARED_SKILLS, skill),
   ]));
+  if (opts.source) {
+    const [skill] = skills;
+    const source = sources.get(skill);
+    for (const target of targets) {
+      const dest = path.join(home, ...TARGET_DIRS[target], skill);
+      const destIdentity = path.join(resolvedPath(path.dirname(dest)), path.basename(dest));
+      if (resolvedPath(source) === destIdentity) {
+        throw new UsageError(`--source 不能指向安装目标路径（${dest}）：安装/替换会覆盖源目录，请改用独立源目录`);
+      }
+    }
+  }
   return {
     skills,
     targets,
@@ -140,6 +165,7 @@ function resolveConfig(opts) {
     copy: opts.copy,
     force: opts.force,
     uninstall: opts.uninstall,
+    list: opts.list,
     dryRun: opts.dryRun,
     json: opts.json,
   };
@@ -158,6 +184,36 @@ function inspect(dest) {
   } catch (error) {
     if (error.code === 'ENOENT' || error.code === 'ENOTDIR') return { kind: 'absent' };
     throw error;
+  }
+}
+
+function resolvedPath(target) {
+  try {
+    return fs.realpathSync(target);
+  } catch {
+    return path.resolve(target);
+  }
+}
+
+function readSkillName(dir) {
+  try {
+    const text = fs.readFileSync(path.join(dir, 'SKILL.md'), 'utf-8');
+    const frontmatter = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!frontmatter) return null;
+    const nameLine = frontmatter[1].match(/^name:[ \t]*(.+?)[ \t]*$/m);
+    if (!nameLine) return null;
+    return nameLine[1].replace(/^["']|["']$/g, '').trim() || null;
+  } catch {
+    return null;
+  }
+}
+
+function linkTargetExists(linkPath) {
+  try {
+    const raw = fs.readlinkSync(linkPath);
+    return fs.existsSync(path.resolve(path.dirname(linkPath), raw));
+  } catch {
+    return false;
   }
 }
 
@@ -188,6 +244,48 @@ function backupPathFor(home, target, skill, stamp) {
   let index = 1;
   while (fs.existsSync(candidate)) candidate = path.join(dir, `${base}-${index++}`);
   return candidate;
+}
+
+function classifyDestination(dest, src, skill) {
+  const state = inspect(dest);
+  if (state.kind === 'absent') return { kind: 'absent', status: 'missing' };
+  if (state.kind === 'link') {
+    if (!linkTargetExists(dest)) return { kind: 'link', status: 'dangling' };
+    const ownSource = pointsTo(dest, src) && readSkillName(dest) === skill;
+    return { kind: 'link', status: ownSource ? 'installed' : 'foreign' };
+  }
+  const copied = state.dir && readSkillName(dest) === skill;
+  return { kind: 'other', dir: state.dir, status: copied ? 'copied' : 'foreign' };
+}
+
+function forEachDestination(config, visit) {
+  for (const target of config.targets) {
+    const dir = path.join(config.home, ...TARGET_DIRS[target]);
+    for (const skill of config.skills) {
+      const source = config.sources.get(skill);
+      const dest = path.join(dir, skill);
+      visit({ target, skill, path: dest, source, state: classifyDestination(dest, source, skill) });
+    }
+  }
+}
+
+function listEntries(config) {
+  const entries = [];
+  forEachDestination(config, ({ target, skill, path: dest, state }) => {
+    entries.push({ target, skill, state: state.status, path: dest });
+  });
+  return entries;
+}
+
+function emitList(config, entries) {
+  if (entries.some((entry) => entry.state === 'foreign')) {
+    process.stderr.write('warning: 存在 foreign 条目：判定基准为脚本所在 checkout；跨 worktree/生成项目请用 --source 或回安装源执行。\n');
+  }
+  if (config.json) {
+    process.stdout.write(`${JSON.stringify({ ok: true, entries }, null, 2)}\n`);
+    return;
+  }
+  for (const entry of entries) process.stdout.write(`${entry.state} ${entry.target} ${entry.skill} ${entry.path}\n`);
 }
 
 function createDirSymlink(src, dest) {
@@ -227,55 +325,49 @@ function validateSources(config, errors) {
 }
 
 function buildPlan(config, stamp) {
-  const { skills, targets, home, sources, copy, force, uninstall } = config;
+  const { home, copy, force, uninstall } = config;
   const items = [];
   const warnings = [];
   const errors = [];
 
-  for (const target of targets) {
-    const dir = path.join(home, ...TARGET_DIRS[target]);
-    for (const skill of skills) {
-      const src = sources.get(skill);
-      const dest = path.join(dir, skill);
-      const state = inspect(dest);
-      const item = { target, skill, path: dest, source: src };
+  forEachDestination(config, ({ target, skill, path: dest, source: src, state }) => {
+    const item = { target, skill, path: dest, source: src };
 
-      if (uninstall) {
-        if (state.kind === 'absent') {
-          items.push({ ...item, kind: 'skip' });
-        } else if (state.kind === 'link' && pointsTo(dest, src)) {
-          items.push({ ...item, kind: 'remove' });
-        } else if (state.kind === 'link') {
-          warnings.push(`${dest} 不是指向 ${src} 的软链，已跳过`);
-          items.push({ ...item, kind: 'skip' });
-        } else {
-          warnings.push(`${dest} 是真实文件/目录（可能由 --copy 安装），不自动删除，请手动处理`);
-          items.push({ ...item, kind: 'skip' });
-        }
-        continue;
-      }
-
+    if (uninstall) {
       if (state.kind === 'absent') {
-        items.push({ ...item, kind: 'install' });
-        continue;
-      }
-      if (state.kind === 'link' && pointsTo(dest, src)) {
         items.push({ ...item, kind: 'skip' });
-        continue;
+      } else if (state.kind === 'link' && pointsTo(dest, src)) {
+        items.push({ ...item, kind: 'remove' });
+      } else if (state.kind === 'link') {
+        warnings.push(`${dest} 不是指向 ${src} 的软链，已跳过`);
+        items.push({ ...item, kind: 'skip' });
+      } else {
+        warnings.push(`${dest} 是真实文件/目录（可能由 --copy 安装），不自动删除，请手动处理`);
+        items.push({ ...item, kind: 'skip' });
       }
-      if (copy && state.kind === 'other' && state.dir) {
-        items.push({ ...item, kind: 'refresh', backup: backupPathFor(home, target, skill, stamp) });
-        continue;
-      }
-      if (!force) {
-        const detail = state.kind === 'link' ? '软链指向他处' : (state.dir ? '真实目录' : '真实文件');
-        errors.push(`目标已存在且不是指向源的软链（${detail}）：${dest}；使用 --force 备份替换`);
-        items.push({ ...item, kind: 'blocked' });
-        continue;
-      }
-      items.push({ ...item, kind: 'replace', backup: backupPathFor(home, target, skill, stamp) });
+      return;
     }
-  }
+
+    if (state.status === 'missing') {
+      items.push({ ...item, kind: 'install' });
+      return;
+    }
+    if (state.status === 'installed') {
+      items.push({ ...item, kind: 'skip' });
+      return;
+    }
+    if (copy && state.kind === 'other' && state.dir) {
+      items.push({ ...item, kind: 'refresh', backup: backupPathFor(home, target, skill, stamp) });
+      return;
+    }
+    if (!force) {
+      const detail = state.status === 'dangling' ? '悬空软链' : (state.kind === 'link' ? '软链指向他处' : (state.dir ? '真实目录' : '真实文件'));
+      errors.push(`目标已存在且不是指向源的软链（${detail}）：${dest}；使用 --force 备份替换`);
+      items.push({ ...item, kind: 'blocked' });
+      return;
+    }
+    items.push({ ...item, kind: 'replace', backup: backupPathFor(home, target, skill, stamp) });
+  });
   return { items, warnings, errors };
 }
 
@@ -388,6 +480,11 @@ function main(argv) {
     throw error;
   }
 
+  if (config.list) {
+    emitList(config, listEntries(config));
+    return 0;
+  }
+
   const preErrors = [];
   if (!config.hasSource && !fs.existsSync(SHARED_SKILLS)) {
     preErrors.push(`未找到 ${SHARED_SKILLS}：本脚本仅母仓可用，可用 --source 指定源目录`);
@@ -403,7 +500,7 @@ function main(argv) {
     : plan.items.map((item) => ({
       target: item.target,
       skill: item.skill,
-      action: 'planned',
+      action: item.kind === 'skip' ? 'skipped' : 'planned',
       path: item.path,
       source: item.source,
     }));
