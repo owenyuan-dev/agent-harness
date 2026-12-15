@@ -26,6 +26,10 @@
 
 ## [Unreleased]
 
+### Added（多 Agent 编排协议）
+- 新增第 10 个正交工作流 `dev-orchestrate`：主控 + Worker 角色抽象、任务 DAG 派发、DoR/DoD 证据验收，配套 `references/orca-commands.md` 与 `references/templates.md`
+- `sync-adapters` 必装清单纳入 `dev-orchestrate`；根 `AGENTS.md` / README / TEAM_USAGE / QUICKSTART / ARCHITECTURE 路由口径由 9 个同步为 10 个
+
 ### Changed（2026 结构精简）
 - Skill 目录化：扁平 `skills/*.md` → `<name>/SKILL.md`；core 42 → 13 个统一入口，全仓 SKILL.md 88 → 44
 - 首版收敛 4 个已验证 flavor：`react-nextjs` / `backend-node` / `database` / `fullstack`；`uni-app` / `admin-naive` / `vue-base` 归档

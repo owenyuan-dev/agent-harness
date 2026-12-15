@@ -105,6 +105,31 @@ test('--hooks creates and losslessly merges .claude/settings.json without duplic
   }
 });
 
+test('dev-orchestrate skill ships with standard profile and stays out of minimal', () => {
+  const minimal = makeTmpDir('orchestrate-minimal');
+  const standard = makeTmpDir('orchestrate-standard');
+  try {
+    const minimalRes = runInit(minimal, ['--preset=frontend-web', '--profile=minimal', '--yes']);
+    const standardRes = runInit(standard, ['--preset=frontend-web', '--profile=standard', '--yes']);
+    assert.equal(minimalRes.status, 0, minimalRes.stderr);
+    assert.equal(standardRes.status, 0, standardRes.stderr);
+
+    assert.equal(fs.existsSync(path.join(minimal, '.agents', 'skills', 'dev-orchestrate')), false);
+
+    const skillDir = path.join(standard, '.agents', 'skills', 'dev-orchestrate');
+    assert.equal(fs.existsSync(path.join(skillDir, 'SKILL.md')), true);
+    assert.equal(fs.existsSync(path.join(skillDir, 'references', 'orca-commands.md')), true);
+    assert.equal(fs.existsSync(path.join(skillDir, 'references', 'templates.md')), true);
+
+    const skillMd = fs.readFileSync(path.join(skillDir, 'SKILL.md'), 'utf-8');
+    assert.match(skillMd, /^name: dev-orchestrate$/m);
+    assert.match(skillMd, /worker_done/);
+  } finally {
+    fs.rmSync(minimal, { recursive: true, force: true });
+    fs.rmSync(standard, { recursive: true, force: true });
+  }
+});
+
 test('--no-hooks skips .claude/settings.json and --tools selectively generates adapters', () => {
   const dir = makeTmpDir('tools');
   try {

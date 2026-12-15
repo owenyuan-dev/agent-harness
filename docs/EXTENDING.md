@@ -79,3 +79,9 @@ metadata:
 - **绝对保持语言中立**：`shared/` 中禁止出现具体框架/库名（由 `npm run check:neutrality` 硬拦截）与公司内部信息（由 `npm run check:hygiene` 硬拦截）。
 - **一级平铺 & 扁平 references**：禁止新建二级分组目录或 `references/<sub-dir>/`（由 `npm run check:skills` 硬拦截）。
 - **确定性脚本必须带单测**：修改或新增 `shared/scripts/` 逻辑时，必须在 `tests/*.test.mjs` 使用 Node 20+ 原生 `node:test` 补齐自动化测试。
+
+---
+
+## 延伸阅读：跨项目全局复用
+
+需要把母仓 Skill 装到本机全局目录、在多个项目间复用（全局软链 / 项目内安装 / 独立分发三种路径，含升级与回滚），见 [EXTERNAL-SKILLS.md](./EXTERNAL-SKILLS.md)。

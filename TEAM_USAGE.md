@@ -1,6 +1,6 @@
 # 团队 AI 协作使用手册（模板版）
 
-> 面向已接入 `ai-template` 目标仓库的研发成员。日常无需记忆 `.agents/` 内部全部细节，只需用 **9 个正交 `dev-*` 工作流**发起任务，配合确定性硬门禁与复利记忆即可稳定交付。
+> 面向已接入 `ai-template` 目标仓库的研发成员。日常无需记忆 `.agents/` 内部全部细节，只需用 **10 个正交 `dev-*` 工作流**发起任务，配合确定性硬门禁与复利记忆即可稳定交付。
 
 ---
 
@@ -20,7 +20,7 @@ AI 会自动读取根 `AGENTS.md`、`.agents/project/` 与 `.agents/memory/MEMOR
 
 ---
 
-## 二、9 个正交 `dev-*` 工作流选择表
+## 二、10 个正交 `dev-*` 工作流选择表
 
 | 研发场景 | 团队入口 | 模式与职责 |
 | :--- | :--- | :--- |
@@ -33,6 +33,7 @@ AI 会自动读取根 `AGENTS.md`、`.agents/project/` 与 `.agents/memory/MEMOR
 | 研发四阶段质量门禁 | `dev-gate` | `dor`（开发前评审）/ `dod`（提测准入）/ `release`（上线 Go/Hold/No-Go）/ `retro`（无指责复盘） |
 | 发版与上线检查 | `dev-release` | 门禁 → 构建冒烟 → 合并打标 → 回滚预案 |
 | 任务系统操作 | `dev-task` | Provider 契约入口（未装插件输出人工清单；装 `--plugin=jira` / `--plugin=github-issues` 后自动路由） |
+| 多 Agent 编排 / 并行开发 | `dev-orchestrate` | 主控派发任务 DAG → 搜索 / 开发 / 测试 / 评审 worker → 证据验收 |
 
 ---
 

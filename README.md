@@ -50,13 +50,23 @@ npm run check:contract:sync   # 未启用契约同步时软跳过
 
 运行 `node examples/demo.mjs` 可在 30 秒内生成一个完整可验证的最小示例仓。
 
+## 全局复用（本机装一次，所有项目可用）
+
+不想改动业务仓，可把通用 Skill 软链到本机全局目录，一次安装、跨项目复用：
+
+```bash
+npm run ai:install-global-skills
+```
+
+默认安装 `dev-orchestrate` 到 `~/.agents/skills`、`~/.claude/skills`、`~/.codebuddy/skills`。装完后还需在三个 CLI 的全局指令文件各写一行路由（如 Codex `~/.codex/AGENTS.md`），三种复用路径与升级 / 回滚详见 [docs/EXTERNAL-SKILLS.md](./docs/EXTERNAL-SKILLS.md)。
+
 ## 架构（AAIF 双层正交体系）
 
 ```text
 AGENTS.md                 唯一权威总入口（≤50 行，动态渲染实装 Flavor 精确路径）
 .agents/
   skills/                 一级平铺 AAIF Skills（原生被 Claude / Codex / OpenCode 自动发现）
-    dev-*/                9 个正交工作流（discover / development / bugfix / refactor / review / test / gate / release / task）
+    dev-*/                10 个正交工作流（discover / development / bugfix / refactor / review / test / gate / release / task / orchestrate）
     <domain>/             6 个高密度领域包（engineering-craft / stability-security / testing-qa / design-craft / git-delivery / memory-governance）
     <flavor-skill>/       所选技术栈专项 Skill（扁平安装）
   agents/                 8 个独立上下文专业子代理（diff-reviewer / code-researcher / test-writer / qa-verifier 等）

@@ -32,10 +32,11 @@ const ENTRY_TOOL_FILES = {
   copilot: { label: 'GitHub Copilot', file: join(ROOT, '.github', 'copilot-instructions.md'), flag: '--require-copilot' },
 };
 
-// 母仓强制存在的 9 个正交工作流 + 6 个领域能力 Skill
+// 母仓强制存在的 10 个正交工作流 + 6 个领域能力 Skill
 const MOTHER_REQUIRED_SKILLS = [
   'dev-discover', 'dev-development', 'dev-bugfix', 'dev-refactor',
   'dev-review', 'dev-test', 'dev-gate', 'dev-release', 'dev-task',
+  'dev-orchestrate',
   'engineering-craft', 'stability-security', 'testing-qa',
   'design-craft', 'git-delivery', 'memory-governance',
 ];

@@ -2,7 +2,7 @@
 
 > **单一事实源**：本文件 + `.agents/` 是项目唯一 AI 工程规范入口（遵循 AAIF `AGENTS.md` + `agentskills.io` 一级 Skill 规范）。按任务按需加载对应 Skill，避免一次性全量读取造成上下文稀释。
 
-## 1. 工作流命令路由（9 个正交 `dev-*` Skills）
+## 1. 工作流命令路由（10 个正交 `dev-*` Skills）
 
 | 任务场景 | Skill 入口 | 定位与职责 |
 | :--- | :--- | :--- |
@@ -15,6 +15,7 @@
 | **研发四阶段门禁** | `.agents/skills/dev-gate/SKILL.md` | `dor` / `dod` / `release` / `retro` |
 | **发版与上线检查** | `.agents/skills/dev-release/SKILL.md` | 门禁 → 构建冒烟 → 合并打标 → 回滚预案 |
 | **任务系统操作** | `.agents/skills/dev-task/SKILL.md` | Provider 契约入口（默认人工清单，插件可扩展） |
+| **多 Agent 编排 / 并行派发** | `.agents/skills/dev-orchestrate/SKILL.md` | 主控 + Worker 角色分工、任务 DAG、交叉评审与证据验收 |
 
 ## 2. 通用领域能力 Skills（按任务按需读取）
 
