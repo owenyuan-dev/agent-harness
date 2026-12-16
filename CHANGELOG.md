@@ -20,6 +20,7 @@
 - changes v2：`ai:change:new --full` 可生成 `design.md` 与 `specs/requirements.md`；validate 支持 ADDED / MODIFIED / REMOVED 与 `### Requirement:` 校验。
 - 新增 changes v2 单测，测试总数达到 74 项。
 - 新增 `docs/index.html` 静态文档站首版（零构建、无站点框架），可直接由 GitHub Pages 以 `/docs` 目录托管。
+- 新增英文核心文档：`QUICKSTART.en.md`、`docs/ARCHITECTURE.en.md`、`docs/TOOL-MATRIX.en.md`、`docs/PLAYBOOK.en.md`。
 
 ## [0.4.0] - 2026-12-16
 

@@ -78,8 +78,7 @@ scripts/                  Zero-dependency hooks, adapters, and checks
 tests/                    node:test suite
 ```
 
-See `docs/TOOL-MATRIX.md` for per-tool file locations, and `docs/ARCHITECTURE.md` for design rationale (Chinese).
-The quarterly plan is in `docs/ROADMAP-2027Q1.md` (Chinese).
+Start with [QUICKSTART.en.md](./QUICKSTART.en.md), then read [Architecture](./docs/ARCHITECTURE.en.md), [Tool matrix](./docs/TOOL-MATRIX.en.md), and [Playbook](./docs/PLAYBOOK.en.md). The quarterly plan is in [ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md) (Chinese).
 
 ## Included Flavors
 
