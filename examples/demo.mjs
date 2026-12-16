@@ -8,6 +8,7 @@
  *   node examples/demo.mjs [目标目录] [preset] [--force]
  *   node examples/demo.mjs                          # 默认 /tmp/ai-template-demo + fullstack-react-node
  *   node examples/demo.mjs ./my-app frontend-web    # 指定目录与 preset
+ *   node examples/demo.mjs ./my-app fullstack-react-node --tools=claude,cursor,copilot --profile=full
  */
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -19,6 +20,8 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
 const args = process.argv.slice(2);
 const FORCE = args.includes('--force');
+const TOOLS = args.find(a => a.startsWith('--tools='))?.slice('--tools='.length) || 'claude';
+const PROFILE = args.find(a => a.startsWith('--profile='))?.slice('--profile='.length);
 const positional = args.filter(a => !a.startsWith('--'));
 const TARGET = resolve(positional[0] || join(tmpdir(), 'ai-template-demo'));
 const PRESET = positional[1] || 'fullstack-react-node';
@@ -42,6 +45,7 @@ if (existsSync(TARGET)) {
 
 console.log(`目标目录：${TARGET}`);
 console.log(`使用 preset：${PRESET}`);
+console.log(`工具入口：${TOOLS}${PROFILE ? `（profile=${PROFILE}）` : ''}`);
 
 // 1. 最小目标工程骨架（生成后即为可复制起点）
 mkdirSync(TARGET, { recursive: true });
@@ -55,12 +59,14 @@ writeFileSync(
 );
 
 // 2. 接入 harness（默认 standard 档 + Claude Hooks 自动接线 + 派生入口）
-run('初始化 harness', process.execPath, [join(ROOT, 'init-template.mjs'), TARGET, `--preset=${PRESET}`, '--yes', '--setup'], ROOT);
+const initArgs = [join(ROOT, 'init-template.mjs'), TARGET, `--preset=${PRESET}`, `--tools=${TOOLS}`, '--yes', '--setup'];
+if (PROFILE) initArgs.push(`--profile=${PROFILE}`);
+run('初始化 harness', process.execPath, initArgs, ROOT);
 
 // 3. 自检（一键体检：Node / AGENTS.md / Hooks / Adapter / 规则防漂移 / 契约）
 run('一键体检（ai:doctor）', process.execPath, [join(TARGET, 'scripts', 'ai-hooks', 'doctor.mjs')], TARGET);
 
-if (!existsSync(join(TARGET, '.claude', 'settings.json'))) {
+if (TOOLS.split(',').includes('claude') && !existsSync(join(TARGET, '.claude', 'settings.json'))) {
   console.error('✗ 缺少自动接线的 .claude/settings.json');
   process.exit(1);
 }

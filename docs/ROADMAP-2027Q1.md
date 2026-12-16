@@ -195,8 +195,8 @@
 | :--- | :--- |
 | Done | v0.4.0 发布；`ai:import` / `ai:convert`；manifest schema v2 + `ai:update`；严格 CLI / `--json` / `--diff`；adapter registry 单一事实源；OpenCode / Gemini CLI / Cline 适配器；73 项单测 |
 | Review | 无 |
-| Doing | S5 剩余：examples gallery（至少 3 个可运行示例） |
-| Backlog | 能力矩阵自动生成、跨平台测试、Pages 设置启用 |
+| Doing | S6：跨平台测试、升级回滚测试、Issue/PR 模板 |
+| Backlog | 能力矩阵自动生成、Pages 设置启用、全量英文文档 |
 | Blocked | 无 |
 
 **更新规则**
@@ -217,3 +217,4 @@
 | 2026-12-16 | changes v2 | `design.md` + `specs/` 增量；ADDED/MODIFIED/REMOVED 校验；74 项单测全绿 |
 | 2026-12-16 | 静态文档站首版 | `docs/index.html` + `.nojekyll`；零构建、无站点框架；待仓库设置启用 Pages |
 | 2026-12-16 | 英文核心文档 | QUICKSTART / ARCHITECTURE / TOOL-MATRIX / PLAYBOOK 英文版完成并接入 README |
+| 2026-12-16 | examples gallery | demo 支持 tools/profile；前端 / Python 后端 / 全栈多工具三个可运行示例 |
