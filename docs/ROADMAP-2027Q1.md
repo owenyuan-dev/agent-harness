@@ -193,10 +193,10 @@
 
 | 状态 | 事项 |
 | :--- | :--- |
-| Done | v0.4.0 发布；`ai:import` / `ai:convert`；manifest schema v2 + `ai:update`；严格 CLI / `--json` / `--diff`；adapter registry 单一事实源；OpenCode / Gemini CLI / Cline 适配器；73 项单测 |
+| Done | v0.7.0 发布；迁移/锁文件/更新闭环；严格 CLI；9 个适配器；changes v2；英文文档/文档站/examples；工具矩阵自动生成；76 项单测 |
 | Review | 无 |
-| Doing | S7：Q1 复盘、v0.7.0 发布、Q2 方向 |
-| Backlog | 能力矩阵自动生成、Pages 设置启用、全量英文文档 |
+| Doing | Q2 规划：Pages 启用、更多适配器、全量英文文档、扩展 manifest |
+| Backlog | 遥测（opt-in）、托管 catalog、Agensi（暂缓） |
 | Blocked | 无 |
 
 **更新规则**
@@ -219,3 +219,4 @@
 | 2026-12-16 | 英文核心文档 | QUICKSTART / ARCHITECTURE / TOOL-MATRIX / PLAYBOOK 英文版完成并接入 README |
 | 2026-12-16 | examples gallery | demo 支持 tools/profile；前端 / Python 后端 / 全栈多工具三个可运行示例 |
 | 2026-12-16 | 硬化与社区 | macOS/Windows CI、Issue/PR 模板、CONTRIBUTING、good-first-issues、文件目标安全失败测试 |
+| 2026-12-16 | 工具矩阵自动生成 | `gen-tool-matrix.mjs` + `check:tool-matrix`；中英文矩阵零漂移；76 项单测全绿 |

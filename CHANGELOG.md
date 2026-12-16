@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Added
+- 工具能力矩阵改为由 `ADAPTER_REGISTRY` 自动生成（中英文），新增 `check:tool-matrix` 门禁与单测，测试总数达到 76 项。
+
 ## [0.7.0] - 2026-12-16
 
 ### Added
