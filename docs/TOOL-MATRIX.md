@@ -1,20 +1,22 @@
 # 多工具能力矩阵（TOOL-MATRIX）
 
-> 本表描述 `setup-adapters.mjs` 实际生成的文件落点。代码中的 `ADAPTER_REGISTRY` 与 `TOOL_DIRS` 是唯一事实源；修改适配逻辑后请同步本表。
+> 本表由 `gen-tool-matrix.mjs` 从 `ADAPTER_REGISTRY` 自动生成，请勿手改；`npm run check:tool-matrix` 会校验漂移。
 
 ## 入口、Skills 与 Subagents
 
+<!-- TOOL_MATRIX_START -->
 | 工具 | 规则入口 | Skills 落点 | Subagents | 适配模式 |
 | :--- | :--- | :--- | :--- | :--- |
-| Claude Code | 原生读取 `AGENTS.md` | `.claude/skills/<name>/SKILL.md` | `.claude/agents/*.md` | mirror |
-| Codex CLI | 原生读取 `AGENTS.md` | `.agents/skills/<name>/SKILL.md` | 使用 Codex 自身机制 | native |
+| Claude | 原生读取 `AGENTS.md` | `.claude/skills/<name>/SKILL.md` | `.claude/agents/*.md` | mirror |
+| Codex | 原生读取 `AGENTS.md` | `.agents/skills/<name>/SKILL.md` | 使用 Codex 自身机制 | native |
 | Cursor | `.cursor/rules/ai-harness.mdc` | `.cursor/skills/<name>/SKILL.md` | `.cursor/agents/*.md` | entry + mirror |
 | GitHub Copilot | `.github/copilot-instructions.md` | `.github/skills/<name>/SKILL.md` | `.github/agents/*.md` | entry + mirror |
-| CodeBuddy | 未生成专用入口（以 `AGENTS.md` 为源） | `.codebuddy/skills/<name>/SKILL.md` | `.codebuddy/agents/*.md` | mirror |
-| Trae | 未生成专用入口（以 `AGENTS.md` 为源） | `.trae/skills/<name>/SKILL.md` | `.trae/agents/*.md` | mirror |
+| CodeBuddy | 以 `AGENTS.md` 为源（未生成入口） | `.codebuddy/skills/<name>/SKILL.md` | `.codebuddy/agents/*.md` | mirror |
+| Trae | 以 `AGENTS.md` 为源（未生成入口） | `.trae/skills/<name>/SKILL.md` | `.trae/agents/*.md` | mirror |
 | OpenCode | 原生读取 `AGENTS.md` | `.opencode/skills/<name>/SKILL.md` | `.opencode/agents/*.md` | mirror |
 | Gemini CLI | 原生读取 `AGENTS.md` | `.gemini/skills/<name>/SKILL.md` | 无文件级 subagent | mirror |
 | Cline | 原生读取 `AGENTS.md` | `.cline/skills/<name>/SKILL.md` | 无文件级 subagent | mirror |
+<!-- TOOL_MATRIX_END -->
 
 > CodeBuddy / Trae 当前只镜像 Skills 与 Subagents，不生成专用规则入口；OpenCode / Gemini CLI / Cline 原生读取根 `AGENTS.md`。若所用版本不读取该文件，需在工具内手动指向。
 

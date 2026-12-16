@@ -39,7 +39,7 @@ node init-template.mjs /tmp/smoke-test --preset=fullstack-react-node --dry-run -
 - 分支从 `main` 切出，命名 `feat/<topic>` / `fix/<topic>` / `docs/<topic>`。
 - 一个 PR 只做一件事；标题用祈使句，正文说明动机、改动、验证结果。
 - 新增 flavor 时同步更新 `flavors/README.md` 矩阵与 `.mdc` 规则。
-- 新增/修改 adapter 时同步更新 `shared/scripts/ai-hooks/lib/adapter-registry.mjs`、`docs/TOOL-MATRIX.md` 与 `tests/adapters.test.mjs`；必要时补中英文工具矩阵。
+- 新增/修改 adapter 时更新 `shared/scripts/ai-hooks/lib/adapter-registry.mjs` 与 `tests/adapters.test.mjs`，再运行 `node shared/scripts/gen-tool-matrix.mjs` 重新生成中英文工具矩阵。
 - 涉及对外可见行为的改动，同步更新 [CHANGELOG.md](./CHANGELOG.md)。
 - PR 使用 `.github/pull_request_template.md`，必须附实际运行过的命令与结果。
 
