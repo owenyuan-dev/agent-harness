@@ -15,6 +15,8 @@
 - Adapter 注册表抽到 `shared/scripts/ai-hooks/lib/adapter-registry.mjs`，由 init / setup / sync 共用，工具清单不再重复定义。
 - 抽出 `shared/lib/cli.mjs` 与 `shared/lib/render.mjs`，安装器主体继续向薄入口收敛。
 - 新增严格参数、`--json`、`--diff` 单测，测试总数达到 72 项。
+- 新增 OpenCode（`.opencode/skills` + `.opencode/agents`）、Gemini CLI（`.gemini/skills`）与 Cline（`.cline/skills`）适配器，三者均原生读取 `AGENTS.md`。
+- 新增三工具生成项目 smoke 与 `sync-adapters` 漂移校验，测试总数达到 73 项。
 
 ## [0.4.0] - 2026-12-16
 

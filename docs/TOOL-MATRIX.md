@@ -12,8 +12,11 @@
 | GitHub Copilot | `.github/copilot-instructions.md` | `.github/skills/<name>/SKILL.md` | `.github/agents/*.md` | entry + mirror |
 | CodeBuddy | 未生成专用入口（以 `AGENTS.md` 为源） | `.codebuddy/skills/<name>/SKILL.md` | `.codebuddy/agents/*.md` | mirror |
 | Trae | 未生成专用入口（以 `AGENTS.md` 为源） | `.trae/skills/<name>/SKILL.md` | `.trae/agents/*.md` | mirror |
+| OpenCode | 原生读取 `AGENTS.md` | `.opencode/skills/<name>/SKILL.md` | `.opencode/agents/*.md` | mirror |
+| Gemini CLI | 原生读取 `AGENTS.md` | `.gemini/skills/<name>/SKILL.md` | 无文件级 subagent | mirror |
+| Cline | 原生读取 `AGENTS.md` | `.cline/skills/<name>/SKILL.md` | 无文件级 subagent | mirror |
 
-> CodeBuddy / Trae 当前只镜像 Skills 与 Subagents，不生成专用规则入口；若所用版本不读取根 `AGENTS.md`，需在工具内手动指向该文件。
+> CodeBuddy / Trae 当前只镜像 Skills 与 Subagents，不生成专用规则入口；OpenCode / Gemini CLI / Cline 原生读取根 `AGENTS.md`。若所用版本不读取该文件，需在工具内手动指向。
 
 ## 确定性门禁
 

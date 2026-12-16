@@ -10,7 +10,7 @@
 
 1. **反 Context Bloat（拒绝上下文稀释）** → 打破 `rules/` + `workflows/` + `core/` + `dev-*` 四层套娃，收口为 **AAIF 双标准**：≤50 行 `AGENTS.md`（安装时动态渲染实装技术栈路径，零占位符断链）+ 一级平铺 `.agents/skills/<name>/SKILL.md` + 扁平 `references/`。
 2. **从软提醒到确定性硬传感器** → `post-edit-check.mjs` 与 `scan-sensitive.mjs` 内置 **Warn (`exit 0`) / Hard Block (`exit 2`)** 双级门禁（拦截明文密钥、手改生成物、未豁免破坏性 DDL、契约漂移），初始化默认无损接线到 `.claude/settings.json`。
-3. **单一事实源 + 按需装配** → 仅维护一份 `.agents/`，支持 `--profile=minimal|standard|full` 与 `--tools=claude,codex,cursor,copilot,codebuddy,trae` 按需派生（默认仅 `claude`，不污染未启用工具目录），`ai:doctor` 一键体检、`check:adapters` 校验零漂移。
+3. **单一事实源 + 按需装配** → 仅维护一份 `.agents/`，支持 `--profile=minimal|standard|full` 与 `--tools=claude,codex,cursor,copilot,codebuddy,trae,opencode,gemini,cline` 按需派生（默认仅 `claude`，不污染未启用工具目录），`ai:doctor` 一键体检、`check:adapters` 校验零漂移。
 4. **复利记忆与轻量 Spec** → 中大/高风险任务走 `.agents/changes/<slug>/{proposal.md,tasks.md}`，踩坑沉淀到进 Git 的 `.agents/memory/MEMORY.md`，配合 `ai:roi` 追踪一次通过率与硬拦截率。
 
 一句话：**Agent = Model + Harness**。本仓提供的是可验证、可升级、零依赖的 Executable Harness。

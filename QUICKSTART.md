@@ -26,7 +26,7 @@ node init-template.mjs /path/to/your-project --preset=fullstack-react-node --pro
 # 完整治理档（追加 E2E 骨架、月度复盘模板与全套治理脚本）
 node init-template.mjs /path/to/your-project --preset=fullstack-react-node --profile=full --yes --setup
 
-# 按需启用多工具入口（默认仅 claude；可选 claude,codex,cursor,copilot,codebuddy,trae）
+# 按需启用多工具入口（默认仅 claude；可选 claude,codex,cursor,copilot,codebuddy,trae,opencode,gemini,cline）
 node init-template.mjs /path/to/your-project --preset=fullstack-react-node --tools=claude,codex,cursor,copilot --yes --setup
 
 # 免 clone 通过 npx 直跑

@@ -109,4 +109,22 @@ export const ADAPTER_REGISTRY = {
     skillsDir: root => join(root, '.trae', 'skills'),
     agentsDir: root => join(root, '.trae', 'agents'),
   },
+  opencode: {
+    label: 'OpenCode',
+    mode: 'mirror',
+    skillsDir: root => join(root, '.opencode', 'skills'),
+    agentsDir: root => join(root, '.opencode', 'agents'),
+  },
+  gemini: {
+    label: 'Gemini CLI',
+    mode: 'mirror',
+    skillsDir: root => join(root, '.gemini', 'skills'),
+    agentsDir: null,
+  },
+  cline: {
+    label: 'Cline',
+    mode: 'mirror',
+    skillsDir: root => join(root, '.cline', 'skills'),
+    agentsDir: null,
+  },
 };

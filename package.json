@@ -74,6 +74,9 @@
     "springboot",
     "nodejs",
     "fullstack",
+    "opencode",
+    "gemini-cli",
+    "cline",
     "agents"
   ],
   "license": "MIT",

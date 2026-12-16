@@ -77,6 +77,7 @@
   - `codex`：原生直读 `AGENTS.md` + `.agents/skills/`，免复制；
   - `cursor`：生成薄路由入口 `.cursor/rules/ai-harness.mdc`（`alwaysApply: true`），并镜像 `.cursor/skills/` 与 `.cursor/agents/`；
   - `copilot`：生成带托管标记的 `.github/copilot-instructions.md`，并镜像 `.github/skills/` 与 `.github/agents/`（存在手写入口时仅跳过入口覆盖）。
+  - `opencode` / `gemini` / `cline`：原生读取 `AGENTS.md`，分别镜像 `.opencode/skills` + `.opencode/agents`、`.gemini/skills`、`.cline/skills`。
 
 ### 2. 无损升级（`.template-manifest.json`）
 - 每次初始化或升级都会记录托管文件的 SHA-256 指纹。
