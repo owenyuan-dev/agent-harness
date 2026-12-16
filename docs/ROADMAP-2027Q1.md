@@ -242,7 +242,6 @@
 ### 未完成 / 外部依赖
 
 - GitHub Pages 需在仓库设置中启用（source 选择 GitHub Actions）并设置仓库变量 `ENABLE_PAGES=true`；workflow 与静态站点已就绪。
-- Pages 自动部署 workflow 已就绪，但需启用仓库 Pages 并设置 `ENABLE_PAGES=true`。
 - `init-template.mjs` 已抽出 CLI、render、adapter registry、file-ops；copyShared / copyFlavor 等领域编排仍在主体内。
 
 ### Q2 候选（按优先级）
@@ -253,3 +252,12 @@
 4. ~~再评估 2 个适配器（Windsurf / Zed）~~ 已完成；Q3 再评估下一批。
 5. 全量英文文档；~~skills.sh CI 验证~~ 已完成（advisory job）。
 6. 遥测与托管 catalog 保持暂缓，需先有隐私与 opt-in 设计。
+
+## 17. Q3 起步
+
+- [x] `--list-tools` / `--list-tools --json`：工具清单由 registry 直接输出。
+- [x] `--no-ci`：生成项目可按需跳过 `.github/workflows/ai-harness.yml`。
+- [ ] 继续拆分 copyShared / copyFlavor 等领域编排。
+- [ ] 第三方 extension 安装机制设计。
+- [ ] Pages 启用后回归文档站。
+- [ ] 按需求再评估下一批适配器（最多 2 个）。

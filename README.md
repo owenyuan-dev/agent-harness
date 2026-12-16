@@ -37,6 +37,7 @@ npx github:yosancheng/ai-template /abs/path/to/your-app --preset=fullstack-react
 node init-template.mjs --list-presets
 node init-template.mjs --list-flavors
 node init-template.mjs --list-plugins
+node init-template.mjs --list-tools
 
 # 已有项目无损升级（保留 .agents/project、.agents/memory、.agents/changes 与自定义 .claude/settings.json）
 node init-template.mjs /abs/path/to/your-app --upgrade --yes
@@ -44,6 +45,9 @@ node init-template.mjs /abs/path/to/your-app --upgrade --yes
 # 预览托管文件差异 / 机器可读输出
 node init-template.mjs /abs/path/to/your-app --diff
 node init-template.mjs /abs/path/to/your-app --preset=frontend-web --yes --json
+
+# 不生成 .github/workflows/ai-harness.yml
+node init-template.mjs /abs/path/to/your-app --preset=frontend-web --yes --no-ci
 ```
 
 生成后进入目标项目，按 [docs/CHECKLIST.md](./docs/CHECKLIST.md) 改写 `.agents/project/`（仅 4 份高维护率事实文件）并运行：

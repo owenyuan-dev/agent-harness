@@ -41,6 +41,7 @@ node init-template.mjs /path/to/your-project --preset=fullstack-react-node --plu
 # 预览与列举
 node init-template.mjs /path/to/your-project --dry-run --yes
 node init-template.mjs --list-presets
+node init-template.mjs --list-tools     # 查看全部工具 Adapter
 node init-template.mjs --list-flavors
 node init-template.mjs --list-plugins
 ```

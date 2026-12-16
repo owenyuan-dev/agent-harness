@@ -368,3 +368,22 @@ test('init fails safely when the target path is a file', () => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('--list-tools exposes every adapter and --no-ci skips the generated workflow', () => {
+  const tools = runInit('.', ['--list-tools', '--json']);
+  assert.equal(tools.status, 0, tools.stderr);
+  const rows = JSON.parse(tools.stdout);
+  assert.ok(Array.isArray(rows) && rows.length >= 11);
+  for (const name of ['claude', 'opencode', 'gemini', 'cline', 'windsurf', 'zed']) {
+    assert.ok(rows.some(r => r.name === name), `missing tool: ${name}`);
+  }
+
+  const dir = makeTmpDir('no-ci');
+  try {
+    const created = runInit(dir, ['--preset=frontend-web', '--yes', '--no-ci']);
+    assert.equal(created.status, 0, created.stderr);
+    assert.equal(fs.existsSync(path.join(dir, '.github', 'workflows', 'ai-harness.yml')), false);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
