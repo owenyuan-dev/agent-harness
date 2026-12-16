@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-16
+
 ### Added
 - 新增 `--list-tools`（支持 `--json`）与 `--no-ci`；工具列表直接来自 adapter registry，CI 模板可按需关闭（79 项单测）。
 - 抽出 `shared/lib/install-content.mjs`，`init-template.mjs` 从 997 行降至 837 行。
