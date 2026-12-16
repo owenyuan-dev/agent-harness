@@ -78,6 +78,8 @@
     "opencode",
     "gemini-cli",
     "cline",
+    "windsurf",
+    "zed",
     "agents"
   ],
   "license": "MIT",

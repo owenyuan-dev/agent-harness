@@ -10,7 +10,7 @@
 | 13 个 `core/` 藏在二级目录 + 4 层嵌套 `references/` | 6 个一级领域 Skill（`engineering-craft` / `stability-security` / `testing-qa` / `design-craft` / `git-delivery` / `memory-governance`）+ 单层扁平 `references/` |
 | 16 个 `dev-*` 命令（多阶段门禁分散） | **9 个正交 `dev-*` 命令**（4 个阶段门禁合并为 `dev-gate`；评审合并为 `dev-review`；调研与拆解合并为 `dev-discover`） |
 | 11 份 `project/` + 18 份 `templates/` + 4 空 `plans/` | 4 份高维护率 `project/` + 精简 `templates/` + 轻量 `.agents/changes/` |
-| 无条件铺满 `.claude/` + `.codebuddy/` + `.trae/` | 按需装配 `--profile=minimal|standard|full` 与 `--tools=claude,codex,cursor,copilot,codebuddy,trae,opencode,gemini,cline`（默认仅 `claude`） |
+| 无条件铺满 `.claude/` + `.codebuddy/` + `.trae/` | 按需装配 `--profile=minimal|standard|full` 与按需 `--tools`（默认仅 `claude`） |
 | Hooks 全员 `exit 0` 且需手工接线 | `post-edit-check` / `scan-sensitive` 分级硬阻断（`exit 2`）+ 默认无损合并 `.claude/settings.json` |
 | `docs/archive/` 滞留主分支（138 文件） | 打标保留在 Git 标签 `archive/v1-legacy`，`main` 分支保持轻盈 |
 

@@ -227,6 +227,7 @@
 
 - 两个可复现版本：`v0.4.0`（发布工程）与 `v0.7.0`（Q1 能力集），均有 GitHub Release 与 `SHA256SUMS`。
 - 9 个工具适配器：Claude、Codex、Cursor、Copilot、CodeBuddy、Trae、OpenCode、Gemini CLI、Cline。
+- Q2 追加 Windsurf 与 Zed，适配器总数达到 11。
 - 迁移与更新闭环：`ai:import` / `ai:convert`、manifest schema v2、`ai:status` / `ai:update`。
 - 规格流程：changes v2（proposal / tasks / design / specs）+ validate / archive + 生成项目 CI 模板。
 - 分发与文档：skills.sh 发现配置、静态文档站、英文核心文档、examples gallery、Issue/PR 模板与 good-first-issues。
@@ -243,6 +244,6 @@
 1. 继续拆分 copyShared / copyFlavor 等领域编排，目标 bin 只做参数编排。
 2. 启用 GitHub Pages 并补文档站搜索/导航。
 3. 扩展 manifest 与第三方 flavor/plugin 机制。
-4. 再评估 2 个适配器（Windsurf / Zed），保持每季度最多 2 个。
+4. ~~再评估 2 个适配器（Windsurf / Zed）~~ 已完成；Q3 再评估下一批。
 5. 全量英文文档与 skills.sh CI 验证。
 6. 遥测与托管 catalog 保持暂缓，需先有隐私与 opt-in 设计。

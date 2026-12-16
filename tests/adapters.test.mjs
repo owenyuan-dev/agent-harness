@@ -73,3 +73,28 @@ test('opencode, gemini, and cline receive skills; opencode receives subagents', 
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('windsurf mirrors skills and zed uses the native .agents layout', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-adapters-q2-'));
+  try {
+    const init = spawnSync(
+      process.execPath,
+      [INIT_SCRIPT, dir, '--preset=frontend-web', '--tools=windsurf,zed', '--yes', '--setup'],
+      { cwd: ROOT, encoding: 'utf-8' },
+    );
+    assert.equal(init.status, 0, `init failed: ${init.stderr}\n${init.stdout}`);
+
+    assert.ok(fs.existsSync(path.join(dir, '.windsurf', 'skills', 'dev-development', 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join(dir, '.agents', 'skills', 'dev-development', 'SKILL.md')));
+    assert.equal(fs.existsSync(path.join(dir, '.zed')), false);
+
+    const syncScript = path.join(dir, 'scripts', 'ai-hooks', 'sync-adapters.mjs');
+    const checked = spawnSync(process.execPath, [syncScript, '--require-windsurf'], {
+      cwd: dir,
+      encoding: 'utf-8',
+    });
+    assert.equal(checked.status, 0, `sync failed: ${checked.stderr}\n${checked.stdout}`);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
