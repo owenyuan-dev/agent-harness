@@ -52,6 +52,19 @@ npm run check:contract:sync   # 未启用契约同步时软跳过
 
 运行 `node examples/demo.mjs` 可在 30 秒内生成一个完整可验证的最小示例仓。
 
+### 提交前门禁与变更单
+
+```bash
+npm run ai:verify                 # 提交前通用硬门禁（密钥 / 生成物 / 破坏性 DDL）
+npm run ai:verify -- --all        # CI 全量扫描已跟踪文件
+npm run ai:change:new auth-token  # 新建轻量变更单（proposal.md + tasks.md）
+npm run ai:change:validate --all  # 校验所有进行中的变更单
+npm run ai:change:archive auth-token  # 任务全部完成后归档并更新索引
+npm run ai:status                 # 查看托管文件 clean / modified / pending-merge
+npm run ai:outdated               # 仅列出需要处理的托管文件（有漂移时 exit 1）
+npx github:yosancheng/ai-template . --upgrade --yes  # 拉取最新模板并保留自有资产
+```
+
 ## 全局复用（本机装一次，所有项目可用）
 
 不想改动业务仓，可把通用 Skill 软链到本机全局目录，一次安装、跨项目复用：

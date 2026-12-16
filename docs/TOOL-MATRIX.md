@@ -22,7 +22,7 @@
 | Claude Code | `.claude/settings.json` 四阶段 Hooks（默认接线） | `--git-hooks` 或 CI |
 | 其他工具 | 无内置 Hook | `--git-hooks` 或 CI 执行同一套脚本 |
 
-门禁脚本只有一份：`pre-tool-guard.mjs`、`scan-sensitive.mjs`、`post-edit-check.mjs`、`stop-validate.mjs`。非 Claude 工具通过 `--git-hooks` 写入 `.githooks/pre-commit`，或把 `node scripts/ai-hooks/post-edit-check.mjs` 放进 CI，获得与 Claude 相同的硬拦截能力。
+门禁脚本只有一份：`pre-tool-guard.mjs`、`scan-sensitive.mjs`、`post-edit-check.mjs`、`stop-validate.mjs`。非 Claude 工具通过 `--git-hooks` 写入 `.githooks/pre-commit`，或在 CI 运行 `npm run ai:verify -- --all`，获得与 Claude 相同的硬拦截能力。
 
 ## 验证方式
 

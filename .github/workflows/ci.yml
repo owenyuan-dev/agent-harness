@@ -25,6 +25,9 @@ jobs:
       - name: 零依赖单元测试（node:test）
         run: npm run test:coverage
 
+      - name: 提交前通用硬门禁（全量扫描）
+        run: npm run ai:verify -- --all
+
       - name: 多栈 smoke init（minimal / standard / full）
         run: |
           node init-template.mjs "$RUNNER_TEMP/smoke-minimal" --preset=fullstack-react-node --profile=minimal --dry-run --yes

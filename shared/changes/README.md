@@ -18,3 +18,14 @@
 1. **立项（`dev-discover` / `dev-development`）**：创建 `<slug>/proposal.md` 与 `tasks.md`，确认后再动代码。
 2. **执行与交接**：每完成一项勾选 `tasks.md`；跨会话续做时直接以 `tasks.md` 为唯一进度事实源。
 3. **收尾归档**：合入主干后移入 `archive/YYYY-MM-DD_<slug>/`，把可复用的根因与约束提炼进 `.agents/memory/MEMORY.md`。
+
+## 命令行工具
+
+```bash
+npm run ai:change:new <slug>          # 生成 proposal.md + tasks.md 骨架
+npm run ai:change:validate --all      # 校验章节、Verify 命令与 TBD 残留
+npm run ai:change:archive <slug>      # 任务全部勾选后归档并更新 archive/INDEX.md
+npm run ai:change:list                # 查看进行中与已归档变更
+```
+
+校验规则：`proposal.md` 必须包含背景 / 目标 / 不做（No-Go）/ 风险；`tasks.md` 必须包含任务、验收与至少一条 `Verify:` 命令；存在 `TBD` / `TODO` 或未完成任务时不能归档。

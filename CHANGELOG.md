@@ -20,6 +20,11 @@
 - 新增 `--version`、`--list-enhancements` CLI 命令，便于脚本化与增强包发现。
 - 新增 `README.en.md` 与 `docs/TOOL-MATRIX.md`，补齐英文入口与多工具能力矩阵。
 - 新增 `tests/skills-discovery.test.mjs` 与 `tests/adapters.test.mjs`，覆盖发现路径、镜像落点与漂移检测。
+- 新增 `ai:verify` 通用提交前门禁（支持 `--all` 全量扫描），非 Claude 工具与 CI 可复用同一套 Secret / 生成物 / 破坏性 DDL 检查。
+- 新增 `ai:change:new|validate|archive|list`，把 `.agents/changes/` 从约定升级为可校验、可归档的轻量 Spec 流程。
+- 新增 `ai:status` / `ai:outdated`，按 manifest SHA-256 报告 clean / modified / missing / pending-merge。
+- `.githooks/pre-commit` 统一调用 `ai:verify`；最小装配档也包含变更单与模板状态脚本。
+- 新增 `tests/verify.test.mjs`、`tests/change.test.mjs`、`tests/template-status.test.mjs`。
 
 ### Security
 - `init-template` 自检命令改用 `execFileSync(process.execPath, …)`，避免 shell 拼接。
