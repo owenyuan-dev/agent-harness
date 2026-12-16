@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { ADAPTER_REGISTRY } from './shared/scripts/ai-hooks/lib/adapter-registry.mjs';
 import { parseCli } from './shared/lib/cli.mjs';
 import { createFileOps, loadManifestFile } from './shared/lib/file-ops.mjs';
-import { renderAgentsMd } from './shared/lib/render.mjs';
+import { createInstallContent } from './shared/lib/install-content.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8'));
@@ -71,48 +71,17 @@ const FILE_OPS = createFileOps({
   managedFiles: MANAGED_FILES,
 });
 const { ensureDir, sha256, writeTemplateManifest, writeManagedText, copyEntry } = FILE_OPS;
+const CONTENT = createInstallContent({
+  root: ROOT,
+  target: TARGET,
+  upgrade: UPGRADE,
+  copyEntry,
+  writeManagedText,
+});
+const { copyShared, copyFlavor, copyEnhancement, copyPlugin } = CONTENT;
 
 const VALID_PROFILES = new Set(['minimal', 'standard', 'full']);
 const VALID_TOOLS = new Set(Object.keys(ADAPTER_REGISTRY));
-
-const MINIMAL_SKILLS = new Set([
-  'dev-development',
-  'dev-bugfix',
-  'dev-review',
-  'dev-test',
-  'dev-gate',
-  'engineering-craft',
-  'stability-security',
-  'testing-qa',
-]);
-
-const STANDARD_TEMPLATES = new Set([
-  'README.md',
-  'development-plan-template.md',
-  'pr-template.md',
-  'test-plan-template.md',
-  'env-example-template.md',
-  'local-dev-and-deploy-template.md',
-]);
-
-const FULL_ONLY_SCRIPTS = new Set([
-  'scan-project.mjs',
-  'contract-check.mjs',
-  'contract-check.manifest.json',
-]);
-
-const MOTHER_REPO_ONLY_SCRIPTS = new Set([
-  'install-global-skills.mjs',
-]);
-
-const MINIMAL_SCRIPTS = new Set([
-  'ai-hooks',
-  'check-ai-rules.mjs',
-  'change.mjs',
-  'import-rules.mjs',
-  'template-status.mjs',
-  'template-update.mjs',
-]);
 
 const FLAVOR_OPTIONS = [
   { key: '1', name: 'react-nextjs', desc: 'React 19 + Next.js 16 / Vite SPA（App Router + TanStack Query + Zustand）' },
@@ -193,12 +162,6 @@ const rl = readline.createInterface({ input: process.stdin, output: process.stdo
 const ask = q => new Promise(r => rl.question(q, r));
 const askYes = async q => (await ask(`${q} [y/N] `)).toLowerCase() === 'y';
 
-function isNonNodeRoot() {
-  const hasPkg = fs.existsSync(path.join(TARGET, 'package.json'));
-  const hasOther = fs.existsSync(path.join(TARGET, 'pyproject.toml')) || fs.existsSync(path.join(TARGET, 'pom.xml'));
-  return !hasPkg && hasOther;
-}
-
 function pruneLegacyAssets() {
   console.log('【--prune-legacy 清理旧版四层模板残留（保留 project / memory / changes / 插件）】');
   let removed = 0;
@@ -244,155 +207,6 @@ function pruneLegacyAssets() {
 
   if (removed === 0) {
     console.log('  无旧版残留需要清理。');
-  }
-}
-
-function copyShared(profile, tools, flavors, plugins, enhancements = []) {
-  console.log(`【shared → .agents/ + 根 AGENTS.md（profile=${profile}, tools=${tools.join(',')}）】`);
-
-  // 1. 根 AGENTS.md（动态注入已装 Flavor / Enhancement / Plugin 精确 Skill 路径）
-  const renderedAgents = renderAgentsMd(flavors, plugins, enhancements, { root: ROOT, nonNodeRoot: isNonNodeRoot() });
-  writeManagedText(path.join(TARGET, 'AGENTS.md'), renderedAgents);
-
-  // 2. .agents/README.md & presets（所有 profile 必装，供 post-edit-check 栈感知使用）
-  copyEntry(path.join(ROOT, 'shared', '.agents-README.md'), path.join(TARGET, '.agents', 'README.md'), false, true);
-  copyEntry(path.join(ROOT, 'shared', 'presets'), path.join(TARGET, '.agents', 'presets'), false, true);
-
-  // 3. Skills（一级平铺 AAIF 标准）
-  const skillsSrc = path.join(ROOT, 'shared', 'skills');
-  for (const entry of fs.readdirSync(skillsSrc, { withFileTypes: true })) {
-    if (entry.isDirectory()) {
-      if (profile === 'minimal' && !MINIMAL_SKILLS.has(entry.name)) continue;
-      copyEntry(path.join(skillsSrc, entry.name), path.join(TARGET, '.agents', 'skills', entry.name), false, true);
-    } else if (profile !== 'minimal' && entry.name === 'README.md') {
-      copyEntry(path.join(skillsSrc, entry.name), path.join(TARGET, '.agents', 'skills', entry.name), false, true);
-    }
-  }
-
-  // 4. Project 事实源（项目自有，升级保留）
-  const projectSrc = path.join(ROOT, 'shared', 'project');
-  if (profile === 'minimal') {
-    for (const f of ['overview.md', 'conventions.md']) {
-      copyEntry(path.join(projectSrc, f), path.join(TARGET, '.agents', 'project', f), false, false);
-    }
-  } else {
-    copyEntry(projectSrc, path.join(TARGET, '.agents', 'project'), false, false);
-  }
-
-  // 5. Memory 复利记忆（项目自有，升级保留）
-  const memorySrc = path.join(ROOT, 'shared', 'memory');
-  if (profile === 'minimal') {
-    copyEntry(path.join(memorySrc, 'MEMORY.md'), path.join(TARGET, '.agents', 'memory', 'MEMORY.md'), false, false);
-  } else {
-    copyEntry(memorySrc, path.join(TARGET, '.agents', 'memory'), false, false);
-  }
-
-  // 6. Changes 轻量 Spec 变更目录（项目自有，升级保留）
-  copyEntry(path.join(ROOT, 'shared', 'changes'), path.join(TARGET, '.agents', 'changes'), false, false);
-
-  // 7. Subagents（standard / full）
-  if (profile !== 'minimal') {
-    copyEntry(path.join(ROOT, 'shared', 'agents'), path.join(TARGET, '.agents', 'agents'), false, true);
-  }
-
-  // 8. Templates（standard 核心文档 / full 含 E2E 与复盘演进模板）
-  if (profile === 'full') {
-    copyEntry(path.join(ROOT, 'shared', 'templates'), path.join(TARGET, '.agents', 'templates'), false, true);
-  } else if (profile === 'standard') {
-    const tplSrc = path.join(ROOT, 'shared', 'templates');
-    for (const name of STANDARD_TEMPLATES) {
-      copyEntry(path.join(tplSrc, name), path.join(TARGET, '.agents', 'templates', name), false, true);
-    }
-  }
-
-  // 9. Scripts（按 profile 裁剪治理脚本，硬门禁 Hooks 全档标配）
-  const scriptsSrc = path.join(ROOT, 'shared', 'scripts');
-  for (const entry of fs.readdirSync(scriptsSrc, { withFileTypes: true })) {
-    if (MOTHER_REPO_ONLY_SCRIPTS.has(entry.name)) continue;
-    if (profile === 'minimal') {
-      if (MINIMAL_SCRIPTS.has(entry.name) || entry.name.startsWith('contract-sync.')) {
-        copyEntry(path.join(scriptsSrc, entry.name), path.join(TARGET, 'scripts', entry.name), false, true);
-      }
-    } else if (profile === 'standard') {
-      if (FULL_ONLY_SCRIPTS.has(entry.name)) continue;
-      copyEntry(path.join(scriptsSrc, entry.name), path.join(TARGET, 'scripts', entry.name), false, true);
-    } else {
-      copyEntry(path.join(scriptsSrc, entry.name), path.join(TARGET, 'scripts', entry.name), false, true);
-    }
-  }
-
-  // 10. 工具专属配置按 --tools 按需写入（默认不污染未启用工具目录）
-  if (tools.includes('codex')) {
-    copyEntry(path.join(ROOT, 'shared', '.codex'), path.join(TARGET, '.codex'), false, true);
-  }
-  if (tools.includes('codebuddy')) {
-    const mdc = path.join(ROOT, 'shared', '.codebuddy-shared');
-    if (fs.existsSync(mdc)) {
-      copyEntry(mdc, path.join(TARGET, '.codebuddy', 'rules'), false, true);
-    }
-  }
-}
-
-function copyFlavor(f, profile, tools) {
-  console.log(`【flavors/${f} → .agents/ merge】`);
-  const base = path.join(ROOT, 'flavors', f);
-  const map = {
-    'skills': '.agents/skills',
-    'project': '.agents/project',
-  };
-  if (profile !== 'minimal') {
-    map['agents'] = '.agents/agents';
-    map['docs-guide'] = '.agents/docs-guide';
-    map['templates'] = '.agents/templates';
-  }
-  for (const [s, d] of Object.entries(map)) {
-    const owned = s === 'project';
-    copyEntry(path.join(base, s), path.join(TARGET, d), !UPGRADE, !owned);
-  }
-  if (tools.includes('codebuddy') || tools.includes('cursor')) {
-    const rulesDir = path.join(base, 'rules');
-    if (fs.existsSync(rulesDir)) {
-      for (const entry of fs.readdirSync(rulesDir)) {
-        if (!entry.endsWith('.mdc')) continue;
-        if (tools.includes('codebuddy')) {
-          copyEntry(path.join(rulesDir, entry), path.join(TARGET, '.codebuddy', 'rules', entry), !UPGRADE, true);
-        }
-        if (tools.includes('cursor')) {
-          copyEntry(path.join(rulesDir, entry), path.join(TARGET, '.cursor', 'rules', entry), !UPGRADE, true);
-        }
-      }
-    }
-  }
-}
-
-function copyEnhancement(e) {
-  const base = path.join(ROOT, 'enhancements', e);
-  const skillsSrc = path.join(base, 'skills');
-  if (fs.existsSync(skillsSrc)) {
-    console.log(`【enhancements/${e} → .agents/skills/ + .agents/enhancements/${e}】`);
-    copyEntry(skillsSrc, path.join(TARGET, '.agents', 'skills'), false, true);
-    for (const entry of fs.readdirSync(base)) {
-      if (entry === 'skills' || entry === 'package.json.snippet') continue;
-      copyEntry(path.join(base, entry), path.join(TARGET, '.agents', 'enhancements', e, entry), false, true);
-    }
-  } else {
-    console.log(`【enhancements/${e} → .agents/enhancements/${e}】`);
-    copyEntry(base, path.join(TARGET, '.agents', 'enhancements', e), false, true);
-  }
-}
-
-function copyPlugin(p) {
-  console.log(`【plugins/${p} → .agents/ + scripts/plugins/${p}】`);
-  const base = path.join(ROOT, 'plugins', p);
-  const map = {
-    'skills': '.agents/skills',
-    'workflows': '.agents/workflows',
-    'rules': '.agents/rules',
-    'scripts': `scripts/plugins/${p}`,
-    'README.md': `.agents/plugins/${p}/README.md`,
-  };
-  for (const [s, d] of Object.entries(map)) {
-    copyEntry(path.join(base, s), path.join(TARGET, d), false, true);
   }
 }
 
