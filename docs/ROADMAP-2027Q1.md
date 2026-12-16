@@ -3,7 +3,7 @@
 > 编制日期：2026-12-16
 > 基线版本：v0.3.0 + 已合并的 P0/P1（提交 89e2dad）
 > 文档定位：本季度唯一的排期事实源；迭代评审后更新，不另建重复路线图。
-> 当前状态：v0.4.0 发布工程已完成；待发布回归与 tag。
+> 当前状态：v0.7.0 已发布，Q1 计划范围基本完成；工具矩阵自动生成进入 Unreleased，待 v0.8.0。
 
 ## 0. 后续处理（立即执行，2026-12-17 ~ 12-31）
 
@@ -18,7 +18,7 @@
 | FUP-5 | Release workflow + 校验和 | 已完成 | 打 tag 自动生成 Release 与 SHA256 | 12-24 |
 | FUP-6 | CI Node 20/22/24 矩阵 | 已完成 | 三个版本全绿 | 12-26 |
 | FUP-7 | 生成项目 CI 模板（`ai:verify` + `change validate`） | 已完成 | 新项目开箱即有 CI 门禁 | 12-29 |
-| FUP-8 | 发布回归：多工具 smoke + 二次 upgrade + tag | 待执行 | 全绿后发布 v0.4.0 | 12-31 |
+| FUP-8 | 发布回归：多工具 smoke + 二次 upgrade + tag | 已完成 | v0.4.0 与 v0.7.0 均已发布 | 12-31 |
 
 ## 1. 季度目标
 
@@ -220,3 +220,29 @@
 | 2026-12-16 | examples gallery | demo 支持 tools/profile；前端 / Python 后端 / 全栈多工具三个可运行示例 |
 | 2026-12-16 | 硬化与社区 | macOS/Windows CI、Issue/PR 模板、CONTRIBUTING、good-first-issues、文件目标安全失败测试 |
 | 2026-12-16 | 工具矩阵自动生成 | `gen-tool-matrix.mjs` + `check:tool-matrix`；中英文矩阵零漂移；76 项单测全绿 |
+
+## 16. Q1 复盘与 Q2 候选
+
+### 已交付
+
+- 两个可复现版本：`v0.4.0`（发布工程）与 `v0.7.0`（Q1 能力集），均有 GitHub Release 与 `SHA256SUMS`。
+- 9 个工具适配器：Claude、Codex、Cursor、Copilot、CodeBuddy、Trae、OpenCode、Gemini CLI、Cline。
+- 迁移与更新闭环：`ai:import` / `ai:convert`、manifest schema v2、`ai:status` / `ai:update`。
+- 规格流程：changes v2（proposal / tasks / design / specs）+ validate / archive + 生成项目 CI 模板。
+- 分发与文档：skills.sh 发现配置、静态文档站、英文核心文档、examples gallery、Issue/PR 模板与 good-first-issues。
+- 质量：76 项零依赖单测；Linux Node 20/22/24 CI；Windows cross-platform job；工具矩阵与 adapter registry 零漂移。
+
+### 未完成 / 外部依赖
+
+- GitHub Pages 需在仓库设置中启用（source 选择 `/docs`），代码侧已就绪。
+- macOS runner 长时间排队，job 已配置但本轮未完成；Windows 与 Linux 已通过。
+- `init-template.mjs` 已抽出 CLI、render、adapter registry，但 copy/manifest 仍在主体内，深度拆分留到 Q2。
+
+### Q2 候选（按优先级）
+
+1. 深度拆分安装器 copy/manifest，目标 bin 只做参数编排。
+2. 启用 GitHub Pages 并补文档站搜索/导航。
+3. 扩展 manifest 与第三方 flavor/plugin 机制。
+4. 再评估 2 个适配器（Windsurf / Zed），保持每季度最多 2 个。
+5. 全量英文文档与 skills.sh CI 验证。
+6. 遥测与托管 catalog 保持暂缓，需先有隐私与 opt-in 设计。
