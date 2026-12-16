@@ -156,7 +156,7 @@ for (const rel of files) {
   const key = rel.replace(/^\.\//, '');
   if (SKIP_FILES.has(key)) continue;
   if (key.startsWith('shared/project/') || key.startsWith('shared/memory/')) continue;
-  const text = readFileSync(join(ROOT, rel), 'utf-8');
+  const text = readFileSync(join(ROOT, rel), 'utf-8').replace(/\r\n/g, '\n');
   for (const raw of candidates(text)) {
     const r = resolvePath(rel, raw);
     if (!r) continue;
