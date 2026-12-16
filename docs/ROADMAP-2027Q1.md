@@ -258,6 +258,6 @@
 - [x] `--list-tools` / `--list-tools --json`：工具清单由 registry 直接输出。
 - [x] `--no-ci`：生成项目可按需跳过 `.github/workflows/ai-harness.yml`。
 - [x] 继续拆分 copyShared / copyFlavor 等领域编排（`shared/lib/install-content.mjs`，主体 837 行）。
-- [ ] 第三方 extension 安装机制设计。
+- [x] 第三方 extension 安装机制：validate / add / list / remove。
 - [ ] Pages 启用后回归文档站。
 - [ ] 按需求再评估下一批适配器（最多 2 个）。
