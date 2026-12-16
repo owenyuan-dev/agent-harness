@@ -11,6 +11,10 @@
 - manifest 升级到 schema v2（保留逐文件 SHA-256），`ai:status` 输出 schemaVersion。
 - 新增 `ai:update`，默认通过 `npx github:yosancheng/ai-template --upgrade` 升级，支持 `--check`、`--dry-run`、`--print-command` 与 `AI_TEMPLATE_SOURCE`。
 - 新增 `tests/template-update.test.mjs`，覆盖漂移检查与命令预览。
+- CLI 改为严格参数解析：未知 flag 退出 2；新增 `--json`（日志走 stderr）与 `--diff`（dry-run 输出 `+ / ~ / =`）。
+- Adapter 注册表抽到 `shared/scripts/ai-hooks/lib/adapter-registry.mjs`，由 init / setup / sync 共用，工具清单不再重复定义。
+- 抽出 `shared/lib/cli.mjs` 与 `shared/lib/render.mjs`，安装器主体继续向薄入口收敛。
+- 新增严格参数、`--json`、`--diff` 单测，测试总数达到 72 项。
 
 ## [0.4.0] - 2026-12-16
 

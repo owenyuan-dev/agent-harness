@@ -310,3 +310,48 @@ test('generated project ships an AI harness CI workflow and preserves a custom o
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('strict CLI rejects unknown flags with exit 2', () => {
+  const res = spawnSync(process.execPath, [INIT_SCRIPT, '--definitely-unknown'], {
+    cwd: ROOT,
+    encoding: 'utf-8',
+  });
+  assert.equal(res.status, 2);
+  assert.match(res.stderr, /未知参数/);
+});
+
+test('--json emits a machine-readable init summary and list output', () => {
+  const dir = makeTmpDir('json');
+  try {
+    const created = runInit(dir, ['--preset=frontend-web', '--yes', '--json']);
+    assert.equal(created.status, 0, created.stderr);
+    const report = JSON.parse(created.stdout);
+    assert.equal(report.ok, true);
+    assert.equal(report.target, dir);
+    assert.equal(report.profile, 'standard');
+    assert.equal(report.tools.includes('claude'), true);
+    assert.ok(report.managedFiles > 0);
+
+    const flavors = runInit('.', ['--list-flavors', '--json']);
+    assert.equal(flavors.status, 0, flavors.stderr);
+    assert.ok(Array.isArray(JSON.parse(flavors.stdout)));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('--diff reports updates without writing managed files', () => {
+  const dir = makeTmpDir('diff');
+  try {
+    const created = runInit(dir, ['--preset=frontend-web', '--yes']);
+    assert.equal(created.status, 0, created.stderr);
+    fs.appendFileSync(path.join(dir, 'AGENTS.md'), '\n<!-- local edit -->\n');
+
+    const diff = runInit(dir, ['--diff', '--yes']);
+    assert.equal(diff.status, 0, diff.stderr);
+    assert.match(diff.stdout, /~ AGENTS\.md/);
+    assert.match(fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf-8'), /local edit/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
