@@ -168,6 +168,7 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 - [QUICKSTART.md](./QUICKSTART.md) — 3 步快速接入与装配参数速查
 - [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) — Harness 架构原理、AAIF 渐进披露与四阶段确定性 Hooks 闭环
 - [docs/PLAYBOOK.md](./docs/PLAYBOOK.md) — 5 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级）
+- [docs/CATALOG.md](./docs/CATALOG.md) — 由 frontmatter 自动生成的 37 个 Skill 目录
 - [docs/ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md) — 后续处理、季度排期与已定决策
 - [docs/GOOD-FIRST-ISSUES.md](./docs/GOOD-FIRST-ISSUES.md) — 可认领的新手任务
 - [QUICKSTART.en.md](./QUICKSTART.en.md) / [Architecture](./docs/ARCHITECTURE.en.md) / [Tool matrix](./docs/TOOL-MATRIX.en.md) / [Playbook](./docs/PLAYBOOK.en.md) — 英文核心文档
