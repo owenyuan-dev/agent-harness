@@ -242,7 +242,7 @@
 
 ### 未完成 / 外部依赖
 
-- GitHub Pages 需在仓库设置中启用（source 选择 GitHub Actions）并设置仓库变量 `ENABLE_PAGES=true`；workflow 与静态站点已就绪。
+- GitHub Pages 由 `pages.yml` 通过 `GITHUB_TOKEN` 幂等启用并部署，无需手工设置。
 - `init-template.mjs` 已抽出 CLI、render、adapter registry、file-ops；copyShared / copyFlavor 等领域编排仍在主体内。
 
 ### Q2 候选（按优先级）
