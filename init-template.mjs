@@ -662,6 +662,31 @@ node scripts/ai-hooks/verify.mjs
   }
 }
 
+function writeProjectCiWorkflow() {
+  if (!fs.existsSync(path.join(TARGET, 'package.json'))) return;
+  const workflowPath = path.join(TARGET, '.github', 'workflows', 'ai-harness.yml');
+  const content = `name: AI Harness Gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Hard gates
+        run: npm run ai:verify -- --all
+      - name: Harness consistency
+        run: npm run check
+`;
+  writeManagedText(workflowPath, content);
+}
+
 function writeStackProfile(flavors, enhancements, plugins, meta = {}, opts = {}) {
   const profilePath = path.join(TARGET, '.agents', 'stack-profile.json');
   const prev = opts.prevProfile ?? null;
@@ -1038,6 +1063,7 @@ async function main() {
   writeTemplateVersion(flavors, enhancements, plugins, meta, { profile, tools });
   writeScaffoldMarker();
   mergePackageJson(flavors, enhancements);
+  writeProjectCiWorkflow();
 
   if (UPGRADE && fs.existsSync(path.join(TARGET, '.agents', 'project', 'project-overview.md'))) {
     console.log('\n  ℹ 检测到旧版 `.agents/project/project-overview.md`：已安全保留。建议将有效事实整合到新 4 份文件（overview.md / conventions.md / testing-env.md / task-system.md）后再清理旧 project 骨架文件。');

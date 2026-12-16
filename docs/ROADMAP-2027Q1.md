@@ -3,7 +3,7 @@
 > 编制日期：2026-12-16
 > 基线版本：v0.3.0 + 已合并的 P0/P1（提交 89e2dad）
 > 文档定位：本季度唯一的排期事实源；迭代评审后更新，不另建重复路线图。
-> 当前状态：路线图待提交；v0.4.0 尚未发版。
+> 当前状态：v0.4.0 发布工程已完成；待发布回归与 tag。
 
 ## 0. 后续处理（立即执行，2026-12-17 ~ 12-31）
 
@@ -11,14 +11,14 @@
 
 | ID | 事项 | 当前状态 | 完成标准 | 截止 |
 | :--- | :--- | :--- | :--- | :--- |
-| FUP-1 | 提交本路线图与 README 双语文档链接 | 未提交 | 文档入库，`npm run check` 全绿 | 12-17 |
-| FUP-2 | 冻结 v0.4.0 范围 | 待确认 | 只含已合并 P0/P1 + 发布工程，不再加功能 | 12-18 |
-| FUP-3 | 版本号 0.3.0 → 0.4.0，CHANGELOG 切版 | 待做 | `--version`、CHANGELOG、tag 一致 | 12-22 |
-| FUP-4 | package 元数据；npm 暂不发布 | 已定 | 补齐 repository/homepage/bugs/files；`npm pack --dry-run` 只含预期文件 | 12-22 |
-| FUP-5 | Release workflow + 校验和 | 待做 | 打 tag 自动生成 Release 与 SHA256 | 12-24 |
-| FUP-6 | CI Node 20/22/24 矩阵 | 待做 | 三个版本全绿 | 12-26 |
-| FUP-7 | 生成项目 CI 模板（`ai:verify` + change validate） | 待做 | 新项目开箱即有 CI 门禁 | 12-29 |
-| FUP-8 | 发布回归：多工具 smoke + 二次 upgrade | 待做 | 全绿后发布 v0.4.0 | 12-31 |
+| FUP-1 | 提交本路线图与 README 双语文档链接 | 已完成（845e424） | 文档入库，`npm run check` 全绿 | 12-17 |
+| FUP-2 | 冻结 v0.4.0 范围 | 已完成 | 只含已合并 P0/P1 + 发布工程，不再加功能 | 12-18 |
+| FUP-3 | 版本号 0.3.0 → 0.4.0，CHANGELOG 切版 | 已完成 | `--version`、CHANGELOG、tag 一致 | 12-22 |
+| FUP-4 | package 元数据；npm 暂不发布 | 已完成 | 补齐 repository/homepage/bugs/files；`npm pack --dry-run` 只含预期文件 | 12-22 |
+| FUP-5 | Release workflow + 校验和 | 已完成 | 打 tag 自动生成 Release 与 SHA256 | 12-24 |
+| FUP-6 | CI Node 20/22/24 矩阵 | 已完成 | 三个版本全绿 | 12-26 |
+| FUP-7 | 生成项目 CI 模板（`ai:verify` + `change validate`） | 已完成 | 新项目开箱即有 CI 门禁 | 12-29 |
+| FUP-8 | 发布回归：多工具 smoke + 二次 upgrade + tag | 待执行 | 全绿后发布 v0.4.0 | 12-31 |
 
 ## 1. 季度目标
 

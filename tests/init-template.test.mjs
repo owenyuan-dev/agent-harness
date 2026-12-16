@@ -285,3 +285,28 @@ test('--tools=cursor,copilot generates entry adapters and mirrors skills without
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('generated project ships an AI harness CI workflow and preserves a custom one on upgrade', () => {
+  const dir = makeTmpDir('ci-workflow');
+  try {
+    const created = runInit(dir, ['--preset=frontend-web', '--yes']);
+    assert.equal(created.status, 0, created.stderr);
+
+    const workflowPath = path.join(dir, '.github', 'workflows', 'ai-harness.yml');
+    assert.ok(fs.existsSync(workflowPath), 'missing generated CI workflow');
+    const content = fs.readFileSync(workflowPath, 'utf-8');
+    assert.match(content, /npm run ai:verify -- --all/);
+    assert.match(content, /npm run check/);
+
+    const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf-8'));
+    assert.ok(pkg.scripts['ai:verify'], 'missing ai:verify script');
+
+    fs.writeFileSync(workflowPath, 'name: Custom Workflow\n');
+    const upgraded = runInit(dir, ['--upgrade', '--yes']);
+    assert.equal(upgraded.status, 0, upgraded.stderr);
+    assert.match(fs.readFileSync(workflowPath, 'utf-8'), /Custom Workflow/);
+    assert.ok(fs.existsSync(`${workflowPath}.template-new`), 'expected template-new for custom workflow');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

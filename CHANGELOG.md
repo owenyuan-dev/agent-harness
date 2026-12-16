@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-16
+
 ### Fixed
 - 修正 README / QUICKSTART 中未替换的 npx 组织占位符，改为真实仓库路径。
 - `shared/AGENTS.md` 收敛至 50 行，与“≤50 行”对外口径一致。
@@ -25,10 +27,16 @@
 - 新增 `ai:status` / `ai:outdated`，按 manifest SHA-256 报告 clean / modified / missing / pending-merge。
 - `.githooks/pre-commit` 统一调用 `ai:verify`；最小装配档也包含变更单与模板状态脚本。
 - 新增 `tests/verify.test.mjs`、`tests/change.test.mjs`、`tests/template-status.test.mjs`。
+- `package.json` 补齐 `repository` / `homepage` / `bugs` / `author` / `files`；npm 发布本季度暂缓。
+- 新增 tag 触发的 Release workflow，自动打包 tgz 并生成 `SHA256SUMS`。
+- CI 扩展 Node 20 / 22 / 24 矩阵，覆盖三个运行时版本。
+- 生成项目默认写入 `.github/workflows/ai-harness.yml`，开箱执行 `ai:verify` 与 `check`。
+- 新增 `docs/ROADMAP-2027Q1.md`，记录后续处理、季度排期与已定决策。
 
 ### Security
 - `init-template` 自检命令改用 `execFileSync(process.execPath, …)`，避免 shell 拼接。
 - 模板复制拒绝跟随源目录中的符号链接，防止把仓库外文件带进目标项目。
+- 发布包排除 `shared/.agents/` 下的运行时日志，避免指标数据进入 npm tarball。
 
 ## [0.3.0] - 2026-12-13
 

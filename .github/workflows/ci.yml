@@ -8,8 +8,12 @@ on:
 
 jobs:
   harness-gate:
-    name: AAIF 门禁 / 零依赖单测 / 多栈初始化验证
+    name: AAIF 门禁 / 零依赖单测 / 多栈初始化验证 (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ['20', '22', '24']
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -17,7 +21,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: ${{ matrix.node-version }}
 
       - name: 全部母仓门禁（check）
         run: npm run check
