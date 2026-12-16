@@ -7,6 +7,7 @@
 ### Added
 - 工具能力矩阵改为由 `ADAPTER_REGISTRY` 自动生成（中英文），新增 `check:tool-matrix` 门禁与单测，测试总数达到 76 项。
 - 抽出 `shared/lib/file-ops.mjs`（托管复制、冲突处理、manifest 写入），`init-template.mjs` 降至 997 行。
+- 新增 Pages 自动部署 workflow（`ENABLE_PAGES=true` 开关），启用仓库 Pages 后自动发布 `docs/`。
 
 ## [0.7.0] - 2026-12-16
 
