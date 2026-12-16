@@ -3,7 +3,7 @@
 > 编制日期：2026-12-16
 > 基线版本：v0.3.0 + 已合并的 P0/P1（提交 89e2dad）
 > 文档定位：本季度唯一的排期事实源；迭代评审后更新，不另建重复路线图。
-> 当前状态：v0.8.1 修复 Windows CI 后发布；Q2 候选范围完成；Pages 启用仍待仓库设置。
+> 当前状态：v0.8.1 已发布；Q2 候选范围完成；Pages 启用仍待仓库设置。
 
 ## 0. 后续处理（立即执行，2026-12-17 ~ 12-31）
 
@@ -220,6 +220,8 @@
 | 2026-12-16 | examples gallery | demo 支持 tools/profile；前端 / Python 后端 / 全栈多工具三个可运行示例 |
 | 2026-12-16 | 硬化与社区 | macOS/Windows CI、Issue/PR 模板、CONTRIBUTING、good-first-issues、文件目标安全失败测试 |
 | 2026-12-16 | 工具矩阵自动生成 | `gen-tool-matrix.mjs` + `check:tool-matrix`；中英文矩阵零漂移；76 项单测全绿 |
+| 2026-12-16 | Q2 安装器与扩展硬化 | file-ops 抽离、Windsurf/Zed、extensions.json、skills 发现、英文运维文档、Pages workflow |
+| 2026-12-16 | v0.8.1 修复发布 | Windows 路径与 CRLF 修复；Linux/Windows/macOS CI 全绿；Release 资产已上传 |
 
 ## 16. Q1 复盘与 Q2 候选
 
@@ -230,6 +232,8 @@
 - Q2 追加 Windsurf 与 Zed，适配器总数达到 11。
 - Q2 追加 `extensions.json` 与 `check:extensions`，为第三方扩展提供稳定清单。
 - Q2 追加 `skills` CLI advisory CI job，真实校验 `npx skills add . --list`。
+- Q2 追加 `shared/lib/file-ops.mjs`，安装器主体降至 997 行。
+- Q2 修复 Windows 路径分隔符与 CRLF 兼容，Linux/Windows/macOS 三平台 CI 全绿。
 - 迁移与更新闭环：`ai:import` / `ai:convert`、manifest schema v2、`ai:status` / `ai:update`。
 - 规格流程：changes v2（proposal / tasks / design / specs）+ validate / archive + 生成项目 CI 模板。
 - 分发与文档：skills.sh 发现配置、静态文档站、英文核心文档、examples gallery、Issue/PR 模板与 good-first-issues。
@@ -238,7 +242,7 @@
 ### 未完成 / 外部依赖
 
 - GitHub Pages 需在仓库设置中启用（source 选择 GitHub Actions）并设置仓库变量 `ENABLE_PAGES=true`；workflow 与静态站点已就绪。
-- macOS runner 长时间排队，job 已配置但本轮未完成；Windows 与 Linux 已通过。
+- Pages 自动部署 workflow 已就绪，但需启用仓库 Pages 并设置 `ENABLE_PAGES=true`。
 - `init-template.mjs` 已抽出 CLI、render、adapter registry、file-ops；copyShared / copyFlavor 等领域编排仍在主体内。
 
 ### Q2 候选（按优先级）
