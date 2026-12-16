@@ -44,3 +44,32 @@ test('cursor and copilot receive skills, subagents, and pass drift checks', () =
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('opencode, gemini, and cline receive skills; opencode receives subagents', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-adapters-new-'));
+  try {
+    const init = spawnSync(
+      process.execPath,
+      [INIT_SCRIPT, dir, '--preset=frontend-web', '--tools=opencode,gemini,cline', '--yes', '--setup'],
+      { cwd: ROOT, encoding: 'utf-8' },
+    );
+    assert.equal(init.status, 0, `init failed: ${init.stderr}\n${init.stdout}`);
+
+    for (const base of ['.opencode', '.gemini', '.cline']) {
+      assert.ok(fs.existsSync(path.join(dir, base, 'skills', 'dev-development', 'SKILL.md')), `missing ${base} skills`);
+    }
+    assert.ok(fs.existsSync(path.join(dir, '.opencode', 'agents', 'planner.md')), 'missing opencode agents');
+    assert.equal(fs.existsSync(path.join(dir, '.gemini', 'agents')), false);
+    assert.equal(fs.existsSync(path.join(dir, '.cline', 'agents')), false);
+
+    const syncScript = path.join(dir, 'scripts', 'ai-hooks', 'sync-adapters.mjs');
+    const checked = spawnSync(
+      process.execPath,
+      [syncScript, '--require-opencode', '--require-gemini', '--require-cline'],
+      { cwd: dir, encoding: 'utf-8' },
+    );
+    assert.equal(checked.status, 0, `sync failed: ${checked.stderr}\n${checked.stdout}`);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
