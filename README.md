@@ -164,6 +164,9 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 - [QUICKSTART.md](./QUICKSTART.md) — 3 步快速接入与装配参数速查
 - [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) — Harness 架构原理、AAIF 渐进披露与四阶段确定性 Hooks 闭环
 - [docs/PLAYBOOK.md](./docs/PLAYBOOK.md) — 5 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级）
+- [docs/ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md) — 后续处理、季度排期与已定决策
+- [docs/GOOD-FIRST-ISSUES.md](./docs/GOOD-FIRST-ISSUES.md) — 可认领的新手任务
+- [QUICKSTART.en.md](./QUICKSTART.en.md) / [Architecture](./docs/ARCHITECTURE.en.md) / [Tool matrix](./docs/TOOL-MATRIX.en.md) / [Playbook](./docs/PLAYBOOK.en.md) — 英文核心文档
 - [docs/EXTENDING.md](./docs/EXTENDING.md) — 项目内无冲突定制与母仓 Flavor / Plugin 扩展指南
 - [TEAM_USAGE.md](./TEAM_USAGE.md) — 团队研发日常协作手册
 - [docs/CHECKLIST.md](./docs/CHECKLIST.md) — 接入检查与项目事实源清单
