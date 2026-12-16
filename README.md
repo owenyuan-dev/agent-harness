@@ -65,6 +65,8 @@ npm run ai:outdated               # 仅列出需要处理的托管文件（有�
 npx github:yosancheng/ai-template . --upgrade --yes  # 拉取最新模板并保留自有资产
 ```
 
+> 后续处理与开发排期见 [docs/ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md)。
+
 ## 全局复用（本机装一次，所有项目可用）
 
 不想改动业务仓，可把通用 Skill 软链到本机全局目录，一次安装、跨项目复用：
