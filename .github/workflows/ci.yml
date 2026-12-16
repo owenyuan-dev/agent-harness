@@ -89,3 +89,21 @@ jobs:
 
       - name: Demo smoke
         run: node examples/demo.mjs --force
+
+  skills-discovery:
+    name: skills.sh discovery (advisory)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: List discoverable skills
+        run: |
+          npx -y skills@latest add . --list | tee /tmp/skills-discovery.txt
+          grep -E "Found [0-9]+ skills" /tmp/skills-discovery.txt
