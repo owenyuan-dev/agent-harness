@@ -50,6 +50,7 @@ npm run ai:change:new auth-token
 npm run ai:change:validate --all
 npm run ai:change:archive auth-token
 npm run ai:status
+npm run ai:update
 ```
 
 Existing projects can import legacy rules before or after initialization:

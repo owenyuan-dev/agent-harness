@@ -77,6 +77,7 @@ const summary = {
 if (JSON_OUT) {
   console.log(JSON.stringify({
     ok: attention.length === 0,
+    schemaVersion: manifest.schemaVersion ?? 1,
     template: manifest.template,
     version: manifest.version,
     generatedAt: manifest.generatedAt,
@@ -92,7 +93,7 @@ if (JSON_OUT) {
     for (const f of attention) console.log(`  ${f.status.padEnd(14)} ${f.path}`);
   }
 } else {
-  console.log(`=== 模板状态（v${manifest.version}，${manifest.generatedAt}）===`);
+  console.log(`=== 模板状态（v${manifest.version}，schema ${manifest.schemaVersion ?? 1}，${manifest.generatedAt}）===`);
   for (const f of files) console.log(`  ${f.status.padEnd(14)} ${f.path}`);
   console.log(`\n合计 ${summary.total}：clean ${summary.clean}，modified ${summary.modified}，missing ${summary.missing}，pending-merge ${summary.pendingMerge}`);
 }

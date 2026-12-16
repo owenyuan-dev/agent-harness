@@ -84,6 +84,7 @@ const MINIMAL_SCRIPTS = new Set([
   'change.mjs',
   'import-rules.mjs',
   'template-status.mjs',
+  'template-update.mjs',
 ]);
 
 const FLAVOR_OPTIONS = [
@@ -199,6 +200,7 @@ function writeTemplateManifest() {
   if (DRY_RUN) return;
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8'));
   const payload = {
+    schemaVersion: 2,
     template: pkg.name,
     version: pkg.version,
     generatedAt: new Date().toISOString().slice(0, 10),

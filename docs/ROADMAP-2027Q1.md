@@ -193,10 +193,10 @@
 
 | 状态 | 事项 |
 | :--- | :--- |
-| Done | v0.4.0 发布（tag + Release 资产 + Node 20/22/24 CI）；`ai:import` / `ai:convert`；68 项单测 |
+| Done | v0.4.0 发布；`ai:import` / `ai:convert`；manifest schema v2 + `ai:update`；68 项单测 |
 | Review | 无 |
-| Doing | S1 剩余：manifest v2 内容哈希、`ai:update` / `ai:outdated` 完整化 |
-| Backlog | 安装器拆模块、OpenCode/Gemini CLI/Cline 适配器、Spec v2、文档站、跨平台测试 |
+| Doing | S2 安装器工程化：拆分 init-template、严格参数、`--json` / `--diff` |
+| Backlog | OpenCode/Gemini CLI/Cline 适配器、Spec v2、文档站、跨平台测试 |
 | Blocked | 无 |
 
 **更新规则**
@@ -211,3 +211,4 @@
 | :--- | :--- | :--- |
 | 2026-12-16 | v0.4.0 发布工程 | tag `v0.4.0`；Release 资产 `ai-template-0.4.0.tgz` + `SHA256SUMS`；CI Node 20/22/24 全绿 |
 | 2026-12-16 | 迁移与格式转换 | `ai:import` / `ai:convert`；生成项目 dry-run smoke 通过；68 项单测全绿 |
+| 2026-12-16 | 锁文件与更新闭环 | manifest schema v2；`ai:update --check/--dry-run/--print-command`；漂移检查单测通过 |

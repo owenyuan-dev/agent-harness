@@ -30,6 +30,7 @@ test('template-status reports clean and modified managed files', () => {
     assert.equal(clean.status, 0, clean.stderr);
     const cleanReport = JSON.parse(clean.stdout);
     assert.equal(cleanReport.ok, true);
+    assert.equal(cleanReport.schemaVersion, 2);
     assert.ok(cleanReport.summary.total > 0);
 
     fs.appendFileSync(path.join(dir, 'AGENTS.md'), '\n<!-- local edit -->\n');

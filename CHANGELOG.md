@@ -8,6 +8,9 @@
 - 新增 `ai:import`，把 CLAUDE.md / AGENTS.md / Cursor / Copilot / CodeBuddy / Trae 规则汇总到 `.agents/project/imported-rules.md`。
 - 新增 `ai:convert`，支持 claude / agents / copilot / cursor 四种目标格式互转，默认仅输出不写盘。
 - 新增 `tests/import-rules.test.mjs`，覆盖导入幂等与格式转换。
+- manifest 升级到 schema v2（保留逐文件 SHA-256），`ai:status` 输出 schemaVersion。
+- 新增 `ai:update`，默认通过 `npx github:yosancheng/ai-template --upgrade` 升级，支持 `--check`、`--dry-run`、`--print-command` 与 `AI_TEMPLATE_SOURCE`。
+- 新增 `tests/template-update.test.mjs`，覆盖漂移检查与命令预览。
 
 ## [0.4.0] - 2026-12-16
 
