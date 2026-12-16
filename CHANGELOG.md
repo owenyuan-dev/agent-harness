@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-16
+
+### Fixed
+- 工具矩阵生成器统一 Windows 路径分隔符，修复 Windows `npm run check` 失败。
+- 工具矩阵、扩展清单与链接检查归一化 CRLF，兼容 Windows checkout。
+- `skills` 发现 job 不再依赖 ANSI 输出 grep，保持 advisory。
+
 ## [0.8.0] - 2026-12-16
 
 ### Added
