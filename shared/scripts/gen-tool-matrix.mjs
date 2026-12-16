@@ -72,7 +72,7 @@ function renderTable(target) {
 let failed = false;
 for (const target of TARGETS) {
   const file = path.join(ROOT, target.file);
-  const content = fs.readFileSync(file, 'utf-8');
+  const content = fs.readFileSync(file, 'utf-8').replace(/\r\n/g, '\n');
   const start = content.indexOf(START);
   const end = content.indexOf(END);
   if (start === -1 || end === -1 || end < start) {

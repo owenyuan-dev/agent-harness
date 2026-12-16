@@ -74,7 +74,7 @@ for (const kind of KINDS) {
 }
 
 const rendered = JSON.stringify(manifest, null, 2) + '\n';
-const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf-8') : '';
+const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf-8').replace(/\r\n/g, '\n') : '';
 
 if (CHECK) {
   if (current === rendered) {
