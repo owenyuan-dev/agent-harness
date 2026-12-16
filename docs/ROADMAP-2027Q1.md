@@ -242,7 +242,7 @@
 
 ### 未完成 / 外部依赖
 
-- GitHub Pages 由 `pages.yml` 通过 `GITHUB_TOKEN` 幂等启用并部署，无需手工设置。
+- GitHub Pages 需仓库管理员在设置中启用（source: GitHub Actions）并设置变量 `ENABLE_PAGES=true`；`GITHUB_TOKEN` 无权创建站点。
 - `init-template.mjs` 已抽出 CLI、render、adapter registry、file-ops；copyShared / copyFlavor 等领域编排仍在主体内。
 
 ### Q2 候选（按优先级）

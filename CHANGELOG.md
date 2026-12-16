@@ -11,7 +11,7 @@
 - 抽出 `shared/lib/install-content.mjs`，`init-template.mjs` 从 997 行降至 837 行。
 - 新增第三方扩展机制：`ai:extension:validate/add/list/remove`，只安装 Skills 与规则，记录到 `.agents/extensions/installed.json`（79 项单测）。
 - 新增 `docs/CATALOG.md` 自动生成与 `check:catalog` 门禁，覆盖全部 37 个 Skill（82 项单测）。
-- Pages workflow 改为幂等自动启用并部署，不再依赖仓库变量 `ENABLE_PAGES`。
+- Pages workflow 保留 `ENABLE_PAGES` 开关；`GITHUB_TOKEN` 无权创建 Pages 站点，需仓库管理员在设置中启用。
 
 ## [0.8.1] - 2026-12-16
 

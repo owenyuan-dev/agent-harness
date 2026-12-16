@@ -20,6 +20,7 @@ concurrency:
 jobs:
   deploy:
     name: Deploy static docs
+    if: vars.ENABLE_PAGES == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -30,8 +31,6 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
-        with:
-          enablement: true
 
       - name: Upload static docs
         uses: actions/upload-pages-artifact@v3
