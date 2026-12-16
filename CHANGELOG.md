@@ -8,6 +8,7 @@
 
 ### Added
 - 新增 `docs/CATALOG.md` 自动生成与 `check:catalog` 门禁，覆盖全部 37 个 Skill（82 项单测）。
+- 新增 `docs/skills.json` 与 `docs/catalog.html`，提供搜索、类型筛选与来源链接的交互式 Catalog。
 - Pages workflow 保留 `ENABLE_PAGES` 开关；`GITHUB_TOKEN` 无权创建 Pages 站点，需仓库管理员在设置中启用。
 
 ## [0.9.0] - 2026-12-16

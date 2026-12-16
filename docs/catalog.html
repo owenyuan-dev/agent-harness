@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill Catalog — ai-template</title>
+  <meta name="description" content="Search and filter all ai-template agent skills by name, description, container, and applicable flavors.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff;
+      --fg: #101828;
+      --muted: #475467;
+      --line: #e4e7ec;
+      --card: #f9fafb;
+      --accent: #175cd3;
+      --accent-soft: #eff4ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c111d;
+        --fg: #f2f4f7;
+        --muted: #98a2b3;
+        --line: #1f2937;
+        --card: #111827;
+        --accent: #84adff;
+        --accent-soft: #172554;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--line); }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; }
+    .brand { font-weight: 700; color: var(--fg); }
+    .nav-links { display: flex; gap: 16px; font-size: 14px; flex-wrap: wrap; }
+    main { padding: 48px 0 64px; }
+    h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -.03em; }
+    .lede { color: var(--muted); margin: 0 0 24px; max-width: 760px; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin: 24px 0 12px; }
+    input, select {
+      padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--fg); font: inherit;
+    }
+    input { flex: 1; min-width: 240px; }
+    .count { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .card h2 { font-size: 16px; margin: 0; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+    .badge { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; color: var(--muted); }
+    .badge.accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+    .empty { color: var(--muted); padding: 24px 0; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="./">ai-template</a>
+        <div class="nav-links">
+          <a href="./">Home</a>
+          <a href="./CATALOG.md">Markdown catalog</a>
+          <a href="https://github.com/yosancheng/ai-template">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Skill Catalog</h1>
+    <p class="lede">All skills generated from SKILL.md frontmatter. Search by name or description, then filter by container type.</p>
+
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search skills, e.g. review, RAG, i18n…" autocomplete="off">
+      <select id="kind">
+        <option value="">All types</option>
+        <option value="core">Workflows &amp; Domain</option>
+        <option value="flavor">Flavor</option>
+        <option value="enhancement">Enhancement</option>
+        <option value="plugin">Plugin</option>
+      </select>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>No skills match this filter.</div>
+  </main>
+
+  <footer>
+    <div class="wrap">ai-template · MIT License · Catalog data: <a href="./skills.json">skills.json</a></div>
+  </footer>
+
+  <script>
+    const grid = document.getElementById('grid');
+    const count = document.getElementById('count');
+    const empty = document.getElementById('empty');
+    const q = document.getElementById('q');
+    const kind = document.getElementById('kind');
+    let skills = [];
+
+    const kindLabel = { core: 'Workflows & Domain', flavor: 'Flavor', enhancement: 'Enhancement', plugin: 'Plugin' };
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function render() {
+      const term = q.value.trim().toLowerCase();
+      const selected = kind.value;
+      const visible = skills.filter(s => {
+        if (selected && s.kind !== selected) return false;
+        if (!term) return true;
+        return `${s.name} ${s.description} ${s.flavors} ${s.container}`.toLowerCase().includes(term);
+      });
+      count.textContent = `${visible.length} / ${skills.length} skills`;
+      empty.hidden = visible.length > 0;
+      grid.innerHTML = visible.map(s => `
+        <article class="card">
+          <h2>${esc(s.name)}</h2>
+          <p>${esc(s.description)}</p>
+          <div class="badges">
+            <span class="badge accent">${esc(kindLabel[s.kind] || s.kind)}</span>
+            ${s.flavors ? `<span class="badge">${esc(s.flavors)}</span>` : ''}
+            <a class="badge" href="https://github.com/yosancheng/ai-template/blob/main/${esc(s.source)}">Source</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    q.addEventListener('input', render);
+    kind.addEventListener('change', render);
+
+    fetch('./skills.json')
+      .then(r => r.json())
+      .then(data => { skills = data; render(); })
+      .catch(() => {
+        count.textContent = 'Unable to load skills.json';
+        empty.hidden = false;
+        empty.textContent = 'Open this page through GitHub Pages or a local HTTP server.';
+      });
+  </script>
+</body>
+</html>

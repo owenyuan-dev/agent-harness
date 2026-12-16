@@ -16,4 +16,13 @@ test('skill catalog is generated from frontmatter and covers all containers', ()
   for (const name of ['dev-development', 'nextjs-app-router-skill', 'i18n-governance', 'dev-jira']) {
     assert.ok(catalog.includes(`| ${name} |`), `catalog missing ${name}`);
   }
+
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'skills.json'), 'utf-8'));
+  assert.equal(data.length, 37);
+  assert.ok(data.every(s => s.name && s.description && s.kind && s.container && s.source));
+  assert.ok(data.some(s => s.name === 'dev-development' && s.kind === 'core'));
+
+  const html = fs.readFileSync(path.join(ROOT, 'docs', 'catalog.html'), 'utf-8');
+  assert.match(html, /skills\.json/);
+  assert.match(html, /Search skills/);
 });
