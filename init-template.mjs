@@ -14,6 +14,9 @@ import readline from 'node:readline';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { ADAPTER_REGISTRY } from './shared/scripts/ai-hooks/lib/adapter-registry.mjs';
+import { parseCli } from './shared/lib/cli.mjs';
+import { renderAgentsMd } from './shared/lib/render.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PKG_VERSION = (() => {
@@ -23,30 +26,47 @@ const PKG_VERSION = (() => {
     return 'unknown';
   }
 })();
-const ARGS = process.argv.slice(2);
-const DRY_RUN = ARGS.includes('--dry-run');
-const FORCE = ARGS.includes('--force');
-const UPGRADE = ARGS.includes('--upgrade');
-const YES = ARGS.includes('--yes') || ARGS.includes('-y');
-const RUN_SETUP = ARGS.includes('--setup');
-const FORCE_HOOKS = ARGS.includes('--hooks');
-const NO_HOOKS = ARGS.includes('--no-hooks');
-const ENABLE_GIT_HOOKS = ARGS.includes('--git-hooks');
-const PRUNE_LEGACY = ARGS.includes('--prune-legacy');
-const SHOW_HELP = ARGS.includes('--help') || ARGS.includes('-h');
-const SHOW_VERSION = ARGS.includes('--version') || ARGS.includes('-v');
-const FLAVOR_ARG = ARGS.find(a => a.startsWith('--flavor='))?.slice('--flavor='.length);
-const ENH_ARG = ARGS.find(a => a.startsWith('--enhancement='))?.slice('--enhancement='.length);
-const PLUGIN_ARG = ARGS.find(a => a.startsWith('--plugin='))?.slice('--plugin='.length);
-const PROFILE_ARG = ARGS.find(a => a.startsWith('--profile='))?.slice('--profile='.length);
-const TOOLS_ARG = ARGS.find(a => a.startsWith('--tools='))?.slice('--tools='.length);
-const TARGET = ARGS.find(a => !a.startsWith('-')) || process.cwd();
+const CLI_SPEC = {
+  boolean: [
+    '--dry-run', '--force', '--upgrade', '--yes', '--setup', '--hooks', '--no-hooks',
+    '--git-hooks', '--prune-legacy', '--help', '--version', '--list-presets',
+    '--list-flavors', '--list-plugins', '--list-enhancements', '--json', '--diff',
+  ],
+  value: ['--preset', '--flavor', '--enhancement', '--plugin', '--profile', '--tools'],
+  aliases: { '-y': '--yes', '-h': '--help', '-v': '--version' },
+};
+const CLI = parseCli(process.argv.slice(2), CLI_SPEC);
+if (CLI.unknown.length > 0) {
+  console.error(`未知参数: ${CLI.unknown.join(', ')}（用 --help 查看可用参数）`);
+  process.exit(2);
+}
+const flag = name => CLI.flags.has(name);
+const JSON_OUT = flag('--json');
+const DIFF = flag('--diff');
+if (JSON_OUT) console.log = (...args) => console.error(...args);
+const DRY_RUN = flag('--dry-run') || DIFF;
+const FORCE = flag('--force');
+const TARGET = CLI.positional[0] || process.cwd();
+const UPGRADE = flag('--upgrade') || (DIFF && fs.existsSync(path.join(TARGET, '.agents', 'stack-profile.json')));
+const YES = flag('--yes');
+const RUN_SETUP = flag('--setup');
+const FORCE_HOOKS = flag('--hooks');
+const NO_HOOKS = flag('--no-hooks');
+const ENABLE_GIT_HOOKS = flag('--git-hooks');
+const PRUNE_LEGACY = flag('--prune-legacy');
+const SHOW_HELP = flag('--help');
+const SHOW_VERSION = flag('--version');
+const FLAVOR_ARG = CLI.values.get('--flavor');
+const ENH_ARG = CLI.values.get('--enhancement');
+const PLUGIN_ARG = CLI.values.get('--plugin');
+const PROFILE_ARG = CLI.values.get('--profile');
+const TOOLS_ARG = CLI.values.get('--tools');
 const MANIFEST_PATH = path.join(TARGET, '.agents', '.template-manifest.json');
 const OLD_MANIFEST = UPGRADE ? loadManifest() : null;
 const MANAGED_FILES = new Map();
 
 const VALID_PROFILES = new Set(['minimal', 'standard', 'full']);
-const VALID_TOOLS = new Set(['claude', 'codex', 'cursor', 'copilot', 'codebuddy', 'trae']);
+const VALID_TOOLS = new Set(Object.keys(ADAPTER_REGISTRY));
 
 const MINIMAL_SKILLS = new Set([
   'dev-development',
@@ -131,16 +151,15 @@ const PLUGIN_OPTIONS = [
 ];
 
 const PRESET_PATH = path.join(ROOT, 'shared', 'presets', 'project-types.json');
-const PRESET_ARG = (() => {
-  const eq = process.argv.find(a => a.startsWith('--preset='));
-  if (eq) return eq.slice('--preset='.length);
-  const i = process.argv.indexOf('--preset');
-  return i !== -1 ? process.argv[i + 1] : null;
-})();
-const LIST_PRESETS = process.argv.includes('--list-presets');
-const LIST_FLAVORS = process.argv.includes('--list-flavors');
-const LIST_PLUGINS = process.argv.includes('--list-plugins');
-const LIST_ENHANCEMENTS = process.argv.includes('--list-enhancements');
+const PRESET_ARG = CLI.values.get('--preset');
+const LIST_PRESETS = flag('--list-presets');
+const LIST_FLAVORS = flag('--list-flavors');
+const LIST_PLUGINS = flag('--list-plugins');
+const LIST_ENHANCEMENTS = flag('--list-enhancements');
+
+function emitJson(value) {
+  process.stdout.write(`${JSON.stringify(value, null, 2)}\n`);
+}
 
 function loadPresets() {
   try {
@@ -285,96 +304,10 @@ function copyEntry(src, dst, forceOverride = false, managed = true) {
   }
 }
 
-function extractSkillDescription(skillMdPath) {
-  try {
-    const raw = fs.readFileSync(skillMdPath, 'utf-8');
-    const m = raw.match(/^description:\s*(?:"([^"\n]+)"|'([^'\n]+)'|([^\n]+))/m);
-    const desc = (m?.[1] || m?.[2] || m?.[3] || '').trim();
-    if (!desc) return '';
-    // 取首句并截断到合理长度，防止 AGENTS.md 膨胀
-    const firstSentence = desc.split(/[。；;]/)[0].trim();
-    return firstSentence.length > 64 ? firstSentence.slice(0, 64) + '…' : firstSentence;
-  } catch {
-    return '';
-  }
-}
-
-function collectDynamicStackSkills(flavors, plugins, enhancements = []) {
-  const lines = [];
-  for (const f of flavors) {
-    const skillsRoot = path.join(ROOT, 'flavors', f, 'skills');
-    if (!fs.existsSync(skillsRoot)) continue;
-    const dirs = fs.readdirSync(skillsRoot, { withFileTypes: true })
-      .filter(e => e.isDirectory() && fs.existsSync(path.join(skillsRoot, e.name, 'SKILL.md')))
-      .map(e => e.name)
-      .sort();
-    for (const skill of dirs) {
-      const desc = extractSkillDescription(path.join(skillsRoot, skill, 'SKILL.md'));
-      const suffix = desc ? ` — ${desc}` : '';
-      lines.push(`- **${f} / \`${skill}\`**：\`.agents/skills/${skill}/SKILL.md\`${suffix}`);
-    }
-  }
-  for (const e of enhancements) {
-    const skillsRoot = path.join(ROOT, 'enhancements', e, 'skills');
-    if (!fs.existsSync(skillsRoot)) continue;
-    const dirs = fs.readdirSync(skillsRoot, { withFileTypes: true })
-      .filter(d => d.isDirectory() && fs.existsSync(path.join(skillsRoot, d.name, 'SKILL.md')))
-      .map(d => d.name)
-      .sort();
-    for (const skill of dirs) {
-      const desc = extractSkillDescription(path.join(skillsRoot, skill, 'SKILL.md'));
-      const suffix = desc ? ` — ${desc}` : '';
-      lines.push(`- **enhancement:${e} / \`${skill}\`**：\`.agents/skills/${skill}/SKILL.md\`${suffix}`);
-    }
-  }
-  for (const p of plugins) {
-    const skillsRoot = path.join(ROOT, 'plugins', p, 'skills');
-    if (!fs.existsSync(skillsRoot)) continue;
-    const dirs = fs.readdirSync(skillsRoot, { withFileTypes: true })
-      .filter(e => e.isDirectory() && fs.existsSync(path.join(skillsRoot, e.name, 'SKILL.md')))
-      .map(e => e.name)
-      .sort();
-    for (const skill of dirs) {
-      const desc = extractSkillDescription(path.join(skillsRoot, skill, 'SKILL.md'));
-      const suffix = desc ? ` — ${desc}` : '';
-      lines.push(`- **plugin:${p} / \`${skill}\`**：\`.agents/skills/${skill}/SKILL.md\`${suffix}`);
-    }
-  }
-  if (lines.length === 0) {
-    lines.push('- （未安装技术栈 Flavor Skill）');
-  }
-  return lines.join('\n');
-}
-
 function isNonNodeRoot() {
   const hasPkg = fs.existsSync(path.join(TARGET, 'package.json'));
   const hasOther = fs.existsSync(path.join(TARGET, 'pyproject.toml')) || fs.existsSync(path.join(TARGET, 'pom.xml'));
   return !hasPkg && hasOther;
-}
-
-function replaceBlock(doc, startMarker, endMarker, body) {
-  const startIdx = doc.indexOf(startMarker);
-  const endIdx = doc.indexOf(endMarker);
-  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) return doc;
-  return doc.slice(0, startIdx + startMarker.length) + '\n' + body + '\n' + doc.slice(endIdx);
-}
-
-function renderAgentsMd(flavors, plugins, enhancements = []) {
-  let out = fs.readFileSync(path.join(ROOT, 'shared', 'AGENTS.md'), 'utf-8');
-  out = replaceBlock(out, '<!-- STACK_SKILLS_START -->', '<!-- STACK_SKILLS_END -->', collectDynamicStackSkills(flavors, plugins, enhancements));
-  if (isNonNodeRoot()) {
-    const nodeCmds = [
-      '```bash',
-      'node scripts/ai-hooks/setup-adapters.mjs   # 按 stack-profile.json 的 tools 按需派生工具入口（加 --sync-memory 镜像记忆）',
-      'node scripts/ai-hooks/doctor.mjs           # 一键体检（Node / AGENTS.md / Hooks / Adapter / 规则防漂移 / 契约）',
-      'node scripts/ai-hooks/sync-adapters.mjs    # 校验 Adapter 一致性',
-      'node scripts/check-ai-rules.mjs            # 校验规则防漂移',
-      'node scripts/ai-roi-report.mjs             # 生成团队级 AI 效能 ROI 报告',
-      '```',
-    ].join('\n');
-    out = replaceBlock(out, '<!-- GOV_COMMANDS_START -->', '<!-- GOV_COMMANDS_END -->', nodeCmds);
-  }
-  return out;
 }
 
 function pruneLegacyAssets() {
@@ -429,7 +362,7 @@ function copyShared(profile, tools, flavors, plugins, enhancements = []) {
   console.log(`【shared → .agents/ + 根 AGENTS.md（profile=${profile}, tools=${tools.join(',')}）】`);
 
   // 1. 根 AGENTS.md（动态注入已装 Flavor / Enhancement / Plugin 精确 Skill 路径）
-  const renderedAgents = renderAgentsMd(flavors, plugins, enhancements);
+  const renderedAgents = renderAgentsMd(flavors, plugins, enhancements, { root: ROOT, nonNodeRoot: isNonNodeRoot() });
   writeManagedText(path.join(TARGET, 'AGENTS.md'), renderedAgents);
 
   // 2. .agents/README.md & presets（所有 profile 必装，供 post-edit-check 栈感知使用）
@@ -690,6 +623,35 @@ jobs:
   writeManagedText(workflowPath, content);
 }
 
+function printDiff() {
+  const rows = [...MANAGED_FILES.entries()].map(([rel, expected]) => {
+    const abs = path.join(TARGET, rel);
+    let status = 'add';
+    if (fs.existsSync(abs)) {
+      try {
+        status = sha256(abs) === expected ? 'same' : 'update';
+      } catch {
+        status = 'update';
+      }
+    }
+    return { path: rel, status };
+  }).sort((a, b) => a.path.localeCompare(b.path));
+
+  const summary = { add: 0, update: 0, same: 0 };
+  for (const row of rows) summary[row.status]++;
+
+  if (JSON_OUT) {
+    emitJson({ ok: true, target: TARGET, diff: rows, summary });
+    return;
+  }
+  console.log('=== Diff（dry-run，未写盘）===');
+  for (const row of rows) {
+    const marker = row.status === 'add' ? '+' : row.status === 'update' ? '~' : '=';
+    console.log(`  ${marker} ${row.path}`);
+  }
+  console.log(`合计 ${rows.length}: add ${summary.add}, update ${summary.update}, same ${summary.same}`);
+}
+
 function writeStackProfile(flavors, enhancements, plugins, meta = {}, opts = {}) {
   const profilePath = path.join(TARGET, '.agents', 'stack-profile.json');
   const prev = opts.prevProfile ?? null;
@@ -761,6 +723,17 @@ function runSelfChecks() {
   console.log('\n【生成物自检】');
   for (const rel of ['scripts/ai-hooks/sync-adapters.mjs', 'scripts/check-ai-rules.mjs']) {
     if (!fs.existsSync(path.join(TARGET, rel))) continue;
+    if (JSON_OUT) {
+      try {
+        const out = execFileSync(process.execPath, [rel], { cwd: TARGET, encoding: 'utf-8', stdio: 'pipe' });
+        if (out) process.stderr.write(out);
+      } catch (err) {
+        if (err.stdout) process.stderr.write(err.stdout);
+        if (err.stderr) process.stderr.write(err.stderr);
+        console.log(`  ⚠ ${rel} 未通过，请修复后再提交（可单独重跑排查）`);
+      }
+      continue;
+    }
     try {
       execFileSync(process.execPath, [rel], { cwd: TARGET, stdio: 'inherit' });
     } catch {
@@ -820,7 +793,8 @@ function mergePackageJson(flavors, enhancements) {
 
 async function main() {
   if (SHOW_VERSION) {
-    console.log(`ai-template v${PKG_VERSION}`);
+    if (JSON_OUT) emitJson({ version: PKG_VERSION });
+    else console.log(`ai-template v${PKG_VERSION}`);
     rl.close();
     return;
   }
@@ -835,7 +809,7 @@ async function main() {
   --preset=<id>              使用预置技术栈组合（见 --list-presets）
   --flavor=<a,b,...>         手动指定技术栈（见 --list-flavors）
   --profile=<level>          装配档位：minimal | standard（默认）| full
-  --tools=<a,b,...>          派生工具：claude（默认）, codex, cursor, copilot, codebuddy, trae
+  --tools=<a,b,...>          派生工具：${['claude', ...Object.keys(ADAPTER_REGISTRY).filter(t => t !== 'claude')].map(t => t === 'claude' ? 'claude（默认）' : t).join(', ')}
   --plugin=<a,b,...>         可选插件：jira, github-issues（见 --list-plugins）
   --enhancement=<a,...>      可选增强：multi-project-config, i18n, theme, seo, ai-safety
   --hooks / --no-hooks       自动无损合并 .claude/settings.json 四阶段 Hooks（claude 默认开启）
@@ -844,6 +818,8 @@ async function main() {
   --upgrade                  升级已有项目（保留 project / memory / changes / 自定义配置）
   --prune-legacy             配合 --upgrade 清理旧版四层目录与扁平 Skill
   --dry-run                  预览变更，不写盘
+  --diff                     预览托管文件 diff（等价 dry-run，输出 + / ~ / =）
+  --json                     机器可读输出（人读日志走 stderr）
   --force                    强制覆盖已存在文件
   --yes, -y                  非交互模式
   --list-presets             列出所有可用 Preset
@@ -860,12 +836,22 @@ async function main() {
   const presets = presetsDoc.presets;
 
   if (LIST_FLAVORS) {
+    if (JSON_OUT) {
+      emitJson(FLAVOR_OPTIONS);
+      rl.close();
+      return;
+    }
     console.log('=== 可用 Flavor ===');
     FLAVOR_OPTIONS.forEach(f => console.log(`  ${f.key}. ${f.name.padEnd(15)} — ${f.desc}`));
     rl.close();
     return;
   }
   if (LIST_PRESETS) {
+    if (JSON_OUT) {
+      emitJson(presetsDoc);
+      rl.close();
+      return;
+    }
     console.log('=== 项目类型 × 客户端形态 → 技术栈 Preset ===');
     for (const p of presets) {
       console.log(`\n  ${p.id} — ${p.label} [${p.maturity}${p.recommended ? ', 推荐' : ''}${p.installable === false ? (p.archived ? ', 已归档·不可安装' : ', 未实现·不可安装') : ''}]`);
@@ -877,12 +863,22 @@ async function main() {
     return;
   }
   if (LIST_PLUGINS) {
+    if (JSON_OUT) {
+      emitJson(PLUGIN_OPTIONS);
+      rl.close();
+      return;
+    }
     console.log('=== 可选插件（默认不安装）===');
     PLUGIN_OPTIONS.forEach(p => console.log(`  ${p.name.padEnd(14)} — ${p.desc}`));
     rl.close();
     return;
   }
   if (LIST_ENHANCEMENTS) {
+    if (JSON_OUT) {
+      emitJson(ENHANCEMENT_OPTIONS);
+      rl.close();
+      return;
+    }
     console.log('=== 可选增强包（默认不安装）===');
     ENHANCEMENT_OPTIONS.forEach(e => console.log(`  ${e.name.padEnd(22)} — ${e.desc}`));
     rl.close();
@@ -1082,7 +1078,30 @@ async function main() {
 
   if (!DRY_RUN) runSelfChecks();
 
-  console.log('\n✓ 初始化完成（主入口：AGENTS.md，命令族：dev-*）');
+  if (DIFF) {
+    printDiff();
+    if (!JSON_OUT) console.log('\n✓ Diff 完成（dry-run，未写盘）');
+    rl.close();
+    return;
+  }
+
+  if (JSON_OUT) {
+    emitJson({
+      ok: true,
+      target: TARGET,
+      version: PKG_VERSION,
+      profile,
+      tools,
+      flavors,
+      enhancements,
+      plugins,
+      dryRun: DRY_RUN,
+      upgrade: UPGRADE,
+      managedFiles: MANAGED_FILES.size,
+    });
+  } else {
+    console.log('\n✓ 初始化完成（主入口：AGENTS.md，命令族：dev-*）');
+  }
   rl.close();
 }
 

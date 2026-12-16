@@ -15,24 +15,24 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { ADAPTER_REGISTRY } from './lib/adapter-registry.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
 const IS_TARGET_REPO = existsSync(join(ROOT, '.agents', 'skills'));
 const SOURCE_DIR = IS_TARGET_REPO ? join(ROOT, '.agents', 'skills') : join(ROOT, 'skills');
 
-const TOOL_DIRS = {
-  claude: { label: 'Claude', dir: join(ROOT, '.claude', 'skills'), flag: '--require-claude' },
-  codebuddy: { label: 'CodeBuddy', dir: join(ROOT, '.codebuddy', 'skills'), flag: '--require-codebuddy' },
-  trae: { label: 'Trae', dir: join(ROOT, '.trae', 'skills'), flag: '--require-trae' },
-  cursor: { label: 'Cursor', dir: join(ROOT, '.cursor', 'skills'), flag: '--require-cursor' },
-  copilot: { label: 'Copilot', dir: join(ROOT, '.github', 'skills'), flag: '--require-copilot' },
-};
+const TOOL_DIRS = Object.fromEntries(
+  Object.entries(ADAPTER_REGISTRY)
+    .filter(([, cfg]) => typeof cfg.skillsDir === 'function')
+    .map(([key, cfg]) => [key, { label: cfg.label, dir: cfg.skillsDir(ROOT), flag: `--require-${key}` }]),
+);
 
-const ENTRY_TOOL_FILES = {
-  cursor: { label: 'Cursor', file: join(ROOT, '.cursor', 'rules', 'ai-harness.mdc'), flag: '--require-cursor' },
-  copilot: { label: 'GitHub Copilot', file: join(ROOT, '.github', 'copilot-instructions.md'), flag: '--require-copilot' },
-};
+const ENTRY_TOOL_FILES = Object.fromEntries(
+  Object.entries(ADAPTER_REGISTRY)
+    .filter(([, cfg]) => typeof cfg.entryFile === 'function')
+    .map(([key, cfg]) => [key, { label: cfg.label, file: cfg.entryFile(ROOT), flag: `--require-${key}` }]),
+);
 
 // 母仓强制存在的 10 个正交工作流 + 6 个领域能力 Skill
 const MOTHER_REQUIRED_SKILLS = [
