@@ -80,6 +80,8 @@ tests/                    node:test suite
 
 Start with [QUICKSTART.en.md](./QUICKSTART.en.md), then read [Architecture](./docs/ARCHITECTURE.en.md), [Tool matrix](./docs/TOOL-MATRIX.en.md), and [Playbook](./docs/PLAYBOOK.en.md). The quarterly plan is in [ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md) (Chinese).
 
+Operational guides: [Onboarding checklist](./docs/CHECKLIST.en.md), [Extending](./docs/EXTENDING.en.md), [Global reuse](./docs/EXTERNAL-SKILLS.en.md).
+
 ## Included Flavors
 
 | Flavor | Scope |
