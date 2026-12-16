@@ -1,5 +1,7 @@
 # ai-template — Multi-Stack AI Engineering Harness
 
+[English](./README.en.md) | 简体中文
+
 > 一份精简 `AGENTS.md`（≤50 行）+ 一级平铺 AAIF `.agents/skills/` + 开箱即用的确定性硬门禁 Hooks，按需装配 `profile` 与 `tools`，零运行时依赖。
 
 ## 2026：瓶颈在 Harness，不在模型
@@ -29,7 +31,7 @@ node init-template.mjs /abs/path/to/your-app --preset=fullstack-react-node --too
 node init-template.mjs /abs/path/to/your-app --preset=fullstack-react-node --enhancement=i18n,theme,seo,ai-safety --yes --setup
 
 # 免 clone 通过 npx 直跑（已配置 package.json bin 入口）
-npx github:<owner>/ai-template /abs/path/to/your-app --preset=fullstack-react-node --yes --setup
+npx github:yosancheng/ai-template /abs/path/to/your-app --preset=fullstack-react-node --yes --setup
 
 # 查看可选组合与插件
 node init-template.mjs --list-presets
@@ -82,6 +84,8 @@ starters/                 fullstack-saas Monorepo 蓝图（可选）
 scripts/                  零依赖 Node 脚本（硬门禁 Hooks、按需 Adapter、契约同步、ROI 度量）
 tests/                    Node 20+ 原生 node:test 零依赖单测套件
 ```
+
+> 各工具入口、Skills 落点与硬门禁能力见 [docs/TOOL-MATRIX.md](./docs/TOOL-MATRIX.md)。
 
 ## 内置 Flavor
 

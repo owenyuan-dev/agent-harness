@@ -1,0 +1,19 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "paths": [
+    "./shared/skills",
+    "./flavors/react-nextjs/skills",
+    "./flavors/vue-admin/skills",
+    "./flavors/backend-node/skills",
+    "./flavors/backend-python/skills",
+    "./flavors/backend-java/skills",
+    "./flavors/database/skills",
+    "./flavors/fullstack/skills",
+    "./plugins/jira/skills",
+    "./plugins/github-issues/skills",
+    "./enhancements/i18n/skills",
+    "./enhancements/theme/skills",
+    "./enhancements/seo/skills",
+    "./enhancements/ai-safety/skills"
+  ]
+}

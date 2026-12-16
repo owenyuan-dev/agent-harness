@@ -23,7 +23,7 @@ jobs:
         run: npm run check
 
       - name: 零依赖单元测试（node:test）
-        run: npm test
+        run: npm run test:coverage
 
       - name: 多栈 smoke init（minimal / standard / full）
         run: |

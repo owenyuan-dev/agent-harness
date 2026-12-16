@@ -22,7 +22,7 @@
 遵循 2026 AAIF 开放标准（`AGENTS.md` + `agentskills.io` 一级 Skill 规范），彻底取消 `rules/` + `workflows/` + `core/` + `dev-*` 四层套娃：
 
 ```text
-根 AGENTS.md（≤60 行，全局常驻，只留路由 + 5 条铁律 + 动态渲染的实装 Flavor 精确路径）
+根 AGENTS.md（≤50 行，全局常驻，只留路由 + 5 条铁律 + 动态渲染的实装 Flavor 精确路径）
   ├── .agents/skills/              ← 一级平铺（原生兼容 Claude Code / Codex / OpenCode 自动发现）
   │     ├── dev-*/                 ← 10 个正交工作流（怎么推进任务：discover/development/bugfix/refactor/review/test/gate/release/task/orchestrate）
   │     ├── <domain>/              ← 6 个通用领域包（怎么写好代码：engineering/stability/testing/design/git/memory）
@@ -34,7 +34,7 @@
 ```
 
 ### 渐进式披露（3 层加载预算）
-- **Layer 1（始终常驻）**：根 `AGENTS.md`（≤60 行）+ 各 Skill 的 frontmatter `name` 与 `description`。
+- **Layer 1（始终常驻）**：根 `AGENTS.md`（≤50 行）+ 各 Skill 的 frontmatter `name` 与 `description`。
 - **Layer 2（按任务触发）**：命中某类任务才读对应 `SKILL.md`（全部严控 ≤200 行高密度红线）。
 - **Layer 3（按需深挖）**：长清单、细分模式与脚本拆入单层扁平 `references/<topic>.md`，仅在遇到对应子问题时读取。
 
@@ -75,8 +75,8 @@
 - `setup-adapters.mjs` 按 `.agents/stack-profile.json` 中的 `tools` 按需派生入口：
   - `claude` / `codebuddy` / `trae`：增量同步一级 Skills 与 Subagents，自动清理已移除的旧技能；
   - `codex`：原生直读 `AGENTS.md` + `.agents/skills/`，免复制；
-  - `cursor`：生成薄路由入口 `.cursor/rules/ai-harness.mdc`（`alwaysApply: true`）并按需同步栈 `.mdc`；
-  - `copilot`：生成带托管标记的 `.github/copilot-instructions.md`（存在手写文件时自动跳过不覆盖）。
+  - `cursor`：生成薄路由入口 `.cursor/rules/ai-harness.mdc`（`alwaysApply: true`），并镜像 `.cursor/skills/` 与 `.cursor/agents/`；
+  - `copilot`：生成带托管标记的 `.github/copilot-instructions.md`，并镜像 `.github/skills/` 与 `.github/agents/`（存在手写入口时仅跳过入口覆盖）。
 
 ### 2. 无损升级（`.template-manifest.json`）
 - 每次初始化或升级都会记录托管文件的 SHA-256 指纹。
@@ -93,3 +93,4 @@
 - [QUICKSTART.md](../QUICKSTART.md) — 3 步快速接入与常用参数速查
 - [PLAYBOOK.md](./PLAYBOOK.md) — 5 个日常高频端到端实战剧本
 - [EXTENDING.md](./EXTENDING.md) — 在项目内定制私有 Skill 或向母仓贡献新 Flavor / Plugin
+- [TOOL-MATRIX.md](./TOOL-MATRIX.md) — 各工具入口、Skills 落点与硬门禁能力矩阵

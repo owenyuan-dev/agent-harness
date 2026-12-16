@@ -5,8 +5,8 @@
  * 工具选择优先级：CLI `--tools=claude,codex,cursor,copilot,codebuddy,trae` > `.agents/stack-profile.json` 的 `tools` > 默认 `['claude']`。
  * - `claude` / `codebuddy` / `trae`：将 `.agents/skills/<name>/SKILL.md` 与 `.agents/agents/*.md` 增量同步到对应工具目录（自动清理已移除的旧技能）。
  * - `codex`：原生直接读取根 `AGENTS.md` + `.agents/skills/`，无需复制副本。
- * - `cursor`：生成薄路由入口 `.cursor/rules/ai-harness.mdc`（`alwaysApply: true`），指向 `AGENTS.md` 与 `.agents/skills/`，不复制正文。
- * - `copilot`：生成薄路由入口 `.github/copilot-instructions.md`（带托管标记，绝不覆盖手写文件），指向 `AGENTS.md` 与 `.agents/skills/`。
+ * - `cursor`：生成薄路由入口 `.cursor/rules/ai-harness.mdc`（`alwaysApply: true`），并镜像 `.cursor/skills/` 与 `.cursor/agents/`。
+ * - `copilot`：生成薄路由入口 `.github/copilot-instructions.md`（带托管标记，绝不覆盖手写文件），并镜像 `.github/skills/` 与 `.github/agents/`。
  * - `memory` 镜像默认 opt-in，需显式传入 `--sync-memory`。
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -106,12 +106,16 @@ export const ADAPTER_REGISTRY = {
     label: 'Cursor',
     mode: 'entry',
     entryFile: root => join(root, '.cursor', 'rules', 'ai-harness.mdc'),
+    skillsDir: root => join(root, '.cursor', 'skills'),
+    agentsDir: root => join(root, '.cursor', 'agents'),
     render: buildCursorEntry,
   },
   copilot: {
     label: 'GitHub Copilot',
     mode: 'entry',
     entryFile: root => join(root, '.github', 'copilot-instructions.md'),
+    skillsDir: root => join(root, '.github', 'skills'),
+    agentsDir: root => join(root, '.github', 'agents'),
     render: buildCopilotEntry,
   },
   codebuddy: {
@@ -218,7 +222,7 @@ function syncAgents(tools) {
   const sourceSet = new Set(sourceFiles);
   for (const toolKey of tools) {
     const cfg = ADAPTER_REGISTRY[toolKey];
-    if (cfg.mode !== 'mirror' || !cfg.agentsDir) continue;
+    if (!cfg.agentsDir) continue;
     const dir = cfg.agentsDir(ROOT);
     mkdirSync(dir, { recursive: true });
     for (const file of readdirSync(dir)) {
@@ -262,10 +266,8 @@ async function main() {
       console.log(`Skills(${cfg.label}): 原生读取 .agents/skills/（免复制）`);
       continue;
     }
-    if (cfg.mode === 'entry') {
-      syncEntryAdapter(cfg, skills);
-      continue;
-    }
+    if (cfg.entryFile) syncEntryAdapter(cfg, skills);
+    if (!cfg.skillsDir) continue;
     const dir = cfg.skillsDir(ROOT);
     mkdirSync(dir, { recursive: true });
     for (const existing of readdirSync(dir, { withFileTypes: true })) {

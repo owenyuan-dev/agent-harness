@@ -65,6 +65,18 @@ test('profiles: minimal < standard < full and AGENTS.md renders exact flavor ski
   }
 });
 
+test('--version and --list-enhancements expose discoverable CLI metadata', () => {
+  const version = runInit('.', ['--version']);
+  assert.equal(version.status, 0, version.stderr);
+  assert.match(version.stdout.trim(), /^ai-template v\d+\.\d+\.\d+/);
+
+  const enhancements = runInit('.', ['--list-enhancements']);
+  assert.equal(enhancements.status, 0, enhancements.stderr);
+  for (const name of ['multi-project-config', 'i18n', 'theme', 'seo', 'ai-safety']) {
+    assert.ok(enhancements.stdout.includes(name), `missing enhancement: ${name}`);
+  }
+});
+
 test('--hooks creates and losslessly merges .claude/settings.json without duplicating entries', () => {
   const dir = makeTmpDir('hooks');
   try {
@@ -246,7 +258,7 @@ test('--help prints usage and exits 0', () => {
   assert.match(res.stdout, /cursor, copilot/);
 });
 
-test('--tools=cursor,copilot generates thin entry adapters without clobbering handwritten copilot-instructions.md', () => {
+test('--tools=cursor,copilot generates entry adapters and mirrors skills without clobbering handwritten copilot-instructions.md', () => {
   const dir = makeTmpDir('cursor-copilot');
   try {
     const r1 = runInit(dir, ['--preset=frontend-web', '--tools=claude,cursor,copilot', '--yes', '--setup']);
