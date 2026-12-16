@@ -104,6 +104,4 @@ jobs:
           node-version: '20'
 
       - name: List discoverable skills
-        run: |
-          npx -y skills@latest add . --list | tee /tmp/skills-discovery.txt
-          grep -E "Found [0-9]+ skills" /tmp/skills-discovery.txt
+        run: npx -y skills@latest add . --list

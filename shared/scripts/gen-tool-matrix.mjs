@@ -38,7 +38,7 @@ const TARGETS = [
 ];
 
 function rel(fn) {
-  return fn('').replace(/^\/+/, '');
+  return fn('').replace(/\\/g, '/').replace(/^\/+/, '');
 }
 
 function fmt(value) {
