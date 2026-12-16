@@ -65,6 +65,14 @@ npm run ai:outdated               # 仅列出需要处理的托管文件（有�
 npx github:yosancheng/ai-template . --upgrade --yes  # 拉取最新模板并保留自有资产
 ```
 
+### 迁移既有规则
+
+```bash
+npm run ai:import -- --dry-run    # 预览可导入的 CLAUDE.md / Cursor / Copilot / CodeBuddy / Trae 规则
+npm run ai:import                 # 汇总到 .agents/project/imported-rules.md
+npm run ai:convert -- --from=cursor --to=agents  # 工具格式转换，默认只输出到 stdout
+```
+
 > 后续处理与开发排期见 [docs/ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md)。
 
 ## 全局复用（本机装一次，所有项目可用）

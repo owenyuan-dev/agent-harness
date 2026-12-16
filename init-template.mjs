@@ -82,6 +82,7 @@ const MINIMAL_SCRIPTS = new Set([
   'ai-hooks',
   'check-ai-rules.mjs',
   'change.mjs',
+  'import-rules.mjs',
   'template-status.mjs',
 ]);
 
