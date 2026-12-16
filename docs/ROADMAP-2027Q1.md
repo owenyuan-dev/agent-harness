@@ -234,7 +234,7 @@
 
 ### 未完成 / 外部依赖
 
-- GitHub Pages 需在仓库设置中启用（source 选择 `/docs`），代码侧已就绪。
+- GitHub Pages 需在仓库设置中启用（source 选择 GitHub Actions）并设置仓库变量 `ENABLE_PAGES=true`；workflow 与静态站点已就绪。
 - macOS runner 长时间排队，job 已配置但本轮未完成；Windows 与 Linux 已通过。
 - `init-template.mjs` 已抽出 CLI、render、adapter registry、file-ops；copyShared / copyFlavor 等领域编排仍在主体内。
 
