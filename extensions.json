@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "flavors": {
+    "backend-java": {
+      "path": "flavors/backend-java",
+      "skills": [
+        "java-springboot-skill"
+      ],
+      "rules": [
+        "backend-java-patterns.mdc"
+      ],
+      "presets": [
+        "backend-java"
+      ]
+    },
+    "backend-node": {
+      "path": "flavors/backend-node",
+      "skills": [
+        "nodejs-fastify-nestjs-skill"
+      ],
+      "rules": [
+        "backend-node-patterns.mdc"
+      ],
+      "presets": [
+        "backend-node",
+        "data-intensive",
+        "fullstack-multi-platform",
+        "fullstack-react-node"
+      ]
+    },
+    "backend-python": {
+      "path": "flavors/backend-python",
+      "skills": [
+        "python-fastapi-skill"
+      ],
+      "rules": [
+        "backend-python-patterns.mdc"
+      ],
+      "presets": [
+        "backend-python",
+        "fullstack-vue-python"
+      ]
+    },
+    "database": {
+      "path": "flavors/database",
+      "skills": [
+        "redis-cache-queue-skill",
+        "relational-sql-migration-skill"
+      ],
+      "rules": [
+        "database-patterns.mdc"
+      ],
+      "presets": [
+        "backend-java",
+        "backend-node",
+        "backend-python",
+        "data-intensive",
+        "fullstack-multi-platform",
+        "fullstack-react-node",
+        "fullstack-vue-python"
+      ]
+    },
+    "fullstack": {
+      "path": "flavors/fullstack",
+      "skills": [
+        "contract-sync-skill",
+        "fullstack-auth-security-skill",
+        "fullstack-contract-delivery-skill",
+        "fullstack-streaming-ai-skill",
+        "fullstack-testing-skill"
+      ],
+      "rules": [
+        "fullstack-patterns.mdc"
+      ],
+      "presets": [
+        "fullstack-multi-platform",
+        "fullstack-react-node",
+        "fullstack-vue-python"
+      ]
+    },
+    "react-nextjs": {
+      "path": "flavors/react-nextjs",
+      "skills": [
+        "nextjs-app-router-skill",
+        "react-state-query-skill",
+        "react-typescript-skill"
+      ],
+      "rules": [
+        "react-nextjs-patterns.mdc"
+      ],
+      "presets": [
+        "frontend-admin-react",
+        "frontend-ssr",
+        "frontend-web",
+        "fullstack-react-node"
+      ]
+    },
+    "vue-admin": {
+      "path": "flavors/vue-admin",
+      "skills": [
+        "naive-ui-admin-skill",
+        "vue3-typescript-skill"
+      ],
+      "rules": [
+        "vue-admin-patterns.mdc"
+      ],
+      "presets": [
+        "frontend-admin-vue",
+        "fullstack-vue-python"
+      ]
+    }
+  },
+  "enhancements": {
+    "ai-safety": {
+      "path": "enhancements/ai-safety",
+      "skills": [
+        "ai-safety-governance"
+      ],
+      "rules": []
+    },
+    "i18n": {
+      "path": "enhancements/i18n",
+      "skills": [
+        "i18n-governance"
+      ],
+      "rules": []
+    },
+    "multi-project-config": {
+      "path": "enhancements/multi-project-config",
+      "skills": [],
+      "rules": []
+    },
+    "seo": {
+      "path": "enhancements/seo",
+      "skills": [
+        "seo-governance"
+      ],
+      "rules": []
+    },
+    "theme": {
+      "path": "enhancements/theme",
+      "skills": [
+        "theme-governance"
+      ],
+      "rules": []
+    }
+  },
+  "plugins": {
+    "github-issues": {
+      "path": "plugins/github-issues",
+      "skills": [
+        "dev-github"
+      ],
+      "rules": []
+    },
+    "jira": {
+      "path": "plugins/jira",
+      "skills": [
+        "dev-jira"
+      ],
+      "rules": []
+    }
+  }
+}

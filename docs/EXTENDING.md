@@ -6,6 +6,15 @@
 
 ## 一、在业务项目内无冲突定制（推荐做法）
 
+### 0. 扩展清单（extensions.json）
+
+母仓根目录的 `extensions.json` 由 `node shared/scripts/gen-extension-manifest.mjs` 从 `flavors/`、`enhancements/`、`plugins/` 自动生成，列出每个扩展的路径、Skills、规则文件与关联 preset。第三方工具或文档站可据此发现扩展，不要手改。
+
+```bash
+node shared/scripts/gen-extension-manifest.mjs          # 重新生成
+npm run check:extensions                                 # 校验漂移
+```
+
 ### 1. 项目专属约束放哪最安全？
 - **常规约定、命令与生成物清单** → 写进 `.agents/project/overview.md` 和 `.agents/project/conventions.md`（升级永不覆盖）。
 - **踩坑教训与“为什么这么写”** → 写进 `.agents/memory/MEMORY.md` 与主题记忆文件（升级永不覆盖）。
