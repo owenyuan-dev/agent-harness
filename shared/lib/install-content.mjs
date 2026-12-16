@@ -41,6 +41,7 @@ export const MINIMAL_SCRIPTS = new Set([
   'ai-hooks',
   'check-ai-rules.mjs',
   'change.mjs',
+  'extension.mjs',
   'import-rules.mjs',
   'template-status.mjs',
   'template-update.mjs',

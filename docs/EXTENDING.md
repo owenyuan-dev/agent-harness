@@ -15,6 +15,26 @@ node shared/scripts/gen-extension-manifest.mjs          # 重新生成
 npm run check:extensions                                 # 校验漂移
 ```
 
+### 0.1 第三方扩展安装
+
+本地第三方扩展遵循 `extension.json` 契约，只安装 Skills 与规则，不执行扩展脚本：
+
+```text
+my-extension/
+├── extension.json       # { "name", "version", "description", "skills?", "rules?" }
+├── skills/<name>/SKILL.md
+└── rules/*.md | *.mdc
+```
+
+```bash
+npm run ai:extension:validate -- ./my-extension
+npm run ai:extension:add -- ./my-extension        # 安装到 .agents/extensions/ 与 .agents/skills/
+npm run ai:extension:list
+npm run ai:extension:remove -- my-extension
+```
+
+安装后运行 `npm run ai:setup-adapters`，把新 Skill 同步到各工具目录。扩展不得包含符号链接；安装记录在 `.agents/extensions/installed.json`。
+
 ### 1. 项目专属约束放哪最安全？
 - **常规约定、命令与生成物清单** → 写进 `.agents/project/overview.md` 和 `.agents/project/conventions.md`（升级永不覆盖）。
 - **踩坑教训与“为什么这么写”** → 写进 `.agents/memory/MEMORY.md` 与主题记忆文件（升级永不覆盖）。
