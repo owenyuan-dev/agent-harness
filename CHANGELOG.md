@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-16
+
 ### Added
 - 新增 `ai:import`，把 CLAUDE.md / AGENTS.md / Cursor / Copilot / CodeBuddy / Trae 规则汇总到 `.agents/project/imported-rules.md`。
 - 新增 `ai:convert`，支持 claude / agents / copilot / cursor 四种目标格式互转，默认仅输出不写盘。

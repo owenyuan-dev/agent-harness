@@ -1,6 +1,6 @@
 {
   "name": "ai-template",
-  "version": "0.4.0",
+  "version": "0.7.0",
   "description": "Multi-Stack AI Engineering Harness Generator — AAIF AGENTS.md + 一级平铺 Skills + 确定性硬阻断 Hooks，可组合 flavor、零运行时依赖",
   "repository": {
     "type": "git",
