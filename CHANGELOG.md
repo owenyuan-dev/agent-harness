@@ -2,6 +2,29 @@
 
 本文件记录 `ai-template` 母仓自身的版本变化。格式参考 [Keep a Changelog](https://keepachangelog.com/)，版本遵循 [SemVer](https://semver.org/)。
 
+## [Unreleased]
+
+### Fixed
+- 修正 README / QUICKSTART 中未替换的 npx 组织占位符，改为真实仓库路径。
+- `shared/AGENTS.md` 收敛至 50 行，与“≤50 行”对外口径一致。
+- 开源卫生门禁新增 `unreplaced-placeholder` 规则，防止组织占位符再次入库。
+- `--enhancement` 帮助补齐 `seo` / `ai-safety`，与 `ENHANCEMENT_OPTIONS` 实际能力一致。
+- `frontend-web` Preset 的 Next.js 版本说明由 15 修正为 16，与 Flavor 实现对齐。
+- `docs/ARCHITECTURE.md` 中 `AGENTS.md` 行数口径统一为 ≤50 行。
+
+### Added
+- `package.json` 声明 `engines.node >= 20`，与文档前置条件对齐。
+- 新增 `test:coverage` 脚本（Node 原生覆盖率）与 Dependabot 配置。
+- 新增根目录 `skills.sh.json`，让 `npx skills add` 能发现 `shared/`、Flavor、Plugin 与 Enhancement 下的全部 Skill。
+- Cursor / Copilot Adapter 升级为“薄入口 + Skills/Subagents 镜像”，并纳入 `sync-adapters` 漂移校验。
+- 新增 `--version`、`--list-enhancements` CLI 命令，便于脚本化与增强包发现。
+- 新增 `README.en.md` 与 `docs/TOOL-MATRIX.md`，补齐英文入口与多工具能力矩阵。
+- 新增 `tests/skills-discovery.test.mjs` 与 `tests/adapters.test.mjs`，覆盖发现路径、镜像落点与漂移检测。
+
+### Security
+- `init-template` 自检命令改用 `execFileSync(process.execPath, …)`，避免 shell 拼接。
+- 模板复制拒绝跟随源目录中的符号链接，防止把仓库外文件带进目标项目。
+
 ## [0.3.0] - 2026-12-13
 
 ### Changed（2026 AAIF 原生正交架构升级）
@@ -18,7 +41,7 @@
 - **全链路确定性硬门禁**：新增 `pre-tool-guard.mjs`（PreToolUse 拦截危险 `rm -rf`、`git push --force`/直推主干、`--no-verify`、`publish`、`curl | bash` 与 `.env.prod*` 写入，默认接入 `.claude/settings.json`）；`post-edit-check.mjs` 与 `scan-sensitive.mjs` 共用 `lib/sensitive-patterns.mjs`，对 4 类红线（明文密钥、手改生成物、未带 `-- allow-destructive` 豁免的破坏性 DDL、`--strict-contract` 契约漂移）执行 `exit 2` 硬阻断；普通质量提示保持 `exit 0` 软告警（支持 `--warn-only` 降级），并修复 `contract-check.mjs` 根目录定位与虚拟环境静态检查适配。
 - **多栈实战反哺与学习文档**：新增轻量 `vue-admin` Flavor，并在各技术栈专项 Skill 中吸收多端全栈、流式 SSE、反应式网关、只读 SQL 守卫、MCP 桥接与端到端测试模板的实战避坑；补齐架构原理（`docs/ARCHITECTURE.md`）、实战剧本（`docs/PLAYBOOK.md`）与二次扩展（`docs/EXTENDING.md`）三份学习指南。
 - **按需装配、六工具生态与一键体检**：
-  - `init-template.mjs` 新增 `--profile=minimal|standard|full`、`--tools=claude,codex,cursor,copilot,codebuddy,trae`（默认仅 `claude`；`cursor` 生成 `.cursor/rules/ai-harness.mdc`，`copilot` 无损生成 `.github/copilot-instructions.md`）、`--help` 与 `package.json` `bin` 入口（支持 `npx github:<owner>/ai-template` 免 clone 直跑）。
+  - `init-template.mjs` 新增 `--profile=minimal|standard|full`、`--tools=claude,codex,cursor,copilot,codebuddy,trae`（默认仅 `claude`；`cursor` 生成 `.cursor/rules/ai-harness.mdc`，`copilot` 无损生成 `.github/copilot-instructions.md`）、`--help` 与 `package.json` `bin` 入口（支持 npx github 免 clone 直跑）。
   - 新增 `scripts/ai-hooks/doctor.mjs`（`npm run ai:doctor`，支持 `--json`），一条命令体检 Node 版本、`AGENTS.md` 占位符、一级 Skills、四阶段 Hooks 接线、`sync-adapters`、`check-ai-rules` 与 `contract-sync`。
   - 默认无损合并 `.claude/settings.json` 四阶段 Hooks（支持 `--hooks` / `--no-hooks`）及可选 `--git-hooks`（`.githooks/pre-commit`），升级支持 `--prune-legacy` 自动清理旧版四层残留。
 - **强化母仓校验门禁**：`check-skill-spec.mjs` 硬拦截二级嵌套与 `references/` 套娃；`check-links.mjs` 新增 `AGENTS.md` / `SKILL.md` 技能名路由校验；`sync-adapters.mjs` 全面对齐一级 AAIF Skill 与 `stack-profile.json` 配置工具。

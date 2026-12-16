@@ -66,6 +66,11 @@ const RULES = [
     desc: '内网地址示例（应改为主机占位符）',
     re: /https?:\/\/(?:172\.16|192\.168|10\.)\d{1,3}\.\d{1,3}(?::\d+)?/g,
   },
+  {
+    id: 'unreplaced-placeholder',
+    desc: '未替换的仓库/组织占位符（应改为真实 GitHub 路径）',
+    re: /github:<[a-z-]+>|\bYOUR_ORG\b|\byour-org\b/gi,
+  },
 ];
 
 function listFiles(dir, out = []) {

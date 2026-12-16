@@ -5,7 +5,7 @@
  * 覆盖范围：
  *   - 单一事实源（母仓 `shared/skills/`，目标仓 `.agents/skills/`）所有一级 `<name>/SKILL.md`
  *   - 核心工作流 Skill 契约校验（按实际已装 profile 自适应校验）
- *   - 已启用非原生工具派生端（Claude / CodeBuddy / Trae，依 stack-profile.json 的 tools 或已存在目录，亦支持 --require-* 强制）
+ *   - 已启用非原生工具派生端（Claude / CodeBuddy / Trae / Cursor / Copilot，依 stack-profile.json 的 tools 或已存在目录，亦支持 --require-* 强制）
  *
  * 用法：
  *   node shared/scripts/ai-hooks/sync-adapters.mjs
@@ -25,6 +25,8 @@ const TOOL_DIRS = {
   claude: { label: 'Claude', dir: join(ROOT, '.claude', 'skills'), flag: '--require-claude' },
   codebuddy: { label: 'CodeBuddy', dir: join(ROOT, '.codebuddy', 'skills'), flag: '--require-codebuddy' },
   trae: { label: 'Trae', dir: join(ROOT, '.trae', 'skills'), flag: '--require-trae' },
+  cursor: { label: 'Cursor', dir: join(ROOT, '.cursor', 'skills'), flag: '--require-cursor' },
+  copilot: { label: 'Copilot', dir: join(ROOT, '.github', 'skills'), flag: '--require-copilot' },
 };
 
 const ENTRY_TOOL_FILES = {

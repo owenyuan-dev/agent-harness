@@ -30,7 +30,7 @@ node init-template.mjs /path/to/your-project --preset=fullstack-react-node --pro
 node init-template.mjs /path/to/your-project --preset=fullstack-react-node --tools=claude,codex,cursor,copilot --yes --setup
 
 # 免 clone 通过 npx 直跑
-npx github:<owner>/ai-template /path/to/your-project --preset=fullstack-react-node --yes --setup
+npx github:yosancheng/ai-template /path/to/your-project --preset=fullstack-react-node --yes --setup
 
 # 可选：写入 Git pre-commit 钩子（配合 git config core.hooksPath .githooks 生效）
 node init-template.mjs /path/to/your-project --preset=fullstack-react-node --git-hooks --yes --setup

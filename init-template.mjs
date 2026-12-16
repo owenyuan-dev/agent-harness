@@ -11,11 +11,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
-import { execSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
+const PKG_VERSION = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8')).version ?? 'unknown';
+  } catch {
+    return 'unknown';
+  }
+})();
 const ARGS = process.argv.slice(2);
 const DRY_RUN = ARGS.includes('--dry-run');
 const FORCE = ARGS.includes('--force');
@@ -27,6 +34,7 @@ const NO_HOOKS = ARGS.includes('--no-hooks');
 const ENABLE_GIT_HOOKS = ARGS.includes('--git-hooks');
 const PRUNE_LEGACY = ARGS.includes('--prune-legacy');
 const SHOW_HELP = ARGS.includes('--help') || ARGS.includes('-h');
+const SHOW_VERSION = ARGS.includes('--version') || ARGS.includes('-v');
 const FLAVOR_ARG = ARGS.find(a => a.startsWith('--flavor='))?.slice('--flavor='.length);
 const ENH_ARG = ARGS.find(a => a.startsWith('--enhancement='))?.slice('--enhancement='.length);
 const PLUGIN_ARG = ARGS.find(a => a.startsWith('--plugin='))?.slice('--plugin='.length);
@@ -123,6 +131,7 @@ const PRESET_ARG = (() => {
 const LIST_PRESETS = process.argv.includes('--list-presets');
 const LIST_FLAVORS = process.argv.includes('--list-flavors');
 const LIST_PLUGINS = process.argv.includes('--list-plugins');
+const LIST_ENHANCEMENTS = process.argv.includes('--list-enhancements');
 
 function loadPresets() {
   try {
@@ -224,6 +233,11 @@ function writeManagedText(dst, content, forceOverride = false) {
 
 function copyEntry(src, dst, forceOverride = false, managed = true) {
   if (!fs.existsSync(src)) return;
+  // 模板源不应包含软链；拒绝跟随，避免把仓库外文件复制进目标项目
+  if (fs.lstatSync(src).isSymbolicLink()) {
+    console.warn(`  跳过符号链接: ${path.relative(ROOT, src)}`);
+    return;
+  }
   const stat = fs.statSync(src);
   if (stat.isDirectory()) {
     ensureDir(dst);
@@ -713,7 +727,7 @@ function runSelfChecks() {
   for (const rel of ['scripts/ai-hooks/sync-adapters.mjs', 'scripts/check-ai-rules.mjs']) {
     if (!fs.existsSync(path.join(TARGET, rel))) continue;
     try {
-      execSync(`node ${rel}`, { cwd: TARGET, stdio: 'inherit' });
+      execFileSync(process.execPath, [rel], { cwd: TARGET, stdio: 'inherit' });
     } catch {
       console.log(`  ⚠ ${rel} 未通过，请修复后再提交（可单独重跑排查）`);
     }
@@ -770,6 +784,11 @@ function mergePackageJson(flavors, enhancements) {
 }
 
 async function main() {
+  if (SHOW_VERSION) {
+    console.log(`ai-template v${PKG_VERSION}`);
+    rl.close();
+    return;
+  }
   if (SHOW_HELP) {
     console.log(`ai-template — Multi-Stack AI Engineering Harness Generator (AAIF AGENTS.md + dev-*)
 
@@ -783,7 +802,7 @@ async function main() {
   --profile=<level>          装配档位：minimal | standard（默认）| full
   --tools=<a,b,...>          派生工具：claude（默认）, codex, cursor, copilot, codebuddy, trae
   --plugin=<a,b,...>         可选插件：jira, github-issues（见 --list-plugins）
-  --enhancement=<a,...>      可选增强：multi-project-config, i18n, theme
+  --enhancement=<a,...>      可选增强：multi-project-config, i18n, theme, seo, ai-safety
   --hooks / --no-hooks       自动无损合并 .claude/settings.json 四阶段 Hooks（claude 默认开启）
   --git-hooks                写入 .githooks/pre-commit（需配合 git config core.hooksPath .githooks）
   --setup                    初始化后立即执行 setup-adapters 生成各端入口
@@ -795,6 +814,8 @@ async function main() {
   --list-presets             列出所有可用 Preset
   --list-flavors             列出所有可用 Flavor
   --list-plugins             列出所有可用 Plugin
+  --list-enhancements        列出所有可用增强包
+  --version, -v              显示版本号
   -h, --help                 显示本帮助信息`);
     rl.close();
     return;
@@ -823,6 +844,12 @@ async function main() {
   if (LIST_PLUGINS) {
     console.log('=== 可选插件（默认不安装）===');
     PLUGIN_OPTIONS.forEach(p => console.log(`  ${p.name.padEnd(14)} — ${p.desc}`));
+    rl.close();
+    return;
+  }
+  if (LIST_ENHANCEMENTS) {
+    console.log('=== 可选增强包（默认不安装）===');
+    ENHANCEMENT_OPTIONS.forEach(e => console.log(`  ${e.name.padEnd(22)} — ${e.desc}`));
     rl.close();
     return;
   }
@@ -1011,7 +1038,7 @@ async function main() {
 
   if (!DRY_RUN && (RUN_SETUP || (!YES && await askYes('\n立即运行 setup-adapters 生成各端入口?')))) {
     try {
-      execSync('node scripts/ai-hooks/setup-adapters.mjs', { cwd: TARGET, stdio: 'inherit' });
+      execFileSync(process.execPath, ['scripts/ai-hooks/setup-adapters.mjs'], { cwd: TARGET, stdio: 'inherit' });
     } catch {
       console.log('  ⚠ setup-adapters 执行异常，可稍后手动运行 node scripts/ai-hooks/setup-adapters.mjs');
     }
