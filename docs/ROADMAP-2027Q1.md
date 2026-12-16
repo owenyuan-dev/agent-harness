@@ -236,11 +236,11 @@
 
 - GitHub Pages 需在仓库设置中启用（source 选择 `/docs`），代码侧已就绪。
 - macOS runner 长时间排队，job 已配置但本轮未完成；Windows 与 Linux 已通过。
-- `init-template.mjs` 已抽出 CLI、render、adapter registry，但 copy/manifest 仍在主体内，深度拆分留到 Q2。
+- `init-template.mjs` 已抽出 CLI、render、adapter registry、file-ops；copyShared / copyFlavor 等领域编排仍在主体内。
 
 ### Q2 候选（按优先级）
 
-1. 深度拆分安装器 copy/manifest，目标 bin 只做参数编排。
+1. 继续拆分 copyShared / copyFlavor 等领域编排，目标 bin 只做参数编排。
 2. 启用 GitHub Pages 并补文档站搜索/导航。
 3. 扩展 manifest 与第三方 flavor/plugin 机制。
 4. 再评估 2 个适配器（Windsurf / Zed），保持每季度最多 2 个。

@@ -12,20 +12,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import readline from 'node:readline';
 import { execFileSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { ADAPTER_REGISTRY } from './shared/scripts/ai-hooks/lib/adapter-registry.mjs';
 import { parseCli } from './shared/lib/cli.mjs';
+import { createFileOps, loadManifestFile } from './shared/lib/file-ops.mjs';
 import { renderAgentsMd } from './shared/lib/render.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const PKG_VERSION = (() => {
-  try {
-    return JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8')).version ?? 'unknown';
-  } catch {
-    return 'unknown';
-  }
-})();
+const PKG = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8'));
+const PKG_VERSION = PKG.version ?? 'unknown';
 const CLI_SPEC = {
   boolean: [
     '--dry-run', '--force', '--upgrade', '--yes', '--setup', '--hooks', '--no-hooks',
@@ -62,8 +57,19 @@ const PLUGIN_ARG = CLI.values.get('--plugin');
 const PROFILE_ARG = CLI.values.get('--profile');
 const TOOLS_ARG = CLI.values.get('--tools');
 const MANIFEST_PATH = path.join(TARGET, '.agents', '.template-manifest.json');
-const OLD_MANIFEST = UPGRADE ? loadManifest() : null;
+const OLD_MANIFEST = UPGRADE ? loadManifestFile(MANIFEST_PATH) : null;
 const MANAGED_FILES = new Map();
+const FILE_OPS = createFileOps({
+  root: ROOT,
+  target: TARGET,
+  manifestPath: MANIFEST_PATH,
+  dryRun: DRY_RUN,
+  force: FORCE,
+  upgrade: UPGRADE,
+  oldManifest: OLD_MANIFEST,
+  managedFiles: MANAGED_FILES,
+});
+const { ensureDir, sha256, writeTemplateManifest, writeManagedText, copyEntry } = FILE_OPS;
 
 const VALID_PROFILES = new Set(['minimal', 'standard', 'full']);
 const VALID_TOOLS = new Set(Object.keys(ADAPTER_REGISTRY));
@@ -183,126 +189,6 @@ function loadPrevStackProfile() {
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 const ask = q => new Promise(r => rl.question(q, r));
 const askYes = async q => (await ask(`${q} [y/N] `)).toLowerCase() === 'y';
-
-function ensureDir(dir) {
-  if (!DRY_RUN) fs.mkdirSync(dir, { recursive: true });
-}
-
-function sha256Buffer(buf) {
-  return createHash('sha256').update(buf).digest('hex');
-}
-
-function sha256(file) {
-  return sha256Buffer(fs.readFileSync(file));
-}
-
-function loadManifest() {
-  try {
-    return JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf-8'));
-  } catch {
-    return null;
-  }
-}
-
-function recordManaged(dst, src) {
-  if (!fs.existsSync(src)) return;
-  const rel = path.relative(TARGET, dst).split(path.sep).join('/');
-  MANAGED_FILES.set(rel, sha256(src));
-}
-
-function recordManagedContent(dst, content) {
-  const rel = path.relative(TARGET, dst).split(path.sep).join('/');
-  MANAGED_FILES.set(rel, sha256Buffer(Buffer.from(content, 'utf-8')));
-}
-
-function writeTemplateManifest() {
-  if (DRY_RUN) return;
-  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf-8'));
-  const payload = {
-    schemaVersion: 2,
-    template: pkg.name,
-    version: pkg.version,
-    generatedAt: new Date().toISOString().slice(0, 10),
-    files: Object.fromEntries([...MANAGED_FILES.entries()].sort(([a], [b]) => a.localeCompare(b))),
-  };
-  ensureDir(path.dirname(MANIFEST_PATH));
-  fs.writeFileSync(MANIFEST_PATH, JSON.stringify(payload, null, 2) + '\n');
-  console.log(`  写入: .agents/.template-manifest.json（${MANAGED_FILES.size} 个托管文件）`);
-}
-
-function writeManagedText(dst, content, forceOverride = false) {
-  const rel = path.relative(TARGET, dst).split(path.sep).join('/');
-  const exists = fs.existsSync(dst);
-  const allowUpgrade = UPGRADE;
-  if (exists && !FORCE && !forceOverride && !allowUpgrade) {
-    console.log(`  跳过(已存在): ${rel}`);
-    recordManagedContent(dst, content);
-    return;
-  }
-  if (exists && UPGRADE && !FORCE && !DRY_RUN) {
-    const old = OLD_MANIFEST?.files?.[rel];
-    const current = sha256(dst);
-    const userModified = OLD_MANIFEST && ((old && current !== old) || !old);
-    if (userModified) {
-      const conflict = dst + '.template-new';
-      ensureDir(path.dirname(conflict));
-      fs.writeFileSync(conflict, content, 'utf-8');
-      console.log(`  ⚠ 保留自定义并写入新版本: ${rel}.template-new`);
-      recordManagedContent(dst, content);
-      return;
-    }
-  }
-  console.log(`  ${exists && (FORCE || forceOverride || allowUpgrade) ? '覆盖' : '写入'}: ${rel || dst}`);
-  if (!DRY_RUN) {
-    ensureDir(path.dirname(dst));
-    fs.writeFileSync(dst, content, 'utf-8');
-  }
-  recordManagedContent(dst, content);
-}
-
-function copyEntry(src, dst, forceOverride = false, managed = true) {
-  if (!fs.existsSync(src)) return;
-  // 模板源不应包含软链；拒绝跟随，避免把仓库外文件复制进目标项目
-  if (fs.lstatSync(src).isSymbolicLink()) {
-    console.warn(`  跳过符号链接: ${path.relative(ROOT, src)}`);
-    return;
-  }
-  const stat = fs.statSync(src);
-  if (stat.isDirectory()) {
-    ensureDir(dst);
-    for (const entry of fs.readdirSync(src)) {
-      copyEntry(path.join(src, entry), path.join(dst, entry), forceOverride, managed);
-    }
-  } else {
-    const rel = path.relative(TARGET, dst).split(path.sep).join('/');
-    const exists = fs.existsSync(dst);
-    const allowUpgrade = UPGRADE && managed;
-    if (exists && !FORCE && !forceOverride && !allowUpgrade) {
-      console.log(`  跳过(已存在): ${rel}`);
-      if (managed) recordManaged(dst, src);
-      return;
-    }
-    if (exists && UPGRADE && managed && !FORCE && !DRY_RUN) {
-      const old = OLD_MANIFEST?.files?.[rel];
-      const current = sha256(dst);
-      const userModified = OLD_MANIFEST && ((old && current !== old) || !old);
-      if (userModified) {
-        const conflict = dst + '.template-new';
-        ensureDir(path.dirname(conflict));
-        fs.copyFileSync(src, conflict);
-        console.log(`  ⚠ 保留自定义并写入新版本: ${rel}.template-new`);
-        recordManaged(dst, src);
-        return;
-      }
-    }
-    console.log(`  ${exists && (FORCE || forceOverride || allowUpgrade) ? '覆盖' : '写入'}: ${rel || dst}`);
-    if (!DRY_RUN) {
-      ensureDir(path.dirname(dst));
-      fs.copyFileSync(src, dst);
-    }
-    if (managed) recordManaged(dst, src);
-  }
-}
 
 function isNonNodeRoot() {
   const hasPkg = fs.existsSync(path.join(TARGET, 'package.json'));
@@ -1057,7 +943,7 @@ async function main() {
   for (const p of plugins) copyPlugin(p);
   if (hooksEnabled) wireClaudeHooks();
   if (ENABLE_GIT_HOOKS) wireGitPreCommitHook();
-  writeTemplateManifest();
+  writeTemplateManifest(PKG);
   writeStackProfile(flavors, enhancements, plugins, meta, { profile, tools, hooksEnabled, prevProfile });
   writeTemplateVersion(flavors, enhancements, plugins, meta, { profile, tools });
   writeScaffoldMarker();
