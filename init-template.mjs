@@ -25,7 +25,8 @@ const CLI_SPEC = {
   boolean: [
     '--dry-run', '--force', '--upgrade', '--yes', '--setup', '--hooks', '--no-hooks',
     '--git-hooks', '--prune-legacy', '--help', '--version', '--list-presets',
-    '--list-flavors', '--list-plugins', '--list-enhancements', '--json', '--diff',
+    '--list-flavors', '--list-plugins', '--list-enhancements', '--list-tools',
+    '--json', '--diff', '--no-ci',
   ],
   value: ['--preset', '--flavor', '--enhancement', '--plugin', '--profile', '--tools'],
   aliases: { '-y': '--yes', '-h': '--help', '-v': '--version' },
@@ -162,6 +163,8 @@ const LIST_PRESETS = flag('--list-presets');
 const LIST_FLAVORS = flag('--list-flavors');
 const LIST_PLUGINS = flag('--list-plugins');
 const LIST_ENHANCEMENTS = flag('--list-enhancements');
+const LIST_TOOLS = flag('--list-tools');
+const NO_CI = flag('--no-ci');
 
 function emitJson(value) {
   process.stdout.write(`${JSON.stringify(value, null, 2)}\n`);
@@ -485,6 +488,7 @@ node scripts/ai-hooks/verify.mjs
 }
 
 function writeProjectCiWorkflow() {
+  if (NO_CI) return;
   if (!fs.existsSync(path.join(TARGET, 'package.json'))) return;
   const workflowPath = path.join(TARGET, '.github', 'workflows', 'ai-harness.yml');
   const content = `name: AI Harness Gate
@@ -712,7 +716,9 @@ async function main() {
   --list-flavors             列出所有可用 Flavor
   --list-plugins             列出所有可用 Plugin
   --list-enhancements        列出所有可用增强包
+  --list-tools               列出所有可用工具 Adapter
   --version, -v              显示版本号
+  --no-ci                    不生成 .github/workflows/ai-harness.yml
   -h, --help                 显示本帮助信息`);
     rl.close();
     return;
@@ -767,6 +773,26 @@ async function main() {
     }
     console.log('=== 可选增强包（默认不安装）===');
     ENHANCEMENT_OPTIONS.forEach(e => console.log(`  ${e.name.padEnd(22)} — ${e.desc}`));
+    rl.close();
+    return;
+  }
+  if (LIST_TOOLS) {
+    const rows = Object.entries(ADAPTER_REGISTRY).map(([name, cfg]) => ({
+      name,
+      label: cfg.label,
+      mode: cfg.mode,
+      skillsDir: typeof cfg.skillsDir === 'function' ? cfg.skillsDir('').replace(/\\/g, '/') : null,
+      agentsDir: typeof cfg.agentsDir === 'function' ? cfg.agentsDir('').replace(/\\/g, '/') : null,
+      entryFile: typeof cfg.entryFile === 'function' ? cfg.entryFile('').replace(/\\/g, '/') : null,
+    }));
+    if (JSON_OUT) {
+      emitJson(rows);
+    } else {
+      console.log('=== 可用工具 Adapter ===');
+      for (const row of rows) {
+        console.log(`  ${row.name.padEnd(10)} ${row.label.padEnd(16)} mode=${row.mode}`);
+      }
+    }
     rl.close();
     return;
   }
