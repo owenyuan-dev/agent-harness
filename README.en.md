@@ -70,6 +70,7 @@ tests/                    node:test suite
 ```
 
 See `docs/TOOL-MATRIX.md` for per-tool file locations, and `docs/ARCHITECTURE.md` for design rationale (Chinese).
+The quarterly plan is in `docs/ROADMAP-2027Q1.md` (Chinese).
 
 ## Included Flavors
 
