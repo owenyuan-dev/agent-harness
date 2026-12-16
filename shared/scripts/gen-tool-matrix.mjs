@@ -60,7 +60,7 @@ function renderTable(target) {
       : cfg.mode === 'native' ? '.agents/skills/<name>/SKILL.md' : '—';
     const agentsDir = typeof cfg.agentsDir === 'function'
       ? `${rel(cfg.agentsDir)}/*.md`
-      : cfg.mode === 'native' ? target.nativeAgents : target.none;
+      : cfg.agentsKind === 'native' ? target.nativeAgents : target.none;
     const mode = [cfg.entryFile ? 'entry' : null, (cfg.skillsDir || cfg.agentsDir) ? 'mirror' : null]
       .filter(Boolean)
       .join(' + ') || cfg.mode;

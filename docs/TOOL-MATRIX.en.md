@@ -16,6 +16,8 @@
 | OpenCode | reads `AGENTS.md` natively | `.opencode/skills/<name>/SKILL.md` | `.opencode/agents/*.md` | mirror |
 | Gemini CLI | reads `AGENTS.md` natively | `.gemini/skills/<name>/SKILL.md` | no file-based subagents | mirror |
 | Cline | reads `AGENTS.md` natively | `.cline/skills/<name>/SKILL.md` | no file-based subagents | mirror |
+| Windsurf | reads `AGENTS.md` natively | `.windsurf/skills/<name>/SKILL.md` | no file-based subagents | mirror |
+| Zed | reads `AGENTS.md` natively | `.agents/skills/<name>/SKILL.md` | no file-based subagents | native |
 <!-- TOOL_MATRIX_END -->
 
 ## Deterministic gates

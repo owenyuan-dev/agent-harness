@@ -16,6 +16,8 @@
 | OpenCode | 原生读取 `AGENTS.md` | `.opencode/skills/<name>/SKILL.md` | `.opencode/agents/*.md` | mirror |
 | Gemini CLI | 原生读取 `AGENTS.md` | `.gemini/skills/<name>/SKILL.md` | 无文件级 subagent | mirror |
 | Cline | 原生读取 `AGENTS.md` | `.cline/skills/<name>/SKILL.md` | 无文件级 subagent | mirror |
+| Windsurf | 原生读取 `AGENTS.md` | `.windsurf/skills/<name>/SKILL.md` | 无文件级 subagent | mirror |
+| Zed | 原生读取 `AGENTS.md` | `.agents/skills/<name>/SKILL.md` | 无文件级 subagent | native |
 <!-- TOOL_MATRIX_END -->
 
 > CodeBuddy / Trae 当前只镜像 Skills 与 Subagents，不生成专用规则入口；OpenCode / Gemini CLI / Cline 原生读取根 `AGENTS.md`。若所用版本不读取该文件，需在工具内手动指向。

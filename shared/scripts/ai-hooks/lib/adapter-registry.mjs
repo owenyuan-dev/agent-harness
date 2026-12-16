@@ -82,6 +82,7 @@ export const ADAPTER_REGISTRY = {
     rulesEntry: 'AGENTS.md',
     skillsDir: null,
     agentsDir: null,
+    agentsKind: 'native',
   },
   cursor: {
     label: 'Cursor',
@@ -135,5 +136,20 @@ export const ADAPTER_REGISTRY = {
     rulesEntry: 'AGENTS.md',
     skillsDir: root => join(root, '.cline', 'skills'),
     agentsDir: null,
+  },
+  windsurf: {
+    label: 'Windsurf',
+    mode: 'mirror',
+    rulesEntry: 'AGENTS.md',
+    skillsDir: root => join(root, '.windsurf', 'skills'),
+    agentsDir: null,
+  },
+  zed: {
+    label: 'Zed',
+    mode: 'native',
+    rulesEntry: 'AGENTS.md',
+    skillsDir: null,
+    agentsDir: null,
+    agentsKind: 'none',
   },
 };
