@@ -96,3 +96,68 @@ test('change resolves the project root when copied into a generated project', ()
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('change --full scaffolds and validates design.md plus specs delta', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-change-full-'));
+  try {
+    fs.mkdirSync(path.join(dir, '.agents', 'changes'), { recursive: true });
+    const created = runChange(dir, ['new', 'spec-flow', '--full']);
+    assert.equal(created.status, 0, created.stderr);
+
+    const changeDir = path.join(dir, '.agents', 'changes', 'spec-flow');
+    assert.ok(fs.existsSync(path.join(changeDir, 'design.md')));
+    assert.ok(fs.existsSync(path.join(changeDir, 'specs', 'requirements.md')));
+
+    fs.writeFileSync(path.join(changeDir, 'proposal.md'), `# spec-flow
+
+## 背景
+需要可验证的需求增量。
+
+## 目标
+支持 ADDED / MODIFIED / REMOVED。
+
+## 不做（No-Go）
+不改存储格式。
+
+## 风险
+High Risk：契约变更。
+`);
+    fs.writeFileSync(path.join(changeDir, 'tasks.md'), `# spec-flow
+
+## 任务
+- [x] 更新契约
+  Verify: \`npm test\`
+
+## 验收
+- [x] 增量校验通过
+  Verify: \`npm test\`
+`);
+    fs.writeFileSync(path.join(changeDir, 'design.md'), `# spec-flow
+
+## 方案
+使用 Markdown 增量。
+
+## 取舍
+不引入新依赖。
+
+## 风险
+解析规则需要保持简单。
+`);
+    fs.writeFileSync(path.join(changeDir, 'specs', 'requirements.md'), `# spec-flow
+
+## ADDED Requirements
+
+### Requirement: Token rotation
+The system SHALL support token rotation.
+`);
+
+    const valid = runChange(dir, ['validate', 'spec-flow']);
+    assert.equal(valid.status, 0, valid.stderr);
+
+    fs.writeFileSync(path.join(changeDir, 'specs', 'requirements.md'), 'No delta headings here.\n');
+    const invalid = runChange(dir, ['validate', 'spec-flow']);
+    assert.equal(invalid.status, 2);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

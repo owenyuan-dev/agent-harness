@@ -8,7 +8,9 @@
 .agents/changes/
 ├── <slug>/                 # 进行中的变更（如 auth-token-rotation）
 │   ├── proposal.md         # 背景、目标、Explicit No-Go、方案与风险
-│   └── tasks.md            # 可勾选微任务、验收标准与验证命令
+│   ├── tasks.md            # 可勾选微任务、验收标准与验证命令
+│   ├── design.md           # 可选：技术方案、取舍与风险（--full 生成）
+│   └── specs/              # 可选：ADDED / MODIFIED / REMOVED 需求增量（--full 生成）
 └── archive/
     └── YYYY-MM-DD_<slug>/  # 交付完成后归档，并将非平凡经验沉淀至 .agents/memory/
 ```
@@ -23,9 +25,10 @@
 
 ```bash
 npm run ai:change:new <slug>          # 生成 proposal.md + tasks.md 骨架
+npm run ai:change:new <slug> -- --full  # 追加 design.md + specs/
 npm run ai:change:validate --all      # 校验章节、Verify 命令与 TBD 残留
 npm run ai:change:archive <slug>      # 任务全部勾选后归档并更新 archive/INDEX.md
 npm run ai:change:list                # 查看进行中与已归档变更
 ```
 
-校验规则：`proposal.md` 必须包含背景 / 目标 / 不做（No-Go）/ 风险；`tasks.md` 必须包含任务、验收与至少一条 `Verify:` 命令；存在 `TBD` / `TODO` 或未完成任务时不能归档。
+校验规则：`proposal.md` 必须包含背景 / 目标 / 不做（No-Go）/ 风险；`tasks.md` 必须包含任务、验收与至少一条 `Verify:` 命令；`design.md` 若存在必须包含方案与风险；`specs/*.md` 若存在必须包含 ADDED / MODIFIED / REMOVED 与 `### Requirement:`；存在 `TBD` / `TODO` 或未完成任务时不能归档。
