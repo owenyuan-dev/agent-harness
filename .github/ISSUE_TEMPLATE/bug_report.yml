@@ -1,0 +1,54 @@
+name: Bug report
+description: Report a reproducible defect in the generator, adapters, hooks, or documented workflow.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please include a minimal reproduction and the output of `npm run check:all` or `npm run ai:doctor --json`.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behavior and the command you ran.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Include the target preset, profile, and tools flags when relevant.
+      placeholder: |
+        1. Run ...
+        2. See ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Node version, coding agent, and ai-template version.
+      placeholder: "macOS 15, Node 22, Claude Code, v0.4.0"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-flight checks
+      options:
+        - label: I ran `npm run check:all` or `npm run ai:doctor --json`.
+          required: true
+        - label: I searched existing issues for duplicates.
+          required: true

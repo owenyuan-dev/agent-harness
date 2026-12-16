@@ -355,3 +355,16 @@ test('--diff reports updates without writing managed files', () => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('init fails safely when the target path is a file', () => {
+  const dir = makeTmpDir('file-target');
+  const target = path.join(dir, 'not-a-directory.txt');
+  fs.writeFileSync(target, 'keep me\n');
+  try {
+    const res = runInit(target, ['--preset=frontend-web', '--yes']);
+    assert.notEqual(res.status, 0);
+    assert.equal(fs.readFileSync(target, 'utf-8'), 'keep me\n');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

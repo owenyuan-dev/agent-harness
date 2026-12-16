@@ -55,3 +55,37 @@ jobs:
 
       - name: Demo 端到端冒烟
         run: node examples/demo.mjs "$RUNNER_TEMP/demo-smoke" --force
+
+  cross-platform:
+    name: Cross-platform smoke (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Harness gates
+        run: npm run check
+
+      - name: Core unit tests
+        shell: bash
+        run: |
+          node --test tests/init-template.test.mjs tests/adapters.test.mjs \
+            tests/change.test.mjs tests/template-status.test.mjs \
+            tests/template-update.test.mjs tests/import-rules.test.mjs \
+            tests/verify.test.mjs
+
+      - name: Full test suite (macOS)
+        if: runner.os == 'macOS'
+        run: npm test
+
+      - name: Demo smoke
+        run: node examples/demo.mjs --force
