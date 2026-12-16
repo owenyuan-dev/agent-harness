@@ -1,0 +1,43 @@
+# Tool Matrix
+
+> `ADAPTER_REGISTRY` and `TOOL_DIRS` are the source of truth. Update this table when adapter behavior changes.
+
+## Entries, skills, and subagents
+
+| Tool | Rules entry | Skills location | Subagents | Mode |
+| :--- | :--- | :--- | :--- | :--- |
+| Claude Code | reads `AGENTS.md` natively | `.claude/skills/<name>/SKILL.md` | `.claude/agents/*.md` | mirror |
+| Codex CLI | reads `AGENTS.md` natively | `.agents/skills/<name>/SKILL.md` | Codex-native mechanism | native |
+| Cursor | `.cursor/rules/ai-harness.mdc` | `.cursor/skills/<name>/SKILL.md` | `.cursor/agents/*.md` | entry + mirror |
+| GitHub Copilot | `.github/copilot-instructions.md` | `.github/skills/<name>/SKILL.md` | `.github/agents/*.md` | entry + mirror |
+| CodeBuddy | reads `AGENTS.md` as source | `.codebuddy/skills/<name>/SKILL.md` | `.codebuddy/agents/*.md` | mirror |
+| Trae | reads `AGENTS.md` as source | `.trae/skills/<name>/SKILL.md` | `.trae/agents/*.md` | mirror |
+| OpenCode | reads `AGENTS.md` natively | `.opencode/skills/<name>/SKILL.md` | `.opencode/agents/*.md` | mirror |
+| Gemini CLI | reads `AGENTS.md` natively | `.gemini/skills/<name>/SKILL.md` | no file-based subagents | mirror |
+| Cline | reads `AGENTS.md` natively | `.cline/skills/<name>/SKILL.md` | no file-based subagents | mirror |
+
+## Deterministic gates
+
+| Tool | Default hooks | Universal fallback |
+| :--- | :--- | :--- |
+| Claude Code | four-stage hooks in `.claude/settings.json` | `--git-hooks` or CI |
+| Other tools | no built-in hooks | `--git-hooks` or `npm run ai:verify -- --all` in CI |
+
+The gate scripts are shared: `pre-tool-guard.mjs`, `scan-sensitive.mjs`, `post-edit-check.mjs`, `stop-validate.mjs`. Non-Claude tools get the same blocking logic through `ai:verify` or a pre-commit hook.
+
+## Verify
+
+```bash
+node init-template.mjs /tmp/ai-template-tools \
+  --preset=frontend-web --tools=claude,opencode,gemini,cline --yes --setup
+
+node scripts/ai-hooks/sync-adapters.mjs \
+  --require-claude --require-opencode --require-gemini --require-cline
+```
+
+## Related
+
+- `shared/scripts/ai-hooks/setup-adapters.mjs` — entry and mirror generation.
+- `shared/scripts/ai-hooks/sync-adapters.mjs` — drift checks.
+- `skills.sh.json` — discovery paths for `npx skills add`.
+- [中文工具矩阵](./TOOL-MATRIX.md)
