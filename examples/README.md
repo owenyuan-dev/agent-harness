@@ -1,5 +1,7 @@
 # 示例与 30 秒 Demo
 
+[English](./README.en.md) | 简体中文
+
 `demo.mjs` 是一个零依赖（仅 Node 内置模块）的演示脚本：生成一个最小目标工程，接入 harness，跑通全套自检，产出**可直接复制为真实项目起点**的目录。
 
 ## 用法
@@ -13,6 +15,14 @@ node examples/demo.mjs ./my-app frontend-web --force
 
 node init-template.mjs --list-presets   # 查看可用 preset 与成熟度
 ```
+
+## 场景示例（Gallery）
+
+| 场景 | 命令 | 验证重点 |
+| :--- | :--- | :--- |
+| 前端 Web | `node examples/demo.mjs /tmp/demo-frontend frontend-web --force` | React/Next.js Flavor、Claude Hooks、adapter 一致性 |
+| Python 后端 | `node examples/demo.mjs /tmp/demo-python backend-python --force` | FastAPI / RAG / MCP Flavor、无根 package.json 的脚本路径 |
+| 全栈多工具 | `node examples/demo.mjs /tmp/demo-fullstack fullstack-react-node --tools=claude,cursor,copilot --force` | 契约同步、Cursor/Copilot Skills 镜像、三工具 doctor |
 
 ## 它做了什么
 

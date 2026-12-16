@@ -21,6 +21,7 @@
 - 新增 changes v2 单测，测试总数达到 74 项。
 - 新增 `docs/index.html` 静态文档站首版（零构建、无站点框架），可直接由 GitHub Pages 以 `/docs` 目录托管。
 - 新增英文核心文档：`QUICKSTART.en.md`、`docs/ARCHITECTURE.en.md`、`docs/TOOL-MATRIX.en.md`、`docs/PLAYBOOK.en.md`。
+- `examples/demo.mjs` 支持 `--tools` / `--profile`；新增中英文 examples gallery（前端 / Python 后端 / 全栈多工具）。
 
 ## [0.4.0] - 2026-12-16
 
