@@ -78,6 +78,13 @@ const MOTHER_REPO_ONLY_SCRIPTS = new Set([
   'install-global-skills.mjs',
 ]);
 
+const MINIMAL_SCRIPTS = new Set([
+  'ai-hooks',
+  'check-ai-rules.mjs',
+  'change.mjs',
+  'template-status.mjs',
+]);
+
 const FLAVOR_OPTIONS = [
   { key: '1', name: 'react-nextjs', desc: 'React 19 + Next.js 16 / Vite SPA（App Router + TanStack Query + Zustand）' },
   { key: '2', name: 'vue-admin', desc: 'Vue 3.5 + Naive UI 中后台与 Shadow DOM 可嵌入挂件（Pinia + Alova）' },
@@ -478,7 +485,7 @@ function copyShared(profile, tools, flavors, plugins, enhancements = []) {
   for (const entry of fs.readdirSync(scriptsSrc, { withFileTypes: true })) {
     if (MOTHER_REPO_ONLY_SCRIPTS.has(entry.name)) continue;
     if (profile === 'minimal') {
-      if (entry.name === 'ai-hooks' || entry.name === 'check-ai-rules.mjs' || entry.name.startsWith('contract-sync.')) {
+      if (MINIMAL_SCRIPTS.has(entry.name) || entry.name.startsWith('contract-sync.')) {
         copyEntry(path.join(scriptsSrc, entry.name), path.join(TARGET, 'scripts', entry.name), false, true);
       }
     } else if (profile === 'standard') {
@@ -642,7 +649,7 @@ function wireGitPreCommitHook() {
 # 由 ai-template 生成：提交前执行确定性硬门禁（密钥 / 生成物 / 破坏性 DDL）
 # 启用方式：git config core.hooksPath .githooks
 set -e
-node scripts/ai-hooks/post-edit-check.mjs
+node scripts/ai-hooks/verify.mjs
 `;
   if (fs.existsSync(hookPath) && !FORCE) {
     console.log('  跳过(已存在): .githooks/pre-commit');

@@ -77,6 +77,8 @@ cd /path/to/your-project
 npm run ai:setup-adapters   # 按 stack-profile.json 的 tools 派生工具入口（加 -- --sync-memory 镜像记忆）
 npm run ai:doctor           # 一键体检（Node / AGENTS.md / 四阶段 Hooks / Adapter / 规则防漂移）
 npm run check               # 校验 Adapter 一致性与规则防漂移
+npm run ai:verify           # 提交前通用硬门禁（非 Claude 工具与 CI 兜底）
+npm run ai:change:new demo  # 新建轻量变更单；validate / archive 见 changes/README.md
 ```
 
 > 可选全局复用：`npm run ai:install-global-skills` 把通用 Skill 软链到 `~/.agents/skills`、`~/.claude/skills`、`~/.codebuddy/skills`，详见 [docs/EXTERNAL-SKILLS.md](./docs/EXTERNAL-SKILLS.md)。

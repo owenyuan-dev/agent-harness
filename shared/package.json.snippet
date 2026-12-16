@@ -6,12 +6,20 @@
     "check:rules": "node scripts/check-ai-rules.mjs",
     "ai:metrics": "node scripts/ai-hooks/ai-metrics.mjs",
     "ai:roi": "node scripts/ai-roi-report.mjs",
+    "ai:verify": "node scripts/ai-hooks/verify.mjs",
+    "ai:change:new": "node scripts/change.mjs new",
+    "ai:change:validate": "node scripts/change.mjs validate",
+    "ai:change:archive": "node scripts/change.mjs archive",
+    "ai:change:list": "node scripts/change.mjs list",
+    "ai:status": "node scripts/template-status.mjs",
+    "ai:outdated": "node scripts/template-status.mjs --outdated",
+    "check:changes": "node scripts/change.mjs validate --all",
     "ai:memory-pull": "node scripts/ai-hooks/sync-memory.mjs",
     "ai:memory-check": "node scripts/ai-hooks/sync-memory.mjs --check",
     "scan:project": "node scripts/scan-project.mjs",
     "check:contract": "node scripts/contract-check.mjs --config scripts/contract-check.manifest.json",
     "sync:contract": "node scripts/contract-sync.mjs",
     "check:contract:sync": "node scripts/contract-sync.mjs --check",
-    "check": "npm run check:adapters && npm run check:rules"
+    "check": "npm run check:adapters && npm run check:rules && npm run check:changes"
   }
 }

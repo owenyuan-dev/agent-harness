@@ -39,6 +39,17 @@ After generation:
 ```bash
 npm run ai:doctor
 npm run check
+npm run ai:verify
+npm run ai:verify -- --all
+```
+
+Medium/high-risk work uses a lightweight change spec:
+
+```bash
+npm run ai:change:new auth-token
+npm run ai:change:validate --all
+npm run ai:change:archive auth-token
+npm run ai:status
 ```
 
 ## Architecture
@@ -76,6 +87,7 @@ See `docs/TOOL-MATRIX.md` for per-tool file locations, and `docs/ARCHITECTURE.md
 
 - `skills.sh.json` exposes all skill containers to `npx skills add`.
 - `npm test` and CI cover initialization, adapters, hooks, and contract sync.
+- `npm run ai:verify` gives non-Claude tools and CI the same hard gates as Claude hooks.
 - Generated projects keep their own `.agents/project`, `.agents/memory`, and `.agents/changes` across upgrades.
 
 ## License
