@@ -193,10 +193,10 @@
 
 | 状态 | 事项 |
 | :--- | :--- |
-| Done | P0/P1 Harness 能力（提交 89e2dad）；65 项单测；多工具 smoke |
-| Review | 本路线图与 README 双语文档链接（未提交） |
-| Doing | v0.4.0 发布准备：范围冻结、版本号、CHANGELOG |
-| Backlog | 迁移/锁文件、安装器拆模块、3 个适配器、Spec v2、文档站、跨平台测试 |
+| Done | v0.4.0 发布（tag + Release 资产 + Node 20/22/24 CI）；`ai:import` / `ai:convert`；68 项单测 |
+| Review | 无 |
+| Doing | S1 剩余：manifest v2 内容哈希、`ai:update` / `ai:outdated` 完整化 |
+| Backlog | 安装器拆模块、OpenCode/Gemini CLI/Cline 适配器、Spec v2、文档站、跨平台测试 |
 | Blocked | 无 |
 
 **更新规则**
@@ -204,3 +204,10 @@
 - 每周五更新一次看板；任务状态只认仓库证据（commit、PR、命令输出），不认口头完成。
 - 进入 Doing 前必须建变更单；Done 必须附验收命令与结果。
 - 迭代评审若发现范围超载，优先砍 P1，不砍发布门禁。
+
+## 15. 完成记录
+
+| 日期 | 内容 | 证据 |
+| :--- | :--- | :--- |
+| 2026-12-16 | v0.4.0 发布工程 | tag `v0.4.0`；Release 资产 `ai-template-0.4.0.tgz` + `SHA256SUMS`；CI Node 20/22/24 全绿 |
+| 2026-12-16 | 迁移与格式转换 | `ai:import` / `ai:convert`；生成项目 dry-run smoke 通过；68 项单测全绿 |

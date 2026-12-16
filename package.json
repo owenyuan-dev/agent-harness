@@ -51,6 +51,8 @@
     "ai:change:validate": "node shared/scripts/change.mjs validate",
     "ai:change:archive": "node shared/scripts/change.mjs archive",
     "ai:change:list": "node shared/scripts/change.mjs list",
+    "ai:import": "node shared/scripts/import-rules.mjs",
+    "ai:convert": "node shared/scripts/import-rules.mjs convert",
     "check:changes": "node shared/scripts/change.mjs validate --all",
     "sync:contract": "node shared/scripts/contract-sync.mjs",
     "check:contract:sync": "node shared/scripts/contract-sync.mjs --check",

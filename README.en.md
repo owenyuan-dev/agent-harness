@@ -52,6 +52,14 @@ npm run ai:change:archive auth-token
 npm run ai:status
 ```
 
+Existing projects can import legacy rules before or after initialization:
+
+```bash
+npm run ai:import -- --dry-run
+npm run ai:import
+npm run ai:convert -- --from=cursor --to=agents
+```
+
 ## Architecture
 
 ```text
