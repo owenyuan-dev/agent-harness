@@ -7,6 +7,7 @@
  *
  * 用法：
  *   node scripts/change.mjs new <slug>
+ *   node scripts/change.mjs new <slug> --full   # 追加 design.md + specs/
  *   node scripts/change.mjs validate [<slug>|--all] [--json]
  *   node scripts/change.mjs archive <slug>
  *   node scripts/change.mjs list [--json]
@@ -30,6 +31,7 @@ const JSON_OUT = process.argv.includes('--json');
 const ARGS = process.argv.slice(2).filter(a => a !== '--json' && !a.startsWith('--cwd='));
 const COMMAND = ARGS[0];
 const SLUG = ARGS[1];
+const FULL = ARGS.includes('--full');
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const REQUIRED_PROPOSAL_SECTIONS = [
@@ -78,6 +80,13 @@ function validateOne(slug, { requireChecked = false } = {}) {
 
   const proposal = readIfExists(path.join(dir, 'proposal.md'));
   const tasks = readIfExists(path.join(dir, 'tasks.md'));
+  const design = readIfExists(path.join(dir, 'design.md'));
+  const specsDir = path.join(dir, 'specs');
+  const specFiles = fs.existsSync(specsDir)
+    ? fs.readdirSync(specsDir, { withFileTypes: true })
+      .filter(e => e.isFile() && e.name.endsWith('.md'))
+      .map(e => path.join(specsDir, e.name))
+    : [];
   if (!proposal) issues.push('缺少 proposal.md');
   if (!tasks) issues.push('缺少 tasks.md');
 
@@ -87,7 +96,21 @@ function validateOne(slug, { requireChecked = false } = {}) {
   if (tasks && !/^##\s+验收/m.test(tasks)) issues.push('tasks.md 缺少章节: ## 验收');
   if (tasks && !/^\s*-\s+\[[ xX]\]/m.test(tasks)) issues.push('tasks.md 至少需要一条可勾选任务');
   if (tasks && !/Verify\s*[:：]/i.test(tasks)) issues.push('tasks.md 至少需要一条 Verify 命令');
-  if (/\bTBD\b|\bTODO\b/.test(`${proposal}\n${tasks}`)) issues.push('仍存在 TBD/TODO 占位符');
+  if (design) {
+    if (!/^##\s+方案/m.test(design)) issues.push('design.md 缺少章节: ## 方案');
+    if (!/^##\s+风险/m.test(design)) issues.push('design.md 缺少章节: ## 风险');
+  }
+  for (const file of specFiles) {
+    const rel = path.relative(dir, file);
+    const content = readIfExists(file);
+    const hasDelta = /^##\s+(ADDED|MODIFIED|REMOVED)\b/im.test(content);
+    const hasRequirement = /^###\s+Requirement\s*:/im.test(content);
+    if (!hasDelta) issues.push(`${rel} 缺少 ADDED / MODIFIED / REMOVED 增量章节`);
+    if (!hasRequirement) issues.push(`${rel} 缺少 ### Requirement: 条目`);
+  }
+  if (/\bTBD\b|\bTODO\b/.test([proposal, tasks, design, ...specFiles.map(readIfExists)].join('\n'))) {
+    issues.push('仍存在 TBD/TODO 占位符');
+  }
   if (requireChecked && /^\s*-\s+\[ \]/m.test(tasks)) issues.push('仍有未完成任务，不能归档');
 
   return issues;
@@ -125,7 +148,32 @@ TBD
 - [ ] 验收标准
   Verify: \`<command>\`
 `);
-  console.log(`✓ 已创建 .agents/changes/${SLUG}/（proposal.md + tasks.md）`);
+  if (FULL) {
+    fs.writeFileSync(path.join(dir, 'design.md'), `# ${SLUG} — 技术设计
+
+## 方案
+TBD
+
+## 取舍
+TBD
+
+## 风险
+TBD
+`);
+    fs.mkdirSync(path.join(dir, 'specs'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'specs', 'requirements.md'), `# ${SLUG} — 需求增量
+
+## ADDED Requirements
+
+### Requirement: TBD
+TBD
+
+## MODIFIED Requirements
+
+## REMOVED Requirements
+`);
+  }
+  console.log(`✓ 已创建 .agents/changes/${SLUG}/（proposal.md + tasks.md${FULL ? ' + design.md + specs/' : ''}）`);
 }
 
 function cmdValidate() {
@@ -214,6 +262,7 @@ switch (COMMAND) {
   default:
     console.log(`用法:
   change new <slug>
+  change new <slug> --full
   change validate [<slug>|--all] [--json]
   change archive <slug>
   change list [--json]`);

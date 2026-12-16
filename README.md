@@ -62,6 +62,7 @@ npm run check:contract:sync   # 未启用契约同步时软跳过
 npm run ai:verify                 # 提交前通用硬门禁（密钥 / 生成物 / 破坏性 DDL）
 npm run ai:verify -- --all        # CI 全量扫描已跟踪文件
 npm run ai:change:new auth-token  # 新建轻量变更单（proposal.md + tasks.md）
+npm run ai:change:new auth-token -- --full  # 追加 design.md + specs/ 需求增量
 npm run ai:change:validate --all  # 校验所有进行中的变更单
 npm run ai:change:archive auth-token  # 任务全部完成后归档并更新索引
 npm run ai:status                 # 查看托管文件 clean / modified / pending-merge

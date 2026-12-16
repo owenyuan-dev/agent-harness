@@ -195,8 +195,8 @@
 | :--- | :--- |
 | Done | v0.4.0 发布；`ai:import` / `ai:convert`；manifest schema v2 + `ai:update`；严格 CLI / `--json` / `--diff`；adapter registry 单一事实源；OpenCode / Gemini CLI / Cline 适配器；73 项单测 |
 | Review | 无 |
-| Doing | S4：changes v2（design.md / specs 增量）与生成项目 CI 模板 |
-| Backlog | 能力矩阵自动生成、文档站、跨平台测试 |
+| Doing | S4 剩余：GitHub Pages 文档站首版 |
+| Backlog | 能力矩阵自动生成、跨平台测试、英文核心文档 |
 | Blocked | 无 |
 
 **更新规则**
@@ -214,3 +214,4 @@
 | 2026-12-16 | 锁文件与更新闭环 | manifest schema v2；`ai:update --check/--dry-run/--print-command`；漂移检查单测通过 |
 | 2026-12-16 | CLI 与 Adapter 单一事实源 | 严格参数 / `--json` / `--diff`；registry 由 init/setup/sync 共用；72 项单测全绿 |
 | 2026-12-16 | 三个开源适配器 | OpenCode / Gemini CLI / Cline；生成项目 smoke 与 `sync-adapters` 校验；73 项单测全绿 |
+| 2026-12-16 | changes v2 | `design.md` + `specs/` 增量；ADDED/MODIFIED/REMOVED 校验；74 项单测全绿 |

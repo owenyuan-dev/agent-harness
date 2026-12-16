@@ -17,6 +17,8 @@
 - 新增严格参数、`--json`、`--diff` 单测，测试总数达到 72 项。
 - 新增 OpenCode（`.opencode/skills` + `.opencode/agents`）、Gemini CLI（`.gemini/skills`）与 Cline（`.cline/skills`）适配器，三者均原生读取 `AGENTS.md`。
 - 新增三工具生成项目 smoke 与 `sync-adapters` 漂移校验，测试总数达到 73 项。
+- changes v2：`ai:change:new --full` 可生成 `design.md` 与 `specs/requirements.md`；validate 支持 ADDED / MODIFIED / REMOVED 与 `### Requirement:` 校验。
+- 新增 changes v2 单测，测试总数达到 74 项。
 
 ## [0.4.0] - 2026-12-16
 
