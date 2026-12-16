@@ -4,14 +4,18 @@
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-16
+
+### Added
+- 新增 `docs/CATALOG.md` 自动生成与 `check:catalog` 门禁，覆盖全部 37 个 Skill（82 项单测）。
+- Pages workflow 保留 `ENABLE_PAGES` 开关；`GITHUB_TOKEN` 无权创建 Pages 站点，需仓库管理员在设置中启用。
+
 ## [0.9.0] - 2026-12-16
 
 ### Added
 - 新增 `--list-tools`（支持 `--json`）与 `--no-ci`；工具列表直接来自 adapter registry，CI 模板可按需关闭（79 项单测）。
 - 抽出 `shared/lib/install-content.mjs`，`init-template.mjs` 从 997 行降至 837 行。
 - 新增第三方扩展机制：`ai:extension:validate/add/list/remove`，只安装 Skills 与规则，记录到 `.agents/extensions/installed.json`（79 项单测）。
-- 新增 `docs/CATALOG.md` 自动生成与 `check:catalog` 门禁，覆盖全部 37 个 Skill（82 项单测）。
-- Pages workflow 保留 `ENABLE_PAGES` 开关；`GITHUB_TOKEN` 无权创建 Pages 站点，需仓库管理员在设置中启用。
 
 ## [0.8.1] - 2026-12-16
 
