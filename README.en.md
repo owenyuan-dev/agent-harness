@@ -2,7 +2,7 @@
 
 > A compact `AGENTS.md` (≤50 lines) + flat `.agents/skills/` + deterministic hard gates, assembled per stack with zero runtime dependencies.
 
-[简体中文](./README.md) | English
+[简体中文](./README.md) | English | [Docs](https://yosancheng.github.io/ai-template/)
 
 ## Why
 
