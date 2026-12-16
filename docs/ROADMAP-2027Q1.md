@@ -3,7 +3,7 @@
 > 编制日期：2026-12-16
 > 基线版本：v0.3.0 + 已合并的 P0/P1（提交 89e2dad）
 > 文档定位：本季度唯一的排期事实源；迭代评审后更新，不另建重复路线图。
-> 当前状态：v0.9.0 已准备发布；Q3 起步项完成；Pages 启用仍待仓库设置。
+> 当前状态：v0.9.0 已发布；Q3 起步项完成；Pages 启用仍待仓库设置。
 
 ## 0. 后续处理（立即执行，2026-12-17 ~ 12-31）
 
@@ -222,6 +222,7 @@
 | 2026-12-16 | 工具矩阵自动生成 | `gen-tool-matrix.mjs` + `check:tool-matrix`；中英文矩阵零漂移；76 项单测全绿 |
 | 2026-12-16 | Q2 安装器与扩展硬化 | file-ops 抽离、Windsurf/Zed、extensions.json、skills 发现、英文运维文档、Pages workflow |
 | 2026-12-16 | v0.8.1 修复发布 | Windows 路径与 CRLF 修复；Linux/Windows/macOS CI 全绿；Release 资产已上传 |
+| 2026-12-16 | v0.9.0 发布 | `--list-tools` / `--no-ci`、install-content 拆分、第三方扩展机制；81 项单测 |
 
 ## 16. Q1 复盘与 Q2 候选
 
