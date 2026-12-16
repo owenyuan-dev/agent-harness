@@ -11,6 +11,7 @@
 - 新增 Windsurf（`.windsurf/skills`）与 Zed（原生 `.agents/skills`）适配器，工具总数达到 11；新增 smoke（77 项单测）。
 - 新增 `extensions.json` 自动生成与 `check:extensions` 门禁，统一暴露 flavors / enhancements / plugins 的路径、Skills、规则与 preset（78 项单测）。
 - CI 增加 `skills` CLI advisory job，真实验证 `npx skills add . --list` 可发现全部 Skill（当前 37 个）。
+- 新增英文运维文档：`docs/CHECKLIST.en.md`、`docs/EXTENDING.en.md`、`docs/EXTERNAL-SKILLS.en.md`。
 
 ## [0.7.0] - 2026-12-16
 
