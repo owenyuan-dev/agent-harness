@@ -49,6 +49,10 @@
 
 ## 可选：管理员用 CLI 配置
 
+## 可选：文档助手
+
+文档站默认不加载外部助手。需要启用 AI 问答与联系表单时，按 [ASSISTANT.md](./ASSISTANT.md) 填写 `assets/docs-assistant.config.js`；未配置时脚本自动跳过，静态搜索保持可用。
+
 拥有仓库管理员权限且已登录 `gh` 时，可以：
 
 ```bash

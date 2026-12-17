@@ -936,6 +936,15 @@
     "text": "QUICKSTART.md — 3 步快速接入与常用参数速查 PLAYBOOK.md — 5 个日常高频端到端实战剧本 EXTENDING.md — 在项目内定制私有 Skill 或向母仓贡献新 Flavor / Plugin TOOL MATRIX.md — 各工具入口、Skills 落点与硬门禁能力矩阵"
   },
   {
+    "title": "可选：文档站 AI 助手接入",
+    "section": "Overview",
+    "path": "docs/ASSISTANT.md",
+    "category": "other",
+    "anchor": "",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ASSISTANT.md",
+    "text": "文档站默认不加载任何外部助手。需要启用时，填写 docs/assets/docs assistant.config.js 并在页面中引入两个脚本（已预置在 HTML 中）： widgetKey 只能是公开 Widget Key，禁止使用管理员密钥。 globalName 是挂件脚本暴露的全局对象名；不同实现可替换。 未填写时 docs assistant.js 与 docs ai search.js 会直接跳过，静态搜索不受影响。 确保服务端 CORS 允许 https://harness.owenyuan.dev。 search.html / search.zh CN.html 会自动出现 “Ask AI / AI 问答” 按钮；结果附带来源链接。"
+  },
+  {
     "title": "Skill Catalog",
     "section": "Overview",
     "path": "docs/CATALOG.md",
@@ -1774,12 +1783,12 @@
   },
   {
     "title": "GitHub Pages 设置指南",
-    "section": "可选：管理员用 CLI 配置",
+    "section": "可选：文档助手",
     "path": "docs/PAGES-SETUP.md",
     "category": "other",
-    "anchor": "可选管理员用-cli-配置",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PAGES-SETUP.md#可选管理员用-cli-配置",
-    "text": "拥有仓库管理员权限且已登录 gh 时，可以： 普通 GITHUB TOKEN 不具备创建 Pages 站点的权限，因此不能只靠 workflow 自动完成这一步。"
+    "anchor": "可选文档助手",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PAGES-SETUP.md#可选文档助手",
+    "text": "文档站默认不加载外部助手。需要启用 AI 问答与联系表单时，按 ASSISTANT.md 填写 assets/docs assistant.config.js；未配置时脚本自动跳过，静态搜索保持可用。 拥有仓库管理员权限且已登录 gh 时，可以： 普通 GITHUB TOKEN 不具备创建 Pages 站点的权限，因此不能只靠 workflow 自动完成这一步。"
   },
   {
     "title": "Playbook",

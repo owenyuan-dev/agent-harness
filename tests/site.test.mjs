@@ -57,3 +57,21 @@ test('English and Chinese HTML pages cross-link and declare hreflang', () => {
     assert.match(zhHtml, /hreflang="en"/);
   }
 });
+
+test('docs assistant is opt-in and assets are syntactically valid', () => {
+  for (const file of ['docs-assistant.js', 'docs-ai-search.js', 'docs-assistant.config.js']) {
+    const source = fs.readFileSync(path.join(DOCS, 'assets', file), 'utf-8');
+    assert.doesNotThrow(() => new Function(source), `${file} has invalid syntax`);
+  }
+  const config = fs.readFileSync(path.join(DOCS, 'assets', 'docs-assistant.config.js'), 'utf-8');
+  assert.match(config, /widgetKey:\s*''/);
+  assert.match(config, /apiBase:\s*''/);
+  for (const page of ['index.html', 'search.zh-CN.html']) {
+    const html = fs.readFileSync(path.join(DOCS, page), 'utf-8');
+    assert.match(html, /assets\/docs-assistant\.js/);
+  }
+  for (const page of ['search.html', 'search.zh-CN.html']) {
+    const html = fs.readFileSync(path.join(DOCS, page), 'utf-8');
+    assert.match(html, /assets\/docs-ai-search\.js/);
+  }
+});
