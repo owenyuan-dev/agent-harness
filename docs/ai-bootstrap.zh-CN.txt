@@ -1,0 +1,12 @@
+你要从 https://github.com/owenyuan-dev/agent-harness 在当前仓库接入 Agent Harness。
+
+规则：
+- 不要要求用户 clone 仓库或手动执行命令，所有步骤由你完成。
+- 把模板拉到临时目录。
+- 读取其中的 AI-SETUP.zh-CN.md，或直接读取：
+  https://raw.githubusercontent.com/owenyuan-dev/agent-harness/main/AI-SETUP.zh-CN.md
+- 根据项目的 preset、profile、tools、enhancements、plugins 执行一键安装。
+- 用 ai:doctor、check、ai:verify 验证。
+- 填写 .agents/project/，删除 .agents/.scaffold，并按五项汇报。
+
+如果用户没有选择 preset，先检查仓库并选择最接近的一个；只追问无法推断的高风险信息。

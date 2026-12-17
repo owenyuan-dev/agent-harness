@@ -39,3 +39,20 @@ test('HTML pages share a consistent top-level navigation', () => {
   assert.match(catalog, /href="\.\/CATALOG\.md"/);
   assert.match(docs, /href="\.\/catalog\.html"/);
 });
+
+test('English and Chinese HTML pages cross-link and declare hreflang', () => {
+  const pairs = [
+    ['index.html', 'index.zh-CN.html'],
+    ['catalog.html', 'catalog.zh-CN.html'],
+    ['docs.html', 'docs.zh-CN.html'],
+    ['search.html', 'search.zh-CN.html'],
+  ];
+  for (const [en, zh] of pairs) {
+    const enHtml = fs.readFileSync(path.join(DOCS, en), 'utf-8');
+    const zhHtml = fs.readFileSync(path.join(DOCS, zh), 'utf-8');
+    assert.match(enHtml, new RegExp(`href="\\./${zh.replace('.', '\\.')}"`), `${en} missing ${zh} link`);
+    assert.match(zhHtml, new RegExp(`href="\\./${en.replace('.', '\\.')}"`), `${zh} missing ${en} link`);
+    assert.match(enHtml, /hreflang="zh-CN"/);
+    assert.match(zhHtml, /hreflang="en"/);
+  }
+});

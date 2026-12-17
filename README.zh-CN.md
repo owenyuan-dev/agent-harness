@@ -1,6 +1,6 @@
 # Agent Harness — Multi-Stack AI Engineering Harness
 
-[English](./README.md) | 简体中文 | [文档站](https://owenyuan-dev.github.io/agent-harness/)
+[English](./README.md) | 简体中文 | [文档站](https://owenyuan-dev.github.io/agent-harness/index.zh-CN.html)
 
 > 一份精简 `AGENTS.md`（≤50 行）+ 一级平铺 AAIF `.agents/skills/` + 开箱即用的确定性硬门禁 Hooks，按需装配 `profile` 与 `tools`，零运行时依赖。
 
@@ -121,7 +121,7 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 - [docs/CATALOG.md](./docs/CATALOG.md) / [docs/catalog.html](./docs/catalog.html) — 自动生成的 37 个 Skill 目录与交互式搜索页
 - [docs/ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md) — 后续处理、季度排期与已定决策
 - [docs/GOOD-FIRST-ISSUES.md](./docs/GOOD-FIRST-ISSUES.md) — 可认领的新手任务
-- [docs/LAUNCH.md](./docs/LAUNCH.md) — GitHub description/topics、社交预览图与发布帖
+- [docs/LAUNCH.zh-CN.md](./docs/LAUNCH.zh-CN.md) — GitHub description/topics、社交预览图与中文发布帖
 - [QUICKSTART.md](./QUICKSTART.md) / [Architecture](./docs/ARCHITECTURE.en.md) / [Tool matrix](./docs/TOOL-MATRIX.en.md) / [Playbook](./docs/PLAYBOOK.en.md) — 英文核心文档
 - [docs/EXTENDING.md](./docs/EXTENDING.md) — 项目内无冲突定制与母仓 Flavor / Plugin 扩展指南
 - [TEAM_USAGE.md](./TEAM_USAGE.md) — 团队研发日常协作手册

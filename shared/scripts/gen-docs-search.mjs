@@ -112,6 +112,42 @@ entries.push({
   url: './catalog.html',
   text: 'search all skills by name description flavor container',
 });
+entries.push({
+  title: 'Agent Harness 首页',
+  section: '站点导航',
+  path: 'docs/index.zh-CN.html',
+  category: 'site',
+  anchor: '',
+  url: './index.zh-CN.html',
+  text: '多技术栈 AI 工程底座 quickstart 快速开始 工具 文档',
+});
+entries.push({
+  title: '文档导航（中文）',
+  section: '站点导航',
+  path: 'docs/docs.zh-CN.html',
+  category: 'site',
+  anchor: '',
+  url: './docs.zh-CN.html',
+  text: '快速开始 核心概念 运维 扩展 社区',
+});
+entries.push({
+  title: 'Skill 目录（中文）',
+  section: '搜索',
+  path: 'docs/catalog.zh-CN.html',
+  category: 'site',
+  anchor: '',
+  url: './catalog.zh-CN.html',
+  text: '按名称 描述 Flavor 搜索全部 Skills',
+});
+entries.push({
+  title: '搜索（中文）',
+  section: '搜索',
+  path: 'docs/search.zh-CN.html',
+  category: 'site',
+  anchor: '',
+  url: './search.zh-CN.html',
+  text: '搜索文档标题与正文 分类 排序',
+});
 
 const rendered = JSON.stringify(entries, null, 2) + '\n';
 const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf-8').replace(/\r\n/g, '\n') : '';

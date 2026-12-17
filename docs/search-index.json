@@ -118,6 +118,15 @@
   },
   {
     "title": "Changelog",
+    "section": "[Unreleased]",
+    "path": "CHANGELOG.md",
+    "category": "community",
+    "anchor": "unreleased",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/CHANGELOG.md#unreleased",
+    "text": "Added 中英文双站：index/docs/catalog/search 增加 .zh CN.html 版本，页面互链并声明 hreflang。 新增中文零克隆提示词 docs/ai bootstrap.zh CN.txt 与中文发布帖 docs/LAUNCH.zh CN.md。"
+  },
+  {
+    "title": "Changelog",
     "section": "[0.12.0] - 2026-12-17",
     "path": "CHANGELOG.md",
     "category": "community",
@@ -636,7 +645,7 @@
     "category": "other",
     "anchor": "文档导航",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/README.zh-CN.md#文档导航",
-    "text": "QUICKSTART.md — 3 步快速接入与装配参数速查 docs/ARCHITECTURE.md — Harness 架构原理、AAIF 渐进披露与四阶段确定性 Hooks 闭环 docs/PLAYBOOK.md — 5 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级） docs/docs.html — 文档站统一导航页（快速开始 / 核心概念 / 运维 / 社区） docs/search.html — 全站文档搜索（Markdown 标题与正文） docs/PAGES SETUP.md — GitHub Pages 启用与 ENABLE PAGES 设置步骤 docs/CATALOG.md / docs/catalog.html — 自动生成的 37 个 Skill 目录与交互式搜索页 docs/ROADMAP 2027Q1.md — 后续处理、季度排期与已定决策 docs/GOOD FIRST ISSUES.md — 可认领的新手任务 docs/LAUNCH.md — GitHub description/topics、社交预览图与发布帖 QUICKSTART.md / Architecture / Tool matrix / Playbook — 英文核心文档 docs/EXTENDING.md — 项目内无冲突定制与母仓 Flavor / Plugin 扩展指南 TEAM USAGE.md — 团队研发日常协作手册 docs/CHECKLIST.md — 接入检查与项目事实源清单 docs/MIGRATION 2026.md — 旧版模板升级与 archive/v1 legacy 归档找回指南 flavors/README.md — Flavor 矩阵与组合配方 enhancements/README.md — 5 大可选增强包说明与启用条件 starters/fullstack saas/README.md — 可选 Monorepo Starter 蓝图 CONTRIBUTING.md / SECURITY.md / CHANGELOG.md"
+    "text": "QUICKSTART.md — 3 步快速接入与装配参数速查 docs/ARCHITECTURE.md — Harness 架构原理、AAIF 渐进披露与四阶段确定性 Hooks 闭环 docs/PLAYBOOK.md — 5 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级） docs/docs.html — 文档站统一导航页（快速开始 / 核心概念 / 运维 / 社区） docs/search.html — 全站文档搜索（Markdown 标题与正文） docs/PAGES SETUP.md — GitHub Pages 启用与 ENABLE PAGES 设置步骤 docs/CATALOG.md / docs/catalog.html — 自动生成的 37 个 Skill 目录与交互式搜索页 docs/ROADMAP 2027Q1.md — 后续处理、季度排期与已定决策 docs/GOOD FIRST ISSUES.md — 可认领的新手任务 docs/LAUNCH.zh CN.md — GitHub description/topics、社交预览图与中文发布帖 QUICKSTART.md / Architecture / Tool matrix / Playbook — 英文核心文档 docs/EXTENDING.md — 项目内无冲突定制与母仓 Flavor / Plugin 扩展指南 TEAM USAGE.md — 团队研发日常协作手册 docs/CHECKLIST.md — 接入检查与项目事实源清单 docs/MIGRATION 2026.md — 旧版模板升级与 archive/v1 legacy 归档找回指南 flavors/README.md — Flavor 矩阵与组合配方 enhancements/README.md — 5 大可选增强包说明与启用条件 starters/fullstack saas/README.md — 可选 Monorepo Starter 蓝图 CONTRIBUTING.md / SECURITY.md / CHANGELOG.md"
   },
   {
     "title": "Agent Harness — Multi-Stack AI Engineering Harness",
@@ -1446,7 +1455,7 @@
     "category": "other",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.md",
-    "text": "Distribution assets for agent harness v0.11.2. Copy the GitHub metadata, upload the social preview, then publish one of the posts below."
+    "text": "Distribution assets for agent harness v0.12.0. Copy the GitHub metadata, upload the social preview, then publish one of the posts below. 中文版：LAUNCH.zh CN.md"
   },
   {
     "title": "Launch Kit",
@@ -1518,7 +1527,7 @@
     "category": "other",
     "anchor": "links",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.md#links",
-    "text": "Repository: https://github.com/owenyuan dev/agent harness Docs: https://owenyuan dev.github.io/agent harness/ Skill catalog: https://owenyuan dev.github.io/agent harness/catalog.html Search: https://owenyuan dev.github.io/agent harness/search.html Latest release: https://github.com/owenyuan dev/agent harness/releases/tag/v0.11.2"
+    "text": "Repository: https://github.com/owenyuan dev/agent harness Docs: https://owenyuan dev.github.io/agent harness/ Skill catalog: https://owenyuan dev.github.io/agent harness/catalog.html Search: https://owenyuan dev.github.io/agent harness/search.html Latest release: https://github.com/owenyuan dev/agent harness/releases/tag/v0.12.0"
   },
   {
     "title": "Launch Kit",
@@ -1537,6 +1546,105 @@
     "anchor": "6-launch-checklist",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.md#6-launch-checklist",
     "text": "[ ] Set repository description [ ] Add topics [ ] Upload social preview [ ] Pin the repository on the profile [ ] Publish the long post [ ] Post the X/LinkedIn versions [ ] Share in 2–3 relevant communities [ ] Ask 3–5 target users for a pilot [ ] Collect issues and label them pilot, adapter, docs, or good first issue"
+  },
+  {
+    "title": "发布资料（中文）",
+    "section": "Overview",
+    "path": "docs/LAUNCH.zh-CN.md",
+    "category": "other",
+    "anchor": "",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md",
+    "text": "Agent Harness v0.12.0 的分发资产。先设置 GitHub 元数据与社交预览，再发布帖子。 English version: LAUNCH.md"
+  },
+  {
+    "title": "发布资料（中文）",
+    "section": "1. GitHub 仓库描述",
+    "path": "docs/LAUNCH.zh-CN.md",
+    "category": "other",
+    "anchor": "1-github-仓库描述",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#1-github-仓库描述",
+    "text": ""
+  },
+  {
+    "title": "发布资料（中文）",
+    "section": "2. GitHub Topics",
+    "path": "docs/LAUNCH.zh-CN.md",
+    "category": "other",
+    "anchor": "2-github-topics",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#2-github-topics",
+    "text": ""
+  },
+  {
+    "title": "发布资料（中文）",
+    "section": "3. 社交预览",
+    "path": "docs/LAUNCH.zh-CN.md",
+    "category": "other",
+    "anchor": "3-社交预览",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#3-社交预览",
+    "text": "上传 assets/social preview.jpg（1280×640）： Repository → Settings → General → Social preview → Edit → Upload an image 如果 GitHub 仍拒绝 JPEG，再试 assets/social preview.png。源文件是 assets/social preview.svg。"
+  },
+  {
+    "title": "发布资料（中文）",
+    "section": "4. 发布帖（长文）",
+    "path": "docs/LAUNCH.zh-CN.md",
+    "category": "other",
+    "anchor": "4-发布帖（长文）",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#4-发布帖（长文）",
+    "text": "你的 AI 编程助手不缺更大的 Prompt，缺的是一个 Harness 多数团队已经不缺强模型。真正卡住落地的是模型外面的工程层： 几百行常驻规则造成的上下文稀释； 文档写着旧路径，仓库早已改掉； 长会话后半段，模型开始忽略软提醒； 同一个上下文写代码又审代码，自评一路放行； 会话结束后，踩过的坑全部消失。 Agent Harness 把这些当成工程问题，而不是 Prompt 问题。"
+  },
+  {
+    "title": "发布资料（中文）",
+    "section": "它提供什么",
+    "path": "docs/LAUNCH.zh-CN.md",
+    "category": "other",
+    "anchor": "它提供什么",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#它提供什么",
+    "text": "一个很小的入口 ：≤50 行 AGENTS.md，Skills 按需加载。 确定性硬门禁 ：明文密钥、手改生成物、未豁免破坏性 DDL、契约漂移直接 exit 2。 一份源，11 个 Agent ：Claude Code、Codex、Cursor、GitHub Copilot、CodeBuddy、Trae、OpenCode、Gemini CLI、Cline、Windsurf、Zed。 37 个 Skill ：10 个正交 dev 工作流、6 个领域包、技术栈包、增强包与插件。 AI first 安装 ：不列命令清单。把一段提示词交给 AI，它自己拉取、安装、验证并填写项目事实。 零运行时依赖 ：只用 Node 20+ 内置模块。"
+  },
+  {
+    "title": "发布资料（中文）",
+    "section": "为什么是这个形态",
+    "path": "docs/LAUNCH.zh-CN.md",
+    "category": "other",
+    "anchor": "为什么是这个形态",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#为什么是这个形态",
+    "text": "项目遵循 AGENTS.md + Agent Skills 约定： 它不试图让模型更聪明，而是让环境更可预测。"
+  },
+  {
+    "title": "发布资料（中文）",
+    "section": "免克隆试用",
+    "path": "docs/LAUNCH.zh-CN.md",
+    "category": "other",
+    "anchor": "免克隆试用",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#免克隆试用",
+    "text": "把这段发给你的 AI 编程助手： 你要从 https://github.com/owenyuan dev/agent harness 在当前仓库接入 Agent Harness。不要让我手动 clone 或执行命令。请把仓库拉到临时目录，读取 AI SETUP.zh CN.md 并执行，验证生成结果并汇报。 完整提示词： https://raw.githubusercontent.com/owenyuan dev/agent harness/main/AI SETUP.zh CN.md https://owenyuan dev.github.io/agent harness/ai bootstrap.zh CN.txt"
+  },
+  {
+    "title": "发布资料（中文）",
+    "section": "链接",
+    "path": "docs/LAUNCH.zh-CN.md",
+    "category": "other",
+    "anchor": "链接",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#链接",
+    "text": "仓库：https://github.com/owenyuan dev/agent harness 文档：https://owenyuan dev.github.io/agent harness/index.zh CN.html Skill 目录：https://owenyuan dev.github.io/agent harness/catalog.zh CN.html 搜索：https://owenyuan dev.github.io/agent harness/search.zh CN.html Release：https://github.com/owenyuan dev/agent harness/releases/tag/v0.12.0"
+  },
+  {
+    "title": "发布资料（中文）",
+    "section": "5. 短帖",
+    "path": "docs/LAUNCH.zh-CN.md",
+    "category": "other",
+    "anchor": "5-短帖",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#5-短帖",
+    "text": "微信 / 即刻 / 小红书 掘金 / V2EX / 少数派"
+  },
+  {
+    "title": "发布资料（中文）",
+    "section": "6. 发布清单",
+    "path": "docs/LAUNCH.zh-CN.md",
+    "category": "other",
+    "anchor": "6-发布清单",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#6-发布清单",
+    "text": "[x] GitHub description [x] GitHub topics [x] 社交预览 [ ] 发布长文 [ ] 发布短帖 [ ] 分享到 2–3 个社区 [ ] 邀请 3–5 个真实项目试点 [ ] 收集 Issue 并打 pilot / adapter / docs / good first issue 标签"
   },
   {
     "title": "迁移到 2026 AAIF 正交架构（v0.3.0）",
@@ -2050,5 +2158,41 @@
     "anchor": "",
     "url": "./catalog.html",
     "text": "search all skills by name description flavor container"
+  },
+  {
+    "title": "Agent Harness 首页",
+    "section": "站点导航",
+    "path": "docs/index.zh-CN.html",
+    "category": "site",
+    "anchor": "",
+    "url": "./index.zh-CN.html",
+    "text": "多技术栈 AI 工程底座 quickstart 快速开始 工具 文档"
+  },
+  {
+    "title": "文档导航（中文）",
+    "section": "站点导航",
+    "path": "docs/docs.zh-CN.html",
+    "category": "site",
+    "anchor": "",
+    "url": "./docs.zh-CN.html",
+    "text": "快速开始 核心概念 运维 扩展 社区"
+  },
+  {
+    "title": "Skill 目录（中文）",
+    "section": "搜索",
+    "path": "docs/catalog.zh-CN.html",
+    "category": "site",
+    "anchor": "",
+    "url": "./catalog.zh-CN.html",
+    "text": "按名称 描述 Flavor 搜索全部 Skills"
+  },
+  {
+    "title": "搜索（中文）",
+    "section": "搜索",
+    "path": "docs/search.zh-CN.html",
+    "category": "site",
+    "anchor": "",
+    "url": "./search.zh-CN.html",
+    "text": "搜索文档标题与正文 分类 排序"
   }
 ]

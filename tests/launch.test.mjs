@@ -20,6 +20,9 @@ test('launch assets include metadata, preview image, and posts', () => {
   assert.match(launch, /Social preview/);
   assert.match(launch, /X \/ Twitter/);
   assert.match(launch, /Hacker News/);
+  assert.ok(fs.existsSync(path.join(ROOT, 'docs', 'LAUNCH.zh-CN.md')));
+  assert.match(read('docs/LAUNCH.zh-CN.md'), /发布帖/);
+  assert.match(read('docs/ai-bootstrap.zh-CN.txt'), /agent-harness/);
 
   const png = fs.readFileSync(path.join(ROOT, 'assets', 'social-preview.png'));
   assert.equal(png.readUInt32BE(16), 1280);

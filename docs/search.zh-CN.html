@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>搜索 — Agent Harness</title>
+  <meta name="description" content="搜索 Agent Harness 全部文档与 Skill 目录。">
+  <link rel="alternate" hreflang="en" href="https://owenyuan-dev.github.io/agent-harness/search.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://owenyuan-dev.github.io/agent-harness/search.zh-CN.html">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff; --fg: #101828; --muted: #475467; --line: #e4e7ec;
+      --card: #f9fafb; --accent: #175cd3; --accent-soft: #eff4ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0c111d; --fg: #f2f4f7; --muted: #98a2b3; --line: #1f2937; --card: #111827; --accent: #84adff; --accent-soft: #172554; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--line); }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; }
+    .brand { font-weight: 700; color: var(--fg); }
+    .nav-links { display: flex; gap: 16px; font-size: 14px; flex-wrap: wrap; }
+    main { padding: 48px 0 64px; }
+    h1 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 10px; letter-spacing: -.03em; }
+    .lede { color: var(--muted); margin: 0 0 24px; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; }
+    input {
+      flex: 1; min-width: 260px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--card); color: var(--fg); font: inherit; font-size: 16px;
+    }
+    select {
+      padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--card); color: var(--fg); font: inherit;
+    }
+    .count { color: var(--muted); font-size: 13px; margin: 12px 0 18px; }
+    .results { display: flex; flex-direction: column; gap: 10px; }
+    .result { display: block; border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 14px 16px; color: var(--fg); }
+    .result strong { display: block; margin-bottom: 2px; }
+    .result .meta { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+    .result p { margin: 0; color: var(--muted); font-size: 14px; }
+    .result mark { background: var(--accent-soft); color: var(--accent); }
+    .empty { color: var(--muted); padding: 20px 0; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="./">Agent Harness</a>
+        <div class="nav-links">
+          <a href="./">首页</a>
+          <a href="./docs.zh-CN.html">文档</a>
+          <a href="./catalog.zh-CN.html">目录</a>
+          <a href="https://github.com/owenyuan-dev/agent-harness">GitHub</a>
+          <a href="./search.html">English</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>搜索</h1>
+    <p class="lede">搜索仓库文档的标题与正文。结果链接到 GitHub 源文件。</p>
+    <div class="controls">
+      <input id="q" type="search" placeholder="搜索文档，例如 hooks、upgrade、adapter、RAG…" autocomplete="off">
+      <select id="category">
+        <option value="">全部分类</option>
+        <option value="start">开始</option>
+        <option value="concepts">概念</option>
+        <option value="operations">运维</option>
+        <option value="community">社区</option>
+        <option value="site">站点</option>
+        <option value="other">其他</option>
+      </select>
+      <select id="sort">
+        <option value="relevance">排序：相关度</option>
+        <option value="title">排序：标题 A-Z</option>
+        <option value="path">排序：路径</option>
+        <option value="section">排序：章节</option>
+      </select>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="results" id="results"></div>
+    <div class="empty" id="empty">输入至少一个字符开始搜索。</div>
+  </main>
+
+  <footer>
+    <div class="wrap">Agent Harness · MIT License · <a href="./">首页</a> · <a href="./docs.zh-CN.html">文档</a> · <a href="./catalog.zh-CN.html">目录</a> · <a href="mailto:hello@owenyuan.dev">联系</a></div>
+  </footer>
+
+  <script>
+    const q = document.getElementById('q');
+    const category = document.getElementById('category');
+    const sort = document.getElementById('sort');
+    const count = document.getElementById('count');
+    const results = document.getElementById('results');
+    const empty = document.getElementById('empty');
+    let entries = [];
+    const labels = { start: '开始', concepts: '概念', operations: '运维', community: '社区', site: '站点', other: '其他' };
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function highlight(text, term) {
+      if (!term) return esc(text);
+      const i = text.toLowerCase().indexOf(term.toLowerCase());
+      if (i === -1) return esc(text);
+      return `${esc(text.slice(0, i))}<mark>${esc(text.slice(i, i + term.length))}</mark>${esc(text.slice(i + term.length))}`;
+    }
+    function snippet(text, term) {
+      const i = text.toLowerCase().indexOf(term.toLowerCase());
+      if (i === -1) return esc(text.slice(0, 180));
+      const start = Math.max(0, i - 70);
+      return `${start > 0 ? '…' : ''}${highlight(text.slice(start, start + 200), term)}${text.length > start + 200 ? '…' : ''}`;
+    }
+    function render() {
+      const term = q.value.trim();
+      const lower = term.toLowerCase();
+      let scored = entries.filter(e => !category.value || e.category === category.value).map(e => {
+        let score = 0;
+        if (term) {
+          if (e.title.toLowerCase().includes(lower)) score += 5;
+          if (e.section.toLowerCase().includes(lower)) score += 3;
+          if (e.category.toLowerCase().includes(lower)) score += 2;
+          if (e.text.toLowerCase().includes(lower)) score += 1;
+        }
+        return { ...e, score };
+      });
+      if (term) scored = scored.filter(e => e.score > 0);
+
+      const comparators = {
+        relevance: (a, b) => b.score - a.score || a.title.localeCompare(b.title),
+        title: (a, b) => a.title.localeCompare(b.title) || a.path.localeCompare(b.path),
+        path: (a, b) => a.path.localeCompare(b.path) || a.section.localeCompare(b.section),
+        section: (a, b) => a.section.localeCompare(b.section) || a.title.localeCompare(b.title),
+      };
+      scored.sort(comparators[sort.value] || comparators.relevance);
+      const visible = scored.slice(0, 100);
+
+      count.textContent = term
+        ? `“${term}” 共 ${visible.length} 条结果${scored.length > visible.length ? `（显示前 ${visible.length} 条）` : ''}`
+        : `${visible.length} / ${scored.length}${category.value ? ` ${labels[category.value]}` : ''} 条`;
+      empty.hidden = visible.length > 0;
+      empty.textContent = '没有匹配的文档。';
+      results.innerHTML = visible.map(e => `
+        <a class="result" href="${esc(e.url)}">
+          <strong>${highlight(e.title, term)}</strong>
+          <div class="meta">${esc(labels[e.category] || e.category)} · ${esc(e.path)}${e.section ? ` · ${esc(e.section)}` : ''}</div>
+          <p>${snippet(e.text, term)}</p>
+        </a>
+      `).join('');
+    }
+
+    q.addEventListener('input', render);
+    category.addEventListener('change', render);
+    sort.addEventListener('change', render);
+    fetch('./search-index.json')
+      .then(r => r.json())
+      .then(data => {
+        entries = data;
+        const params = new URLSearchParams(location.search);
+        q.value = params.get('q') || '';
+        if (params.get('category')) category.value = params.get('category');
+        if (params.get('sort')) sort.value = params.get('sort');
+        render();
+      })
+      .catch(() => {
+        count.textContent = '无法加载 search-index.json';
+        empty.textContent = '请通过 GitHub Pages 或本地 HTTP 服务打开本页。';
+      });
+  </script>
+</body>
+</html>

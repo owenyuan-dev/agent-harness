@@ -17,6 +17,8 @@ test('docs search index is generated and covers Markdown documentation', () => {
   for (const file of ['README.md', 'docs/ARCHITECTURE.md', 'docs/CATALOG.md']) {
     assert.ok(entries.some(e => e.path === file), `search index missing ${file}`);
   }
+  assert.ok(entries.some(e => e.path === 'docs/index.zh-CN.html'));
+  assert.ok(entries.some(e => e.path === 'docs/catalog.zh-CN.html'));
   assert.ok(entries.every(e => e.title && e.path && e.url));
   const categories = new Set(entries.map(e => e.category));
   for (const name of ['start', 'concepts', 'operations', 'community', 'site']) {
