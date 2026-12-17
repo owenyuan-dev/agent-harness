@@ -5,7 +5,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { renderAgentsMd } from './render.mjs';
+import { collectDynamicStackSkills, renderAgentsMd } from './render.mjs';
 
 export const MINIMAL_SKILLS = new Set([
   'dev-development',
@@ -58,6 +58,11 @@ export function createInstallContent({ root, target, upgrade, copyEntry, writeMa
     console.log(`【shared → .agents/ + 根 AGENTS.md（profile=${profile}, tools=${tools.join(',')}）】`);
     const renderedAgents = renderAgentsMd(flavors, plugins, enhancements, { root, nonNodeRoot: isNonNodeRoot() });
     writeManagedText(path.join(target, 'AGENTS.md'), renderedAgents);
+    const stackSkills = collectDynamicStackSkills(flavors, plugins, enhancements, root);
+    writeManagedText(
+      path.join(target, '.agents', 'stack-skills.md'),
+      `# Installed Stack Skills\n\n> 由 agent-harness 自动生成，请勿手改；升级会刷新本文件。\n\n${stackSkills}\n`,
+    );
 
     copyEntry(path.join(root, 'shared', '.agents-README.md'), path.join(target, '.agents', 'README.md'), false, true);
     copyEntry(path.join(root, 'shared', 'presets'), path.join(target, '.agents', 'presets'), false, true);

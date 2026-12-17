@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+## [0.12.2] - 2026-12-17
+
+### Fixed
+- `AGENTS.md` 恢复 ≤50 行：已安装栈 Skill 清单移到 `.agents/stack-skills.md`，AGENTS 只保留一行指针。
+- 生成项目新增 `stack-skills.md` 托管文件；升级会自动补全。
+
 ## [0.12.1] - 2026-12-17
 
 ### Added

@@ -28,7 +28,7 @@
 ## 3. 已安装技术栈专项 Skills（由 `init-template` 按实装 Flavor 动态维护）
 
 <!-- STACK_SKILLS_START -->
-- （初始化时根据 `.agents/stack-profile.json` 自动填入已安装 Flavor 的精确 Skill 路径）
+- 已安装技术栈 Skills：`.agents/stack-skills.md`（按需读取，禁止全量加载）
 <!-- STACK_SKILLS_END -->
 ## 4. 全局执行铁律
 

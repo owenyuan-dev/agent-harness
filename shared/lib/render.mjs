@@ -27,7 +27,7 @@ function extractSkillDescription(skillMdPath) {
   }
 }
 
-function collectDynamicStackSkills(flavors, plugins, enhancements, root) {
+export function collectDynamicStackSkills(flavors, plugins, enhancements, root) {
   const lines = [];
   const collectFrom = (base, label) => {
     if (!fs.existsSync(base)) return;
@@ -55,7 +55,7 @@ export function renderAgentsMd(flavors, plugins, enhancements, { root, nonNodeRo
     out,
     '<!-- STACK_SKILLS_START -->',
     '<!-- STACK_SKILLS_END -->',
-    collectDynamicStackSkills(flavors, plugins, enhancements, root),
+    '- 已安装技术栈 Skills：`.agents/stack-skills.md`（按需读取，禁止全量加载）',
   );
   if (nonNodeRoot) {
     const nodeCmds = [

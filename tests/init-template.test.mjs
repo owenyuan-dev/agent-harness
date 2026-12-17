@@ -42,9 +42,12 @@ test('profiles: minimal < standard < full and AGENTS.md renders exact flavor ski
       assert.equal(res.status, 0, `${profile} init failed: ${res.stderr}\n${res.stdout}`);
 
       const agentsMd = fs.readFileSync(path.join(dirs[profile], 'AGENTS.md'), 'utf-8');
-      assert.match(agentsMd, /\.agents\/skills\/nextjs-app-router-skill\/SKILL\.md/);
-      assert.match(agentsMd, /\.agents\/skills\/nodejs-fastify-nestjs-skill\/SKILL\.md/);
-      assert.match(agentsMd, /\.agents\/skills\/relational-sql-migration-skill\/SKILL\.md/);
+      assert.match(agentsMd, /\.agents\/stack-skills\.md/);
+      assert.ok(agentsMd.split('\\n').length <= 50, `AGENTS.md must be <=50 lines, got ${agentsMd.split('\\n').length}`);
+      const stackSkills = fs.readFileSync(path.join(dirs[profile], '.agents', 'stack-skills.md'), 'utf-8');
+      assert.match(stackSkills, /\.agents\/skills\/nextjs-app-router-skill\/SKILL\.md/);
+      assert.match(stackSkills, /\.agents\/skills\/nodejs-fastify-nestjs-skill\/SKILL\.md/);
+      assert.match(stackSkills, /\.agents\/skills\/relational-sql-migration-skill\/SKILL\.md/);
       assert.doesNotMatch(agentsMd, /<[A-Z_]+>/, 'AGENTS.md must not contain placeholder tokens');
 
       // verify minimal omits agents/ and templates/
@@ -242,10 +245,12 @@ test('non-Node root (pyproject.toml) renders direct node commands in AGENTS.md a
     assert.equal(fs.existsSync(path.join(dir, 'package.json')), false, 'should not create fake package.json in Python root');
     const agentsMd = fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf-8');
     assert.match(agentsMd, /node scripts\/ai-hooks\/setup-adapters\.mjs/);
-    assert.match(agentsMd, /\.agents\/skills\/vue3-typescript-skill\/SKILL\.md/);
-    assert.match(agentsMd, /\.agents\/skills\/naive-ui-admin-skill\/SKILL\.md/);
-    assert.match(agentsMd, /\.agents\/skills\/python-fastapi-skill\/SKILL\.md/);
-    assert.match(agentsMd, /\.agents\/skills\/java-springboot-skill\/SKILL\.md/);
+    assert.match(agentsMd, /\.agents\/stack-skills\.md/);
+    const stackSkills = fs.readFileSync(path.join(dir, '.agents', 'stack-skills.md'), 'utf-8');
+    assert.match(stackSkills, /\.agents\/skills\/vue3-typescript-skill\/SKILL\.md/);
+    assert.match(stackSkills, /\.agents\/skills\/naive-ui-admin-skill\/SKILL\.md/);
+    assert.match(stackSkills, /\.agents\/skills\/python-fastapi-skill\/SKILL\.md/);
+    assert.match(stackSkills, /\.agents\/skills\/java-springboot-skill\/SKILL\.md/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

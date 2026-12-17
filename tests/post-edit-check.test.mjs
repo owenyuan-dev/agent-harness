@@ -149,8 +149,8 @@ test('i18n hardcoded copy check stays silent by default and activates only when 
 
     // Verify skill and AGENTS.md injection
     assert.ok(fs.existsSync(path.join(dirOn, '.agents', 'skills', 'i18n-governance', 'SKILL.md')));
-    const agentsMd = fs.readFileSync(path.join(dirOn, 'AGENTS.md'), 'utf-8');
-    assert.match(agentsMd, /i18n-governance/);
+    const stackSkills = fs.readFileSync(path.join(dirOn, '.agents', 'stack-skills.md'), 'utf-8');
+    assert.match(stackSkills, /i18n-governance/);
 
     // Dictionary files under packages/i18n/ are ignored
     fs.mkdirSync(path.join(dirOn, 'packages', 'i18n', 'src'), { recursive: true });
@@ -218,8 +218,8 @@ test('theme hardcoded color check stays silent by default and activates only whe
     execFileSync('git', ['commit', '-q', '-m', 'chore: init'], { cwd: dirOn });
 
     assert.ok(fs.existsSync(path.join(dirOn, '.agents', 'skills', 'theme-governance', 'SKILL.md')));
-    const agentsMd = fs.readFileSync(path.join(dirOn, 'AGENTS.md'), 'utf-8');
-    assert.match(agentsMd, /theme-governance/);
+    const stackSkills = fs.readFileSync(path.join(dirOn, '.agents', 'stack-skills.md'), 'utf-8');
+    assert.match(stackSkills, /theme-governance/);
 
     // Semantic token classes pass cleanly
     fs.mkdirSync(path.join(dirOn, 'apps', 'web', 'src'), { recursive: true });
