@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-17
+
 ### Changed
 - 默认文档改为英文：`README.md` / `QUICKSTART.md` 为英文，中文保留 `README.zh-CN.md` / `QUICKSTART.zh-CN.md`。
 - 新增 AI-first 接入：`AI-SETUP.md` / `AI-SETUP.zh-CN.md` 提示词与 `scripts/one-click-setup.mjs` 一键安装脚本。
