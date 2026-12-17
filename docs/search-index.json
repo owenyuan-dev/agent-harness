@@ -118,6 +118,15 @@
   },
   {
     "title": "Changelog",
+    "section": "[Unreleased]",
+    "path": "CHANGELOG.md",
+    "category": "community",
+    "anchor": "unreleased",
+    "url": "https://github.com/owenyuan-dev/ai-template/blob/main/CHANGELOG.md#unreleased",
+    "text": "Added 新增 npm run hooks:install 与 .githooks/pre push：推送前自动重建 docs/search index.json，索引未提交时阻断推送。"
+  },
+  {
+    "title": "Changelog",
     "section": "[0.11.2] - 2026-12-17",
     "path": "CHANGELOG.md",
     "category": "community",
@@ -339,7 +348,7 @@
     "category": "community",
     "anchor": "3-提交前必跑",
     "url": "https://github.com/owenyuan-dev/ai-template/blob/main/CONTRIBUTING.md#3-提交前必跑",
-    "text": "上述任一失败都不要提交。新增/修改 flavor 时，记得同步更新 shared/presets/project types.json 的对应 preset。check:adapters 的权威说明见 AGENTS.md。 shared/scripts/check ai rules.mjs 是 目标项目 脚本（检查 init 后 .agents/ + AGENTS.md 的路径漂移），本母仓无 .agents/ 目录，故不在上述清单内。"
+    "text": "首次克隆后运行 npm run hooks:install 安装 pre push 钩子：推送前会自动重建 docs/search index.json，若索引未提交则阻断推送。 上述任一失败都不要提交。新增/修改 flavor 时，记得同步更新 shared/presets/project types.json 的对应 preset。check:adapters 的权威说明见 AGENTS.md。 shared/scripts/check ai rules.mjs 是 目标项目 脚本（检查 init 后 .agents/ + AGENTS.md 的路径漂移），本母仓无 .agents/ 目录，故不在上述清单内。"
   },
   {
     "title": "贡献指南",

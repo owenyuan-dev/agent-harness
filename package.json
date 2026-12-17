@@ -81,6 +81,7 @@
     "sync:contract": "node shared/scripts/contract-sync.mjs",
     "check:contract:sync": "node shared/scripts/contract-sync.mjs --check",
     "check": "npm run check:adapters && npm run check:hygiene && npm run check:skills && npm run check:neutrality && npm run check:links && npm run check:presets && npm run check:starters && npm run check:changes && npm run check:tool-matrix && npm run check:extensions && npm run check:catalog && npm run check:search",
+    "hooks:install": "git config core.hooksPath .githooks",
     "test": "node --test tests/*.test.mjs",
     "test:coverage": "node --test --experimental-test-coverage tests/*.test.mjs",
     "check:all": "npm run check && npm test"

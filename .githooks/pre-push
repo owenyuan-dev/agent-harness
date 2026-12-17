@@ -1,0 +1,11 @@
+#!/bin/sh
+# 推送前确保文档搜索索引与当前文档内容一致。
+set -e
+
+node shared/scripts/gen-docs-search.mjs >/dev/null
+
+if ! git diff --quiet HEAD -- docs/search-index.json; then
+  echo "✗ docs/search-index.json 已重新生成，请提交后再推送。" >&2
+  echo "  git add docs/search-index.json && git commit -m 'docs: refresh search index'" >&2
+  exit 1
+fi

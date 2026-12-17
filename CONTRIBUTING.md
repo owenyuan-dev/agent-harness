@@ -21,6 +21,8 @@
 
 ## 3. 提交前必跑
 
+首次克隆后运行 `npm run hooks:install` 安装 `pre-push` 钩子：推送前会自动重建 `docs/search-index.json`，若索引未提交则阻断推送。
+
 ```bash
 npm run check:all        # = 全部 7 项门禁 + node:test 零依赖单测
 # 或逐项：

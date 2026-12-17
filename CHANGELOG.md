@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Added
+- 新增 `npm run hooks:install` 与 `.githooks/pre-push`：推送前自动重建 `docs/search-index.json`，索引未提交时阻断推送。
+
 ## [0.11.2] - 2026-12-17
 
 ### Changed
