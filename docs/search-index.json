@@ -118,12 +118,12 @@
   },
   {
     "title": "Changelog",
-    "section": "[Unreleased]",
+    "section": "[0.12.1] - 2026-12-17",
     "path": "CHANGELOG.md",
     "category": "community",
-    "anchor": "unreleased",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/CHANGELOG.md#unreleased",
-    "text": "Added 中英文双站：index/docs/catalog/search 增加 .zh CN.html 版本，页面互链并声明 hreflang。 新增中文零克隆提示词 docs/ai bootstrap.zh CN.txt 与中文发布帖 docs/LAUNCH.zh CN.md。 新增中英文发布长文页面 docs/blog.html / docs/blog.zh CN.html，并接入导航与搜索索引。"
+    "anchor": "0121---2026-12-17",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/CHANGELOG.md#0121---2026-12-17",
+    "text": "Added 中英文双站：index/docs/catalog/search 增加 .zh CN.html 版本，页面互链并声明 hreflang。 新增中文零克隆提示词 docs/ai bootstrap.zh CN.txt 与中文发布帖 docs/LAUNCH.zh CN.md。 新增中英文发布长文页面 docs/blog.html / docs/blog.zh CN.html，并接入导航与搜索索引。 Changed 公开网址统一为 https://harness.owenyuan.dev；包与 GitHub 仓库 homepage 同步更新。 博客页补齐 OG / Twitter 卡片，社交预览图更新为自定义域名版本。"
   },
   {
     "title": "Changelog",
@@ -1455,7 +1455,7 @@
     "category": "other",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.md",
-    "text": "Distribution assets for agent harness v0.12.0. Copy the GitHub metadata, upload the social preview, then publish one of the posts below. 中文版：LAUNCH.zh CN.md Published long post: English: https://harness.owenyuan.dev/blog.html Chinese: https://harness.owenyuan.dev/blog.zh CN.html"
+    "text": "Distribution assets for agent harness v0.12.1. Copy the GitHub metadata, upload the social preview, then publish one of the posts below. 中文版：LAUNCH.zh CN.md Published long post: English: https://harness.owenyuan.dev/blog.html Chinese: https://harness.owenyuan.dev/blog.zh CN.html"
   },
   {
     "title": "Launch Kit",
@@ -1527,7 +1527,7 @@
     "category": "other",
     "anchor": "links",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.md#links",
-    "text": "Repository: https://github.com/owenyuan dev/agent harness Docs: https://harness.owenyuan.dev/ Skill catalog: https://harness.owenyuan.dev/catalog.html Search: https://harness.owenyuan.dev/search.html Latest release: https://github.com/owenyuan dev/agent harness/releases/tag/v0.12.0"
+    "text": "Repository: https://github.com/owenyuan dev/agent harness Docs: https://harness.owenyuan.dev/ Skill catalog: https://harness.owenyuan.dev/catalog.html Search: https://harness.owenyuan.dev/search.html Latest release: https://github.com/owenyuan dev/agent harness/releases/tag/v0.12.1"
   },
   {
     "title": "Launch Kit",
@@ -1554,7 +1554,7 @@
     "category": "other",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md",
-    "text": "Agent Harness v0.12.0 的分发资产。先设置 GitHub 元数据与社交预览，再发布帖子。 English version: LAUNCH.md 已发布长文： 英文：https://harness.owenyuan.dev/blog.html 中文：https://harness.owenyuan.dev/blog.zh CN.html"
+    "text": "Agent Harness v0.12.1 的分发资产。先设置 GitHub 元数据与社交预览，再发布帖子。 English version: LAUNCH.md 已发布长文： 英文：https://harness.owenyuan.dev/blog.html 中文：https://harness.owenyuan.dev/blog.zh CN.html"
   },
   {
     "title": "发布资料（中文）",
@@ -1626,7 +1626,7 @@
     "category": "other",
     "anchor": "链接",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#链接",
-    "text": "仓库：https://github.com/owenyuan dev/agent harness 文档：https://harness.owenyuan.dev/index.zh CN.html Skill 目录：https://harness.owenyuan.dev/catalog.zh CN.html 搜索：https://harness.owenyuan.dev/search.zh CN.html Release：https://github.com/owenyuan dev/agent harness/releases/tag/v0.12.0"
+    "text": "仓库：https://github.com/owenyuan dev/agent harness 文档：https://harness.owenyuan.dev/index.zh CN.html Skill 目录：https://harness.owenyuan.dev/catalog.zh CN.html 搜索：https://harness.owenyuan.dev/search.zh CN.html Release：https://github.com/owenyuan dev/agent harness/releases/tag/v0.12.1"
   },
   {
     "title": "发布资料（中文）",

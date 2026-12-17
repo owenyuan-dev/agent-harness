@@ -1,6 +1,6 @@
 # 发布资料（中文）
 
-> `Agent Harness v0.12.0` 的分发资产。先设置 GitHub 元数据与社交预览，再发布帖子。
+> `Agent Harness v0.12.1` 的分发资产。先设置 GitHub 元数据与社交预览，再发布帖子。
 
 English version: [LAUNCH.md](./LAUNCH.md)
 
@@ -103,7 +103,7 @@ AGENTS.md                 唯一权威入口
 - 文档：https://harness.owenyuan.dev/index.zh-CN.html
 - Skill 目录：https://harness.owenyuan.dev/catalog.zh-CN.html
 - 搜索：https://harness.owenyuan.dev/search.zh-CN.html
-- Release：https://github.com/owenyuan-dev/agent-harness/releases/tag/v0.12.0
+- Release：https://github.com/owenyuan-dev/agent-harness/releases/tag/v0.12.1
 
 ## 5. 短帖
 

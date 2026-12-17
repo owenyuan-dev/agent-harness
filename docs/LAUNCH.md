@@ -1,6 +1,6 @@
 # Launch Kit
 
-> Distribution assets for `agent-harness` v0.12.0. Copy the GitHub metadata, upload the social preview, then publish one of the posts below.
+> Distribution assets for `agent-harness` v0.12.1. Copy the GitHub metadata, upload the social preview, then publish one of the posts below.
 
 中文版：[LAUNCH.zh-CN.md](./LAUNCH.zh-CN.md)
 
@@ -105,7 +105,7 @@ The full prompt is at:
 - Docs: https://harness.owenyuan.dev/
 - Skill catalog: https://harness.owenyuan.dev/catalog.html
 - Search: https://harness.owenyuan.dev/search.html
-- Latest release: https://github.com/owenyuan-dev/agent-harness/releases/tag/v0.12.0
+- Latest release: https://github.com/owenyuan-dev/agent-harness/releases/tag/v0.12.1
 
 ## 5. Short posts
 
