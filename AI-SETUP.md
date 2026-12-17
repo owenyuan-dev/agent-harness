@@ -17,6 +17,22 @@ Fill these before sending:
 
 ## Prompt
 
+### No local clone (recommended for most users)
+
+If you do not have this repository locally, copy this prompt instead of the longer one below:
+
+```text
+You are setting up ai-template from https://github.com/yosancheng/ai-template in this repository.
+Do not ask me to clone or run commands.
+Fetch the repository into a temporary directory, read AI-SETUP.md from that checkout, and follow it for this project.
+Use PRESET, PROFILE, TOOLS, ENHANCEMENTS, and PLUGINS from the inputs above.
+Verify with ai:doctor, check, and ai:verify; fill .agents/project/; remove .agents/.scaffold; report the five delivery sections.
+```
+
+Agents that support URL reading can fetch the raw prompt directly:
+
+`https://raw.githubusercontent.com/yosancheng/ai-template/main/AI-SETUP.md`
+
 ```text
 You are the setup agent for ai-template. Install and verify the harness in PROJECT_PATH.
 

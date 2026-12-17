@@ -32,6 +32,14 @@ The agent will:
 
 The full, copy-paste prompt with inputs and guardrails is in [AI-SETUP.md](./AI-SETUP.md). A step-by-step agent walkthrough is in [QUICKSTART.md](./QUICKSTART.md).
 
+### No clone needed
+
+Most users do not need to download this repository. Paste this shorter prompt instead:
+
+> You are setting up ai-template from `https://github.com/yosancheng/ai-template` in this repository. Do not ask me to clone or run commands. Fetch the repository into a temporary directory, read `AI-SETUP.md` from it, and follow it with preset `<preset>`, profile `<profile>`, and tools `<tools>`. Verify the generated project and report the result.
+
+The agent clones the harness into a temporary directory, runs the one-click setup, verifies it, and fills the project facts. You only review the result.
+
 ## Architecture
 
 ```text

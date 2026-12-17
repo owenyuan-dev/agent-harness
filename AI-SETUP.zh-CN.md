@@ -17,6 +17,21 @@
 
 ## 提示词
 
+### 未下载本仓库（大多数用户）
+
+如果本地没有本仓库，复制这段短提示词：
+
+```text
+你要从 https://github.com/yosancheng/ai-template 在当前仓库接入 ai-template。
+不要让我手动 clone 或执行命令。
+请把仓库拉到临时目录，读取其中的 AI-SETUP.zh-CN.md，并按上面的输入执行。
+用 ai:doctor、check、ai:verify 验证；填写 .agents/project/；删除 .agents/.scaffold；按五项汇报。
+```
+
+支持读取 URL 的 agent 可以直接读取：
+
+`https://raw.githubusercontent.com/yosancheng/ai-template/main/AI-SETUP.zh-CN.md`
+
 ```text
 你是 ai-template 的安装代理。请在 PROJECT_PATH 中安装并验证 harness。
 
