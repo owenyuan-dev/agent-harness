@@ -159,7 +159,7 @@
     "category": "community",
     "anchor": "0110---2026-12-17",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/CHANGELOG.md#0110---2026-12-17",
-    "text": "Changed 默认文档改为英文：README.md / QUICKSTART.md 为英文，中文保留 README.zh CN.md / QUICKSTART.zh CN.md。 新增 AI first 接入：AI SETUP.md / AI SETUP.zh CN.md 提示词与 scripts/one click setup.mjs 一键安装脚本。 页内导航与 Docs Hub 增加 AI setup 入口；agent harness setup bin 入口对外可用。 文档站已部署到 GitHub Pages：https://owenyuan dev.github.io/agent harness/。"
+    "text": "Changed 默认文档改为英文：README.md / QUICKSTART.md 为英文，中文保留 README.zh CN.md / QUICKSTART.zh CN.md。 新增 AI first 接入：AI SETUP.md / AI SETUP.zh CN.md 提示词与 scripts/one click setup.mjs 一键安装脚本。 页内导航与 Docs Hub 增加 AI setup 入口；agent harness setup bin 入口对外可用。 文档站已部署到 GitHub Pages：https://harness.owenyuan.dev/。"
   },
   {
     "title": "Changelog",
@@ -1455,7 +1455,7 @@
     "category": "other",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.md",
-    "text": "Distribution assets for agent harness v0.12.0. Copy the GitHub metadata, upload the social preview, then publish one of the posts below. 中文版：LAUNCH.zh CN.md Published long post: English: https://owenyuan dev.github.io/agent harness/blog.html Chinese: https://owenyuan dev.github.io/agent harness/blog.zh CN.html"
+    "text": "Distribution assets for agent harness v0.12.0. Copy the GitHub metadata, upload the social preview, then publish one of the posts below. 中文版：LAUNCH.zh CN.md Published long post: English: https://harness.owenyuan.dev/blog.html Chinese: https://harness.owenyuan.dev/blog.zh CN.html"
   },
   {
     "title": "Launch Kit",
@@ -1518,7 +1518,7 @@
     "category": "other",
     "anchor": "try-it-without-cloning",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.md#try-it-without-cloning",
-    "text": "Send this to your coding agent: You are setting up agent harness from https://github.com/owenyuan dev/agent harness in this repository. Do not ask me to clone or run commands. Fetch the repository into a temporary directory, read AI SETUP.md, and follow it. Verify the generated project and report the result. The full prompt is at: https://raw.githubusercontent.com/owenyuan dev/agent harness/main/AI SETUP.md https://owenyuan dev.github.io/agent harness/ai bootstrap.txt"
+    "text": "Send this to your coding agent: You are setting up agent harness from https://github.com/owenyuan dev/agent harness in this repository. Do not ask me to clone or run commands. Fetch the repository into a temporary directory, read AI SETUP.md, and follow it. Verify the generated project and report the result. The full prompt is at: https://raw.githubusercontent.com/owenyuan dev/agent harness/main/AI SETUP.md https://harness.owenyuan.dev/ai bootstrap.txt"
   },
   {
     "title": "Launch Kit",
@@ -1527,7 +1527,7 @@
     "category": "other",
     "anchor": "links",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.md#links",
-    "text": "Repository: https://github.com/owenyuan dev/agent harness Docs: https://owenyuan dev.github.io/agent harness/ Skill catalog: https://owenyuan dev.github.io/agent harness/catalog.html Search: https://owenyuan dev.github.io/agent harness/search.html Latest release: https://github.com/owenyuan dev/agent harness/releases/tag/v0.12.0"
+    "text": "Repository: https://github.com/owenyuan dev/agent harness Docs: https://harness.owenyuan.dev/ Skill catalog: https://harness.owenyuan.dev/catalog.html Search: https://harness.owenyuan.dev/search.html Latest release: https://github.com/owenyuan dev/agent harness/releases/tag/v0.12.0"
   },
   {
     "title": "Launch Kit",
@@ -1554,7 +1554,7 @@
     "category": "other",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md",
-    "text": "Agent Harness v0.12.0 的分发资产。先设置 GitHub 元数据与社交预览，再发布帖子。 English version: LAUNCH.md 已发布长文： 英文：https://owenyuan dev.github.io/agent harness/blog.html 中文：https://owenyuan dev.github.io/agent harness/blog.zh CN.html"
+    "text": "Agent Harness v0.12.0 的分发资产。先设置 GitHub 元数据与社交预览，再发布帖子。 English version: LAUNCH.md 已发布长文： 英文：https://harness.owenyuan.dev/blog.html 中文：https://harness.owenyuan.dev/blog.zh CN.html"
   },
   {
     "title": "发布资料（中文）",
@@ -1617,7 +1617,7 @@
     "category": "other",
     "anchor": "免克隆试用",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#免克隆试用",
-    "text": "把这段发给你的 AI 编程助手： 你要从 https://github.com/owenyuan dev/agent harness 在当前仓库接入 Agent Harness。不要让我手动 clone 或执行命令。请把仓库拉到临时目录，读取 AI SETUP.zh CN.md 并执行，验证生成结果并汇报。 完整提示词： https://raw.githubusercontent.com/owenyuan dev/agent harness/main/AI SETUP.zh CN.md https://owenyuan dev.github.io/agent harness/ai bootstrap.zh CN.txt"
+    "text": "把这段发给你的 AI 编程助手： 你要从 https://github.com/owenyuan dev/agent harness 在当前仓库接入 Agent Harness。不要让我手动 clone 或执行命令。请把仓库拉到临时目录，读取 AI SETUP.zh CN.md 并执行，验证生成结果并汇报。 完整提示词： https://raw.githubusercontent.com/owenyuan dev/agent harness/main/AI SETUP.zh CN.md https://harness.owenyuan.dev/ai bootstrap.zh CN.txt"
   },
   {
     "title": "发布资料（中文）",
@@ -1626,7 +1626,7 @@
     "category": "other",
     "anchor": "链接",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#链接",
-    "text": "仓库：https://github.com/owenyuan dev/agent harness 文档：https://owenyuan dev.github.io/agent harness/index.zh CN.html Skill 目录：https://owenyuan dev.github.io/agent harness/catalog.zh CN.html 搜索：https://owenyuan dev.github.io/agent harness/search.zh CN.html Release：https://github.com/owenyuan dev/agent harness/releases/tag/v0.12.0"
+    "text": "仓库：https://github.com/owenyuan dev/agent harness 文档：https://harness.owenyuan.dev/index.zh CN.html Skill 目录：https://harness.owenyuan.dev/catalog.zh CN.html 搜索：https://harness.owenyuan.dev/search.zh CN.html Release：https://github.com/owenyuan dev/agent harness/releases/tag/v0.12.0"
   },
   {
     "title": "发布资料（中文）",
@@ -1734,7 +1734,7 @@
     "category": "other",
     "anchor": "4-验证",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PAGES-SETUP.md#4-验证",
-    "text": "部署完成后访问： 首页：https://owenyuan dev.github.io/agent harness/ 文档导航：https://owenyuan dev.github.io/agent harness/docs.html Skill Catalog：https://owenyuan dev.github.io/agent harness/catalog.html 搜索：https://owenyuan dev.github.io/agent harness/search.html 首次部署通常需要 1–2 分钟；若刚启用 Pages，可等待几分钟再刷新。"
+    "text": "部署完成后访问： 首页：https://harness.owenyuan.dev/ 文档导航：https://harness.owenyuan.dev/docs.html Skill Catalog：https://harness.owenyuan.dev/catalog.html 搜索：https://harness.owenyuan.dev/search.html 首次部署通常需要 1–2 分钟；若刚启用 Pages，可等待几分钟再刷新。"
   },
   {
     "title": "GitHub Pages 设置指南",

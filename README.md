@@ -2,7 +2,7 @@
 
 > A compact `AGENTS.md` (≤50 lines) + flat `.agents/skills/` + deterministic hard gates, assembled per stack with zero runtime dependencies.
 
-English | [简体中文](./README.zh-CN.md) | [Docs](https://owenyuan-dev.github.io/agent-harness/)
+English | [简体中文](./README.zh-CN.md) | [Docs](https://harness.owenyuan.dev/)
 
 ## Why
 

@@ -6,8 +6,8 @@
 
 Published long post:
 
-- English: https://owenyuan-dev.github.io/agent-harness/blog.html
-- Chinese: https://owenyuan-dev.github.io/agent-harness/blog.zh-CN.html
+- English: https://harness.owenyuan.dev/blog.html
+- Chinese: https://harness.owenyuan.dev/blog.zh-CN.html
 
 ## 1. GitHub repository description
 
@@ -97,14 +97,14 @@ Send this to your coding agent:
 The full prompt is at:
 
 - `https://raw.githubusercontent.com/owenyuan-dev/agent-harness/main/AI-SETUP.md`
-- `https://owenyuan-dev.github.io/agent-harness/ai-bootstrap.txt`
+- `https://harness.owenyuan.dev/ai-bootstrap.txt`
 
 ## Links
 
 - Repository: https://github.com/owenyuan-dev/agent-harness
-- Docs: https://owenyuan-dev.github.io/agent-harness/
-- Skill catalog: https://owenyuan-dev.github.io/agent-harness/catalog.html
-- Search: https://owenyuan-dev.github.io/agent-harness/search.html
+- Docs: https://harness.owenyuan.dev/
+- Skill catalog: https://harness.owenyuan.dev/catalog.html
+- Search: https://harness.owenyuan.dev/search.html
 - Latest release: https://github.com/owenyuan-dev/agent-harness/releases/tag/v0.12.0
 
 ## 5. Short posts
@@ -121,7 +121,7 @@ agent-harness:
 · 11 agents, zero runtime deps
 
 No clone needed — give your agent one prompt:
-https://owenyuan-dev.github.io/agent-harness/
+https://harness.owenyuan.dev/
 ```
 
 ### LinkedIn
@@ -135,7 +135,7 @@ It supports 11 coding agents, ships 37 skills, and stays zero-dependency on Node
 
 The part I care about most: installation is AI-first. You give your agent one prompt, it fetches the harness, verifies the project, and fills the project facts. No command checklist.
 
-Docs: https://owenyuan-dev.github.io/agent-harness/
+Docs: https://harness.owenyuan.dev/
 Repo: https://github.com/owenyuan-dev/agent-harness
 ```
 

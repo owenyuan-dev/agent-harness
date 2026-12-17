@@ -31,10 +31,10 @@
 
 部署完成后访问：
 
-- 首页：`https://owenyuan-dev.github.io/agent-harness/`
-- 文档导航：`https://owenyuan-dev.github.io/agent-harness/docs.html`
-- Skill Catalog：`https://owenyuan-dev.github.io/agent-harness/catalog.html`
-- 搜索：`https://owenyuan-dev.github.io/agent-harness/search.html`
+- 首页：`https://harness.owenyuan.dev/`
+- 文档导航：`https://harness.owenyuan.dev/docs.html`
+- Skill Catalog：`https://harness.owenyuan.dev/catalog.html`
+- 搜索：`https://harness.owenyuan.dev/search.html`
 
 首次部署通常需要 1–2 分钟；若刚启用 Pages，可等待几分钟再刷新。
 

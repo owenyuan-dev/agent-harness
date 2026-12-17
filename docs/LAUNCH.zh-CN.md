@@ -6,8 +6,8 @@ English version: [LAUNCH.md](./LAUNCH.md)
 
 已发布长文：
 
-- 英文：https://owenyuan-dev.github.io/agent-harness/blog.html
-- 中文：https://owenyuan-dev.github.io/agent-harness/blog.zh-CN.html
+- 英文：https://harness.owenyuan.dev/blog.html
+- 中文：https://harness.owenyuan.dev/blog.zh-CN.html
 
 ## 1. GitHub 仓库描述
 
@@ -95,14 +95,14 @@ AGENTS.md                 唯一权威入口
 完整提示词：
 
 - `https://raw.githubusercontent.com/owenyuan-dev/agent-harness/main/AI-SETUP.zh-CN.md`
-- `https://owenyuan-dev.github.io/agent-harness/ai-bootstrap.zh-CN.txt`
+- `https://harness.owenyuan.dev/ai-bootstrap.zh-CN.txt`
 
 ## 链接
 
 - 仓库：https://github.com/owenyuan-dev/agent-harness
-- 文档：https://owenyuan-dev.github.io/agent-harness/index.zh-CN.html
-- Skill 目录：https://owenyuan-dev.github.io/agent-harness/catalog.zh-CN.html
-- 搜索：https://owenyuan-dev.github.io/agent-harness/search.zh-CN.html
+- 文档：https://harness.owenyuan.dev/index.zh-CN.html
+- Skill 目录：https://harness.owenyuan.dev/catalog.zh-CN.html
+- 搜索：https://harness.owenyuan.dev/search.zh-CN.html
 - Release：https://github.com/owenyuan-dev/agent-harness/releases/tag/v0.12.0
 
 ## 5. 短帖
@@ -120,7 +120,7 @@ Agent Harness：
 · 零运行时依赖
 
 不用下载仓库，把一段提示词交给 AI，它自己完成安装和验证。
-https://owenyuan-dev.github.io/agent-harness/index.zh-CN.html
+https://harness.owenyuan.dev/index.zh-CN.html
 ```
 
 ### 掘金 / V2EX / 少数派
@@ -135,7 +135,7 @@ Agent Harness 用一份精简 AGENTS.md、一级平铺 Skills 和确定性硬门
 最特别的是安装方式：不用记命令，把一段提示词交给 AI，它自己拉取仓库、安装、验证并填写项目事实。
 
 仓库：https://github.com/owenyuan-dev/agent-harness
-文档：https://owenyuan-dev.github.io/agent-harness/index.zh-CN.html
+文档：https://harness.owenyuan.dev/index.zh-CN.html
 ```
 
 ## 6. 发布清单
