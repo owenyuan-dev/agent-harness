@@ -4,13 +4,13 @@
   "description": "Multi-Stack AI Engineering Harness Generator — AAIF AGENTS.md + 一级平铺 Skills + 确定性硬阻断 Hooks，可组合 flavor、零运行时依赖",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yosancheng/ai-template.git"
+    "url": "git+https://github.com/owenyuan-dev/ai-template.git"
   },
-  "homepage": "https://github.com/yosancheng/ai-template#readme",
+  "homepage": "https://github.com/owenyuan-dev/ai-template#readme",
   "bugs": {
-    "url": "https://github.com/yosancheng/ai-template/issues"
+    "url": "https://github.com/owenyuan-dev/ai-template/issues"
   },
-  "author": "yosancheng",
+  "author": "Owen Yuan",
   "type": "module",
   "private": true,
   "files": [

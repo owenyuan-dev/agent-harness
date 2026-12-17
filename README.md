@@ -2,7 +2,7 @@
 
 > A compact `AGENTS.md` (≤50 lines) + flat `.agents/skills/` + deterministic hard gates, assembled per stack with zero runtime dependencies.
 
-English | [简体中文](./README.zh-CN.md) | [Docs](https://yosancheng.github.io/ai-template/)
+English | [简体中文](./README.zh-CN.md) | [Docs](https://owenyuan-dev.github.io/ai-template/)
 
 ## Why
 
@@ -36,7 +36,7 @@ The full, copy-paste prompt with inputs and guardrails is in [AI-SETUP.md](./AI-
 
 Most users do not need to download this repository. Paste this shorter prompt instead:
 
-> You are setting up ai-template from `https://github.com/yosancheng/ai-template` in this repository. Do not ask me to clone or run commands. Fetch the repository into a temporary directory, read `AI-SETUP.md` from it, and follow it with preset `<preset>`, profile `<profile>`, and tools `<tools>`. Verify the generated project and report the result.
+> You are setting up ai-template from `https://github.com/owenyuan-dev/ai-template` in this repository. Do not ask me to clone or run commands. Fetch the repository into a temporary directory, read `AI-SETUP.md` from it, and follow it with preset `<preset>`, profile `<profile>`, and tools `<tools>`. Verify the generated project and report the result.
 
 The agent clones the harness into a temporary directory, runs the one-click setup, verifies it, and fills the project facts. You only review the result.
 

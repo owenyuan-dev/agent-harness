@@ -1,6 +1,6 @@
 # GitHub Pages 设置指南
 
-> 仓库：`yosancheng/ai-template`。Pages 必须由仓库管理员启用；GitHub Actions 的 `GITHUB_TOKEN` 无权创建 Pages 站点。
+> 仓库：`owenyuan-dev/ai-template`。Pages 必须由仓库管理员启用；GitHub Actions 的 `GITHUB_TOKEN` 无权创建 Pages 站点。
 
 **状态：已于 2026-12-17 启用并验证。**
 
@@ -31,10 +31,10 @@
 
 部署完成后访问：
 
-- 首页：`https://yosancheng.github.io/ai-template/`
-- 文档导航：`https://yosancheng.github.io/ai-template/docs.html`
-- Skill Catalog：`https://yosancheng.github.io/ai-template/catalog.html`
-- 搜索：`https://yosancheng.github.io/ai-template/search.html`
+- 首页：`https://owenyuan-dev.github.io/ai-template/`
+- 文档导航：`https://owenyuan-dev.github.io/ai-template/docs.html`
+- Skill Catalog：`https://owenyuan-dev.github.io/ai-template/catalog.html`
+- 搜索：`https://owenyuan-dev.github.io/ai-template/search.html`
 
 首次部署通常需要 1–2 分钟；若刚启用 Pages，可等待几分钟再刷新。
 
@@ -52,8 +52,8 @@
 拥有仓库管理员权限且已登录 `gh` 时，可以：
 
 ```bash
-gh api --method POST /repos/yosancheng/ai-template/pages -f build_type=workflow
-gh variable set ENABLE_PAGES --body true -R yosancheng/ai-template
+gh api --method POST /repos/owenyuan-dev/ai-template/pages -f build_type=workflow
+gh variable set ENABLE_PAGES --body true -R owenyuan-dev/ai-template
 ```
 
 普通 `GITHUB_TOKEN` 不具备创建 Pages 站点的权限，因此不能只靠 workflow 自动完成这一步。

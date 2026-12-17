@@ -8,7 +8,7 @@
 
 ### Changed
 - 新增零克隆 AI 提示词（README / AI-SETUP / `docs/ai-bootstrap.txt`），AI 自行拉取模板，用户无需下载仓库。
-- 提交身份切换为 `Yuan Cheng <249908231+yosancheng@users.noreply.github.com>`；`.mailmap` 统一历史作者显示。
+- 提交身份切换为 `Yuan Cheng <249908231+owenyuan-dev@users.noreply.github.com>`；`.mailmap` 统一历史作者显示。
 
 ## [0.11.0] - 2026-12-17
 
@@ -16,7 +16,7 @@
 - 默认文档改为英文：`README.md` / `QUICKSTART.md` 为英文，中文保留 `README.zh-CN.md` / `QUICKSTART.zh-CN.md`。
 - 新增 AI-first 接入：`AI-SETUP.md` / `AI-SETUP.zh-CN.md` 提示词与 `scripts/one-click-setup.mjs` 一键安装脚本。
 - 页内导航与 Docs Hub 增加 AI setup 入口；`ai-template-setup` bin 入口对外可用。
-- 文档站已部署到 GitHub Pages：`https://yosancheng.github.io/ai-template/`。
+- 文档站已部署到 GitHub Pages：`https://owenyuan-dev.github.io/ai-template/`。
 
 ## [0.10.2] - 2026-12-16
 
@@ -70,7 +70,7 @@
 - 新增 `ai:convert`，支持 claude / agents / copilot / cursor 四种目标格式互转，默认仅输出不写盘。
 - 新增 `tests/import-rules.test.mjs`，覆盖导入幂等与格式转换。
 - manifest 升级到 schema v2（保留逐文件 SHA-256），`ai:status` 输出 schemaVersion。
-- 新增 `ai:update`，默认通过 `npx github:yosancheng/ai-template --upgrade` 升级，支持 `--check`、`--dry-run`、`--print-command` 与 `AI_TEMPLATE_SOURCE`。
+- 新增 `ai:update`，默认通过 `npx github:owenyuan-dev/ai-template --upgrade` 升级，支持 `--check`、`--dry-run`、`--print-command` 与 `AI_TEMPLATE_SOURCE`。
 - 新增 `tests/template-update.test.mjs`，覆盖漂移检查与命令预览。
 - CLI 改为严格参数解析：未知 flag 退出 2；新增 `--json`（日志走 stderr）与 `--diff`（dry-run 输出 `+ / ~ / =`）。
 - Adapter 注册表抽到 `shared/scripts/ai-hooks/lib/adapter-registry.mjs`，由 init / setup / sync 共用，工具清单不再重复定义。

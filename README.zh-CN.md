@@ -1,6 +1,6 @@
 # ai-template — Multi-Stack AI Engineering Harness
 
-[English](./README.md) | 简体中文 | [文档站](https://yosancheng.github.io/ai-template/)
+[English](./README.md) | 简体中文 | [文档站](https://owenyuan-dev.github.io/ai-template/)
 
 > 一份精简 `AGENTS.md`（≤50 行）+ 一级平铺 AAIF `.agents/skills/` + 开箱即用的确定性硬门禁 Hooks，按需装配 `profile` 与 `tools`，零运行时依赖。
 

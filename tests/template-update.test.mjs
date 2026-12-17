@@ -35,7 +35,7 @@ test('template-update --check follows manifest drift and --print-command is safe
 
     const printed = runUpdate(dir, ['--print-command']);
     assert.equal(printed.status, 0, printed.stderr);
-    assert.match(printed.stdout, /github:yosancheng\/ai-template/);
+    assert.match(printed.stdout, /github:owenyuan-dev\/ai-template/);
     assert.match(printed.stdout, /--upgrade --yes/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
