@@ -26,9 +26,14 @@
     main { padding: 48px 0 64px; }
     h1 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 10px; letter-spacing: -.03em; }
     .lede { color: var(--muted); margin: 0 0 24px; }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; }
     input {
-      width: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
+      flex: 1; min-width: 260px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
       background: var(--card); color: var(--fg); font: inherit; font-size: 16px;
+    }
+    select {
+      padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--card); color: var(--fg); font: inherit;
     }
     .count { color: var(--muted); font-size: 13px; margin: 12px 0 18px; }
     .results { display: flex; flex-direction: column; gap: 10px; }
@@ -59,7 +64,24 @@
   <main class="wrap">
     <h1>Search</h1>
     <p class="lede">Search headings and body text across the repository documentation. Results link to the source on GitHub.</p>
-    <input id="q" type="search" placeholder="Search docs, e.g. hooks, upgrade, adapter, RAG…" autocomplete="off">
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search docs, e.g. hooks, upgrade, adapter, RAG…" autocomplete="off">
+      <select id="category">
+        <option value="">All categories</option>
+        <option value="start">Start</option>
+        <option value="concepts">Concepts</option>
+        <option value="operations">Operations</option>
+        <option value="community">Community</option>
+        <option value="site">Site</option>
+        <option value="other">Other</option>
+      </select>
+      <select id="sort">
+        <option value="relevance">Sort: Relevance</option>
+        <option value="title">Sort: Title A-Z</option>
+        <option value="path">Sort: Path</option>
+        <option value="section">Sort: Section</option>
+      </select>
+    </div>
     <div class="count" id="count"></div>
     <div class="results" id="results"></div>
     <div class="empty" id="empty">Type at least one character to search.</div>
@@ -71,10 +93,13 @@
 
   <script>
     const q = document.getElementById('q');
+    const category = document.getElementById('category');
+    const sort = document.getElementById('sort');
     const count = document.getElementById('count');
     const results = document.getElementById('results');
     const empty = document.getElementById('empty');
     let entries = [];
+    const labels = { start: 'Start', concepts: 'Concepts', operations: 'Operations', community: 'Community', site: 'Site', other: 'Other' };
 
     function esc(value) {
       return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -93,41 +118,53 @@
     }
     function render() {
       const term = q.value.trim();
-      if (!term) {
-        count.textContent = `${entries.length} entries indexed`;
-        results.innerHTML = '';
-        empty.hidden = false;
-        empty.textContent = 'Type at least one character to search.';
-        return;
-      }
       const lower = term.toLowerCase();
-      const scored = entries.map(e => {
+      let scored = entries.filter(e => !category.value || e.category === category.value).map(e => {
         let score = 0;
-        if (e.title.toLowerCase().includes(lower)) score += 5;
-        if (e.section.toLowerCase().includes(lower)) score += 3;
-        if (e.text.toLowerCase().includes(lower)) score += 1;
+        if (term) {
+          if (e.title.toLowerCase().includes(lower)) score += 5;
+          if (e.section.toLowerCase().includes(lower)) score += 3;
+          if (e.category.toLowerCase().includes(lower)) score += 2;
+          if (e.text.toLowerCase().includes(lower)) score += 1;
+        }
         return { ...e, score };
-      }).filter(e => e.score > 0).sort((a, b) => b.score - a.score || a.title.localeCompare(b.title)).slice(0, 50);
+      });
+      if (term) scored = scored.filter(e => e.score > 0);
 
-      count.textContent = `${scored.length} result${scored.length === 1 ? '' : 's'} for “${term}”`;
-      empty.hidden = scored.length > 0;
+      const comparators = {
+        relevance: (a, b) => b.score - a.score || a.title.localeCompare(b.title),
+        title: (a, b) => a.title.localeCompare(b.title) || a.path.localeCompare(b.path),
+        path: (a, b) => a.path.localeCompare(b.path) || a.section.localeCompare(b.section),
+        section: (a, b) => a.section.localeCompare(b.section) || a.title.localeCompare(b.title),
+      };
+      scored.sort(comparators[sort.value] || comparators.relevance);
+      const visible = scored.slice(0, 100);
+
+      count.textContent = term
+        ? `${visible.length} result${visible.length === 1 ? '' : 's'} for “${term}”${scored.length > visible.length ? ` (showing first ${visible.length})` : ''}`
+        : `${visible.length} of ${scored.length}${category.value ? ` ${labels[category.value]}` : ''} entries`;
+      empty.hidden = visible.length > 0;
       empty.textContent = 'No matching documentation.';
-      results.innerHTML = scored.map(e => `
+      results.innerHTML = visible.map(e => `
         <a class="result" href="${esc(e.url)}">
           <strong>${highlight(e.title, term)}</strong>
-          <div class="meta">${esc(e.path)}${e.section ? ` · ${esc(e.section)}` : ''}</div>
+          <div class="meta">${esc(labels[e.category] || e.category)} · ${esc(e.path)}${e.section ? ` · ${esc(e.section)}` : ''}</div>
           <p>${snippet(e.text, term)}</p>
         </a>
       `).join('');
     }
 
     q.addEventListener('input', render);
+    category.addEventListener('change', render);
+    sort.addEventListener('change', render);
     fetch('./search-index.json')
       .then(r => r.json())
       .then(data => {
         entries = data;
-        const initial = new URLSearchParams(location.search).get('q') || '';
-        q.value = initial;
+        const params = new URLSearchParams(location.search);
+        q.value = params.get('q') || '';
+        if (params.get('category')) category.value = params.get('category');
+        if (params.get('sort')) sort.value = params.get('sort');
         render();
       })
       .catch(() => {

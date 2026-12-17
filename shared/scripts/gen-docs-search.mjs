@@ -19,6 +19,16 @@ const OUT = path.join(ROOT, 'docs', 'search-index.json');
 const CHECK = process.argv.includes('--check');
 const BASE = 'https://github.com/yosancheng/ai-template/blob/main/';
 
+function categoryFor(file) {
+  if (file === 'docs/docs.html' || file === 'docs/catalog.html') return 'site';
+  if (/^(README|QUICKSTART)(\.en)?\.md$/.test(file)) return 'start';
+  if (/^(CONTRIBUTING|CODE_OF_CONDUCT|SECURITY|CHANGELOG)\.md$/.test(file)) return 'community';
+  if (/^docs\/(GOOD-FIRST-ISSUES|CHECKLIST|EXTENDING|EXTERNAL-SKILLS|MIGRATION-2026|ROADMAP-2027Q1)\.(en\.)?md$/.test(file)) return 'operations';
+  if (file === 'TEAM_USAGE.md') return 'operations';
+  if (/^docs\/(ARCHITECTURE|PLAYBOOK|TOOL-MATRIX|CATALOG)/.test(file)) return 'concepts';
+  return 'other';
+}
+
 function listMarkdown() {
   const files = fs.readdirSync(ROOT)
     .filter(f => f.endsWith('.md'))
@@ -72,6 +82,7 @@ function entriesFor(file, content) {
     title,
     section: s.section,
     path: file,
+    category: categoryFor(file),
     anchor: s.anchor,
     url: `${BASE}${file}${s.anchor ? `#${s.anchor}` : ''}`,
     text: plain(s.body.join('\n')).slice(0, 1200),
@@ -87,6 +98,7 @@ entries.push({
   title: 'Documentation hub',
   section: 'Navigation',
   path: 'docs/docs.html',
+  category: 'site',
   anchor: '',
   url: './docs.html',
   text: 'quickstart architecture tool matrix playbook catalog operations community',
@@ -95,6 +107,7 @@ entries.push({
   title: 'Skill Catalog',
   section: 'Search',
   path: 'docs/catalog.html',
+  category: 'site',
   anchor: '',
   url: './catalog.html',
   text: 'search all skills by name description flavor container',

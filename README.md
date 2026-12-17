@@ -170,6 +170,7 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 - [docs/PLAYBOOK.md](./docs/PLAYBOOK.md) — 5 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级）
 - [docs/docs.html](./docs/docs.html) — 文档站统一导航页（快速开始 / 核心概念 / 运维 / 社区）
 - [docs/search.html](./docs/search.html) — 全站文档搜索（Markdown 标题与正文）
+- [docs/PAGES-SETUP.md](./docs/PAGES-SETUP.md) — GitHub Pages 启用与 `ENABLE_PAGES` 设置步骤
 - [docs/CATALOG.md](./docs/CATALOG.md) / [docs/catalog.html](./docs/catalog.html) — 自动生成的 37 个 Skill 目录与交互式搜索页
 - [docs/ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md) — 后续处理、季度排期与已定决策
 - [docs/GOOD-FIRST-ISSUES.md](./docs/GOOD-FIRST-ISSUES.md) — 可认领的新手任务

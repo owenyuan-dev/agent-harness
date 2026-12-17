@@ -18,8 +18,14 @@ test('docs search index is generated and covers Markdown documentation', () => {
     assert.ok(entries.some(e => e.path === file), `search index missing ${file}`);
   }
   assert.ok(entries.every(e => e.title && e.path && e.url));
+  const categories = new Set(entries.map(e => e.category));
+  for (const name of ['start', 'concepts', 'operations', 'community', 'site']) {
+    assert.ok(categories.has(name), `missing category: ${name}`);
+  }
 
   const html = fs.readFileSync(path.join(ROOT, 'docs', 'search.html'), 'utf-8');
   assert.match(html, /search-index\.json/);
   assert.match(html, /Search/);
+  assert.match(html, /id="category"/);
+  assert.match(html, /id="sort"/);
 });

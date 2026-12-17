@@ -9,6 +9,7 @@
 ### Added
 - 新增 `docs/search.html` 与 `docs/search-index.json`，支持 Markdown 标题/正文搜索；`check:search` 纳入门禁。
 - 文档站首页与 Docs Hub 增加页内锚点导航（Features / Quickstart / Tools / Documentation 等）。
+- 搜索页支持分类筛选与相关度/标题/路径/章节排序；新增 `docs/PAGES-SETUP.md`。
 
 ## [0.10.1] - 2026-12-16
 
