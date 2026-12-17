@@ -22,7 +22,7 @@ Fill these before sending:
 If you do not have this repository locally, copy this prompt instead of the longer one below:
 
 ```text
-You are setting up ai-template from https://github.com/owenyuan-dev/ai-template in this repository.
+You are setting up agent-harness from https://github.com/owenyuan-dev/agent-harness in this repository.
 Do not ask me to clone or run commands.
 Fetch the repository into a temporary directory, read AI-SETUP.md from that checkout, and follow it for this project.
 Use PRESET, PROFILE, TOOLS, ENHANCEMENTS, and PLUGINS from the inputs above.
@@ -31,10 +31,10 @@ Verify with ai:doctor, check, and ai:verify; fill .agents/project/; remove .agen
 
 Agents that support URL reading can fetch the raw prompt directly:
 
-`https://raw.githubusercontent.com/owenyuan-dev/ai-template/main/AI-SETUP.md`
+`https://raw.githubusercontent.com/owenyuan-dev/agent-harness/main/AI-SETUP.md`
 
 ```text
-You are the setup agent for ai-template. Install and verify the harness in PROJECT_PATH.
+You are the setup agent for agent-harness. Install and verify the harness in PROJECT_PATH.
 
 Inputs:
 - PROJECT_PATH: .

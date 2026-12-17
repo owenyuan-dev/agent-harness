@@ -1,6 +1,6 @@
 # 贡献指南
 
-感谢参与 `ai-template`（Multi-Stack Harness Generator）。本项目是母仓/生成器：维护一份 `AGENTS.md` 单一事实源，派生四个 AI 工具的入口，并通过可叠加的 flavor 生成目标项目的 AI 工程底座。
+感谢参与 `agent-harness`（Multi-Stack Harness Generator）。本项目是母仓/生成器：维护一份 `AGENTS.md` 单一事实源，派生四个 AI 工具的入口，并通过可叠加的 flavor 生成目标项目的 AI 工程底座。
 
 ## 1. 命令域（先分清再下手）
 

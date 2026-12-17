@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INIT_SCRIPT = path.join(ROOT, 'init-template.mjs');
 
 test('cursor and copilot receive skills, subagents, and pass drift checks', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-adapters-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-adapters-'));
   try {
     const init = spawnSync(
       process.execPath,
@@ -46,7 +46,7 @@ test('cursor and copilot receive skills, subagents, and pass drift checks', () =
 });
 
 test('opencode, gemini, and cline receive skills; opencode receives subagents', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-adapters-new-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-adapters-new-'));
   try {
     const init = spawnSync(
       process.execPath,
@@ -75,7 +75,7 @@ test('opencode, gemini, and cline receive skills; opencode receives subagents', 
 });
 
 test('windsurf mirrors skills and zed uses the native .agents layout', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-adapters-q2-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-adapters-q2-'));
   try {
     const init = spawnSync(
       process.execPath,

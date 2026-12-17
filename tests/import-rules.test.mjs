@@ -17,7 +17,7 @@ function run(dir, args) {
 }
 
 test('ai:import collects legacy rules and is idempotent', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-import-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-import-'));
   try {
     fs.writeFileSync(path.join(dir, 'CLAUDE.md'), '# Team Rules\n\nUse strict TypeScript.\n');
     fs.mkdirSync(path.join(dir, '.cursor', 'rules'), { recursive: true });
@@ -49,7 +49,7 @@ test('ai:import collects legacy rules and is idempotent', () => {
 });
 
 test('ai:convert outputs the target format and respects --out', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-convert-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-convert-'));
   try {
     fs.mkdirSync(path.join(dir, '.cursor', 'rules'), { recursive: true });
     fs.writeFileSync(

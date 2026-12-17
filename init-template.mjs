@@ -285,7 +285,7 @@ function wireClaudeHooks() {
 function wireGitPreCommitHook() {
   const hookPath = path.join(TARGET, '.githooks', 'pre-commit');
   const script = `#!/usr/bin/env sh
-# 由 ai-template 生成：提交前执行确定性硬门禁（密钥 / 生成物 / 破坏性 DDL）
+# 由 agent-harness 生成：提交前执行确定性硬门禁（密钥 / 生成物 / 破坏性 DDL）
 # 启用方式：git config core.hooksPath .githooks
 set -e
 node scripts/ai-hooks/verify.mjs
@@ -498,15 +498,15 @@ function mergePackageJson(flavors, enhancements) {
 async function main() {
   if (SHOW_VERSION) {
     if (JSON_OUT) emitJson({ version: PKG_VERSION });
-    else console.log(`ai-template v${PKG_VERSION}`);
+    else console.log(`agent-harness v${PKG_VERSION}`);
     rl.close();
     return;
   }
   if (SHOW_HELP) {
-    console.log(`ai-template — Multi-Stack AI Engineering Harness Generator (AAIF AGENTS.md + dev-*)
+    console.log(`Agent Harness — Multi-Stack AI Engineering Harness Generator (AAIF AGENTS.md + dev-*)
 
 用法：
-  ai-template <target-dir> [options]
+  agent-harness <target-dir> [options]
   node init-template.mjs <target-dir> [options]
 
 常用选项：

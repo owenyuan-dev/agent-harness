@@ -1,4 +1,4 @@
-# Extending ai-template
+# Extending agent-harness
 
 > Two paths: customize inside your project without breaking upgrades, or add a flavor / skill / plugin to the mother repository.
 

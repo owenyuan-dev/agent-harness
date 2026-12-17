@@ -7,7 +7,7 @@
 ## 用法
 
 ```bash
-# 默认：/tmp/ai-template-demo + fullstack-react-node preset
+# 默认：/tmp/agent-harness-demo + fullstack-react-node preset
 node examples/demo.mjs
 
 # 指定目录 / preset；目标已存在时需 --force

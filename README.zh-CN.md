@@ -1,6 +1,6 @@
-# ai-template — Multi-Stack AI Engineering Harness
+# Agent Harness — Multi-Stack AI Engineering Harness
 
-[English](./README.md) | 简体中文 | [文档站](https://owenyuan-dev.github.io/ai-template/)
+[English](./README.md) | 简体中文 | [文档站](https://owenyuan-dev.github.io/agent-harness/)
 
 > 一份精简 `AGENTS.md`（≤50 行）+ 一级平铺 AAIF `.agents/skills/` + 开箱即用的确定性硬门禁 Hooks，按需装配 `profile` 与 `tools`，零运行时依赖。
 
@@ -19,7 +19,7 @@
 
 把下面这句发给 Claude Code / Codex / Cursor / Copilot / OpenCode / Gemini CLI / Cline：
 
-> 读取 `AI-SETUP.zh-CN.md`，在当前仓库接入 ai-template。使用 preset `<preset>`、profile `<profile>`、tools `<tools>`。执行一键安装、验证生成结果、填写四份项目事实文件、删除脚手架标记，并汇报结果。不要让我手动执行命令。
+> 读取 `AI-SETUP.zh-CN.md`，在当前仓库接入 agent-harness。使用 preset `<preset>`、profile `<profile>`、tools `<tools>`。执行一键安装、验证生成结果、填写四份项目事实文件、删除脚手架标记，并汇报结果。不要让我手动执行命令。
 
 AI 会完成：
 

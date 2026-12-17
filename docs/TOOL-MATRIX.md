@@ -35,7 +35,7 @@
 
 ```bash
 # 生成多工具项目
-node init-template.mjs /tmp/ai-template-tools --preset=frontend-web --tools=claude,cursor,copilot --yes --setup
+node init-template.mjs /tmp/agent-harness-tools --preset=frontend-web --tools=claude,cursor,copilot --yes --setup
 
 # 检查各端 Skills 与单一事实源是否漂移
 node scripts/ai-hooks/sync-adapters.mjs --require-claude --require-cursor --require-copilot

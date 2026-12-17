@@ -1,7 +1,7 @@
 # Full-Stack SaaS Starter Blueprint
 
 > 可选 starter 蓝图：提供 **Monorepo 外壳、基础设施、契约/客户端接口位置与测试骨架**，不包含业务垂直切片。
-> 核心 Harness 仍在 ai-template；两者组合使用，而不是把 starter 塞进母仓核心。
+> 核心 Harness 仍在 agent-harness；两者组合使用，而不是把 starter 塞进母仓核心。
 
 ## 包含
 
@@ -27,10 +27,10 @@
 ## 使用步骤
 
 1. 新建仓库，把本目录内容复制到仓库根。
-2. 在仓库根运行 ai-template 初始化：
+2. 在仓库根运行 agent-harness 初始化：
 
    ```bash
-   node /path/to/ai-template/init-template.mjs . --preset=fullstack-react-node --yes --setup
+   node /path/to/agent-harness/init-template.mjs . --preset=fullstack-react-node --yes --setup
    ```
 
 3. 按 `apps/README.md` 与 `packages/README.md` 放置 `api/web/admin` 与 `contract/api-client/ui/i18n`。

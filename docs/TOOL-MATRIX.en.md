@@ -32,7 +32,7 @@ The gate scripts are shared: `pre-tool-guard.mjs`, `scan-sensitive.mjs`, `post-e
 ## Verify
 
 ```bash
-node init-template.mjs /tmp/ai-template-tools \
+node init-template.mjs /tmp/agent-harness-tools \
   --preset=frontend-web --tools=claude,opencode,gemini,cline --yes --setup
 
 node scripts/ai-hooks/sync-adapters.mjs \

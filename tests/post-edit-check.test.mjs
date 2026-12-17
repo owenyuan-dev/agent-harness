@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INIT_SCRIPT = path.join(ROOT, 'init-template.mjs');
 
 function setupGitFixture() {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-hook-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-hook-'));
   execFileSync(process.execPath, [INIT_SCRIPT, dir, '--preset=fullstack-react-node', '--profile=minimal', '--no-hooks', '--yes'], {
     cwd: ROOT,
     stdio: 'pipe',
@@ -123,7 +123,7 @@ test('blocks destructive DDL under drizzle/ and warns on Java WebFlux .block() u
 
 test('i18n hardcoded copy check stays silent by default and activates only when enhancement=i18n is enabled', () => {
   const dirOff = setupGitFixture();
-  const dirOn = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-i18n-'));
+  const dirOn = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-i18n-'));
   try {
     // 1. Default single-language project: zero noise on Chinese JSX
     fs.mkdirSync(path.join(dirOff, 'apps', 'web', 'src'), { recursive: true });
@@ -193,7 +193,7 @@ test('i18n hardcoded copy check stays silent by default and activates only when 
 
 test('theme hardcoded color check stays silent by default and activates only when enhancement=theme is enabled', () => {
   const dirOff = setupGitFixture();
-  const dirOn = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-theme-'));
+  const dirOn = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-theme-'));
   try {
     // 1. Default single-theme project: zero noise on raw utility colors
     fs.mkdirSync(path.join(dirOff, 'apps', 'web', 'src'), { recursive: true });

@@ -18,7 +18,7 @@ function runStatus(dir, args = []) {
 }
 
 test('template-status reports clean and modified managed files', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-status-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-status-'));
   try {
     const init = spawnSync(process.execPath, [INIT_SCRIPT, dir, '--preset=frontend-web', '--yes'], {
       cwd: ROOT,
@@ -45,7 +45,7 @@ test('template-status reports clean and modified managed files', () => {
 });
 
 test('template-status fails clearly when the manifest is absent', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-status-empty-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-status-empty-'));
   try {
     const res = runStatus(dir);
     assert.equal(res.status, 1);
@@ -56,7 +56,7 @@ test('template-status fails clearly when the manifest is absent', () => {
 });
 
 test('template-status resolves the project root when copied into a generated project', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-status-root-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-status-root-'));
   try {
     const init = spawnSync(process.execPath, [INIT_SCRIPT, dir, '--preset=frontend-web', '--yes'], {
       cwd: ROOT,

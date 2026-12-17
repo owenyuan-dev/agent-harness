@@ -4,7 +4,7 @@
 
 ## 直接复制这段提示词
 
-> 读取 `AI-SETUP.zh-CN.md`，在当前仓库接入 ai-template。使用 preset `<preset>`、profile `<profile>`、tools `<tools>`。执行一键安装、验证生成结果、填写四份项目事实文件、删除 `.agents/.scaffold`，并汇报结果。不要让我手动执行命令。
+> 读取 `AI-SETUP.zh-CN.md`，在当前仓库接入 agent-harness。使用 preset `<preset>`、profile `<profile>`、tools `<tools>`。执行一键安装、验证生成结果、填写四份项目事实文件、删除 `.agents/.scaffold`，并汇报结果。不要让我手动执行命令。
 
 ## AI 会做什么
 

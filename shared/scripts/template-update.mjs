@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * template-update.mjs — 从上游 ai-template 更新当前项目
+ * template-update.mjs — 从上游 agent-harness 更新当前项目
  *
- * 默认执行：npx -y github:owenyuan-dev/ai-template <project> --upgrade --yes
+ * 默认执行：npx -y github:owenyuan-dev/agent-harness <project> --upgrade --yes
  * 通过 --source 或 AI_TEMPLATE_SOURCE 可切换到 fork / 本地源。
  *
  * 用法：
@@ -30,7 +30,7 @@ const DRY_RUN = ARGS.includes('--dry-run');
 const PRINT_COMMAND = ARGS.includes('--print-command');
 const SOURCE = ARGS.find(a => a.startsWith('--source='))?.slice('--source='.length)
   || process.env.AI_TEMPLATE_SOURCE
-  || 'github:owenyuan-dev/ai-template';
+  || 'github:owenyuan-dev/agent-harness';
 
 if (CHECK) {
   const statusScript = path.join(__dirname, 'template-status.mjs');

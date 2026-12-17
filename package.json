@@ -1,14 +1,14 @@
 {
-  "name": "ai-template",
-  "version": "0.11.2",
+  "name": "agent-harness",
+  "version": "0.12.0",
   "description": "Multi-stack AI engineering harness: one small AGENTS.md, flat agent skills, deterministic hard gates, and AI-first setup for 11 coding agents.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/owenyuan-dev/ai-template.git"
+    "url": "git+https://github.com/owenyuan-dev/agent-harness.git"
   },
-  "homepage": "https://github.com/owenyuan-dev/ai-template#readme",
+  "homepage": "https://github.com/owenyuan-dev/agent-harness#readme",
   "bugs": {
-    "url": "https://github.com/owenyuan-dev/ai-template/issues"
+    "url": "https://github.com/owenyuan-dev/agent-harness/issues"
   },
   "author": {
     "name": "Owen Yuan",
@@ -39,6 +39,8 @@
     "!shared/.agents/"
   ],
   "bin": {
+    "agent-harness": "./init-template.mjs",
+    "agent-harness-setup": "./scripts/one-click-setup.mjs",
     "ai-template": "./init-template.mjs",
     "ai-template-setup": "./scripts/one-click-setup.mjs"
   },

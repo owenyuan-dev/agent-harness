@@ -1,4 +1,4 @@
-# ai-template 后续开发排期（2026-12 ~ 2027-03）
+# agent-harness 后续开发排期（2026-12 ~ 2027-03）
 
 > 编制日期：2026-12-16
 > 基线版本：v0.3.0 + 已合并的 P0/P1（提交 89e2dad）
@@ -22,7 +22,7 @@
 
 ## 1. 季度目标
 
-把 ai-template 从“个人可用的可执行 Harness”推进到“团队可交付、可分发、可维护”：
+把 agent-harness 从“个人可用的可执行 Harness”推进到“团队可交付、可分发、可维护”：
 
 1. **可复现发布**：v0.4.0 → v0.7.0，每个版本有 tag、Release Notes、校验和与升级说明。
 2. **降低接入成本**：支持从既有规则导入、提供锁文件与更新命令，减少首次接入摩擦。
@@ -209,7 +209,7 @@
 
 | 日期 | 内容 | 证据 |
 | :--- | :--- | :--- |
-| 2026-12-16 | v0.4.0 发布工程 | tag `v0.4.0`；Release 资产 `ai-template-0.4.0.tgz` + `SHA256SUMS`；CI Node 20/22/24 全绿 |
+| 2026-12-16 | v0.4.0 发布工程 | tag `v0.4.0`；Release 资产 `agent-harness-0.4.0.tgz` + `SHA256SUMS`；CI Node 20/22/24 全绿 |
 | 2026-12-16 | 迁移与格式转换 | `ai:import` / `ai:convert`；生成项目 dry-run smoke 通过；68 项单测全绿 |
 | 2026-12-16 | 锁文件与更新闭环 | manifest schema v2；`ai:update --check/--dry-run/--print-command`；漂移检查单测通过 |
 | 2026-12-16 | CLI 与 Adapter 单一事实源 | 严格参数 / `--json` / `--diff`；registry 由 init/setup/sync 共用；72 项单测全绿 |

@@ -1,6 +1,6 @@
 # Launch Kit
 
-> Distribution assets for `ai-template` v0.11.2. Copy the GitHub metadata, upload the social preview, then publish one of the posts below.
+> Distribution assets for `agent-harness` v0.11.2. Copy the GitHub metadata, upload the social preview, then publish one of the posts below.
 
 ## 1. GitHub repository description
 
@@ -55,7 +55,7 @@ Most teams already have strong models. What still fails in practice is the engin
 - review bias from the same context that wrote the code;
 - lessons that disappear when the session ends.
 
-`ai-template` is a multi-stack AI engineering harness that treats those as engineering problems, not prompt problems.
+`agent-harness` is a multi-stack AI engineering harness that treats those as engineering problems, not prompt problems.
 
 ## What it gives you
 
@@ -85,20 +85,20 @@ The harness does not try to make the model smarter. It makes the environment mor
 
 Send this to your coding agent:
 
-> You are setting up ai-template from `https://github.com/owenyuan-dev/ai-template` in this repository. Do not ask me to clone or run commands. Fetch the repository into a temporary directory, read `AI-SETUP.md`, and follow it. Verify the generated project and report the result.
+> You are setting up agent-harness from `https://github.com/owenyuan-dev/agent-harness` in this repository. Do not ask me to clone or run commands. Fetch the repository into a temporary directory, read `AI-SETUP.md`, and follow it. Verify the generated project and report the result.
 
 The full prompt is at:
 
-- `https://raw.githubusercontent.com/owenyuan-dev/ai-template/main/AI-SETUP.md`
-- `https://owenyuan-dev.github.io/ai-template/ai-bootstrap.txt`
+- `https://raw.githubusercontent.com/owenyuan-dev/agent-harness/main/AI-SETUP.md`
+- `https://owenyuan-dev.github.io/agent-harness/ai-bootstrap.txt`
 
 ## Links
 
-- Repository: https://github.com/owenyuan-dev/ai-template
-- Docs: https://owenyuan-dev.github.io/ai-template/
-- Skill catalog: https://owenyuan-dev.github.io/ai-template/catalog.html
-- Search: https://owenyuan-dev.github.io/ai-template/search.html
-- Latest release: https://github.com/owenyuan-dev/ai-template/releases/tag/v0.11.2
+- Repository: https://github.com/owenyuan-dev/agent-harness
+- Docs: https://owenyuan-dev.github.io/agent-harness/
+- Skill catalog: https://owenyuan-dev.github.io/agent-harness/catalog.html
+- Search: https://owenyuan-dev.github.io/agent-harness/search.html
+- Latest release: https://github.com/owenyuan-dev/agent-harness/releases/tag/v0.11.2
 
 ## 5. Short posts
 
@@ -107,14 +107,14 @@ The full prompt is at:
 ```text
 Your coding agent doesn't need a bigger prompt. It needs a harness.
 
-ai-template:
+agent-harness:
 · one ≤50-line AGENTS.md
 · 37 flat agent skills
 · deterministic hard gates
 · 11 agents, zero runtime deps
 
 No clone needed — give your agent one prompt:
-https://owenyuan-dev.github.io/ai-template/
+https://owenyuan-dev.github.io/agent-harness/
 ```
 
 ### LinkedIn
@@ -122,28 +122,28 @@ https://owenyuan-dev.github.io/ai-template/
 ```text
 Most AI coding failures are not model failures. They are harness failures: context bloat, stale rules, soft warnings, review bias, and lessons that vanish between sessions.
 
-ai-template is a multi-stack AI engineering harness built around one small AGENTS.md, flat on-demand skills, and deterministic hard gates.
+agent-harness is a multi-stack AI engineering harness built around one small AGENTS.md, flat on-demand skills, and deterministic hard gates.
 
 It supports 11 coding agents, ships 37 skills, and stays zero-dependency on Node 20+.
 
 The part I care about most: installation is AI-first. You give your agent one prompt, it fetches the harness, verifies the project, and fills the project facts. No command checklist.
 
-Docs: https://owenyuan-dev.github.io/ai-template/
-Repo: https://github.com/owenyuan-dev/ai-template
+Docs: https://owenyuan-dev.github.io/agent-harness/
+Repo: https://github.com/owenyuan-dev/agent-harness
 ```
 
 ### Hacker News
 
 ```text
-Show HN: ai-template – an AI engineering harness for 11 coding agents
+Show HN: agent-harness – an AI engineering harness for 11 coding agents
 
 I kept seeing the same failure mode: strong models, weak environment. Huge always-on prompts, stale paths, warnings that get ignored, and no memory between sessions.
 
-ai-template is my attempt to make the environment deterministic: a tiny AGENTS.md, flat skills loaded on demand, hard gates that exit 2, and one source that derives entries for Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, Cline, Windsurf, Zed, and others.
+agent-harness is my attempt to make the environment deterministic: a tiny AGENTS.md, flat skills loaded on demand, hard gates that exit 2, and one source that derives entries for Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, Cline, Windsurf, Zed, and others.
 
 Zero runtime dependencies; Node 20+ only. 89 tests. The installer is AI-first: give your agent one prompt and it does the setup and verification.
 
-https://github.com/owenyuan-dev/ai-template
+https://github.com/owenyuan-dev/agent-harness
 ```
 
 ## 6. Launch checklist

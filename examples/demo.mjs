@@ -6,7 +6,7 @@
  *
  * 用法：
  *   node examples/demo.mjs [目标目录] [preset] [--force]
- *   node examples/demo.mjs                          # 默认 /tmp/ai-template-demo + fullstack-react-node
+ *   node examples/demo.mjs                          # 默认 /tmp/agent-harness-demo + fullstack-react-node
  *   node examples/demo.mjs ./my-app frontend-web    # 指定目录与 preset
  *   node examples/demo.mjs ./my-app fullstack-react-node --tools=claude,cursor,copilot --profile=full
  */
@@ -23,7 +23,7 @@ const FORCE = args.includes('--force');
 const TOOLS = args.find(a => a.startsWith('--tools='))?.slice('--tools='.length) || 'claude';
 const PROFILE = args.find(a => a.startsWith('--profile='))?.slice('--profile='.length);
 const positional = args.filter(a => !a.startsWith('--'));
-const TARGET = resolve(positional[0] || join(tmpdir(), 'ai-template-demo'));
+const TARGET = resolve(positional[0] || join(tmpdir(), 'agent-harness-demo'));
 const PRESET = positional[1] || 'fullstack-react-node';
 
 function run(label, cmd, cmdArgs, cwd) {
@@ -51,11 +51,11 @@ console.log(`工具入口：${TOOLS}${PROFILE ? `（profile=${PROFILE}）` : ''}
 mkdirSync(TARGET, { recursive: true });
 writeFileSync(
   join(TARGET, 'package.json'),
-  JSON.stringify({ name: 'ai-template-demo', version: '0.1.0', private: true, type: 'module' }, null, 2) + '\n',
+  JSON.stringify({ name: 'agent-harness-demo', version: '0.1.0', private: true, type: 'module' }, null, 2) + '\n',
 );
 writeFileSync(
   join(TARGET, 'README.md'),
-  '# AI Template Demo\n\n由 `ai-template` 生成的最小工程。已包含动态渲染的 `AGENTS.md`、一级平铺 `.agents/skills/` 与 `.claude/settings.json` 硬门禁 Hooks。\n\n下一步：按实际项目改写 `.agents/project/`，删除 `.agents/.scaffold` 并运行 `npm run check`。\n',
+  '# AI Template Demo\n\n由 `agent-harness` 生成的最小工程。已包含动态渲染的 `AGENTS.md`、一级平铺 `.agents/skills/` 与 `.claude/settings.json` 硬门禁 Hooks。\n\n下一步：按实际项目改写 `.agents/project/`，删除 `.agents/.scaffold` 并运行 `npm run check`。\n',
 );
 
 // 2. 接入 harness（默认 standard 档 + Claude Hooks 自动接线 + 派生入口）

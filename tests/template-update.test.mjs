@@ -18,7 +18,7 @@ function runUpdate(dir, args = []) {
 }
 
 test('template-update --check follows manifest drift and --print-command is safe', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-update-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-update-'));
   try {
     const init = spawnSync(process.execPath, [INIT_SCRIPT, dir, '--preset=frontend-web', '--yes'], {
       cwd: ROOT,
@@ -35,7 +35,7 @@ test('template-update --check follows manifest drift and --print-command is safe
 
     const printed = runUpdate(dir, ['--print-command']);
     assert.equal(printed.status, 0, printed.stderr);
-    assert.match(printed.stdout, /github:owenyuan-dev\/ai-template/);
+    assert.match(printed.stdout, /github:owenyuan-dev\/agent-harness/);
     assert.match(printed.stdout, /--upgrade --yes/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });

@@ -14,7 +14,7 @@ function runSync(cwd, args = []) {
 }
 
 test('--check soft-skips with exit 0 when manifest config is absent, and fails with --strict', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-cs-empty-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-cs-empty-'));
   try {
     const soft = runSync(dir, ['--check']);
     assert.equal(soft.status, 0, `expected soft skip exit 0, got ${soft.status}\n${soft.stderr}`);
@@ -27,7 +27,7 @@ test('--check soft-skips with exit 0 when manifest config is absent, and fails w
 });
 
 test('syncs contract from backend git repo and detects drift on --check', () => {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-cs-full-'));
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-cs-full-'));
   const backend = path.join(base, 'backend');
   const frontend = path.join(base, 'frontend');
   try {

@@ -39,7 +39,7 @@ const RULES = [
     id: 'internal-repo-name',
     desc: '内部仓库 / 项目名',
     // 同时覆盖连字符与空格写法（如 Tutoro-AI v2 / kb-qa-rag）
-    re: /\b(?:gongzuo|ai-template-master|tutoro(?:[-\s]?ai)?(?:[-\s]?v2)?|kb[-\s]?qa(?:[-\s]?rag)?|AskNest|app-release-center|app-publisher|image-compressor|ios-upload-tool|client-miniapp|saas-config)\b/gi,
+    re: /\b(?:gongzuo|agent-harness-master|tutoro(?:[-\s]?ai)?(?:[-\s]?v2)?|kb[-\s]?qa(?:[-\s]?rag)?|AskNest|app-release-center|app-publisher|image-compressor|ios-upload-tool|client-miniapp|saas-config)\b/gi,
   },
   {
     id: 'internal-product-codename',

@@ -1,6 +1,6 @@
 # 团队 AI 协作使用手册（模板版）
 
-> 面向已接入 `ai-template` 目标仓库的研发成员。日常无需记忆 `.agents/` 内部全部细节，只需用 **10 个正交 `dev-*` 工作流**发起任务，配合确定性硬门禁与复利记忆即可稳定交付。
+> 面向已接入 `agent-harness` 目标仓库的研发成员。日常无需记忆 `.agents/` 内部全部细节，只需用 **10 个正交 `dev-*` 工作流**发起任务，配合确定性硬门禁与复利记忆即可稳定交付。
 
 ---
 
@@ -120,4 +120,4 @@ AI 会自动读取根 `AGENTS.md`、`.agents/project/` 与 `.agents/memory/MEMOR
 | 校验 Adapter 一致性与规则防漂移 | `npm run check` |
 | 校验前后端契约副本漂移 | `npm run check:contract:sync` |
 | 生成团队级 AI 效能 ROI 报告 | `npm run ai:roi` |
-| 从母仓无损升级底座 | `node /path/to/ai-template/init-template.mjs . --upgrade --yes --setup` |
+| 从母仓无损升级底座 | `node /path/to/agent-harness/init-template.mjs . --upgrade --yes --setup` |

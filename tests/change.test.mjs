@@ -17,7 +17,7 @@ function runChange(dir, args) {
 }
 
 test('change new/validate/archive enforces the change-spec lifecycle', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-change-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-change-'));
   try {
     fs.mkdirSync(path.join(dir, '.agents', 'changes'), { recursive: true });
 
@@ -80,7 +80,7 @@ High Risk：认证链路。
 });
 
 test('change resolves the project root when copied into a generated project', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-change-root-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-change-root-'));
   try {
     fs.mkdirSync(path.join(dir, 'scripts'), { recursive: true });
     fs.mkdirSync(path.join(dir, '.agents', 'changes'), { recursive: true });
@@ -98,7 +98,7 @@ test('change resolves the project root when copied into a generated project', ()
 });
 
 test('change --full scaffolds and validates design.md plus specs delta', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-change-full-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-change-full-'));
   try {
     fs.mkdirSync(path.join(dir, '.agents', 'changes'), { recursive: true });
     const created = runChange(dir, ['new', 'spec-flow', '--full']);

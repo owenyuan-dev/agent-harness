@@ -14,7 +14,7 @@ function run(args) {
 }
 
 test('one-click setup installs a harness without requiring manual commands', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-one-click-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-one-click-'));
   try {
     const res = run(['--target', dir, '--preset=frontend-web', '--profile=minimal', '--tools=claude', '--skip-verify']);
     assert.equal(res.status, 0, `${res.stdout}\n${res.stderr}`);

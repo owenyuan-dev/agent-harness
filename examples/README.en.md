@@ -5,7 +5,7 @@
 ## Usage
 
 ```bash
-# Default: /tmp/ai-template-demo + fullstack-react-node preset
+# Default: /tmp/agent-harness-demo + fullstack-react-node preset
 node examples/demo.mjs
 
 # Custom target and preset

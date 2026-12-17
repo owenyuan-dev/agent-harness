@@ -40,7 +40,7 @@ function fail(message, code = 1) {
 }
 
 if (!fs.existsSync(MANIFEST_PATH)) {
-  fail('未找到 .agents/.template-manifest.json；该项目不是 ai-template 生成项目，或清单被删除');
+  fail('未找到 .agents/.template-manifest.json；该项目不是 agent-harness 生成项目，或清单被删除');
 }
 
 let manifest;

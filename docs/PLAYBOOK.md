@@ -83,14 +83,14 @@
 
 ## 剧本 5：已有项目无损升级与处理冲突
 
-当 `ai-template` 母仓发布新版本（如新增 Hook、优化 Skill）时：
+当 `agent-harness` 母仓发布新版本（如新增 Hook、优化 Skill）时：
 
 ```bash
 # 常规无损升级（保留 project / memory / changes / plugins / 自定义 .claude/settings.json）
-node /path/to/ai-template/init-template.mjs /path/to/your-project --upgrade --yes --setup
+node /path/to/agent-harness/init-template.mjs /path/to/your-project --upgrade --yes --setup
 
 # 从旧版四层架构升级并自动清理废弃目录与旧扁平 Skill
-node /path/to/ai-template/init-template.mjs /path/to/your-project --upgrade --prune-legacy --yes --setup
+node /path/to/agent-harness/init-template.mjs /path/to/your-project --upgrade --prune-legacy --yes --setup
 ```
 
 - 如果你曾修改过某个托管 Skill，升级不会覆盖它，而是生成同目录的 `<file>.template-new`；比对合并后删除 `.template-new` 即可。

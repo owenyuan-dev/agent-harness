@@ -19,7 +19,7 @@
   <rect x="0" y="0" width="8" height="630" fill="url(#accent)"/>
 
   <text x="72" y="118" fill="#7DD3FC" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="4">AI ENGINEERING HARNESS</text>
-  <text x="72" y="238" fill="#F8FAFC" font-family="DejaVu Sans, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="-3">ai-template</text>
+  <text x="72" y="238" fill="#F8FAFC" font-family="DejaVu Sans, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="-2">Agent Harness</text>
   <text x="72" y="304" fill="#C7D2FE" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="600">One AGENTS.md. Flat skills. Hard gates.</text>
   <text x="72" y="354" fill="#94A3B8" font-family="DejaVu Sans, Arial, sans-serif" font-size="22">A multi-stack harness for 11 coding agents.</text>
 
@@ -34,7 +34,7 @@
     <text x="549" y="437" text-anchor="middle" fill="#FDE68A">MIT</text>
   </g>
 
-  <text x="72" y="556" fill="#64748B" font-family="DejaVu Sans, Arial, sans-serif" font-size="19">owenyuan-dev.github.io/ai-template</text>
+  <text x="72" y="556" fill="#64748B" font-family="DejaVu Sans, Arial, sans-serif" font-size="19">owenyuan-dev.github.io/agent-harness</text>
 
   <g>
     <rect x="690" y="132" width="438" height="366" rx="20" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
@@ -45,7 +45,7 @@
     <line x1="714" y1="192" x2="1104" y2="192" stroke="#1E293B" stroke-width="1"/>
 
     <g font-family="DejaVu Sans Mono, monospace" font-size="20">
-      <text x="722" y="240" fill="#E2E8F0">$ ai-template setup</text>
+      <text x="722" y="240" fill="#E2E8F0">$ agent-harness setup</text>
       <text x="722" y="290" fill="#34D399">✓ 11 tool adapters</text>
       <text x="722" y="330" fill="#34D399">✓ 37 agent skills</text>
       <text x="722" y="370" fill="#34D399">✓ deterministic gates</text>

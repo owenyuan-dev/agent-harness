@@ -1,4 +1,4 @@
-# AGENTS.md — `ai-template` 母仓维护导航
+# AGENTS.md — `agent-harness` 母仓维护导航
 
 本仓库是跨技术栈 AAIF `.agents/` 工程底座的**唯一模板母仓**（无具体业务代码，纯 Node 20+ 内置零依赖脚本 + Markdown 规范资产）。
 

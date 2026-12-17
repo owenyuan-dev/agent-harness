@@ -17,7 +17,7 @@ function runVerify(dir, args = []) {
 }
 
 test('ai:verify blocks plaintext secrets and passes clean changes', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-verify-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-verify-'));
   try {
     execFileSync('git', ['init', '-q'], { cwd: dir });
     fs.mkdirSync(path.join(dir, 'src'), { recursive: true });
@@ -39,7 +39,7 @@ test('ai:verify blocks plaintext secrets and passes clean changes', () => {
 });
 
 test('ai:verify --all scans tracked files even when the worktree is clean', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-verify-all-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-verify-all-'));
   try {
     execFileSync('git', ['init', '-q'], { cwd: dir });
     execFileSync('git', ['config', 'user.email', 'test@example.com'], { cwd: dir });

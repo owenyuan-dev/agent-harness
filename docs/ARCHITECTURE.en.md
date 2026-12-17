@@ -11,7 +11,7 @@ Strong models still fail in practice for four harness reasons:
 3. **Soft reminders fail** — Markdown warnings are ignored late in long sessions.
 4. **Review bias and lost lessons** — the same context that wrote the code approves it, and lessons are not reused.
 
-ai-template responds with a small always-on entry point, on-demand skills, deterministic gates, independent review, and committed memory.
+agent-harness responds with a small always-on entry point, on-demand skills, deterministic gates, independent review, and committed memory.
 
 ## 2. Two-layer information architecture
 

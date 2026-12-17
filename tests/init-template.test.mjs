@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INIT_SCRIPT = path.join(ROOT, 'init-template.mjs');
 
 function makeTmpDir(prefix) {
-  return fs.mkdtempSync(path.join(os.tmpdir(), `ai-template-${prefix}-`));
+  return fs.mkdtempSync(path.join(os.tmpdir(), `agent-harness-${prefix}-`));
 }
 
 function countFiles(dir) {
@@ -68,7 +68,7 @@ test('profiles: minimal < standard < full and AGENTS.md renders exact flavor ski
 test('--version and --list-enhancements expose discoverable CLI metadata', () => {
   const version = runInit('.', ['--version']);
   assert.equal(version.status, 0, version.stderr);
-  assert.match(version.stdout.trim(), /^ai-template v\d+\.\d+\.\d+/);
+  assert.match(version.stdout.trim(), /^agent-harness v\d+\.\d+\.\d+/);
 
   const enhancements = runInit('.', ['--list-enhancements']);
   assert.equal(enhancements.status, 0, enhancements.stderr);

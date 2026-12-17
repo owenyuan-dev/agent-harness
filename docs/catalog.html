@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Skill Catalog — ai-template</title>
-  <meta name="description" content="Search and filter all ai-template agent skills by name, description, container, and applicable flavors.">
+  <title>Skill Catalog — Agent Harness</title>
+  <meta name="description" content="Search and filter all Agent Harness skills by name, description, container, and applicable flavors.">
   <style>
     :root {
       color-scheme: light dark;
@@ -60,13 +60,13 @@
   <header>
     <div class="wrap">
       <nav>
-        <a class="brand" href="./">ai-template</a>
+        <a class="brand" href="./">Agent Harness</a>
         <div class="nav-links">
           <a href="./">Home</a>
           <a href="./docs.html">Docs</a>
           <a href="./search.html">Search</a>
           <a href="./CATALOG.md">Markdown catalog</a>
-          <a href="https://github.com/owenyuan-dev/ai-template">GitHub</a>
+          <a href="https://github.com/owenyuan-dev/agent-harness">GitHub</a>
         </div>
       </nav>
     </div>
@@ -92,7 +92,7 @@
   </main>
 
   <footer>
-    <div class="wrap">ai-template · MIT License · <a href="./">Home</a> · <a href="./docs.html">Docs</a> · <a href="./search.html">Search</a> · <a href="mailto:hello@owenyuan.dev">Contact</a> · Catalog data: <a href="./skills.json">skills.json</a></div>
+    <div class="wrap">Agent Harness · MIT License · <a href="./">Home</a> · <a href="./docs.html">Docs</a> · <a href="./search.html">Search</a> · <a href="mailto:hello@owenyuan.dev">Contact</a> · Catalog data: <a href="./skills.json">skills.json</a></div>
   </footer>
 
   <script>
@@ -126,7 +126,7 @@
           <div class="badges">
             <span class="badge accent">${esc(kindLabel[s.kind] || s.kind)}</span>
             ${s.flavors ? `<span class="badge">${esc(s.flavors)}</span>` : ''}
-            <a class="badge" href="https://github.com/owenyuan-dev/ai-template/blob/main/${esc(s.source)}">Source</a>
+            <a class="badge" href="https://github.com/owenyuan-dev/agent-harness/blob/main/${esc(s.source)}">Source</a>
           </div>
         </article>
       `).join('');

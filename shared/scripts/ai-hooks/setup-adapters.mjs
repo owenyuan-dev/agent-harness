@@ -14,7 +14,7 @@ import { dirname, join } from 'node:path';
 import { homedir } from 'node:os';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { ADAPTER_REGISTRY, MANAGED_MARKER, buildCopilotEntry, buildCursorEntry } from './lib/adapter-registry.mjs';
+import { ADAPTER_REGISTRY, LEGACY_MARKERS, MANAGED_MARKER, buildCopilotEntry, buildCursorEntry } from './lib/adapter-registry.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
@@ -138,7 +138,7 @@ function syncEntryAdapter(cfg, skills) {
   const rendered = cfg.render(skills);
   if (existsSync(target)) {
     const prev = readFileSync(target, 'utf-8');
-    if (!prev.includes(MANAGED_MARKER)) {
+    if (!prev.includes(MANAGED_MARKER) && !LEGACY_MARKERS.some(marker => prev.includes(marker))) {
       console.warn(`⚠ ${cfg.label} 入口已存在且为手写文件，跳过覆盖: ${target}`);
       return;
     }

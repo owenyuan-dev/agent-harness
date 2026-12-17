@@ -1,8 +1,15 @@
 # Changelog
 
-本文件记录 `ai-template` 母仓自身的版本变化。格式参考 [Keep a Changelog](https://keepachangelog.com/)，版本遵循 [SemVer](https://semver.org/)。
+本文件记录 `agent-harness` 母仓自身的版本变化。格式参考 [Keep a Changelog](https://keepachangelog.com/)，版本遵循 [SemVer](https://semver.org/)。
 
 ## [Unreleased]
+
+## [0.12.0] - 2026-12-17
+
+### Changed
+- 产品与仓库重命名为 **Agent Harness**：GitHub 仓库 `owenyuan-dev/agent-harness`，包名 `agent-harness`。
+- 保留 `ai-template` / `ai-template-setup` bin 别名与旧 adapter marker 兼容，已有生成项目可平滑升级。
+- 文档站、README、AI-SETUP、发布帖、社交预览图全部切换新品牌。
 
 ### Added
 - 新增 `npm run hooks:install` 与 `.githooks/pre-push`：推送前自动重建 `docs/search-index.json`，索引未提交时阻断推送。
@@ -25,8 +32,8 @@
 ### Changed
 - 默认文档改为英文：`README.md` / `QUICKSTART.md` 为英文，中文保留 `README.zh-CN.md` / `QUICKSTART.zh-CN.md`。
 - 新增 AI-first 接入：`AI-SETUP.md` / `AI-SETUP.zh-CN.md` 提示词与 `scripts/one-click-setup.mjs` 一键安装脚本。
-- 页内导航与 Docs Hub 增加 AI setup 入口；`ai-template-setup` bin 入口对外可用。
-- 文档站已部署到 GitHub Pages：`https://owenyuan-dev.github.io/ai-template/`。
+- 页内导航与 Docs Hub 增加 AI setup 入口；`agent-harness-setup` bin 入口对外可用。
+- 文档站已部署到 GitHub Pages：`https://owenyuan-dev.github.io/agent-harness/`。
 
 ## [0.10.2] - 2026-12-16
 
@@ -80,7 +87,7 @@
 - 新增 `ai:convert`，支持 claude / agents / copilot / cursor 四种目标格式互转，默认仅输出不写盘。
 - 新增 `tests/import-rules.test.mjs`，覆盖导入幂等与格式转换。
 - manifest 升级到 schema v2（保留逐文件 SHA-256），`ai:status` 输出 schemaVersion。
-- 新增 `ai:update`，默认通过 `npx github:owenyuan-dev/ai-template --upgrade` 升级，支持 `--check`、`--dry-run`、`--print-command` 与 `AI_TEMPLATE_SOURCE`。
+- 新增 `ai:update`，默认通过 `npx github:owenyuan-dev/agent-harness --upgrade` 升级，支持 `--check`、`--dry-run`、`--print-command` 与 `AI_TEMPLATE_SOURCE`。
 - 新增 `tests/template-update.test.mjs`，覆盖漂移检查与命令预览。
 - CLI 改为严格参数解析：未知 flag 退出 2；新增 `--json`（日志走 stderr）与 `--diff`（dry-run 输出 `+ / ~ / =`）。
 - Adapter 注册表抽到 `shared/scripts/ai-hooks/lib/adapter-registry.mjs`，由 init / setup / sync 共用，工具清单不再重复定义。

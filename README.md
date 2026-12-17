@@ -1,14 +1,14 @@
-# ai-template — Multi-Stack AI Engineering Harness
+# Agent Harness — Multi-Stack AI Engineering Harness
 
 > A compact `AGENTS.md` (≤50 lines) + flat `.agents/skills/` + deterministic hard gates, assembled per stack with zero runtime dependencies.
 
-English | [简体中文](./README.zh-CN.md) | [Docs](https://owenyuan-dev.github.io/ai-template/)
+English | [简体中文](./README.zh-CN.md) | [Docs](https://owenyuan-dev.github.io/agent-harness/)
 
 ## Why
 
 Most teams already have strong models. What still fails in practice is the harness around them: context bloat, stale rules, soft warnings that models ignore, and review bias from the same context that wrote the code.
 
-ai-template packages four deterministic answers:
+agent-harness packages four deterministic answers:
 
 1. **Small always-on context** — one `AGENTS.md` plus on-demand skills, with a three-layer loading budget.
 2. **Hard gates, not reminders** — hooks block plaintext secrets, hand-edited generated files, unexempted destructive DDL, and contract drift with `exit 2`.
@@ -19,7 +19,7 @@ ai-template packages four deterministic answers:
 
 Paste this into Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, or Cline:
 
-> Read `AI-SETUP.md` and set up ai-template in this repository. Use preset `<preset>`, profile `<profile>`, and tools `<tools>`. Run the one-click setup, verify the generated project, fill the four project fact files, remove the scaffold marker, and report the result. Do not ask me to run commands.
+> Read `AI-SETUP.md` and set up agent-harness in this repository. Use preset `<preset>`, profile `<profile>`, and tools `<tools>`. Run the one-click setup, verify the generated project, fill the four project fact files, remove the scaffold marker, and report the result. Do not ask me to run commands.
 
 The agent will:
 
@@ -36,7 +36,7 @@ The full, copy-paste prompt with inputs and guardrails is in [AI-SETUP.md](./AI-
 
 Most users do not need to download this repository. Paste this shorter prompt instead:
 
-> You are setting up ai-template from `https://github.com/owenyuan-dev/ai-template` in this repository. Do not ask me to clone or run commands. Fetch the repository into a temporary directory, read `AI-SETUP.md` from it, and follow it with preset `<preset>`, profile `<profile>`, and tools `<tools>`. Verify the generated project and report the result.
+> You are setting up agent-harness from `https://github.com/owenyuan-dev/agent-harness` in this repository. Do not ask me to clone or run commands. Fetch the repository into a temporary directory, read `AI-SETUP.md` from it, and follow it with preset `<preset>`, profile `<profile>`, and tools `<tools>`. Verify the generated project and report the result.
 
 The agent clones the harness into a temporary directory, runs the one-click setup, verifies it, and fills the project facts. You only review the result.
 

@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const INIT_SCRIPT = path.join(ROOT, 'init-template.mjs');
 
 test('doctor passes on freshly initialized project and outputs valid JSON with --json', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-doctor-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-doctor-'));
   try {
     execFileSync(
       process.execPath,
@@ -37,7 +37,7 @@ test('doctor passes on freshly initialized project and outputs valid JSON with -
 });
 
 test('doctor detects broken AGENTS.md placeholder and exits 1', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-doctor-fail-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-doctor-fail-'));
   try {
     execFileSync(process.execPath, [INIT_SCRIPT, dir, '--preset=frontend-web', '--yes', '--setup'], {
       cwd: ROOT,
@@ -60,7 +60,7 @@ test('doctor detects broken AGENTS.md placeholder and exits 1', () => {
 });
 
 test('doctor flags dangling skill symlinks and counts valid ones', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-doctor-links-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-doctor-links-'));
   try {
     execFileSync(process.execPath, [INIT_SCRIPT, dir, '--preset=frontend-web', '--yes', '--setup'], {
       cwd: ROOT,

@@ -65,5 +65,5 @@ if (!dryRun && !skipVerify && fs.existsSync(pkg)) {
   }
 }
 
-console.log(`\n✓ ai-template setup complete: ${target}`);
+console.log(`\n✓ agent-harness setup complete: ${target}`);
 console.log('  Next: fill .agents/project/, remove .agents/.scaffold, and report the five delivery sections.');

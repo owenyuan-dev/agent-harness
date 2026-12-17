@@ -14,7 +14,7 @@ const TARGET_ROOTS = { agents: '.agents', claude: '.claude', codebuddy: '.codebu
 const REAL_HOME = os.homedir();
 
 function makeSandbox() {
-  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-gsi-'));
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-gsi-'));
   const home = path.join(base, 'home');
   const source = path.join(base, 'fixture', SKILL);
   fs.mkdirSync(path.join(source, 'references'), { recursive: true });

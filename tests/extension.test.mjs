@@ -26,7 +26,7 @@ function makeExtension(dir) {
 }
 
 test('third-party extensions validate, install, list, and remove safely', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-ext-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-ext-'));
   const ext = path.join(dir, 'ext-src');
   try {
     fs.mkdirSync(path.join(dir, '.agents', 'skills'), { recursive: true });
@@ -54,7 +54,7 @@ test('third-party extensions validate, install, list, and remove safely', () => 
 });
 
 test('extension validation rejects mismatched skill names', () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-template-ext-bad-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-ext-bad-'));
   const ext = path.join(dir, 'ext-src');
   try {
     makeExtension(ext);

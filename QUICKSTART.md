@@ -4,7 +4,7 @@
 
 ## Copy this prompt
 
-> Read `AI-SETUP.md` and set up ai-template in this repository. Use preset `<preset>`, profile `<profile>`, and tools `<tools>`. Run the one-click setup, verify the generated project, fill the four project fact files, remove `.agents/.scaffold`, and report the result. Do not ask me to run commands.
+> Read `AI-SETUP.md` and set up agent-harness in this repository. Use preset `<preset>`, profile `<profile>`, and tools `<tools>`. Run the one-click setup, verify the generated project, fill the four project fact files, remove `.agents/.scaffold`, and report the result. Do not ask me to run commands.
 
 ## What the agent will do
 

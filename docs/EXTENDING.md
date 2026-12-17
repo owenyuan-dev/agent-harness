@@ -1,6 +1,6 @@
-# 二次定制与扩展指南（Extending `ai-template`）
+# 二次定制与扩展指南（Extending `agent-harness`）
 
-> 分为两部分：**① 在你自己的业务项目里无冲突定制**（不影响未来 `--upgrade`）；**② 向 `ai-template` 母仓新增 Flavor / Skill / Plugin**。
+> 分为两部分：**① 在你自己的业务项目里无冲突定制**（不影响未来 `--upgrade`）；**② 向 `agent-harness` 母仓新增 Flavor / Skill / Plugin**。
 
 ---
 
@@ -74,7 +74,7 @@ metadata:
 
 ---
 
-## 二、向 `ai-template` 母仓贡献新能力
+## 二、向 `agent-harness` 母仓贡献新能力
 
 ### 1. 新增一个技术栈 Flavor（以 `flavors/<stack>/` 为例）
 

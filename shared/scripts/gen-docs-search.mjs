@@ -17,7 +17,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'docs', 'search-index.json');
 const CHECK = process.argv.includes('--check');
-const BASE = 'https://github.com/owenyuan-dev/ai-template/blob/main/';
+const BASE = 'https://github.com/owenyuan-dev/agent-harness/blob/main/';
 
 function categoryFor(file) {
   if (file === 'docs/docs.html' || file === 'docs/catalog.html') return 'site';
