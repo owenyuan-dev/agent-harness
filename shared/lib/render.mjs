@@ -62,8 +62,7 @@ export function renderAgentsMd(flavors, plugins, enhancements, { root, nonNodeRo
       '```bash',
       'node scripts/ai-hooks/setup-adapters.mjs   # 按 stack-profile.json 的 tools 按需派生工具入口（加 --sync-memory 镜像记忆）',
       'node scripts/ai-hooks/doctor.mjs           # 一键体检（Node / AGENTS.md / Hooks / Adapter / 规则防漂移 / 契约）',
-      'node scripts/ai-hooks/sync-adapters.mjs    # 校验 Adapter 一致性',
-      'node scripts/check-ai-rules.mjs            # 校验规则防漂移',
+      'node scripts/ai-hooks/sync-adapters.mjs && node scripts/check-ai-rules.mjs  # 校验 Adapter 与规则',
       'node scripts/ai-roi-report.mjs             # 生成团队级 AI 效能 ROI 报告',
       '```',
     ].join('\n');

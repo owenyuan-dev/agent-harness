@@ -244,6 +244,7 @@ test('non-Node root (pyproject.toml) renders direct node commands in AGENTS.md a
 
     assert.equal(fs.existsSync(path.join(dir, 'package.json')), false, 'should not create fake package.json in Python root');
     const agentsMd = fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf-8');
+    assert.ok(agentsMd.split('\\n').length <= 50, `non-Node AGENTS.md must be <=50 lines, got ${agentsMd.split('\\n').length}`);
     assert.match(agentsMd, /node scripts\/ai-hooks\/setup-adapters\.mjs/);
     assert.match(agentsMd, /\.agents\/stack-skills\.md/);
     const stackSkills = fs.readFileSync(path.join(dir, '.agents', 'stack-skills.md'), 'utf-8');

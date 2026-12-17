@@ -4,6 +4,11 @@
 
 ## [Unreleased]
 
+## [0.12.3] - 2026-12-17
+
+### Fixed
+- 非 Node 根项目的 `AGENTS.md` 也压回 ≤50 行：合并 sync/check 命令块。
+
 ## [0.12.2] - 2026-12-17
 
 ### Fixed
