@@ -61,6 +61,8 @@ Start with [AI-SETUP.md](./AI-SETUP.md) and [QUICKSTART.md](./QUICKSTART.md), th
 
 Operational guides: [Onboarding checklist](./docs/CHECKLIST.en.md), [Extending](./docs/EXTENDING.en.md), [Global reuse](./docs/EXTERNAL-SKILLS.en.md).
 
+Distribution kit: [docs/LAUNCH.md](./docs/LAUNCH.md) — GitHub description/topics, social preview, and launch posts.
+
 ## Included Flavors
 
 | Flavor | Scope |

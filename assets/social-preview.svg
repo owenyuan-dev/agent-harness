@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="glow" cx="0.2" cy="0.1" r="0.9">
+      <stop offset="0" stop-color="#1D4ED8" stop-opacity="0.42"/>
+      <stop offset="0.55" stop-color="#0B1220" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38BDF8"/>
+      <stop offset="1" stop-color="#818CF8"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#94A3B8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0B1220"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="0" y="0" width="8" height="630" fill="url(#accent)"/>
+
+  <text x="72" y="118" fill="#7DD3FC" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="700" letter-spacing="4">AI ENGINEERING HARNESS</text>
+  <text x="72" y="238" fill="#F8FAFC" font-family="DejaVu Sans, Arial, sans-serif" font-size="96" font-weight="800" letter-spacing="-3">ai-template</text>
+  <text x="72" y="304" fill="#C7D2FE" font-family="DejaVu Sans, Arial, sans-serif" font-size="25" font-weight="600">One AGENTS.md. Flat skills. Hard gates.</text>
+  <text x="72" y="354" fill="#94A3B8" font-family="DejaVu Sans, Arial, sans-serif" font-size="22">A multi-stack harness for 11 coding agents.</text>
+
+  <g font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700">
+    <rect x="72" y="410" width="128" height="42" rx="21" fill="#0EA5E9" fill-opacity="0.16" stroke="#38BDF8" stroke-opacity="0.55"/>
+    <text x="136" y="437" text-anchor="middle" fill="#BAE6FD">11 agents</text>
+    <rect x="212" y="410" width="122" height="42" rx="21" fill="#6366F1" fill-opacity="0.18" stroke="#818CF8" stroke-opacity="0.55"/>
+    <text x="273" y="437" text-anchor="middle" fill="#C7D2FE">37 skills</text>
+    <rect x="346" y="410" width="150" height="42" rx="21" fill="#14B8A6" fill-opacity="0.15" stroke="#2DD4BF" stroke-opacity="0.55"/>
+    <text x="421" y="437" text-anchor="middle" fill="#99F6E4">zero deps</text>
+    <rect x="508" y="410" width="82" height="42" rx="21" fill="#F59E0B" fill-opacity="0.15" stroke="#FBBF24" stroke-opacity="0.55"/>
+    <text x="549" y="437" text-anchor="middle" fill="#FDE68A">MIT</text>
+  </g>
+
+  <text x="72" y="556" fill="#64748B" font-family="DejaVu Sans, Arial, sans-serif" font-size="19">owenyuan-dev.github.io/ai-template</text>
+
+  <g>
+    <rect x="690" y="132" width="438" height="366" rx="20" fill="#0F172A" stroke="#1E293B" stroke-width="2"/>
+    <circle cx="722" cy="164" r="6" fill="#F87171"/>
+    <circle cx="744" cy="164" r="6" fill="#FBBF24"/>
+    <circle cx="766" cy="164" r="6" fill="#34D399"/>
+    <text x="818" y="170" fill="#64748B" font-family="DejaVu Sans Mono, monospace" font-size="16">~/your-app</text>
+    <line x1="714" y1="192" x2="1104" y2="192" stroke="#1E293B" stroke-width="1"/>
+
+    <g font-family="DejaVu Sans Mono, monospace" font-size="20">
+      <text x="722" y="240" fill="#E2E8F0">$ ai-template setup</text>
+      <text x="722" y="290" fill="#34D399">✓ 11 tool adapters</text>
+      <text x="722" y="330" fill="#34D399">✓ 37 agent skills</text>
+      <text x="722" y="370" fill="#34D399">✓ deterministic gates</text>
+      <text x="722" y="410" fill="#34D399">✓ zero runtime deps</text>
+      <text x="722" y="468" fill="#7DD3FC">ready for your agent_</text>
+    </g>
+  </g>
+</svg>

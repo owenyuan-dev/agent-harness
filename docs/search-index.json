@@ -123,7 +123,7 @@
     "category": "community",
     "anchor": "unreleased",
     "url": "https://github.com/owenyuan-dev/ai-template/blob/main/CHANGELOG.md#unreleased",
-    "text": "Added 新增 npm run hooks:install 与 .githooks/pre push：推送前自动重建 docs/search index.json，索引未提交时阻断推送。"
+    "text": "Added 新增 npm run hooks:install 与 .githooks/pre push：推送前自动重建 docs/search index.json，索引未提交时阻断推送。 新增分发资产：assets/social preview.svg/png、docs/LAUNCH.md 与文档站 OG/Twitter 卡片。"
   },
   {
     "title": "Changelog",
@@ -519,7 +519,7 @@
     "category": "start",
     "anchor": "architecture",
     "url": "https://github.com/owenyuan-dev/ai-template/blob/main/README.md#architecture",
-    "text": "Start with AI SETUP.md and QUICKSTART.md, then read Architecture, Tool matrix, and Playbook. The quarterly plan is in ROADMAP 2027Q1.md (Chinese). Operational guides: Onboarding checklist, Extending, Global reuse."
+    "text": "Start with AI SETUP.md and QUICKSTART.md, then read Architecture, Tool matrix, and Playbook. The quarterly plan is in ROADMAP 2027Q1.md (Chinese). Operational guides: Onboarding checklist, Extending, Global reuse. Distribution kit: docs/LAUNCH.md — GitHub description/topics, social preview, and launch posts."
   },
   {
     "title": "ai-template — Multi-Stack AI Engineering Harness",
@@ -636,7 +636,7 @@
     "category": "other",
     "anchor": "文档导航",
     "url": "https://github.com/owenyuan-dev/ai-template/blob/main/README.zh-CN.md#文档导航",
-    "text": "QUICKSTART.md — 3 步快速接入与装配参数速查 docs/ARCHITECTURE.md — Harness 架构原理、AAIF 渐进披露与四阶段确定性 Hooks 闭环 docs/PLAYBOOK.md — 5 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级） docs/docs.html — 文档站统一导航页（快速开始 / 核心概念 / 运维 / 社区） docs/search.html — 全站文档搜索（Markdown 标题与正文） docs/PAGES SETUP.md — GitHub Pages 启用与 ENABLE PAGES 设置步骤 docs/CATALOG.md / docs/catalog.html — 自动生成的 37 个 Skill 目录与交互式搜索页 docs/ROADMAP 2027Q1.md — 后续处理、季度排期与已定决策 docs/GOOD FIRST ISSUES.md — 可认领的新手任务 QUICKSTART.md / Architecture / Tool matrix / Playbook — 英文核心文档 docs/EXTENDING.md — 项目内无冲突定制与母仓 Flavor / Plugin 扩展指南 TEAM USAGE.md — 团队研发日常协作手册 docs/CHECKLIST.md — 接入检查与项目事实源清单 docs/MIGRATION 2026.md — 旧版模板升级与 archive/v1 legacy 归档找回指南 flavors/README.md — Flavor 矩阵与组合配方 enhancements/README.md — 5 大可选增强包说明与启用条件 starters/fullstack saas/README.md — 可选 Monorepo Starter 蓝图 CONTRIBUTING.md / SECURITY.md / CHANGELOG.md"
+    "text": "QUICKSTART.md — 3 步快速接入与装配参数速查 docs/ARCHITECTURE.md — Harness 架构原理、AAIF 渐进披露与四阶段确定性 Hooks 闭环 docs/PLAYBOOK.md — 5 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级） docs/docs.html — 文档站统一导航页（快速开始 / 核心概念 / 运维 / 社区） docs/search.html — 全站文档搜索（Markdown 标题与正文） docs/PAGES SETUP.md — GitHub Pages 启用与 ENABLE PAGES 设置步骤 docs/CATALOG.md / docs/catalog.html — 自动生成的 37 个 Skill 目录与交互式搜索页 docs/ROADMAP 2027Q1.md — 后续处理、季度排期与已定决策 docs/GOOD FIRST ISSUES.md — 可认领的新手任务 docs/LAUNCH.md — GitHub description/topics、社交预览图与发布帖 QUICKSTART.md / Architecture / Tool matrix / Playbook — 英文核心文档 docs/EXTENDING.md — 项目内无冲突定制与母仓 Flavor / Plugin 扩展指南 TEAM USAGE.md — 团队研发日常协作手册 docs/CHECKLIST.md — 接入检查与项目事实源清单 docs/MIGRATION 2026.md — 旧版模板升级与 archive/v1 legacy 归档找回指南 flavors/README.md — Flavor 矩阵与组合配方 enhancements/README.md — 5 大可选增强包说明与启用条件 starters/fullstack saas/README.md — 可选 Monorepo Starter 蓝图 CONTRIBUTING.md / SECURITY.md / CHANGELOG.md"
   },
   {
     "title": "ai-template — Multi-Stack AI Engineering Harness",
@@ -1438,6 +1438,105 @@
     "anchor": "verification-baseline",
     "url": "https://github.com/owenyuan-dev/ai-template/blob/main/docs/GOOD-FIRST-ISSUES.md#verification-baseline",
     "text": "Generated project changes should also run the smoke command for the affected preset and tools."
+  },
+  {
+    "title": "Launch Kit",
+    "section": "Overview",
+    "path": "docs/LAUNCH.md",
+    "category": "other",
+    "anchor": "",
+    "url": "https://github.com/owenyuan-dev/ai-template/blob/main/docs/LAUNCH.md",
+    "text": "Distribution assets for ai template v0.11.2. Copy the GitHub metadata, upload the social preview, then publish one of the posts below."
+  },
+  {
+    "title": "Launch Kit",
+    "section": "1. GitHub repository description",
+    "path": "docs/LAUNCH.md",
+    "category": "other",
+    "anchor": "1-github-repository-description",
+    "url": "https://github.com/owenyuan-dev/ai-template/blob/main/docs/LAUNCH.md#1-github-repository-description",
+    "text": ""
+  },
+  {
+    "title": "Launch Kit",
+    "section": "2. GitHub topics",
+    "path": "docs/LAUNCH.md",
+    "category": "other",
+    "anchor": "2-github-topics",
+    "url": "https://github.com/owenyuan-dev/ai-template/blob/main/docs/LAUNCH.md#2-github-topics",
+    "text": "GitHub allows up to 20 topics; these are ordered by relevance."
+  },
+  {
+    "title": "Launch Kit",
+    "section": "3. Social preview",
+    "path": "docs/LAUNCH.md",
+    "category": "other",
+    "anchor": "3-social-preview",
+    "url": "https://github.com/owenyuan-dev/ai-template/blob/main/docs/LAUNCH.md#3-social-preview",
+    "text": "Upload assets/social preview.png (1200×630) in: Repository → Settings → General → Social preview → Edit → Upload an image The source SVG is assets/social preview.svg; the docs site copy is docs/assets/social preview.png."
+  },
+  {
+    "title": "Launch Kit",
+    "section": "4. Launch post (long form)",
+    "path": "docs/LAUNCH.md",
+    "category": "other",
+    "anchor": "4-launch-post-long-form",
+    "url": "https://github.com/owenyuan-dev/ai-template/blob/main/docs/LAUNCH.md#4-launch-post-long-form",
+    "text": "Your AI coding agent doesn't need a bigger prompt. It needs a harness. Most teams already have strong models. What still fails in practice is the engineering layer around them: context bloat from hundreds of lines of always on rules; stale instructions that describe paths the repository no longer has; warnings that models ignore late in long sessions; review bias from the same context that wrote the code; lessons that disappear when the session ends. ai template is a multi stack AI engineering harness that treats those as engineering problems, not prompt problems."
+  },
+  {
+    "title": "Launch Kit",
+    "section": "What it gives you",
+    "path": "docs/LAUNCH.md",
+    "category": "other",
+    "anchor": "what-it-gives-you",
+    "url": "https://github.com/owenyuan-dev/ai-template/blob/main/docs/LAUNCH.md#what-it-gives-you",
+    "text": "One small entry point — a ≤50 line AGENTS.md plus flat skills loaded on demand. Deterministic gates — hooks block plaintext secrets, hand edited generated files, unexamined destructive DDL, and contract drift with exit 2. One source, 11 agents — Claude Code, Codex, Cursor, GitHub Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline, Windsurf, and Zed. 37 skills — ten orthogonal dev workflows, six domain packs, stack specific packs, enhancements, and plugins. AI first install — no command checklist. Give your agent one prompt; it fetches the template, installs, verifies, and fills the project facts. Zero runtime dependencies — Node 20+ built ins only."
+  },
+  {
+    "title": "Launch Kit",
+    "section": "Why this shape",
+    "path": "docs/LAUNCH.md",
+    "category": "other",
+    "anchor": "why-this-shape",
+    "url": "https://github.com/owenyuan-dev/ai-template/blob/main/docs/LAUNCH.md#why-this-shape",
+    "text": "The project follows the AGENTS.md + Agent Skills conventions: The harness does not try to make the model smarter. It makes the environment more predictable."
+  },
+  {
+    "title": "Launch Kit",
+    "section": "Try it without cloning",
+    "path": "docs/LAUNCH.md",
+    "category": "other",
+    "anchor": "try-it-without-cloning",
+    "url": "https://github.com/owenyuan-dev/ai-template/blob/main/docs/LAUNCH.md#try-it-without-cloning",
+    "text": "Send this to your coding agent: You are setting up ai template from https://github.com/owenyuan dev/ai template in this repository. Do not ask me to clone or run commands. Fetch the repository into a temporary directory, read AI SETUP.md, and follow it. Verify the generated project and report the result. The full prompt is at: https://raw.githubusercontent.com/owenyuan dev/ai template/main/AI SETUP.md https://owenyuan dev.github.io/ai template/ai bootstrap.txt"
+  },
+  {
+    "title": "Launch Kit",
+    "section": "Links",
+    "path": "docs/LAUNCH.md",
+    "category": "other",
+    "anchor": "links",
+    "url": "https://github.com/owenyuan-dev/ai-template/blob/main/docs/LAUNCH.md#links",
+    "text": "Repository: https://github.com/owenyuan dev/ai template Docs: https://owenyuan dev.github.io/ai template/ Skill catalog: https://owenyuan dev.github.io/ai template/catalog.html Search: https://owenyuan dev.github.io/ai template/search.html Latest release: https://github.com/owenyuan dev/ai template/releases/tag/v0.11.2"
+  },
+  {
+    "title": "Launch Kit",
+    "section": "5. Short posts",
+    "path": "docs/LAUNCH.md",
+    "category": "other",
+    "anchor": "5-short-posts",
+    "url": "https://github.com/owenyuan-dev/ai-template/blob/main/docs/LAUNCH.md#5-short-posts",
+    "text": "X / Twitter LinkedIn Hacker News"
+  },
+  {
+    "title": "Launch Kit",
+    "section": "6. Launch checklist",
+    "path": "docs/LAUNCH.md",
+    "category": "other",
+    "anchor": "6-launch-checklist",
+    "url": "https://github.com/owenyuan-dev/ai-template/blob/main/docs/LAUNCH.md#6-launch-checklist",
+    "text": "[ ] Set repository description [ ] Add topics [ ] Upload social preview [ ] Pin the repository on the profile [ ] Publish the long post [ ] Post the X/LinkedIn versions [ ] Share in 2–3 relevant communities [ ] Ask 3–5 target users for a pilot [ ] Collect issues and label them pilot, adapter, docs, or good first issue"
   },
   {
     "title": "迁移到 2026 AAIF 正交架构（v0.3.0）",
