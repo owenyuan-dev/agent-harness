@@ -118,12 +118,21 @@
   },
   {
     "title": "Changelog",
+    "section": "[0.11.1] - 2026-12-17",
+    "path": "CHANGELOG.md",
+    "category": "community",
+    "anchor": "0111---2026-12-17",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/CHANGELOG.md#0111---2026-12-17",
+    "text": "Changed 新增零克隆 AI 提示词（README / AI SETUP / docs/ai bootstrap.txt），AI 自行拉取模板，用户无需下载仓库。 提交身份切换为 Yuan Cheng ；.mailmap 统一历史作者显示。"
+  },
+  {
+    "title": "Changelog",
     "section": "[0.11.0] - 2026-12-17",
     "path": "CHANGELOG.md",
     "category": "community",
     "anchor": "0110---2026-12-17",
     "url": "https://github.com/yosancheng/ai-template/blob/main/CHANGELOG.md#0110---2026-12-17",
-    "text": "Changed 默认文档改为英文：README.md / QUICKSTART.md 为英文，中文保留 README.zh CN.md / QUICKSTART.zh CN.md。 新增 AI first 接入：AI SETUP.md / AI SETUP.zh CN.md 提示词与 scripts/one click setup.mjs 一键安装脚本。 页内导航与 Docs Hub 增加 AI setup 入口；ai template setup bin 入口对外可用。 新增零克隆 AI 提示词（README / AI SETUP / docs/ai bootstrap.txt），AI 自行拉取模板，用户无需下载仓库。 文档站已部署到 GitHub Pages：https://yosancheng.github.io/ai template/。"
+    "text": "Changed 默认文档改为英文：README.md / QUICKSTART.md 为英文，中文保留 README.zh CN.md / QUICKSTART.zh CN.md。 新增 AI first 接入：AI SETUP.md / AI SETUP.zh CN.md 提示词与 scripts/one click setup.mjs 一键安装脚本。 页内导航与 Docs Hub 增加 AI setup 入口；ai template setup bin 入口对外可用。 文档站已部署到 GitHub Pages：https://yosancheng.github.io/ai template/。"
   },
   {
     "title": "Changelog",
