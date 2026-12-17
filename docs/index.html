@@ -32,6 +32,8 @@
       }
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    section[id], div[id] { scroll-margin-top: 18px; }
     body {
       margin: 0;
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -54,6 +56,8 @@
     .btn { display: inline-block; padding: 11px 18px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid var(--line); }
     .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
     .btn.primary:hover { text-decoration: none; opacity: .92; }
+    .toc { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 28px; }
+    .toc a { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--muted); }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; padding: 24px 0 56px; }
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
     .card h2 { font-size: 16px; margin: 0 0 8px; }
@@ -80,6 +84,7 @@
         <div class="nav-links">
           <a href="https://github.com/yosancheng/ai-template">GitHub</a>
           <a href="./docs.html">Docs</a>
+          <a href="./search.html">Search</a>
           <a href="https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.en.md">Quickstart</a>
           <a href="./catalog.html">Skill catalog</a>
           <a href="https://github.com/yosancheng/ai-template/blob/main/docs/TOOL-MATRIX.en.md">Tool matrix</a>
@@ -98,16 +103,22 @@
         <a class="btn primary" href="https://github.com/yosancheng/ai-template">View on GitHub</a>
         <a class="btn" href="https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.en.md">30-second quickstart</a>
       </div>
+      <div class="toc">
+        <a href="#features">Features</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#tools">Tools</a>
+        <a href="#documentation">Documentation</a>
+      </div>
     </div>
 
-    <div class="wrap grid">
+    <div class="wrap grid" id="features">
       <div class="card"><h2>Small always-on context</h2><p>≤50-line AGENTS.md plus on-demand skills and a three-layer loading budget.</p></div>
       <div class="card"><h2>Hard gates, not reminders</h2><p>Hooks block plaintext secrets, hand-edited generated files, destructive DDL, and contract drift.</p></div>
       <div class="card"><h2>One source, many tools</h2><p>Maintain .agents/ once; derive Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, Cline, and more.</p></div>
       <div class="card"><h2>Compounding memory</h2><p>Cross-session lessons in .agents/memory; medium/high-risk work uses lightweight change specs.</p></div>
     </div>
 
-    <section>
+    <section id="quickstart">
       <div class="wrap">
         <h2 class="section-title">Quick start</h2>
         <p class="section-lede">Generate a full-stack harness, then verify it with the built-in doctor and gates.</p>
@@ -124,7 +135,7 @@ npx github:yosancheng/ai-template /abs/path/to/your-app \
       </div>
     </section>
 
-    <section>
+    <section id="tools">
       <div class="wrap">
         <h2 class="section-title">Supported tools</h2>
         <p class="section-lede">Native readers, mirrored skills, and adapter-specific entry files.</p>
@@ -136,7 +147,7 @@ npx github:yosancheng/ai-template /abs/path/to/your-app \
       </div>
     </section>
 
-    <section>
+    <section id="documentation">
       <div class="wrap">
         <h2 class="section-title">Documentation</h2>
         <p class="section-lede">Start with the quickstart, then go deeper by task.</p>
@@ -155,7 +166,7 @@ npx github:yosancheng/ai-template /abs/path/to/your-app \
   </main>
 
   <footer>
-    <div class="wrap">ai-template · MIT License · <a href="./docs.html">Docs</a> · <a href="./catalog.html">Catalog</a> · <a href="https://github.com/yosancheng/ai-template">GitHub</a></div>
+    <div class="wrap">ai-template · MIT License · <a href="./docs.html">Docs</a> · <a href="./catalog.html">Catalog</a> · <a href="./search.html">Search</a> · <a href="https://github.com/yosancheng/ai-template">GitHub</a></div>
   </footer>
 </body>
 </html>

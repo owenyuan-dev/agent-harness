@@ -21,6 +21,7 @@ test('static docs navigation links resolve to local files', () => {
     for (const m of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       const raw = m[1];
       if (/^(https?:|mailto:|tel:|#|data:|javascript:)/.test(raw)) continue;
+      if (raw.includes('${') || raw.includes('{')) continue;
       const rel = raw.split('#')[0].split('?')[0];
       if (!rel) continue;
       const target = path.resolve(path.dirname(file), rel);

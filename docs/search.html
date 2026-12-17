@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search — ai-template</title>
+  <meta name="description" content="Search all ai-template documentation and skill catalog entries.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff; --fg: #101828; --muted: #475467; --line: #e4e7ec;
+      --card: #f9fafb; --accent: #175cd3; --accent-soft: #eff4ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #0c111d; --fg: #f2f4f7; --muted: #98a2b3; --line: #1f2937; --card: #111827; --accent: #84adff; --accent-soft: #172554; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+    header { border-bottom: 1px solid var(--line); }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; }
+    .brand { font-weight: 700; color: var(--fg); }
+    .nav-links { display: flex; gap: 16px; font-size: 14px; flex-wrap: wrap; }
+    main { padding: 48px 0 64px; }
+    h1 { font-size: clamp(30px, 5vw, 44px); margin: 0 0 10px; letter-spacing: -.03em; }
+    .lede { color: var(--muted); margin: 0 0 24px; }
+    input {
+      width: 100%; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--card); color: var(--fg); font: inherit; font-size: 16px;
+    }
+    .count { color: var(--muted); font-size: 13px; margin: 12px 0 18px; }
+    .results { display: flex; flex-direction: column; gap: 10px; }
+    .result { display: block; border: 1px solid var(--line); background: var(--card); border-radius: 12px; padding: 14px 16px; color: var(--fg); }
+    .result strong { display: block; margin-bottom: 2px; }
+    .result .meta { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+    .result p { margin: 0; color: var(--muted); font-size: 14px; }
+    .result mark { background: var(--accent-soft); color: var(--accent); }
+    .empty { color: var(--muted); padding: 20px 0; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="./">ai-template</a>
+        <div class="nav-links">
+          <a href="./">Home</a>
+          <a href="./docs.html">Docs</a>
+          <a href="./catalog.html">Catalog</a>
+          <a href="https://github.com/yosancheng/ai-template">GitHub</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Search</h1>
+    <p class="lede">Search headings and body text across the repository documentation. Results link to the source on GitHub.</p>
+    <input id="q" type="search" placeholder="Search docs, e.g. hooks, upgrade, adapter, RAG…" autocomplete="off">
+    <div class="count" id="count"></div>
+    <div class="results" id="results"></div>
+    <div class="empty" id="empty">Type at least one character to search.</div>
+  </main>
+
+  <footer>
+    <div class="wrap">ai-template · MIT License · <a href="./">Home</a> · <a href="./docs.html">Docs</a> · <a href="./catalog.html">Catalog</a></div>
+  </footer>
+
+  <script>
+    const q = document.getElementById('q');
+    const count = document.getElementById('count');
+    const results = document.getElementById('results');
+    const empty = document.getElementById('empty');
+    let entries = [];
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function highlight(text, term) {
+      if (!term) return esc(text);
+      const i = text.toLowerCase().indexOf(term.toLowerCase());
+      if (i === -1) return esc(text);
+      return `${esc(text.slice(0, i))}<mark>${esc(text.slice(i, i + term.length))}</mark>${esc(text.slice(i + term.length))}`;
+    }
+    function snippet(text, term) {
+      const i = text.toLowerCase().indexOf(term.toLowerCase());
+      if (i === -1) return esc(text.slice(0, 180));
+      const start = Math.max(0, i - 70);
+      return `${start > 0 ? '…' : ''}${highlight(text.slice(start, start + 200), term)}${text.length > start + 200 ? '…' : ''}`;
+    }
+    function render() {
+      const term = q.value.trim();
+      if (!term) {
+        count.textContent = `${entries.length} entries indexed`;
+        results.innerHTML = '';
+        empty.hidden = false;
+        empty.textContent = 'Type at least one character to search.';
+        return;
+      }
+      const lower = term.toLowerCase();
+      const scored = entries.map(e => {
+        let score = 0;
+        if (e.title.toLowerCase().includes(lower)) score += 5;
+        if (e.section.toLowerCase().includes(lower)) score += 3;
+        if (e.text.toLowerCase().includes(lower)) score += 1;
+        return { ...e, score };
+      }).filter(e => e.score > 0).sort((a, b) => b.score - a.score || a.title.localeCompare(b.title)).slice(0, 50);
+
+      count.textContent = `${scored.length} result${scored.length === 1 ? '' : 's'} for “${term}”`;
+      empty.hidden = scored.length > 0;
+      empty.textContent = 'No matching documentation.';
+      results.innerHTML = scored.map(e => `
+        <a class="result" href="${esc(e.url)}">
+          <strong>${highlight(e.title, term)}</strong>
+          <div class="meta">${esc(e.path)}${e.section ? ` · ${esc(e.section)}` : ''}</div>
+          <p>${snippet(e.text, term)}</p>
+        </a>
+      `).join('');
+    }
+
+    q.addEventListener('input', render);
+    fetch('./search-index.json')
+      .then(r => r.json())
+      .then(data => {
+        entries = data;
+        const initial = new URLSearchParams(location.search).get('q') || '';
+        q.value = initial;
+        render();
+      })
+      .catch(() => {
+        count.textContent = 'Unable to load search-index.json';
+        empty.textContent = 'Open this page through GitHub Pages or a local HTTP server.';
+      });
+  </script>
+</body>
+</html>

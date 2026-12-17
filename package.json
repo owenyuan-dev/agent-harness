@@ -50,6 +50,8 @@
     "check:extensions": "node shared/scripts/gen-extension-manifest.mjs --check",
     "catalog:generate": "node shared/scripts/gen-skill-catalog.mjs",
     "check:catalog": "node shared/scripts/gen-skill-catalog.mjs --check",
+    "search:generate": "node shared/scripts/gen-docs-search.mjs",
+    "check:search": "node shared/scripts/gen-docs-search.mjs --check",
     "ai:roi": "node shared/scripts/ai-roi-report.mjs",
     "ai:install-global-skills": "node shared/scripts/install-global-skills.mjs",
     "ai:verify": "node shared/scripts/ai-hooks/verify.mjs",
@@ -67,7 +69,7 @@
     "check:changes": "node shared/scripts/change.mjs validate --all",
     "sync:contract": "node shared/scripts/contract-sync.mjs",
     "check:contract:sync": "node shared/scripts/contract-sync.mjs --check",
-    "check": "npm run check:adapters && npm run check:hygiene && npm run check:skills && npm run check:neutrality && npm run check:links && npm run check:presets && npm run check:starters && npm run check:changes && npm run check:tool-matrix && npm run check:extensions && npm run check:catalog",
+    "check": "npm run check:adapters && npm run check:hygiene && npm run check:skills && npm run check:neutrality && npm run check:links && npm run check:presets && npm run check:starters && npm run check:changes && npm run check:tool-matrix && npm run check:extensions && npm run check:catalog && npm run check:search",
     "test": "node --test tests/*.test.mjs",
     "test:coverage": "node --test --experimental-test-coverage tests/*.test.mjs",
     "check:all": "npm run check && npm test"
