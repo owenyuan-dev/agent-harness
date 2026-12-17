@@ -1473,7 +1473,7 @@
     "category": "other",
     "anchor": "3-social-preview",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.md#3-social-preview",
-    "text": "Upload assets/social preview.png (1200×630) in: Repository → Settings → General → Social preview → Edit → Upload an image The source SVG is assets/social preview.svg; the docs site copy is docs/assets/social preview.png."
+    "text": "Upload assets/social preview.jpg (1280×640, JPEG is the most reliable format) in: Repository → Settings → General → Social preview → Edit → Upload an image If GitHub rejects the JPEG, try assets/social preview.png (1280×640). The source SVG is assets/social preview.svg; docs site copies are in docs/assets/."
   },
   {
     "title": "Launch Kit",

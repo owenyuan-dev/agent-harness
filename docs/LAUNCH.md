@@ -37,11 +37,11 @@ GitHub allows up to 20 topics; these are ordered by relevance.
 
 ## 3. Social preview
 
-Upload `assets/social-preview.png` (1200×630) in:
+Upload `assets/social-preview.jpg` (1280×640, JPEG is the most reliable format) in:
 
 **Repository → Settings → General → Social preview → Edit → Upload an image**
 
-The source SVG is `assets/social-preview.svg`; the docs-site copy is `docs/assets/social-preview.png`.
+If GitHub rejects the JPEG, try `assets/social-preview.png` (1280×640). The source SVG is `assets/social-preview.svg`; docs-site copies are in `docs/assets/`.
 
 ## 4. Launch post (long form)
 

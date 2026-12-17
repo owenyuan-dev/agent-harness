@@ -22,9 +22,11 @@ test('launch assets include metadata, preview image, and posts', () => {
   assert.match(launch, /Hacker News/);
 
   const png = fs.readFileSync(path.join(ROOT, 'assets', 'social-preview.png'));
-  assert.equal(png.readUInt32BE(16), 1200);
-  assert.equal(png.readUInt32BE(20), 630);
+  assert.equal(png.readUInt32BE(16), 1280);
+  assert.equal(png.readUInt32BE(20), 640);
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets', 'social-preview.jpg')));
   assert.ok(fs.existsSync(path.join(ROOT, 'docs', 'assets', 'social-preview.png')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'docs', 'assets', 'social-preview.jpg')));
 
   const index = read('docs/index.html');
   assert.match(index, /og:image/);
