@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-17
+
 ### Changed
 - 公开联系方式统一为 `hello@owenyuan.dev`；`package.json` author 增加 email 与 `https://owenyuan.dev`。
 - README、SECURITY、CODE_OF_CONDUCT 与文档站 footer 均加入公开联系入口（89 项单测）。
