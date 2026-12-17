@@ -118,6 +118,15 @@
   },
   {
     "title": "Changelog",
+    "section": "[Unreleased]",
+    "path": "CHANGELOG.md",
+    "category": "community",
+    "anchor": "unreleased",
+    "url": "https://github.com/owenyuan-dev/ai-template/blob/main/CHANGELOG.md#unreleased",
+    "text": "Changed 公开联系方式统一为 hello@owenyuan.dev；package.json author 增加 email 与 https://owenyuan.dev。 README、SECURITY、CODE OF CONDUCT 与文档站 footer 均加入公开联系入口（89 项单测）。"
+  },
+  {
+    "title": "Changelog",
     "section": "[0.11.1] - 2026-12-17",
     "path": "CHANGELOG.md",
     "category": "community",
