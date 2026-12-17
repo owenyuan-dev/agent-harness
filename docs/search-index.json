@@ -25,10 +25,10 @@
   },
   {
     "title": "Changelog",
-    "section": "[Unreleased]",
+    "section": "[0.10.2] - 2026-12-16",
     "path": "CHANGELOG.md",
-    "anchor": "unreleased",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/CHANGELOG.md#unreleased",
+    "anchor": "0102---2026-12-16",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/CHANGELOG.md#0102---2026-12-16",
     "text": "Added 新增 docs/search.html 与 docs/search index.json，支持 Markdown 标题/正文搜索；check:search 纳入门禁。 文档站首页与 Docs Hub 增加页内锚点导航（Features / Quickstart / Tools / Documentation 等）。"
   },
   {
@@ -1341,7 +1341,7 @@
     "path": "docs/ROADMAP-2027Q1.md",
     "anchor": "",
     "url": "https://github.com/yosancheng/ai-template/blob/main/docs/ROADMAP-2027Q1.md",
-    "text": "编制日期：2026 12 16 基线版本：v0.3.0 + 已合并的 P0/P1（提交 89e2dad） 文档定位：本季度唯一的排期事实源；迭代评审后更新，不另建重复路线图。 当前状态：v0.10.0 已发布；Q1/Q2/Q3 计划范围完成；Pages 启用仍待仓库管理员设置。"
+    "text": "编制日期：2026 12 16 基线版本：v0.3.0 + 已合并的 P0/P1（提交 89e2dad） 文档定位：本季度唯一的排期事实源；迭代评审后更新，不另建重复路线图。 当前状态：v0.10.2 已准备发布；Q1/Q2/Q3 计划范围完成；Pages 启用仍待仓库管理员设置。"
   },
   {
     "title": "ai-template 后续开发排期（2026-12 ~ 2027-03）",
