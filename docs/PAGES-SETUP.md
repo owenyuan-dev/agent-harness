@@ -47,17 +47,6 @@
 | 404 | 首次部署未完成，或 Source 不是 GitHub Actions | 检查 Actions 运行结果与 Pages Source |
 | 旧页面未更新 | CDN 缓存 | 等待 1–2 分钟或强制刷新 |
 
-## 6. 启用 AI 文档助手（可选）
-
-`docs/*.html` 末尾已加载 `assets/huida-widget.js`。部署 Huida 后：
-
-1. 将 `data-widget-key="REPLACE_WITH_WIDGET_KEY"` 替换为 Huida 的公开 Widget Key。
-2. 确认 `data-api-base` 指向 `https://kb.owenyuan.dev/rag-api/api/v1`。
-3. 在 Huida 仓库运行文档同步脚本完成入库，并把 KB ID 写入 `PUBLIC_WIDGET_KB_IDS`。
-4. 确认 Huida 的 `CORS_ORIGINS` 包含 `https://harness.owenyuan.dev`。
-
-挂件提供浮动客服入口、AI 问答引用与“联系我们”表单；未配置 Key 时脚本会跳过加载，不影响现有静态搜索。
-
 ## 可选：管理员用 CLI 配置
 
 拥有仓库管理员权限且已登录 `gh` 时，可以：

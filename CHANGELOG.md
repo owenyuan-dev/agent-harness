@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Changed
+- 移除误带入的 Huida 文档助手挂件 `docs/assets/huida-widget.js` 及所有页面引用。
+
 ## [0.12.3] - 2026-12-17
 
 ### Fixed
