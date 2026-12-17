@@ -123,7 +123,7 @@
     "category": "community",
     "anchor": "unreleased",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/CHANGELOG.md#unreleased",
-    "text": "Added 中英文双站：index/docs/catalog/search 增加 .zh CN.html 版本，页面互链并声明 hreflang。 新增中文零克隆提示词 docs/ai bootstrap.zh CN.txt 与中文发布帖 docs/LAUNCH.zh CN.md。"
+    "text": "Added 中英文双站：index/docs/catalog/search 增加 .zh CN.html 版本，页面互链并声明 hreflang。 新增中文零克隆提示词 docs/ai bootstrap.zh CN.txt 与中文发布帖 docs/LAUNCH.zh CN.md。 新增中英文发布长文页面 docs/blog.html / docs/blog.zh CN.html，并接入导航与搜索索引。"
   },
   {
     "title": "Changelog",
@@ -1455,7 +1455,7 @@
     "category": "other",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.md",
-    "text": "Distribution assets for agent harness v0.12.0. Copy the GitHub metadata, upload the social preview, then publish one of the posts below. 中文版：LAUNCH.zh CN.md"
+    "text": "Distribution assets for agent harness v0.12.0. Copy the GitHub metadata, upload the social preview, then publish one of the posts below. 中文版：LAUNCH.zh CN.md Published long post: English: https://owenyuan dev.github.io/agent harness/blog.html Chinese: https://owenyuan dev.github.io/agent harness/blog.zh CN.html"
   },
   {
     "title": "Launch Kit",
@@ -1554,7 +1554,7 @@
     "category": "other",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md",
-    "text": "Agent Harness v0.12.0 的分发资产。先设置 GitHub 元数据与社交预览，再发布帖子。 English version: LAUNCH.md"
+    "text": "Agent Harness v0.12.0 的分发资产。先设置 GitHub 元数据与社交预览，再发布帖子。 English version: LAUNCH.md 已发布长文： 英文：https://owenyuan dev.github.io/agent harness/blog.html 中文：https://owenyuan dev.github.io/agent harness/blog.zh CN.html"
   },
   {
     "title": "发布资料（中文）",
@@ -2194,5 +2194,23 @@
     "anchor": "",
     "url": "./search.zh-CN.html",
     "text": "搜索文档标题与正文 分类 排序"
+  },
+  {
+    "title": "Agent Harness is now public",
+    "section": "Launch",
+    "path": "docs/blog.html",
+    "category": "site",
+    "anchor": "",
+    "url": "./blog.html",
+    "text": "launch v0.12.0 AI coding agent harness AGENTS.md agent skills hard gates"
+  },
+  {
+    "title": "Agent Harness 正式发布",
+    "section": "发布",
+    "path": "docs/blog.zh-CN.html",
+    "category": "site",
+    "anchor": "",
+    "url": "./blog.zh-CN.html",
+    "text": "发布 v0.12.0 AI 编程助手 Harness AGENTS.md Agent Skills 硬门禁"
   }
 ]

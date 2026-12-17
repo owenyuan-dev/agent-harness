@@ -148,6 +148,24 @@ entries.push({
   url: './search.zh-CN.html',
   text: '搜索文档标题与正文 分类 排序',
 });
+entries.push({
+  title: 'Agent Harness is now public',
+  section: 'Launch',
+  path: 'docs/blog.html',
+  category: 'site',
+  anchor: '',
+  url: './blog.html',
+  text: 'launch v0.12.0 AI coding agent harness AGENTS.md agent skills hard gates',
+});
+entries.push({
+  title: 'Agent Harness 正式发布',
+  section: '发布',
+  path: 'docs/blog.zh-CN.html',
+  category: 'site',
+  anchor: '',
+  url: './blog.zh-CN.html',
+  text: '发布 v0.12.0 AI 编程助手 Harness AGENTS.md Agent Skills 硬门禁',
+});
 
 const rendered = JSON.stringify(entries, null, 2) + '\n';
 const current = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf-8').replace(/\r\n/g, '\n') : '';

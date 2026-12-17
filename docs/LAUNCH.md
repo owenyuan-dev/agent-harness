@@ -4,6 +4,11 @@
 
 中文版：[LAUNCH.zh-CN.md](./LAUNCH.zh-CN.md)
 
+Published long post:
+
+- English: https://owenyuan-dev.github.io/agent-harness/blog.html
+- Chinese: https://owenyuan-dev.github.io/agent-harness/blog.zh-CN.html
+
 ## 1. GitHub repository description
 
 ```text

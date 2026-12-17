@@ -7,6 +7,7 @@
 ### Added
 - 中英文双站：`index/docs/catalog/search` 增加 `.zh-CN.html` 版本，页面互链并声明 `hreflang`。
 - 新增中文零克隆提示词 `docs/ai-bootstrap.zh-CN.txt` 与中文发布帖 `docs/LAUNCH.zh-CN.md`。
+- 新增中英文发布长文页面 `docs/blog.html` / `docs/blog.zh-CN.html`，并接入导航与搜索索引。
 
 ## [0.12.0] - 2026-12-17
 

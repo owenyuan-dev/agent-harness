@@ -4,6 +4,11 @@
 
 English version: [LAUNCH.md](./LAUNCH.md)
 
+已发布长文：
+
+- 英文：https://owenyuan-dev.github.io/agent-harness/blog.html
+- 中文：https://owenyuan-dev.github.io/agent-harness/blog.zh-CN.html
+
 ## 1. GitHub 仓库描述
 
 ```text

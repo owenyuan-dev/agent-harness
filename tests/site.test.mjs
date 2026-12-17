@@ -46,6 +46,7 @@ test('English and Chinese HTML pages cross-link and declare hreflang', () => {
     ['catalog.html', 'catalog.zh-CN.html'],
     ['docs.html', 'docs.zh-CN.html'],
     ['search.html', 'search.zh-CN.html'],
+    ['blog.html', 'blog.zh-CN.html'],
   ];
   for (const [en, zh] of pairs) {
     const enHtml = fs.readFileSync(path.join(DOCS, en), 'utf-8');
