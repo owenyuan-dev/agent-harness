@@ -41,7 +41,7 @@ Use `dev-orchestrate` when work can be split into independent slices, crosses mo
 
 ## Related
 
-- [Quickstart](../QUICKSTART.en.md)
+- [Quickstart](../QUICKSTART.md)
 - [Architecture](./ARCHITECTURE.en.md)
 - [Tool matrix](./TOOL-MATRIX.en.md)
 - [中文实战剧本](./PLAYBOOK.md)

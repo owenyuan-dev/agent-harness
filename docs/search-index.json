@@ -18,6 +18,96 @@
     "text": "1. shared/ ：必须保持 语言与框架中性 ！禁止往 shared/ 塞入具体框架、库名或任何公司内部术语（由 npm run check:neutrality 与 npm run check:hygiene 硬门禁守护）。 2. AAIF 一级平铺规范 ：所有 Skill 必须直接位于 shared/skills/ /SKILL.md、flavors/ /skills/ /SKILL.md 或 plugins/ /skills/ /SKILL.md，禁止二级目录分组嵌套（如旧版 core/），references/ 严格单层扁平。每个 Skill 必须包含符合 agentskills.io 标准的 name、description、metadata.applicable flavors，正文控制在 200 行以内。 3. 命令前缀约定 ：工作流命令统一使用通用前缀 dev （10 个正交命令，严禁混入任何公司缩写）。 4. 确定性红线优先于文档说教 ：能由 post edit check.mjs / scan sensitive.mjs / check .mjs 机器拦截的规则，优先下沉为确定性校验并补齐 tests/ .test.mjs 单测。 5. 修改后必跑全量自检 ： npm run check（check:adapters + check:hygiene + check:skills + check:neutrality + check:links + check:presets + check:starters） npm test（零依赖 node:test 单元测试套件） node init template.mjs /tmp/smoke test flavor=react nextjs,backend node,database,fullstack dry run yes（验证多栈合并无冲突）"
   },
   {
+    "title": "AI Setup Prompt",
+    "section": "Overview",
+    "path": "AI-SETUP.md",
+    "category": "other",
+    "anchor": "",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/AI-SETUP.md",
+    "text": "Copy the prompt below into Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, or Cline. You do not run commands; the agent does."
+  },
+  {
+    "title": "AI Setup Prompt",
+    "section": "Inputs",
+    "path": "AI-SETUP.md",
+    "category": "other",
+    "anchor": "inputs",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/AI-SETUP.md#inputs",
+    "text": "Fill these before sending: Input Default Notes : : : PROJECT PATH . Repository to install into PRESET auto frontend web, backend node, backend python, backend java, fullstack react node, or auto PROFILE standard minimal, standard, or full TOOLS claude Comma separated: claude, codex, cursor, copilot, codebuddy, trae, opencode, gemini, cline, windsurf, zed ENHANCEMENTS empty i18n, theme, seo, ai safety, multi project config PLUGINS empty jira, github issues"
+  },
+  {
+    "title": "AI Setup Prompt",
+    "section": "Prompt",
+    "path": "AI-SETUP.md",
+    "category": "other",
+    "anchor": "prompt",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/AI-SETUP.md#prompt",
+    "text": ""
+  },
+  {
+    "title": "AI Setup Prompt",
+    "section": "What success looks like",
+    "path": "AI-SETUP.md",
+    "category": "other",
+    "anchor": "what-success-looks-like",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/AI-SETUP.md#what-success-looks-like",
+    "text": "ai:doctor, check, and ai:verify pass. .agents/project/ describes the real repository. .agents/.scaffold is removed. The agent reports the five delivery sections with real command output."
+  },
+  {
+    "title": "AI Setup Prompt",
+    "section": "Related",
+    "path": "AI-SETUP.md",
+    "category": "other",
+    "anchor": "related",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/AI-SETUP.md#related",
+    "text": "QUICKSTART.md README.md 中文版提示词"
+  },
+  {
+    "title": "AI 安装提示词",
+    "section": "Overview",
+    "path": "AI-SETUP.zh-CN.md",
+    "category": "other",
+    "anchor": "",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/AI-SETUP.zh-CN.md",
+    "text": "把下面的提示词复制给 Claude Code、Codex、Cursor、Copilot、OpenCode、Gemini CLI 或 Cline。不需要你手动执行命令。"
+  },
+  {
+    "title": "AI 安装提示词",
+    "section": "输入",
+    "path": "AI-SETUP.zh-CN.md",
+    "category": "other",
+    "anchor": "输入",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/AI-SETUP.zh-CN.md#输入",
+    "text": "发送前填写： 输入 默认值 说明 : : : PROJECT PATH . 要接入的仓库 PRESET auto frontend web、backend node、backend python、backend java、fullstack react node 或 auto PROFILE standard minimal、standard、full TOOLS claude 逗号分隔：claude、codex、cursor、copilot、codebuddy、trae、opencode、gemini、cline、windsurf、zed ENHANCEMENTS 空 i18n、theme、seo、ai safety、multi project config PLUGINS 空 jira、github issues"
+  },
+  {
+    "title": "AI 安装提示词",
+    "section": "提示词",
+    "path": "AI-SETUP.zh-CN.md",
+    "category": "other",
+    "anchor": "提示词",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/AI-SETUP.zh-CN.md#提示词",
+    "text": ""
+  },
+  {
+    "title": "AI 安装提示词",
+    "section": "成功标准",
+    "path": "AI-SETUP.zh-CN.md",
+    "category": "other",
+    "anchor": "成功标准",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/AI-SETUP.zh-CN.md#成功标准",
+    "text": "ai:doctor、check、ai:verify 通过。 .agents/project/ 描述真实仓库。 .agents/.scaffold 已删除。 汇报包含完整五项与真实命令输出。"
+  },
+  {
+    "title": "AI 安装提示词",
+    "section": "相关",
+    "path": "AI-SETUP.zh-CN.md",
+    "category": "other",
+    "anchor": "相关",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/AI-SETUP.zh-CN.md#相关",
+    "text": "QUICKSTART.zh CN.md README.zh CN.md English prompt"
+  },
+  {
     "title": "Changelog",
     "section": "Overview",
     "path": "CHANGELOG.md",
@@ -33,7 +123,7 @@
     "category": "community",
     "anchor": "unreleased",
     "url": "https://github.com/yosancheng/ai-template/blob/main/CHANGELOG.md#unreleased",
-    "text": "Changed 文档站已部署到 GitHub Pages：https://yosancheng.github.io/ai template/。"
+    "text": "Changed 默认文档改为英文：README.md / QUICKSTART.md 为英文，中文保留 README.zh CN.md / QUICKSTART.zh CN.md。 新增 AI first 接入：AI SETUP.md / AI SETUP.zh CN.md 提示词与 scripts/one click setup.mjs 一键安装脚本。 页内导航与 Docs Hub 增加 AI setup 入口；ai template setup bin 入口对外可用。 文档站已部署到 GitHub Pages：https://yosancheng.github.io/ai template/。"
   },
   {
     "title": "Changelog",
@@ -261,211 +351,112 @@
     "text": "Bug、文档错误、flavor 建议直接用 GitHub Issues。安全相关请勿公开 Issue，按 SECURITY.md 走私有渠道。"
   },
   {
-    "title": "Quickstart",
-    "section": "Overview",
-    "path": "QUICKSTART.en.md",
-    "category": "start",
-    "anchor": "",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.en.md",
-    "text": "Get from an empty repository to a verified AI harness in about 30 seconds."
-  },
-  {
-    "title": "Quickstart",
-    "section": "Prerequisites",
-    "path": "QUICKSTART.en.md",
-    "category": "start",
-    "anchor": "prerequisites",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.en.md#prerequisites",
-    "text": "Node.js 20 or newer Git One supported coding agent (Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, Cline, and others)"
-  },
-  {
-    "title": "Quickstart",
-    "section": "1. Generate",
-    "path": "QUICKSTART.en.md",
-    "category": "start",
-    "anchor": "1-generate",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.en.md#1-generate",
-    "text": ""
-  },
-  {
-    "title": "Quickstart",
-    "section": "2. Verify",
-    "path": "QUICKSTART.en.md",
-    "category": "start",
-    "anchor": "2-verify",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.en.md#2-verify",
-    "text": ""
-  },
-  {
-    "title": "Quickstart",
-    "section": "3. Start working",
-    "path": "QUICKSTART.en.md",
-    "category": "start",
-    "anchor": "3-start-working",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.en.md#3-start-working",
-    "text": "The harness routes tasks through ten orthogonal dev skills: Scenario Skill Modes : : : Discovery, grilling, breakdown dev discover product / grill / breakdown Feature, page, API, full stack slice dev development contract first vertical slice Bug localization and minimal fix dev bugfix reproduce → root cause → fix → regression Behavior preserving refactor dev refactor baseline → small steps → compare Self review / PR review dev review self / pr Impact analysis / browser QA dev test impact / verify DoR / DoD / release / retro gates dev gate four stages Release and rollback dev release gate → smoke → tag → rollback plan Task system operations dev task provider contract Multi agent orchestration dev orchestrate controller + workers + review"
-  },
-  {
-    "title": "Quickstart",
-    "section": "4. Change specs and updates",
-    "path": "QUICKSTART.en.md",
-    "category": "start",
-    "anchor": "4-change-specs-and-updates",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.en.md#4-change-specs-and-updates",
-    "text": ""
-  },
-  {
-    "title": "Quickstart",
-    "section": "5. Upgrades",
-    "path": "QUICKSTART.en.md",
-    "category": "start",
-    "anchor": "5-upgrades",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.en.md#5-upgrades",
-    "text": "User owned .agents/project, .agents/memory, and .agents/changes are preserved. Modified managed files produce .template new for manual merge."
-  },
-  {
-    "title": "Quickstart",
-    "section": "Next",
-    "path": "QUICKSTART.en.md",
-    "category": "start",
-    "anchor": "next",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.en.md#next",
-    "text": "Architecture Tool matrix Playbook 中文快速开始"
-  },
-  {
-    "title": "快速接入（QUICKSTART）",
+    "title": "Quickstart for AI Agents",
     "section": "Overview",
     "path": "QUICKSTART.md",
     "category": "start",
     "anchor": "",
     "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.md",
-    "text": "3 步完成目标项目接入：选择 Preset / Profile → 填写 4 份核心项目事实 → 启动确定性门禁与 dev 工作流。"
+    "text": "You do not need to run commands. Give this page or AI SETUP.md to your coding agent."
   },
   {
-    "title": "快速接入（QUICKSTART）",
-    "section": "前置条件",
+    "title": "Quickstart for AI Agents",
+    "section": "Copy this prompt",
     "path": "QUICKSTART.md",
     "category": "start",
-    "anchor": "前置条件",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.md#前置条件",
-    "text": "目标项目可为 前端 / 后端 / 全栈 任意形态。 已安装 Node.js ≥ 20 （全部脚本仅依赖 Node 内置模块，零第三方运行时依赖）。"
+    "anchor": "copy-this-prompt",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.md#copy-this-prompt",
+    "text": "Read AI SETUP.md and set up ai template in this repository. Use preset , profile , and tools . Run the one click setup, verify the generated project, fill the four project fact files, remove .agents/.scaffold, and report the result. Do not ask me to run commands."
   },
   {
-    "title": "快速接入（QUICKSTART）",
-    "section": "第 1 步：一键初始化（按需装配 Profile / Tools / Hooks）",
+    "title": "Quickstart for AI Agents",
+    "section": "What the agent will do",
     "path": "QUICKSTART.md",
     "category": "start",
-    "anchor": "第-1-步一键初始化（按需装配-profile-tools-hooks）",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.md#第-1-步一键初始化（按需装配-profile-tools-hooks）",
-    "text": "初始化会自动完成的事 1. 动态生成根 AGENTS.md ：根据实际选中的 Flavors 与 Plugins，精确填入 .agents/skills/ /SKILL.md 路由路径，杜绝占位符断链。 2. 一级平铺 AAIF Skills ：将工作流 Skill（dev ）、通用领域 Skill 与所选技术栈 Skill 统一落位到 .agents/skills/ /SKILL.md。 3. 自动无损接线 Hooks ：默认将 scan sensitive、post edit check、stop validate 无损合并进 .claude/settings.json（保留你已有配置，不重复追加；传 no hooks 可跳过）。 4. 按需派生工具入口 ：仅针对 tools 声明的工具生成目录；codex 原生直读 AGENTS.md + .agents/skills/ 免复制。 5. 写入托管清单与脚手架标记 ：生成 .agents/stack profile.json、.agents/.template manifest.json 与 .agents/.scaffold，为后续 upgrade 无损升级打底。"
+    "anchor": "what-the-agent-will-do",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.md#what-the-agent-will-do",
+    "text": "1. Inspect the repository and detect the stack. 2. Confirm the preset, profile, tool list, and optional enhancements. 3. Run the one click setup from the template repository. 4. Run ai:doctor, check, and ai:verify; fix environment issues. 5. Fill .agents/project/overview.md, conventions.md, testing env.md, and task system.md. 6. Import legacy rules if present. 7. Remove .agents/.scaffold to switch rules from warning mode to hard mode. 8. Report Summary, Changed Files, Risks, Tests, and Human Review Focus."
   },
   {
-    "title": "快速接入（QUICKSTART）",
-    "section": "第 2 步：填写 4 份核心项目事实（`.agents/project/`）",
+    "title": "Quickstart for AI Agents",
+    "section": "Inputs the agent may ask for",
     "path": "QUICKSTART.md",
     "category": "start",
-    "anchor": "第-2-步填写-4-份核心项目事实（agentsproject）",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.md#第-2-步填写-4-份核心项目事实（agentsproject）",
-    "text": "初始化后的 .agents/project/ 是极简骨架，只需按目标项目实际填写 4 份高维护率文件 （minimal 档仅需前 2 份）： 文件 填写内容 优先级 : : : : .agents/project/overview.md 项目定位、目录结构、核心业务链路与高风险模块 ★★★ 必填 .agents/project/conventions.md 构建/检查/测试真实命令、生成物禁手改清单、核心编码约定 ★★★ 必填 .agents/project/testing env.md 本地启动端口、测试账号、环境变量与浏览器验收入口 ★★ 推荐 .agents/project/task system.md 任务系统 Provider（默认 none，装插件后改 jira 或 github issues） ★ 按需 填完后删除 .agents/.scaffold，再运行 npm run check，规则防漂移即从告警转为硬门禁。"
+    "anchor": "inputs-the-agent-may-ask-for",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.md#inputs-the-agent-may-ask-for",
+    "text": "Preset: frontend web, backend node, backend python, backend java, fullstack react node, and others. Profile: minimal, standard, or full. Tools: any combination of claude, codex, cursor, copilot, codebuddy, trae, opencode, gemini, cline, windsurf, zed. High risk modules and real test commands that cannot be inferred from the repository."
   },
   {
-    "title": "快速接入（QUICKSTART）",
-    "section": "第 3 步：验证门禁与开始使用 `dev-*` 工作流",
+    "title": "Quickstart for AI Agents",
+    "section": "Success criteria",
     "path": "QUICKSTART.md",
     "category": "start",
-    "anchor": "第-3-步验证门禁与开始使用-dev--工作流",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.md#第-3-步验证门禁与开始使用-dev--工作流",
-    "text": "可选全局复用：npm run ai:install global skills 把通用 Skill 软链到 ~/.agents/skills、~/.claude/skills、~/.codebuddy/skills，详见 docs/EXTERNAL SKILLS.md。 10 个正交 dev 工作流速查 任务场景 入口 Skill 说明 : : : 产品调研 / 方案盘问 / 需求拆解 dev discover product / grill / breakdown 新功能 / 页面 / 接口 / 全栈开发 dev development 契约先行垂直切片 + 实跑验证 + 自审 Bug 定位与最小修复 dev bugfix 先复现 → 根因 → 最小修复 → 回归单测 行为不变重构 / 性能优化 dev refactor 锁基线 → 小步演进 → 前后对比 代码自审 / PR 独立审查 dev review self / pr 六维审计（[CRITICAL] 清零） 影响面分析 / 浏览器联调验收 dev test impact / verify（Console/Network/双视口） 研发四阶段质量门禁 dev gate dor / dod / release / retro 发版与上线检查 dev release 门禁 → 构建冒烟 → 合并打标 → 回滚预案 任务系统操作 dev task Provider 契约入口（默认人工清单，插件可扩展） 多 Agent 编排 / 并行开发 dev orchestrate 角色分工 / 任务 DAG / 交叉评审 / 证据验收 各 AI 工具调用方式 工具 调用方式 同步说明 : : : Claude Code /dev development 或自然语言提及 dev development setup 或 npm run ai:setup adapters 自动派生 .claude/skills/ 与 .claude/agents/ Codex 直接提及 dev development 等工作流 原生直读根 AGENTS.md + .agents/skills/，免复制 Cursor 自动应用 .cursor/rules/ai harness.mdc 路由 tools 包含 cursor 时生成薄路由入口与栈 .mdc GitHub Copilot 自动加载 .github/copilot instructions.md tools 包含 copilot 时生成托管薄入口（不覆盖手写文件） CodeBuddy 在对话中触发 dev Skill 需在 tools 中包含 codebuddy，由 ai:setup adapters 同步 Trae 在对话中触发 dev Skill 需在 tools 中包含 tr"
+    "anchor": "success-criteria",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.md#success-criteria",
+    "text": "ai:doctor passes; warnings are explained. check is green. ai:verify passes. .agents/project/ describes the real repository. .agents/.scaffold is removed. The final report contains all five delivery sections."
   },
   {
-    "title": "快速接入（QUICKSTART）",
-    "section": "升级已有项目",
+    "title": "Quickstart for AI Agents",
+    "section": "Related",
     "path": "QUICKSTART.md",
     "category": "start",
-    "anchor": "升级已有项目",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.md#升级已有项目",
-    "text": "自动保留 .agents/project/、.agents/memory/、.agents/changes/ 与已装 profile / tools / plugins。 若你曾自定义托管 Skill 文件，升级不会覆盖你的改动，而是生成 .template new 供人工合并。 无损保留 .claude/settings.json 中的已有设置与自定义 Hook。"
+    "anchor": "related",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.md#related",
+    "text": "AI SETUP.md — full prompt with guardrails and placeholders README.md — overview Architecture Tool matrix Playbook 中文快速开始"
   },
   {
-    "title": "快速接入（QUICKSTART）",
-    "section": "常见排错",
-    "path": "QUICKSTART.md",
-    "category": "start",
-    "anchor": "常见排错",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.md#常见排错",
-    "text": "现象 原因与处理 : : post edit check 返回 exit 2 阻断 命中确定性红线（明文密钥 / 手改生成物 / 未豁免破坏性 DDL）。按报错修复，或对人工确认过的破坏性 SQL 加 allow destructive 注释；临时排障可加 warn only Claude Code 找不到 /dev development 运行 npm run ai:setup adapters 生成 .claude/skills/ check:adapters 报漂移 编辑 .agents/skills/ 后未重新同步派生端，运行 npm run ai:setup adapters 即可 升级或历史归档栈找回 旧版架构迁移与归档栈检出方法见 docs/MIGRATION 2026.md"
-  },
-  {
-    "title": "快速接入（QUICKSTART）",
-    "section": "下一步学习与进阶文档",
-    "path": "QUICKSTART.md",
-    "category": "start",
-    "anchor": "下一步学习与进阶文档",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.md#下一步学习与进阶文档",
-    "text": "想理解设计原理与四阶段 Hooks 闭环 → docs/ARCHITECTURE.md 想直接照抄日常开发 / 排错 / 迁移 / 升级剧本 → docs/PLAYBOOK.md 想在项目内加私有 Skill 或给母仓扩展新 Flavor → docs/EXTENDING.md"
-  },
-  {
-    "title": "ai-template — Multi-Stack AI Engineering Harness",
+    "title": "AI 快速开始",
     "section": "Overview",
-    "path": "README.en.md",
-    "category": "start",
+    "path": "QUICKSTART.zh-CN.md",
+    "category": "other",
     "anchor": "",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.en.md",
-    "text": "A compact AGENTS.md (≤50 lines) + flat .agents/skills/ + deterministic hard gates, assembled per stack with zero runtime dependencies. 简体中文 English Docs"
+    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.zh-CN.md",
+    "text": "不需要手动执行命令。把本页或 AI SETUP.zh CN.md 发给你的 AI 编程助手。"
   },
   {
-    "title": "ai-template — Multi-Stack AI Engineering Harness",
-    "section": "Why",
-    "path": "README.en.md",
-    "category": "start",
-    "anchor": "why",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.en.md#why",
-    "text": "Most teams already have strong models. What still fails in practice is the harness around them: context bloat, stale rules, soft warnings that models ignore, and review bias from the same context that wrote the code. ai template packages four deterministic answers: 1. Small always on context — one AGENTS.md plus on demand skills, with a three layer loading budget. 2. Hard gates, not reminders — hooks block plaintext secrets, hand edited generated files, unexempted destructive DDL, and contract drift with exit 2. 3. One source, many tools — maintain .agents/ once; derive Claude Code, Codex, Cursor, Copilot, CodeBuddy, and Trae entries. 4. Compounding memory — cross session lessons in .agents/memory/MEMORY.md; medium/high risk work uses .agents/changes/ /."
+    "title": "AI 快速开始",
+    "section": "直接复制这段提示词",
+    "path": "QUICKSTART.zh-CN.md",
+    "category": "other",
+    "anchor": "直接复制这段提示词",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.zh-CN.md#直接复制这段提示词",
+    "text": "读取 AI SETUP.zh CN.md，在当前仓库接入 ai template。使用 preset 、profile 、tools 。执行一键安装、验证生成结果、填写四份项目事实文件、删除 .agents/.scaffold，并汇报结果。不要让我手动执行命令。"
   },
   {
-    "title": "ai-template — Multi-Stack AI Engineering Harness",
-    "section": "Quick Start",
-    "path": "README.en.md",
-    "category": "start",
-    "anchor": "quick-start",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.en.md#quick-start",
-    "text": "After generation: Medium/high risk work uses a lightweight change spec: Existing projects can import legacy rules before or after initialization:"
+    "title": "AI 快速开始",
+    "section": "AI 会做什么",
+    "path": "QUICKSTART.zh-CN.md",
+    "category": "other",
+    "anchor": "ai-会做什么",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.zh-CN.md#ai-会做什么",
+    "text": "1. 检查仓库并识别技术栈。 2. 确认 preset、profile、工具清单与可选增强包。 3. 从模板仓执行一键安装。 4. 运行 ai:doctor、check、ai:verify 并修复环境问题。 5. 填写 .agents/project/overview.md、conventions.md、testing env.md、task system.md。 6. 导入既有规则（如果存在）。 7. 删除 .agents/.scaffold，切换到硬门禁。 8. 输出 Summary / Changed Files / Risks / Tests / Human Review Focus。"
   },
   {
-    "title": "ai-template — Multi-Stack AI Engineering Harness",
-    "section": "Architecture",
-    "path": "README.en.md",
-    "category": "start",
-    "anchor": "architecture",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.en.md#architecture",
-    "text": "Start with QUICKSTART.en.md, then read Architecture, Tool matrix, and Playbook. The quarterly plan is in ROADMAP 2027Q1.md (Chinese). Operational guides: Onboarding checklist, Extending, Global reuse."
+    "title": "AI 快速开始",
+    "section": "AI 可能追问的信息",
+    "path": "QUICKSTART.zh-CN.md",
+    "category": "other",
+    "anchor": "ai-可能追问的信息",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.zh-CN.md#ai-可能追问的信息",
+    "text": "Preset：frontend web、backend node、backend python、backend java、fullstack react node 等。 Profile：minimal、standard、full。 Tools：claude、codex、cursor、copilot、codebuddy、trae、opencode、gemini、cline、windsurf、zed 的任意组合。 无法从仓库推断的高风险模块与真实测试命令。"
   },
   {
-    "title": "ai-template — Multi-Stack AI Engineering Harness",
-    "section": "Included Flavors",
-    "path": "README.en.md",
-    "category": "start",
-    "anchor": "included-flavors",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.en.md#included-flavors",
-    "text": "Flavor Scope : : react nextjs React 19 / Next.js 16 App Router, TanStack Query, Zustand vue admin Vue 3.5 / Naive UI admin apps, Pinia, embeddable Shadow DOM widgets backend node Fastify 5 / NestJS, Drizzle / Prisma, BullMQ backend python FastAPI, Hybrid RAG, FastMCP, LangGraph HITL backend java Spring Boot 3 / WebFlux database PostgreSQL / MySQL / pgvector, Redis queues fullstack Contract sync, dual token auth, SSE streaming AI"
+    "title": "AI 快速开始",
+    "section": "成功标准",
+    "path": "QUICKSTART.zh-CN.md",
+    "category": "other",
+    "anchor": "成功标准",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.zh-CN.md#成功标准",
+    "text": "ai:doctor 通过；警告有解释。 check 全绿。 ai:verify 通过。 .agents/project/ 描述真实仓库。 .agents/.scaffold 已删除。 最终报告包含完整五项。"
   },
   {
-    "title": "ai-template — Multi-Stack AI Engineering Harness",
-    "section": "Distribution",
-    "path": "README.en.md",
-    "category": "start",
-    "anchor": "distribution",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.en.md#distribution",
-    "text": "skills.sh.json exposes all skill containers to npx skills add. npm test and CI cover initialization, adapters, hooks, and contract sync. npm run ai:verify gives non Claude tools and CI the same hard gates as Claude hooks. Generated projects keep their own .agents/project, .agents/memory, and .agents/changes across upgrades."
-  },
-  {
-    "title": "ai-template — Multi-Stack AI Engineering Harness",
-    "section": "License",
-    "path": "README.en.md",
-    "category": "start",
-    "anchor": "license",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.en.md#license",
-    "text": "MIT. See LICENSE."
+    "title": "AI 快速开始",
+    "section": "相关",
+    "path": "QUICKSTART.zh-CN.md",
+    "category": "other",
+    "anchor": "相关",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/QUICKSTART.zh-CN.md#相关",
+    "text": "AI SETUP.zh CN.md — 带占位符和边界的完整提示词 README.zh CN.md — 项目概览 架构说明 工具矩阵 实战剧本 English quickstart"
   },
   {
     "title": "ai-template — Multi-Stack AI Engineering Harness",
@@ -474,87 +465,150 @@
     "category": "start",
     "anchor": "",
     "url": "https://github.com/yosancheng/ai-template/blob/main/README.md",
+    "text": "A compact AGENTS.md (≤50 lines) + flat .agents/skills/ + deterministic hard gates, assembled per stack with zero runtime dependencies. English 简体中文 Docs"
+  },
+  {
+    "title": "ai-template — Multi-Stack AI Engineering Harness",
+    "section": "Why",
+    "path": "README.md",
+    "category": "start",
+    "anchor": "why",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.md#why",
+    "text": "Most teams already have strong models. What still fails in practice is the harness around them: context bloat, stale rules, soft warnings that models ignore, and review bias from the same context that wrote the code. ai template packages four deterministic answers: 1. Small always on context — one AGENTS.md plus on demand skills, with a three layer loading budget. 2. Hard gates, not reminders — hooks block plaintext secrets, hand edited generated files, unexempted destructive DDL, and contract drift with exit 2. 3. One source, many tools — maintain .agents/ once; derive Claude Code, Codex, Cursor, Copilot, CodeBuddy, and Trae entries. 4. Compounding memory — cross session lessons in .agents/memory/MEMORY.md; medium/high risk work uses .agents/changes/ /."
+  },
+  {
+    "title": "ai-template — Multi-Stack AI Engineering Harness",
+    "section": "Start with your agent",
+    "path": "README.md",
+    "category": "start",
+    "anchor": "start-with-your-agent",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.md#start-with-your-agent",
+    "text": "Paste this into Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, or Cline: Read AI SETUP.md and set up ai template in this repository. Use preset , profile , and tools . Run the one click setup, verify the generated project, fill the four project fact files, remove the scaffold marker, and report the result. Do not ask me to run commands. The agent will: 1. Detect or confirm the stack preset and tool list. 2. Run the one click setup and install the harness. 3. Run ai:doctor, check, and ai:verify, fixing environment issues. 4. Fill .agents/project/ by reading the repository. 5. Remove .agents/.scaffold to switch rules from warning mode to hard mode. 6. Report Summary, Changed Files, Risks, Tests, and Human Review Focus. The full, copy paste prompt with inputs and guardrails is in AI SETUP.md. A step by step agent walkthrough is in QUICKSTART.md."
+  },
+  {
+    "title": "ai-template — Multi-Stack AI Engineering Harness",
+    "section": "Architecture",
+    "path": "README.md",
+    "category": "start",
+    "anchor": "architecture",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.md#architecture",
+    "text": "Start with AI SETUP.md and QUICKSTART.md, then read Architecture, Tool matrix, and Playbook. The quarterly plan is in ROADMAP 2027Q1.md (Chinese). Operational guides: Onboarding checklist, Extending, Global reuse."
+  },
+  {
+    "title": "ai-template — Multi-Stack AI Engineering Harness",
+    "section": "Included Flavors",
+    "path": "README.md",
+    "category": "start",
+    "anchor": "included-flavors",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.md#included-flavors",
+    "text": "Flavor Scope : : react nextjs React 19 / Next.js 16 App Router, TanStack Query, Zustand vue admin Vue 3.5 / Naive UI admin apps, Pinia, embeddable Shadow DOM widgets backend node Fastify 5 / NestJS, Drizzle / Prisma, BullMQ backend python FastAPI, Hybrid RAG, FastMCP, LangGraph HITL backend java Spring Boot 3 / WebFlux database PostgreSQL / MySQL / pgvector, Redis queues fullstack Contract sync, dual token auth, SSE streaming AI"
+  },
+  {
+    "title": "ai-template — Multi-Stack AI Engineering Harness",
+    "section": "Distribution",
+    "path": "README.md",
+    "category": "start",
+    "anchor": "distribution",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.md#distribution",
+    "text": "skills.sh.json exposes all skill containers to npx skills add. npm test and CI cover initialization, adapters, hooks, and contract sync. npm run ai:verify gives non Claude tools and CI the same hard gates as Claude hooks. Generated projects keep their own .agents/project, .agents/memory, and .agents/changes across upgrades."
+  },
+  {
+    "title": "ai-template — Multi-Stack AI Engineering Harness",
+    "section": "License",
+    "path": "README.md",
+    "category": "start",
+    "anchor": "license",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.md#license",
+    "text": "MIT. See LICENSE."
+  },
+  {
+    "title": "ai-template — Multi-Stack AI Engineering Harness",
+    "section": "Overview",
+    "path": "README.zh-CN.md",
+    "category": "other",
+    "anchor": "",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.zh-CN.md",
     "text": "English 简体中文 文档站 一份精简 AGENTS.md（≤50 行）+ 一级平铺 AAIF .agents/skills/ + 开箱即用的确定性硬门禁 Hooks，按需装配 profile 与 tools，零运行时依赖。"
   },
   {
     "title": "ai-template — Multi-Stack AI Engineering Harness",
     "section": "2026：瓶颈在 Harness，不在模型",
-    "path": "README.md",
-    "category": "start",
+    "path": "README.zh-CN.md",
+    "category": "other",
     "anchor": "2026瓶颈在-harness不在模型",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.md#2026瓶颈在-harness不在模型",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.zh-CN.md#2026瓶颈在-harness不在模型",
     "text": "模型基座能力已足够强，团队落地 AI Coding 真正卡住的是四件事，本仓分别给出确定性工程解法： 1. 反 Context Bloat（拒绝上下文稀释） → 打破 rules/ + workflows/ + core/ + dev 四层套娃，收口为 AAIF 双标准 ：≤50 行 AGENTS.md（安装时动态渲染实装技术栈路径，零占位符断链）+ 一级平铺 .agents/skills/ /SKILL.md + 扁平 references/。 2. 从软提醒到确定性硬传感器 → post edit check.mjs 与 scan sensitive.mjs 内置 Warn (exit 0) / Hard Block (exit 2) 双级门禁（拦截明文密钥、手改生成物、未豁免破坏性 DDL、契约漂移），初始化默认无损接线到 .claude/settings.json。 3. 单一事实源 + 按需装配 → 仅维护一份 .agents/，支持 profile=minimal standard full 与 tools=claude,codex,cursor,copilot,codebuddy,trae,opencode,gemini,cline,windsurf,zed 按需派生（默认仅 claude，不污染未启用工具目录），ai:doctor 一键体检、check:adapters 校验零漂移。 4. 复利记忆与轻量 Spec → 中大/高风险任务走 .agents/changes/ /{proposal.md,tasks.md}，踩坑沉淀到进 Git 的 .agents/memory/MEMORY.md，配合 ai:roi 追踪一次通过率与硬拦截率。 一句话： Agent = Model + Harness 。本仓提供的是可验证、可升级、零依赖的 Executable Harness。"
   },
   {
     "title": "ai-template — Multi-Stack AI Engineering Harness",
-    "section": "30 秒上手",
-    "path": "README.md",
-    "category": "start",
-    "anchor": "30-秒上手",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.md#30-秒上手",
-    "text": "生成后进入目标项目，按 docs/CHECKLIST.md 改写 .agents/project/（仅 4 份高维护率事实文件）并运行： 运行 node examples/demo.mjs 可在 30 秒内生成一个完整可验证的最小示例仓。 提交前门禁与变更单 升级源可用 AI TEMPLATE SOURCE 覆盖，便于 fork 或内网镜像。 迁移既有规则 后续处理与开发排期见 docs/ROADMAP 2027Q1.md。"
+    "section": "交给 AI 完成",
+    "path": "README.zh-CN.md",
+    "category": "other",
+    "anchor": "交给-ai-完成",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.zh-CN.md#交给-ai-完成",
+    "text": "把下面这句发给 Claude Code / Codex / Cursor / Copilot / OpenCode / Gemini CLI / Cline： 读取 AI SETUP.zh CN.md，在当前仓库接入 ai template。使用 preset 、profile 、tools 。执行一键安装、验证生成结果、填写四份项目事实文件、删除脚手架标记，并汇报结果。不要让我手动执行命令。 AI 会完成： 1. 识别或确认技术栈 preset 与工具清单。 2. 执行一键安装并派生各工具入口。 3. 运行 ai:doctor、check、ai:verify，修复环境问题。 4. 阅读仓库并填写 .agents/project/。 5. 删除 .agents/.scaffold，切换到硬门禁。 6. 输出 Summary / Changed Files / Risks / Tests / Human Review Focus。 完整提示词见 AI SETUP.zh CN.md，分步说明见 QUICKSTART.zh CN.md。"
   },
   {
     "title": "ai-template — Multi-Stack AI Engineering Harness",
     "section": "全局复用（本机装一次，所有项目可用）",
-    "path": "README.md",
-    "category": "start",
+    "path": "README.zh-CN.md",
+    "category": "other",
     "anchor": "全局复用（本机装一次所有项目可用）",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.md#全局复用（本机装一次所有项目可用）",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.zh-CN.md#全局复用（本机装一次所有项目可用）",
     "text": "不想改动业务仓，可把通用 Skill 软链到本机全局目录，一次安装、跨项目复用： 默认安装 dev orchestrate 到 ~/.agents/skills、~/.claude/skills、~/.codebuddy/skills。装完后还需在三个 CLI 的全局指令文件各写一行路由（如 Codex ~/.codex/AGENTS.md），三种复用路径与升级 / 回滚详见 docs/EXTERNAL SKILLS.md。"
   },
   {
     "title": "ai-template — Multi-Stack AI Engineering Harness",
     "section": "架构（AAIF 双层正交体系）",
-    "path": "README.md",
-    "category": "start",
+    "path": "README.zh-CN.md",
+    "category": "other",
     "anchor": "架构（aaif-双层正交体系）",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.md#架构（aaif-双层正交体系）",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.zh-CN.md#架构（aaif-双层正交体系）",
     "text": "各工具入口、Skills 落点与硬门禁能力见 docs/TOOL MATRIX.md。"
   },
   {
     "title": "ai-template — Multi-Stack AI Engineering Harness",
     "section": "内置 Flavor",
-    "path": "README.md",
-    "category": "start",
+    "path": "README.zh-CN.md",
+    "category": "other",
     "anchor": "内置-flavor",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.md#内置-flavor",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.zh-CN.md#内置-flavor",
     "text": "Flavor 覆盖 : : react nextjs React 19 / Next.js 16 App Router、Vite SPA 边界、TanStack Query、Zustand、严格 TS vue admin Vue 3.5 / Naive UI 中后台、Pinia、Alova、Shadow DOM 可嵌入挂件 backend node Fastify 5 / NestJS、Drizzle / Prisma、BullMQ、Stripe Webhook 幂等 database PostgreSQL / MySQL / pgvector、Drizzle / Prisma 迁移、Redis Lua 与队列 fullstack 契约同步、双 Token 鉴权、SSE 流式 AI（AI SDK / LangGraph）、全栈测试 backend python（FastAPI / Hybrid RAG / FastMCP / LangGraph HITL / Eval）与 backend java（Spring Boot 3 / WebFlux）已实战验证并内置可安装。 旧版 uni app、admin naive、vue base 及历史归档保留在 Git 标签 archive/v1 legacy，找回方式见 docs/MIGRATION 2026.md。"
   },
   {
     "title": "ai-template — Multi-Stack AI Engineering Harness",
     "section": "可选增强包（Enhancements）",
-    "path": "README.md",
-    "category": "start",
+    "path": "README.zh-CN.md",
+    "category": "other",
     "anchor": "可选增强包（enhancements）",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.md#可选增强包（enhancements）",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.zh-CN.md#可选增强包（enhancements）",
     "text": "Enhancement 定位与能力 : : i18n 多语言词典与零硬编码治理（i18n governance Skill + 开关门控 PostToolUse 硬编码检测） theme 浅色/深色语义 Design Tokens 治理（theme governance Skill + 开关门控散色检测） seo 公网 Web/SaaS 落地页 SEO、OG 社交卡片、robots/sitemap 与后台 noindex 治理 ai safety 大模型/RAG/Agent 安全治理（Prompt 防注入、结构化输出校验、Token 预算熔断与脱敏日志） multi project config 单仓库多品牌 / 多项目构建期配置治理 详见 enhancements/README.md。"
   },
   {
     "title": "ai-template — Multi-Stack AI Engineering Harness",
     "section": "确定性门禁与硬传感器",
-    "path": "README.md",
-    "category": "start",
+    "path": "README.zh-CN.md",
+    "category": "other",
     "anchor": "确定性门禁与硬传感器",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.md#确定性门禁与硬传感器",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.zh-CN.md#确定性门禁与硬传感器",
     "text": "机制 / 命令 作用 : : pre tool guard.mjs Hard Block (exit 2) ：工具调用前拦截 rm rf /、git push force、直推受保护主干、 no verify、npm publish、curl \\ bash 与写入 .env.prod post edit check.mjs Hard Block (exit 2) ：明文密钥、手改生成物、未带 allow destructive 豁免的破坏性 DDL、严格模式契约漂移； Warn (exit 0) ：as any、异步阻塞、High Risk 链路提醒 scan sensitive.mjs Hard Block (exit 2) ：拦截含真实密钥 / 私钥 / 生产凭证的 Prompt npm run check:adapters 一级 AAIF Skill 与各派生端一致性校验 npm run check:skills AAIF 一级平铺、扁平 references/、name / description / metadata 硬校验 npm run check:links Markdown 链接、仓库路径与技能名路由可达性硬门禁 npm run check:neutrality shared/ 与根文档语言/框架中性门禁 npm run check:hygiene 开源脱敏硬门禁（内部路径、品牌、域名、Jira 前缀） npm run check:rules 目标仓规则失效路径、脚本名与过期校准日期防漂移 npm test Node 原生 node:test 零依赖自动化单测（覆盖初始化、升级、硬阻断 Hooks、契约同步） 新接入项目自动写入 .agents/.scaffold：项目事实未改写前，check:rules 路径告警不阻断；改写完成后删除该文件即转硬门禁。"
   },
   {
     "title": "ai-template — Multi-Stack AI Engineering Harness",
     "section": "文档导航",
-    "path": "README.md",
-    "category": "start",
+    "path": "README.zh-CN.md",
+    "category": "other",
     "anchor": "文档导航",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.md#文档导航",
-    "text": "QUICKSTART.md — 3 步快速接入与装配参数速查 docs/ARCHITECTURE.md — Harness 架构原理、AAIF 渐进披露与四阶段确定性 Hooks 闭环 docs/PLAYBOOK.md — 5 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级） docs/docs.html — 文档站统一导航页（快速开始 / 核心概念 / 运维 / 社区） docs/search.html — 全站文档搜索（Markdown 标题与正文） docs/PAGES SETUP.md — GitHub Pages 启用与 ENABLE PAGES 设置步骤 docs/CATALOG.md / docs/catalog.html — 自动生成的 37 个 Skill 目录与交互式搜索页 docs/ROADMAP 2027Q1.md — 后续处理、季度排期与已定决策 docs/GOOD FIRST ISSUES.md — 可认领的新手任务 QUICKSTART.en.md / Architecture / Tool matrix / Playbook — 英文核心文档 docs/EXTENDING.md — 项目内无冲突定制与母仓 Flavor / Plugin 扩展指南 TEAM USAGE.md — 团队研发日常协作手册 docs/CHECKLIST.md — 接入检查与项目事实源清单 docs/MIGRATION 2026.md — 旧版模板升级与 archive/v1 legacy 归档找回指南 flavors/README.md — Flavor 矩阵与组合配方 enhancements/README.md — 5 大可选增强包说明与启用条件 starters/fullstack saas/README.md — 可选 Monorepo Starter 蓝图 CONTRIBUTING.md / SECURITY.md / CHANGELOG.md"
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.zh-CN.md#文档导航",
+    "text": "QUICKSTART.md — 3 步快速接入与装配参数速查 docs/ARCHITECTURE.md — Harness 架构原理、AAIF 渐进披露与四阶段确定性 Hooks 闭环 docs/PLAYBOOK.md — 5 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级） docs/docs.html — 文档站统一导航页（快速开始 / 核心概念 / 运维 / 社区） docs/search.html — 全站文档搜索（Markdown 标题与正文） docs/PAGES SETUP.md — GitHub Pages 启用与 ENABLE PAGES 设置步骤 docs/CATALOG.md / docs/catalog.html — 自动生成的 37 个 Skill 目录与交互式搜索页 docs/ROADMAP 2027Q1.md — 后续处理、季度排期与已定决策 docs/GOOD FIRST ISSUES.md — 可认领的新手任务 QUICKSTART.md / Architecture / Tool matrix / Playbook — 英文核心文档 docs/EXTENDING.md — 项目内无冲突定制与母仓 Flavor / Plugin 扩展指南 TEAM USAGE.md — 团队研发日常协作手册 docs/CHECKLIST.md — 接入检查与项目事实源清单 docs/MIGRATION 2026.md — 旧版模板升级与 archive/v1 legacy 归档找回指南 flavors/README.md — Flavor 矩阵与组合配方 enhancements/README.md — 5 大可选增强包说明与启用条件 starters/fullstack saas/README.md — 可选 Monorepo Starter 蓝图 CONTRIBUTING.md / SECURITY.md / CHANGELOG.md"
   },
   {
     "title": "ai-template — Multi-Stack AI Engineering Harness",
     "section": "协议与状态",
-    "path": "README.md",
-    "category": "start",
+    "path": "README.zh-CN.md",
+    "category": "other",
     "anchor": "协议与状态",
-    "url": "https://github.com/yosancheng/ai-template/blob/main/README.md#协议与状态",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/README.zh-CN.md#协议与状态",
     "text": "MIT License。零第三方运行时依赖，基于 Node.js 20+ 原生模块构建。演进历史见 CHANGELOG.md。"
   },
   {
@@ -1698,7 +1752,7 @@
     "category": "operations",
     "anchor": "12-技术债与遗留项",
     "url": "https://github.com/yosancheng/ai-template/blob/main/docs/ROADMAP-2027Q1.md#12-技术债与遗留项",
-    "text": "ID 类型 位置 问题 处理方式 排期 : : : : : : TD 1 可测试性 shared/scripts/ai hooks/sync adapters.mjs 导入即执行 main()，不利于单测与复用 提取 main() 并加执行守卫 S2 TD 2 可维护性 init template.mjs 单文件超过 1000 行，参数与流程耦合 拆为 lib 模块，bin 保持薄入口（INS 1） S2 TD 3 门禁误报 check open source hygiene.mjs 未跳过 .zcf，本地计划文件可能触发绝对路径规则 加入忽略目录或规则白名单 S2 TD 4 语义 shared/scripts/template status.mjs outdated 表示本地漂移，不是上游新版本 文档明确；后续可选远端版本检查 S2 TD 5 文档漂移 docs/TOOL MATRIX.md 目前手工维护，易与 registry 不一致 由 ADAPTER REGISTRY 自动生成（ADP 1） S3 TD 6 分发 package.json private: true，npm 渠道未打开 发布决策后补元数据与 files 白名单（REL 2） S0 TD 7 验证 skills.sh.json 路径由单测校验，但未验证真实 npx skills add 增加本地路径门禁 + 可选网络 job（DIST 1） S5 TD 8 国际化 README.en.md 目前只有骨架，缺少完整英文文档 核心文档优先，历史归档不翻译（DOC 2/DOC 4） S5 TD 9 流程 生成项目 默认没有 CI 模板，ai:verify 需要手动接 增加生成项目 CI 模板（CHG 2） S4 TD 10 范围 Agensi 商业化与 MIT 主仓定位存在冲突 本季度暂缓，季度末复盘 S7"
+    "text": "ID 类型 位置 问题 处理方式 排期 : : : : : : TD 1 可测试性 shared/scripts/ai hooks/sync adapters.mjs 导入即执行 main()，不利于单测与复用 提取 main() 并加执行守卫 S2 TD 2 可维护性 init template.mjs 单文件超过 1000 行，参数与流程耦合 拆为 lib 模块，bin 保持薄入口（INS 1） S2 TD 3 门禁误报 check open source hygiene.mjs 未跳过 .zcf，本地计划文件可能触发绝对路径规则 加入忽略目录或规则白名单 S2 TD 4 语义 shared/scripts/template status.mjs outdated 表示本地漂移，不是上游新版本 文档明确；后续可选远端版本检查 S2 TD 5 文档漂移 docs/TOOL MATRIX.md 目前手工维护，易与 registry 不一致 由 ADAPTER REGISTRY 自动生成（ADP 1） S3 TD 6 分发 package.json private: true，npm 渠道未打开 发布决策后补元数据与 files 白名单（REL 2） S0 TD 7 验证 skills.sh.json 路径由单测校验，但未验证真实 npx skills add 增加本地路径门禁 + 可选网络 job（DIST 1） S5 TD 8 国际化 README.md / QUICKSTART.md 已将英文设为默认，中文保留 .zh CN.md 已完成 S5 TD 9 流程 生成项目 默认没有 CI 模板，ai:verify 需要手动接 增加生成项目 CI 模板（CHG 2） S4 TD 10 范围 Agensi 商业化与 MIT 主仓定位存在冲突 本季度暂缓，季度末复盘 S7"
   },
   {
     "title": "ai-template 后续开发排期（2026-12 ~ 2027-03）",
@@ -1743,7 +1797,7 @@
     "category": "operations",
     "anchor": "17-q3-起步",
     "url": "https://github.com/yosancheng/ai-template/blob/main/docs/ROADMAP-2027Q1.md#17-q3-起步",
-    "text": "[x] list tools / list tools json：工具清单由 registry 直接输出。 [x] no ci：生成项目可按需跳过 .github/workflows/ai harness.yml。 [x] 继续拆分 copyShared / copyFlavor 等领域编排（shared/lib/install content.mjs，主体 837 行）。 [x] 第三方 extension 安装机制：validate / add / list / remove。 [x] Skill Catalog 自动生成与 check:catalog 门禁。 [x] 交互式 Catalog（docs/catalog.html）与 docs/skills.json。 [x] 文档站统一导航页 docs/docs.html 与站内链测试。 [x] 文档站全站搜索（分类筛选 + 相关度/标题/路径/章节排序）与页内锚点导航。 [x] Pages 启用与 ENABLE PAGES 设置指南（docs/PAGES SETUP.md）。 [x] 仓库管理员已启用 Pages；pages.yml 首次部署成功，首页/Docs/Catalog/Search 均返回 200。 [ ] Pages 启用后回归文档站。 [ ] 按需求再评估下一批适配器（最多 2 个）。"
+    "text": "[x] list tools / list tools json：工具清单由 registry 直接输出。 [x] no ci：生成项目可按需跳过 .github/workflows/ai harness.yml。 [x] 继续拆分 copyShared / copyFlavor 等领域编排（shared/lib/install content.mjs，主体 837 行）。 [x] 第三方 extension 安装机制：validate / add / list / remove。 [x] Skill Catalog 自动生成与 check:catalog 门禁。 [x] 交互式 Catalog（docs/catalog.html）与 docs/skills.json。 [x] 文档站统一导航页 docs/docs.html 与站内链测试。 [x] 文档站全站搜索（分类筛选 + 相关度/标题/路径/章节排序）与页内锚点导航。 [x] Pages 启用与 ENABLE PAGES 设置指南（docs/PAGES SETUP.md）。 [x] 仓库管理员已启用 Pages；pages.yml 首次部署成功，首页/Docs/Catalog/Search 均返回 200。 [x] 默认文档英文化（README/QUICKSTART），中文保留 .zh CN.md。 [x] AI first 接入：AI SETUP 提示词与 one click setup.mjs；87 项单测。 [ ] Pages 启用后回归文档站。 [ ] 按需求再评估下一批适配器（最多 2 个）。"
   },
   {
     "title": "Tool Matrix",

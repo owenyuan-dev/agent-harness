@@ -5,6 +5,9 @@
 ## [Unreleased]
 
 ### Changed
+- 默认文档改为英文：`README.md` / `QUICKSTART.md` 为英文，中文保留 `README.zh-CN.md` / `QUICKSTART.zh-CN.md`。
+- 新增 AI-first 接入：`AI-SETUP.md` / `AI-SETUP.zh-CN.md` 提示词与 `scripts/one-click-setup.mjs` 一键安装脚本。
+- 页内导航与 Docs Hub 增加 AI setup 入口；`ai-template-setup` bin 入口对外可用。
 - 文档站已部署到 GitHub Pages：`https://yosancheng.github.io/ai-template/`。
 
 ## [0.10.2] - 2026-12-16

@@ -171,7 +171,7 @@
 | TD-5 | 文档漂移 | `docs/TOOL-MATRIX.md` | 目前手工维护，易与 registry 不一致 | 由 `ADAPTER_REGISTRY` 自动生成（ADP-1） | S3 |
 | TD-6 | 分发 | `package.json` | `private: true`，npm 渠道未打开 | 发布决策后补元数据与 files 白名单（REL-2） | S0 |
 | TD-7 | 验证 | `skills.sh.json` | 路径由单测校验，但未验证真实 `npx skills add` | 增加本地路径门禁 + 可选网络 job（DIST-1） | S5 |
-| TD-8 | 国际化 | `README.en.md` | 目前只有骨架，缺少完整英文文档 | 核心文档优先，历史归档不翻译（DOC-2/DOC-4） | S5 |
+| TD-8 | 国际化 | `README.md` / `QUICKSTART.md` | 已将英文设为默认，中文保留 `.zh-CN.md` | 已完成 | S5 |
 | TD-9 | 流程 | 生成项目 | 默认没有 CI 模板，`ai:verify` 需要手动接 | 增加生成项目 CI 模板（CHG-2） | S4 |
 | TD-10 | 范围 | Agensi | 商业化与 MIT 主仓定位存在冲突 | 本季度暂缓，季度末复盘 | S7 |
 
@@ -268,5 +268,7 @@
 - [x] 文档站全站搜索（分类筛选 + 相关度/标题/路径/章节排序）与页内锚点导航。
 - [x] Pages 启用与 `ENABLE_PAGES` 设置指南（`docs/PAGES-SETUP.md`）。
 - [x] 仓库管理员已启用 Pages；`pages.yml` 首次部署成功，首页/Docs/Catalog/Search 均返回 200。
+- [x] 默认文档英文化（README/QUICKSTART），中文保留 `.zh-CN.md`。
+- [x] AI-first 接入：`AI-SETUP` 提示词与 `one-click-setup.mjs`；87 项单测。
 - [ ] Pages 启用后回归文档站。
 - [ ] 按需求再评估下一批适配器（最多 2 个）。

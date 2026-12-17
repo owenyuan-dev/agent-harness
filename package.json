@@ -23,20 +23,27 @@
     "skills.sh.json",
     "extensions.json",
     "README.md",
-    "README.en.md",
+    "README.zh-CN.md",
+    "QUICKSTART.md",
+    "QUICKSTART.zh-CN.md",
+    "AI-SETUP.md",
+    "AI-SETUP.zh-CN.md",
+    "scripts/one-click-setup.mjs",
     "CHANGELOG.md",
     "LICENSE",
     "docs/",
     "!shared/.agents/"
   ],
   "bin": {
-    "ai-template": "./init-template.mjs"
+    "ai-template": "./init-template.mjs",
+    "ai-template-setup": "./scripts/one-click-setup.mjs"
   },
   "engines": {
     "node": ">=20.0.0"
   },
   "scripts": {
     "init": "node init-template.mjs",
+    "ai:setup": "node scripts/one-click-setup.mjs",
     "check:adapters": "node shared/scripts/ai-hooks/sync-adapters.mjs",
     "ai:setup-adapters": "node shared/scripts/ai-hooks/setup-adapters.mjs",
     "check:hygiene": "node check-open-source-hygiene.mjs",

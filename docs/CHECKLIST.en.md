@@ -37,6 +37,6 @@ npm run ai:verify
 
 ## Related
 
-- [Quickstart](../QUICKSTART.en.md)
+- [Quickstart](../QUICKSTART.md)
 - [Architecture](./ARCHITECTURE.en.md)
 - [中文清单](./CHECKLIST.md)

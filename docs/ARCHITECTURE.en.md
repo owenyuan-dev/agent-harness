@@ -67,7 +67,7 @@ Prompt
 
 ## See also
 
-- [Quickstart](../QUICKSTART.en.md)
+- [Quickstart](../QUICKSTART.md)
 - [Tool matrix](./TOOL-MATRIX.en.md)
 - [Playbook](./PLAYBOOK.en.md)
 - [中文架构说明](./ARCHITECTURE.md)
