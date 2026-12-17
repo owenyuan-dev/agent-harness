@@ -285,7 +285,7 @@
     "category": "community",
     "anchor": "报告",
     "url": "https://github.com/owenyuan-dev/ai-template/blob/main/CODE_OF_CONDUCT.md#报告",
-    "text": "不可接受行为可通过仓库 GitHub 页面的 Security/Contact 渠道私上报给维护者。所有投诉都会被审阅和调查，并作出必要且适当的回应。维护者有义务对报告者的信息保密。"
+    "text": "不可接受行为可通过 hello@owenyuan.dev 或仓库 GitHub 的私有报告渠道上报给维护者。所有投诉都会被审阅和调查，并作出必要且适当的回应。维护者有义务对报告者的信息保密。"
   },
   {
     "title": "行为准则",
@@ -532,6 +532,15 @@
   },
   {
     "title": "ai-template — Multi-Stack AI Engineering Harness",
+    "section": "Contact",
+    "path": "README.md",
+    "category": "start",
+    "anchor": "contact",
+    "url": "https://github.com/owenyuan-dev/ai-template/blob/main/README.md#contact",
+    "text": "Public contact: hello@owenyuan.dev · owenyuan.dev Security reports: use GitHub Security Advisories, not public issues. See SECURITY.md."
+  },
+  {
+    "title": "ai-template — Multi-Stack AI Engineering Harness",
     "section": "Overview",
     "path": "README.zh-CN.md",
     "category": "other",
@@ -621,6 +630,15 @@
     "text": "MIT License。零第三方运行时依赖，基于 Node.js 20+ 原生模块构建。演进历史见 CHANGELOG.md。"
   },
   {
+    "title": "ai-template — Multi-Stack AI Engineering Harness",
+    "section": "联系",
+    "path": "README.zh-CN.md",
+    "category": "other",
+    "anchor": "联系",
+    "url": "https://github.com/owenyuan-dev/ai-template/blob/main/README.zh-CN.md#联系",
+    "text": "公开联系：hello@owenyuan.dev · owenyuan.dev 安全问题请走 GitHub Security Advisories，不要开公开 Issue。详见 SECURITY.md。"
+  },
+  {
     "title": "安全政策",
     "section": "支持范围",
     "path": "SECURITY.md",
@@ -636,7 +654,7 @@
     "category": "community",
     "anchor": "报告漏洞",
     "url": "https://github.com/owenyuan-dev/ai-template/blob/main/SECURITY.md#报告漏洞",
-    "text": "不要开公开 Issue。 请通过本仓库 GitHub 页面的 Security 页提交私有漏洞报告（Security Advisories → Report a vulnerability），并附上： 1. 受影响的版本 / commit 2. 复现步骤或最小示例 3. 影响面判断（是否能导致密钥泄露、任意命令执行、生成物被绕过等） 4. 建议的修复方向（可选） 维护者会在收到后尽快确认，修复并发布后再公开致谢（如报告者愿意）。"
+    "text": "不要开公开 Issue。 请通过本仓库 GitHub 页面的 Security 页提交私有漏洞报告（Security Advisories → Report a vulnerability），并附上： 1. 受影响的版本 / commit 2. 复现步骤或最小示例 3. 影响面判断（是否能导致密钥泄露、任意命令执行、生成物被绕过等） 4. 建议的修复方向（可选） 维护者会在收到后尽快确认，修复并发布后再公开致谢（如报告者愿意）。 非安全类问题或一般联系：hello@owenyuan.dev。安全漏洞仍请优先使用 GitHub 私有报告。"
   },
   {
     "title": "安全政策",

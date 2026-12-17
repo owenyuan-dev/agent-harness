@@ -134,3 +134,9 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 ## 协议与状态
 
 MIT License。零第三方运行时依赖，基于 Node.js 20+ 原生模块构建。演进历史见 [CHANGELOG.md](./CHANGELOG.md)。
+
+## 联系
+
+公开联系：[hello@owenyuan.dev](mailto:hello@owenyuan.dev) · [owenyuan.dev](https://owenyuan.dev)
+
+安全问题请走 GitHub Security Advisories，不要开公开 Issue。详见 [SECURITY.md](./SECURITY.md)。

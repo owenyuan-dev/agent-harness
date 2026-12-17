@@ -83,3 +83,9 @@ Operational guides: [Onboarding checklist](./docs/CHECKLIST.en.md), [Extending](
 ## License
 
 MIT. See [LICENSE](./LICENSE).
+
+## Contact
+
+Public contact: [hello@owenyuan.dev](mailto:hello@owenyuan.dev) · [owenyuan.dev](https://owenyuan.dev)
+
+Security reports: use GitHub Security Advisories, not public issues. See [SECURITY.md](./SECURITY.md).

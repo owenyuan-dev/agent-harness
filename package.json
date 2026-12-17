@@ -10,7 +10,11 @@
   "bugs": {
     "url": "https://github.com/owenyuan-dev/ai-template/issues"
   },
-  "author": "Owen Yuan",
+  "author": {
+    "name": "Owen Yuan",
+    "email": "hello@owenyuan.dev",
+    "url": "https://owenyuan.dev"
+  },
   "type": "module",
   "private": true,
   "files": [
