@@ -263,5 +263,6 @@
 - [x] 第三方 extension 安装机制：validate / add / list / remove。
 - [x] Skill Catalog 自动生成与 `check:catalog` 门禁。
 - [x] 交互式 Catalog（`docs/catalog.html`）与 `docs/skills.json`。
+- [x] 文档站统一导航页 `docs/docs.html` 与站内链测试。
 - [ ] Pages 启用后回归文档站。
 - [ ] 按需求再评估下一批适配器（最多 2 个）。
