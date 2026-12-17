@@ -4,6 +4,9 @@
 
 ## [Unreleased]
 
+### Changed
+- 文档站已部署到 GitHub Pages：`https://yosancheng.github.io/ai-template/`。
+
 ## [0.10.2] - 2026-12-16
 
 ### Added

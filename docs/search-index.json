@@ -28,6 +28,15 @@
   },
   {
     "title": "Changelog",
+    "section": "[Unreleased]",
+    "path": "CHANGELOG.md",
+    "category": "community",
+    "anchor": "unreleased",
+    "url": "https://github.com/yosancheng/ai-template/blob/main/CHANGELOG.md#unreleased",
+    "text": "Changed 文档站已部署到 GitHub Pages：https://yosancheng.github.io/ai template/。"
+  },
+  {
+    "title": "Changelog",
     "section": "[0.10.2] - 2026-12-16",
     "path": "CHANGELOG.md",
     "category": "community",
@@ -465,7 +474,7 @@
     "category": "start",
     "anchor": "",
     "url": "https://github.com/yosancheng/ai-template/blob/main/README.md",
-    "text": "English 简体中文 文档站（启用 Pages 后生效） 一份精简 AGENTS.md（≤50 行）+ 一级平铺 AAIF .agents/skills/ + 开箱即用的确定性硬门禁 Hooks，按需装配 profile 与 tools，零运行时依赖。"
+    "text": "English 简体中文 文档站 一份精简 AGENTS.md（≤50 行）+ 一级平铺 AAIF .agents/skills/ + 开箱即用的确定性硬门禁 Hooks，按需装配 profile 与 tools，零运行时依赖。"
   },
   {
     "title": "ai-template — Multi-Stack AI Engineering Harness",
@@ -1383,7 +1392,7 @@
     "category": "other",
     "anchor": "",
     "url": "https://github.com/yosancheng/ai-template/blob/main/docs/PAGES-SETUP.md",
-    "text": "仓库：yosancheng/ai template。Pages 必须由仓库管理员启用；GitHub Actions 的 GITHUB TOKEN 无权创建 Pages 站点。"
+    "text": "仓库：yosancheng/ai template。Pages 必须由仓库管理员启用；GitHub Actions 的 GITHUB TOKEN 无权创建 Pages 站点。 状态：已于 2026 12 17 启用并验证。"
   },
   {
     "title": "GitHub Pages 设置指南",
@@ -1572,7 +1581,7 @@
     "category": "operations",
     "anchor": "",
     "url": "https://github.com/yosancheng/ai-template/blob/main/docs/ROADMAP-2027Q1.md",
-    "text": "编制日期：2026 12 16 基线版本：v0.3.0 + 已合并的 P0/P1（提交 89e2dad） 文档定位：本季度唯一的排期事实源；迭代评审后更新，不另建重复路线图。 当前状态：v0.10.2 已准备发布；Q1/Q2/Q3 计划范围完成；Pages 启用仍待仓库管理员设置。"
+    "text": "编制日期：2026 12 16 基线版本：v0.3.0 + 已合并的 P0/P1（提交 89e2dad） 文档定位：本季度唯一的排期事实源；迭代评审后更新，不另建重复路线图。 当前状态：v0.10.2 已发布；Q1/Q2/Q3 计划范围完成；GitHub Pages 已上线并通过页面/索引验证。"
   },
   {
     "title": "ai-template 后续开发排期（2026-12 ~ 2027-03）",
@@ -1734,7 +1743,7 @@
     "category": "operations",
     "anchor": "17-q3-起步",
     "url": "https://github.com/yosancheng/ai-template/blob/main/docs/ROADMAP-2027Q1.md#17-q3-起步",
-    "text": "[x] list tools / list tools json：工具清单由 registry 直接输出。 [x] no ci：生成项目可按需跳过 .github/workflows/ai harness.yml。 [x] 继续拆分 copyShared / copyFlavor 等领域编排（shared/lib/install content.mjs，主体 837 行）。 [x] 第三方 extension 安装机制：validate / add / list / remove。 [x] Skill Catalog 自动生成与 check:catalog 门禁。 [x] 交互式 Catalog（docs/catalog.html）与 docs/skills.json。 [x] 文档站统一导航页 docs/docs.html 与站内链测试。 [x] 文档站全站搜索（docs/search.html + search index.json）与页内锚点导航。 [ ] Pages 启用后回归文档站。 [ ] 按需求再评估下一批适配器（最多 2 个）。"
+    "text": "[x] list tools / list tools json：工具清单由 registry 直接输出。 [x] no ci：生成项目可按需跳过 .github/workflows/ai harness.yml。 [x] 继续拆分 copyShared / copyFlavor 等领域编排（shared/lib/install content.mjs，主体 837 行）。 [x] 第三方 extension 安装机制：validate / add / list / remove。 [x] Skill Catalog 自动生成与 check:catalog 门禁。 [x] 交互式 Catalog（docs/catalog.html）与 docs/skills.json。 [x] 文档站统一导航页 docs/docs.html 与站内链测试。 [x] 文档站全站搜索（分类筛选 + 相关度/标题/路径/章节排序）与页内锚点导航。 [x] Pages 启用与 ENABLE PAGES 设置指南（docs/PAGES SETUP.md）。 [x] 仓库管理员已启用 Pages；pages.yml 首次部署成功，首页/Docs/Catalog/Search 均返回 200。 [ ] Pages 启用后回归文档站。 [ ] 按需求再评估下一批适配器（最多 2 个）。"
   },
   {
     "title": "Tool Matrix",

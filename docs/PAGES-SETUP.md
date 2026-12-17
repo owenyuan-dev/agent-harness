@@ -2,6 +2,8 @@
 
 > 仓库：`yosancheng/ai-template`。Pages 必须由仓库管理员启用；GitHub Actions 的 `GITHUB_TOKEN` 无权创建 Pages 站点。
 
+**状态：已于 2026-12-17 启用并验证。**
+
 ## 1. 启用 Pages
 
 1. 打开仓库 **Settings → Pages**。

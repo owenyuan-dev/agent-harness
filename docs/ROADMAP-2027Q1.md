@@ -3,7 +3,7 @@
 > 编制日期：2026-12-16
 > 基线版本：v0.3.0 + 已合并的 P0/P1（提交 89e2dad）
 > 文档定位：本季度唯一的排期事实源；迭代评审后更新，不另建重复路线图。
-> 当前状态：v0.10.2 已发布；Q1/Q2/Q3 计划范围完成；Pages 已由仓库管理员启用，等待首次部署验证。
+> 当前状态：v0.10.2 已发布；Q1/Q2/Q3 计划范围完成；GitHub Pages 已上线并通过页面/索引验证。
 
 ## 0. 后续处理（立即执行，2026-12-17 ~ 12-31）
 
@@ -224,6 +224,7 @@
 | 2026-12-16 | v0.8.1 修复发布 | Windows 路径与 CRLF 修复；Linux/Windows/macOS CI 全绿；Release 资产已上传 |
 | 2026-12-16 | v0.9.0 发布 | `--list-tools` / `--no-ci`、install-content 拆分、第三方扩展机制；81 项单测 |
 | 2026-12-16 | v0.10.0 发布 | Skill Catalog、扩展机制、Pages 安全开关；82 项单测；Release 资产已上传 |
+| 2026-12-17 | GitHub Pages 上线 | 首页、docs.html、catalog.html、search.html 与索引文件均验证 200 |
 
 ## 16. Q1 复盘与 Q2 候选
 
@@ -266,6 +267,6 @@
 - [x] 文档站统一导航页 `docs/docs.html` 与站内链测试。
 - [x] 文档站全站搜索（分类筛选 + 相关度/标题/路径/章节排序）与页内锚点导航。
 - [x] Pages 启用与 `ENABLE_PAGES` 设置指南（`docs/PAGES-SETUP.md`）。
-- [x] 仓库管理员已启用 Pages；`pages.yml` 首次部署验证中。
+- [x] 仓库管理员已启用 Pages；`pages.yml` 首次部署成功，首页/Docs/Catalog/Search 均返回 200。
 - [ ] Pages 启用后回归文档站。
 - [ ] 按需求再评估下一批适配器（最多 2 个）。
