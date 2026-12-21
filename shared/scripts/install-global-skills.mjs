@@ -22,6 +22,8 @@ const TARGET_DIRS = {
   agents: ['.agents', 'skills'],
   claude: ['.claude', 'skills'],
   codebuddy: ['.codebuddy', 'skills'],
+  dsh: ['.dsh', 'skills'],
+  antigravity: ['.gemini', 'config', 'skills'],
 };
 const DEFAULT_SKILLS = 'dev-orchestrate';
 const DEFAULT_TARGETS = 'agents,claude,codebuddy';
@@ -37,7 +39,7 @@ function usage() {
     '',
     '选项:',
     `  --skills=<a,b>     要安装的 skill，逗号分隔（默认 ${DEFAULT_SKILLS}）`,
-    `  --targets=<a,b>    目标 agents|claude|codebuddy（默认 ${DEFAULT_TARGETS}）`,
+    `  --targets=<a,b>    目标 agents|claude|codebuddy|dsh|antigravity（默认 ${DEFAULT_TARGETS}）`,
     '  --home=<dir>       家目录（默认 os.homedir()）',
     '  --source=<dir>     单个 skill 源目录（仅允许配合单个 --skills）',
     '  --copy             复制目录而非创建软链；真实目录目标会备份后刷新',

@@ -14,8 +14,19 @@ test('tool matrix docs are in sync with the adapter registry', () => {
 
   for (const file of ['docs/TOOL-MATRIX.md', 'docs/TOOL-MATRIX.en.md']) {
     const content = fs.readFileSync(path.join(ROOT, file), 'utf-8');
-    for (const label of ['Claude', 'Codex', 'Cursor', 'GitHub Copilot', 'OpenCode', 'Gemini CLI', 'Cline']) {
+    for (const label of [
+      'Claude',
+      'Codex',
+      'Cursor',
+      'GitHub Copilot',
+      'OpenCode',
+      'Gemini CLI',
+      'Cline',
+      'DeepSeek Harness (dsh)',
+      'Antigravity',
+    ]) {
       assert.ok(content.includes(`| ${label} |`), `${file} missing ${label}`);
     }
+    assert.ok(content.includes('`.codex/agents/*.toml`'), `${file} missing codex toml agents column`);
   }
 });

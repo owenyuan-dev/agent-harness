@@ -24,7 +24,8 @@ const TARGETS = [
     headers: ['工具', '规则入口', 'Skills 落点', 'Subagents', '适配模式'],
     native: '原生读取 `AGENTS.md`',
     source: '以 `AGENTS.md` 为源（未生成入口）',
-    nativeAgents: '使用 Codex 自身机制',
+    nativeAgents: '使用工具原生机制',
+    runtimeAgents: '运行时子代理（读取 `.agents/agents/*.md`）',
     none: '无文件级 subagent',
   },
   {
@@ -32,7 +33,8 @@ const TARGETS = [
     headers: ['Tool', 'Rules entry', 'Skills location', 'Subagents', 'Mode'],
     native: 'reads `AGENTS.md` natively',
     source: 'uses `AGENTS.md` as source (no entry generated)',
-    nativeAgents: 'Codex-native mechanism',
+    nativeAgents: 'tool-native mechanism',
+    runtimeAgents: 'runtime subagents (reads `.agents/agents/*.md`)',
     none: 'no file-based subagents',
   },
 ];
@@ -59,11 +61,17 @@ function renderTable(target) {
       ? `${rel(cfg.skillsDir)}/<name>/SKILL.md`
       : cfg.mode === 'native' ? '.agents/skills/<name>/SKILL.md' : '—';
     const agentsDir = typeof cfg.agentsDir === 'function'
-      ? `${rel(cfg.agentsDir)}/*.md`
-      : cfg.agentsKind === 'native' ? target.nativeAgents : target.none;
-    const mode = [cfg.entryFile ? 'entry' : null, (cfg.skillsDir || cfg.agentsDir) ? 'mirror' : null]
-      .filter(Boolean)
-      .join(' + ') || cfg.mode;
+      ? `${rel(cfg.agentsDir)}/${cfg.agentsFormat === 'codex-toml' ? '*.toml' : '*.md'}`
+      : cfg.agentsKind === 'runtime'
+        ? target.runtimeAgents
+        : cfg.agentsKind === 'native'
+          ? target.nativeAgents
+          : target.none;
+    const mode = cfg.mode === 'native' && cfg.agentsDir
+      ? 'native + agents'
+      : [cfg.entryFile ? 'entry' : null, (cfg.skillsDir || cfg.agentsDir) ? 'mirror' : null]
+        .filter(Boolean)
+        .join(' + ') || cfg.mode;
     lines.push(`| ${cfg.label} | ${fmt(rulesEntry)} | ${fmt(skillsDir)} | ${fmt(agentsDir)} | ${mode} |`);
   }
   return lines.join('\n');

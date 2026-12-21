@@ -628,3 +628,21 @@ test('conflicts keep ready targets skipped and only block the conflict', () => {
     fs.rmSync(sandbox.base, { recursive: true, force: true });
   }
 });
+
+test('supports optional dsh and antigravity targets without changing default targets', () => {
+  const sandbox = makeSandbox();
+  try {
+    const result = run(sandbox, baseArgs(sandbox, ['--targets=dsh,antigravity']));
+    assert.equal(result.status, 0, `expected exit 0\nstderr=${result.stderr}`);
+    const dshDest = path.join(sandbox.home, '.dsh', 'skills', SKILL);
+    const agyDest = path.join(sandbox.home, '.gemini', 'config', 'skills', SKILL);
+    assert.equal(fs.lstatSync(dshDest).isSymbolicLink(), true);
+    assert.equal(fs.readlinkSync(dshDest), sandbox.source);
+    assert.equal(fs.lstatSync(agyDest).isSymbolicLink(), true);
+    assert.equal(fs.readlinkSync(agyDest), sandbox.source);
+    assert.equal(fs.existsSync(destFor(sandbox, 'agents')), false);
+    assertRealHomeUntouched();
+  } finally {
+    fs.rmSync(sandbox.base, { recursive: true, force: true });
+  }
+});

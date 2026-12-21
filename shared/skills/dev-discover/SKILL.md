@@ -32,8 +32,12 @@ metadata:
    - 每条任务写清：修改范围、输入输出契约、验收标准（Given/When/Then）、风险级别。
 4. 中大或高风险需求落盘 `.agents/changes/<slug>/proposal.md` 与 `tasks.md`（见 `.agents/changes/README.md`）。
 
-## 3. 强制约束
+## 3. 子代理与跨 Agent 委派
 
-- 涉及外部产品假设时可委派 `product-researcher` 子代理；事实核查委派 `code-researcher`。
+- **Tier 1/2 只读并行调研**：外部市场/竞品假设委派 `product-researcher`，仓内现状与调用链核查委派 `code-researcher`（多模块复杂拆解可委派 `planner`），只回传附来源链接与 `文件:行号` 的精简结论。
+- 若需换外部搜索引擎/低成本 Agent 做深度调研，按 `.agents/project/agent-routing.md` 走 `dev-orchestrate`（Tier 2 只读共享目录）；宿主不支持子代理或 `minimal` 档时在主会话先调研落摘要再收敛。
+
+## 4. 强制约束
+
 - 禁止用“我觉得用户需要”替代竞品证据或约束说明；禁止不列 Explicit No-Go 直接开工。
 - 未达共识前不得擅自开始编码。

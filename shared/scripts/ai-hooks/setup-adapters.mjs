@@ -14,7 +14,15 @@ import { dirname, join } from 'node:path';
 import { homedir } from 'node:os';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { ADAPTER_REGISTRY, LEGACY_MARKERS, MANAGED_MARKER, buildCopilotEntry, buildCursorEntry } from './lib/adapter-registry.mjs';
+import {
+  ADAPTER_REGISTRY,
+  LEGACY_MARKERS,
+  MANAGED_MARKER,
+  TOML_MANAGED_MARKER,
+  buildCopilotEntry,
+  buildCursorEntry,
+  renderCodexAgentToml,
+} from './lib/adapter-registry.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
@@ -108,6 +116,46 @@ function listSourceSkills() {
     .sort();
 }
 
+function isManagedToml(filePath) {
+  if (!existsSync(filePath)) return false;
+  const content = readFileSync(filePath, 'utf-8');
+  return content.startsWith(TOML_MANAGED_MARKER);
+}
+
+function syncCodexTomlAgents(cfg, sourceFiles) {
+  const dir = cfg.agentsDir(ROOT);
+  mkdirSync(dir, { recursive: true });
+
+  const expected = new Map();
+  for (const file of sourceFiles) {
+    const base = file.slice(0, -'.md'.length);
+    const md = readFileSync(join(AGENTS_SOURCE_DIR, file), 'utf-8');
+    expected.set(`${base}.toml`, renderCodexAgentToml(md, base));
+  }
+
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.toml') || expected.has(file)) continue;
+    const abs = join(dir, file);
+    if (isManagedToml(abs)) {
+      rmSync(abs, { force: true });
+    }
+  }
+
+  let written = 0;
+  let skipped = 0;
+  for (const [tomlName, rendered] of expected.entries()) {
+    const abs = join(dir, tomlName);
+    if (existsSync(abs) && !isManagedToml(abs)) {
+      console.warn(`⚠ ${cfg.label} 代理已存在且为手写文件，跳过覆盖: ${abs.slice(ROOT.length + 1)}`);
+      skipped++;
+      continue;
+    }
+    writeFileSync(abs, rendered, 'utf-8');
+    written++;
+  }
+  console.log(`Agents 派生(${cfg.label}): ${written} 个 (.toml)${skipped ? `，跳过手写 ${skipped} 个` : ''}`);
+}
+
 function syncAgents(tools) {
   if (!existsSync(AGENTS_SOURCE_DIR)) return;
   const sourceFiles = readdirSync(AGENTS_SOURCE_DIR, { withFileTypes: true })
@@ -119,6 +167,10 @@ function syncAgents(tools) {
   for (const toolKey of tools) {
     const cfg = ADAPTER_REGISTRY[toolKey];
     if (!cfg.agentsDir) continue;
+    if (cfg.agentsFormat === 'codex-toml') {
+      syncCodexTomlAgents(cfg, sourceFiles);
+      continue;
+    }
     const dir = cfg.agentsDir(ROOT);
     mkdirSync(dir, { recursive: true });
     for (const file of readdirSync(dir)) {

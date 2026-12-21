@@ -28,7 +28,7 @@
   │     ├── <domain>/              ← 6 个通用领域包（怎么写好代码：engineering/stability/testing/design/git/memory）
   │     └── <flavor-skill>/        ← 所选技术栈规范（只装当前项目用到的栈，绝不注入无关栈噪音）
   ├── .agents/agents/              ← 8 个独立上下文专业子代理（反自评偏差 + 上下文隔离）
-  ├── .agents/project/             ← 4 份高维护率项目事实源（overview / conventions / testing-env / task-system）
+  ├── .agents/project/             ← 核心项目事实源（overview / conventions / testing-env / task-system + 可选 agent-routing）
   ├── .agents/changes/             ← 轻量 Spec 变更目录（仅中大/高风险任务按需创建 proposal.md + tasks.md）
   └── .agents/memory/              ← 进 Git 的跨会话复利记忆（根因 / 修法 / 关联）
 ```
@@ -74,11 +74,11 @@
 - `.agents/` 是唯一可编辑事实源。
 - `setup-adapters.mjs` 按 `.agents/stack-profile.json` 中的 `tools` 按需派生入口：
   - `claude` / `codebuddy` / `trae`：增量同步一级 Skills 与 Subagents，自动清理已移除的旧技能；
-  - `codex`：原生直读 `AGENTS.md` + `.agents/skills/`，免复制；
+  - `codex`：原生直读 `AGENTS.md` + `.agents/skills/`，并由 `.agents/agents/*.md` 确定性派生 `.codex/agents/*.toml`（带 `sandbox_mode` 权限与托管标记，不覆盖手写代理）；
   - `cursor`：生成薄路由入口 `.cursor/rules/ai-harness.mdc`（`alwaysApply: true`），并镜像 `.cursor/skills/` 与 `.cursor/agents/`；
   - `copilot`：生成带托管标记的 `.github/copilot-instructions.md`，并镜像 `.github/skills/` 与 `.github/agents/`（存在手写入口时仅跳过入口覆盖）。
   - `opencode` / `gemini` / `cline` / `windsurf`：原生读取 `AGENTS.md`，分别镜像 `.opencode/skills` + `.opencode/agents`、`.gemini/skills`、`.cline/skills`、`.windsurf/skills`；
-  - `zed`：原生读取 `AGENTS.md` 与 `.agents/skills/`，无需复制。
+  - `zed` / `dsh` / `antigravity`：原生读取 `AGENTS.md` 与 `.agents/skills/`，无需复制（`dsh` 与 `antigravity` 运行时子代理直接复用 `.agents/agents/*.md`）。
 
 ### 2. 无损升级（`.template-manifest.json`）
 - 每次初始化或升级都会记录托管文件的 SHA-256 指纹。

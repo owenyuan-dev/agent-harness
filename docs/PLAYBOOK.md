@@ -100,14 +100,26 @@ node /path/to/agent-harness/init-template.mjs /path/to/your-project --upgrade --
 
 ---
 
-## 剧本 6：多 Agent 并行编排
+## 剧本 6：多 Agent 委派与并行编排（Tier 2 盲审 / Tier 3 DAG）
 
-1. 主控用 `dev-discover`（`breakdown`）把需求拆成 `docs/plans/<date-feature>/tasks.md` 任务 DAG，并写好 `task-specs/`。
-2. 过 `dev-gate`（`dor`）后按 DAG 分批派发 worker（同批 ≤4）：搜索只读共享，开发各开独立 worktree，测试与评审用独立会话。
-3. worker 回报后主控核对证据；缺证据用 `send` 返工，`[CRITICAL]` 未清零不合入。
-4. 全部通过后由 `dev-gate`（`dod`）出具 `acceptance.md`，再进入 `dev-release`。
+### 场景 A（Tier 2 轻量跨模型盲审，高频推荐）
+
+在主会话（如 Antigravity）完成开发与单测后，将 `Spec + git diff` 派发给异构 Agent（如 Codex / DSH）做只读盲审，绝不传入开发过程对话：
 
 ```text
-请使用 dev-orchestrate：按 docs/plans/<feature>/tasks.md 派发任务，改代码的 worker 使用独立 worktree，
+请使用 dev-orchestrate（Tier 2 单任务委派）与 dev-review（pr 盲审模式）：
+按 .agents/project/agent-routing.md 派发异构审查员只读盲审当前分支 diff，
+输出分级缺陷清单，[CRITICAL] 必须清零。
+```
+
+### 场景 B（Tier 3 完整任务 DAG 并行开发）
+
+1. 主控用 `npm run ai:change:new <slug> -- --full` + `dev-discover`（`breakdown`）把需求拆成 `.agents/changes/<slug>/tasks.md` 与 `task-specs/`。
+2. 过 `dev-gate`（`dor`）后按 `.agents/project/agent-routing.md` 分批派发 worker（同批 ≤4）：调研只读共享，开发各开独立 worktree，测试与盲审用独立会话或异构模型。
+3. worker 回报后主控核对真实证据；缺证据即返工，`[CRITICAL]` 未清零不合入。
+4. 全部通过后由 `dev-gate`（`dod`）出具 `acceptance.md` 并执行 `npm run ai:change:archive <slug>`，再进入 `dev-release`。
+
+```text
+请使用 dev-orchestrate：按 .agents/changes/<slug>/tasks.md 派发任务，改代码的 worker 使用独立 worktree，
 完成后逐条核对 AC 证据并输出 acceptance.md。
 ```

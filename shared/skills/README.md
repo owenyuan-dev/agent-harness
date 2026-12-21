@@ -16,7 +16,7 @@
 | `dev-gate` | 研发四阶段质量门禁：`dor`（开发前）/ `dod`（提测前）/ `release`（上线前）/ `retro`（迭代复盘） |
 | `dev-release` | 发版冻结、构建冒烟、受控合并打标与回滚预案 |
 | `dev-task` | 任务系统 Provider 契约入口（默认人工清单；安装 `jira` / `github-issues` 插件后自动路由） |
-| `dev-orchestrate` | 主控 + Worker 多 Agent 编排：角色映射、任务 DAG 派发、交叉评审与证据验收 |
+| `dev-orchestrate` | 后端无关多 Agent 编排与委派（Tier 2 跨模型盲审/单任务快派 + Tier 3 任务 DAG 与证据验收） |
 
 ## 2. 通用领域能力 Skills（6 个高密度自包含包）
 

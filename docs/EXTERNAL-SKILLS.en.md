@@ -24,7 +24,7 @@ Useful flags:
 - `--copy` — copy instead of symlink.
 - `--force` — back up conflicts, then replace.
 - `--uninstall` — remove links that point to this source.
-- `--targets=agents,claude` — restrict targets.
+- `--targets=agents,claude` — restrict or pick targets (`agents`, `claude`, `codebuddy`, `dsh`, `antigravity`).
 - `--list [--json]` — read-only status: `installed`, `copied`, `missing`, `foreign`, `dangling`.
 
 ## Global routing
@@ -36,6 +36,8 @@ Each CLI reads its own global instruction file. After installing, add one natura
 | Codex | `~/.codex/AGENTS.md` | Use the dev-orchestrate skill for multi-agent orchestration tasks. |
 | Claude Code | `~/.claude/CLAUDE.md` | Use the dev-orchestrate skill for multi-agent orchestration tasks. |
 | CodeBuddy | `~/.codebuddy/CODEBUDDY.md` | Use the dev-orchestrate skill for multi-agent orchestration tasks. |
+| DeepSeek Harness (`dsh`) | reads `~/.agents/skills/` or `--targets=dsh` (`~/.dsh/skills/`) | Use the dev-orchestrate skill for multi-agent delegation or orchestration tasks. |
+| Antigravity | discovers `.agents/skills/` or `--targets=antigravity` (`~/.gemini/config/skills/`) | Use the dev-orchestrate skill for multi-agent delegation or orchestration tasks. |
 
 Do not inline `SKILL.md` with `@` imports; that defeats progressive disclosure.
 

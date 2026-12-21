@@ -30,7 +30,7 @@
 | dev-development | 多技术栈通用主开发工作流，覆盖新功能、PRD、页面、接口与全栈切片开发。严格执行先读后写、契约先行、分层验证与自审闭环。触发词：新功能、PRD、新需求、新页面、新接口、开发实现。 | all | `shared/skills/dev-development/SKILL.md` |
 | dev-discover | 需求发现、商业验证、逐题盘问与微任务拆解。用于新产品立项、复杂功能调研、方案分歧澄清或需求拆解。触发词：产品调研、需求分析、竞品分析、值不值得做、盘问方案、拆解需求、PR/FAQ。 | all | `shared/skills/dev-discover/SKILL.md` |
 | dev-gate | 研发全生命周期四阶段质量门禁：dor（开发前技术评审）、dod（提测前准入）、release（上线前 Go/Hold/No-Go）、retro（迭代无指责复盘）。触发词：开发前评审、DoR、提测检查、DoD、上线前检查、迭代复盘。 | all | `shared/skills/dev-gate/SKILL.md` |
-| dev-orchestrate | 多 Agent 编排协议：把需求拆成任务 DAG，派发给独立上下文的搜索 / 开发 / 测试 / 评审 Worker，主控只出文档、核证据与验收。触发词：多 Agent、编排、并行开发、任务 DAG、派发 worker、交叉评审、主控验收、Orca orchestration。 | all | `shared/skills/dev-orchestrate/SKILL.md` |
+| dev-orchestrate | 多 Agent 编排与跨引擎委派协议（后端无关）：支持 Tier 2 单任务跨模型盲审/调研/隔离实现，以及 Tier 3 任务 DAG 并行开发与证据验收。适配原生子代理、Orca 与无头 CLI（Codex / DSH / Antigravity 等）。触发词：多 Agent、编排、并行开发、任务 DAG、派发 worker、交叉评审、盲审、主控验收、Orca orchestration。 | all | `shared/skills/dev-orchestrate/SKILL.md` |
 | dev-refactor | 行为不变前提下的架构重构与性能优化工作流。先锁定基线测试或性能基线，小步增量推进，严禁顺手夹带新需求。触发词：重构、解耦、降复杂度、性能优化、清理技术债、迁移改造。 | all | `shared/skills/dev-refactor/SKILL.md` |
 | dev-release | 发版与上线检查工作流。串联发版门禁、合并策略、变更记录、健康验证与回滚预案，确保每次发布可预期、可观测、可回滚。触发词：发版、上线、发布检查、release、版本合并。 | all | `shared/skills/dev-release/SKILL.md` |
 | dev-review | 统一代码审查工作流：self 模式用于编码完成后自审清零高危问题；pr 模式用于 PR/MR 独立审查与合并准入。覆盖安全、正确性、并发、性能、可维护性与测试六维。触发词：代码审查、自审、review、PR 审查、合并检查。 | all | `shared/skills/dev-review/SKILL.md` |

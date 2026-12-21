@@ -35,9 +35,10 @@
 4. For releases, use `dev-release`: gate, build smoke, merge, tag, rollback plan.
 5. Archive the change with `npm run ai:change:archive <slug>`.
 
-## 5. Multi-agent orchestration
+## 5. Multi-agent delegation and orchestration
 
-Use `dev-orchestrate` when work can be split into independent slices, crosses modules, or needs separate worktrees or reviewers. The controller owns the DAG, contracts, integration, and final evidence; workers own isolated implementation contexts.
+- **Tier 2 (single-task cross-agent delegation)**: Keep coding in your main session and dispatch blind code reviews (`Spec + git diff` only, no chat transcript), deep read-only research, or isolated QA to another agent (e.g., Codex or DSH via Orca or headless CLI) using `.agents/project/agent-routing.md`.
+- **Tier 3 (parallel DAG orchestration)**: Use `dev-orchestrate` with `.agents/changes/<slug>/` when work splits into 3+ file-disjoint slices or needs separate worktrees. The controller owns the DAG, contracts, integration, and final evidence (`acceptance.md`); workers own isolated contexts.
 
 ## Related
 

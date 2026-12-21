@@ -101,6 +101,12 @@ export function createFileOps(context) {
       console.warn(`  跳过符号链接: ${path.relative(root, src)}`);
       return;
     }
+    try {
+      if (fs.lstatSync(dst).isSymbolicLink()) {
+        console.warn(`  跳过目标符号链接: ${path.relative(target, dst)}`);
+        return;
+      }
+    } catch { /* dst does not exist yet */ }
     const stat = fs.statSync(src);
     if (stat.isDirectory()) {
       ensureDir(dst);

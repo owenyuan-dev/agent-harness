@@ -11,10 +11,15 @@ metadata:
 
 ## 模式路由
 
-| 模式 | 使用场景 | 范围 |
-| :--- | :--- | :--- |
-| `self` | 编码收尾强制自审 | `git diff`（工作区 + 暂存区未提交改动） |
-| `pr` | 合并前 PR / 分支审查 | `git diff <base>...HEAD` + 提交历史 + 关联规格 |
+| 模式 | 使用场景 | 范围 | 推荐委派级别 |
+| :--- | :--- | :--- | :--- |
+| `self` | 编码收尾强制自审 | `git diff`（工作区 + 暂存区未提交改动） | Tier 1（`diff-reviewer`）；高风险升 Tier 2 |
+| `pr` | 合并前 PR / 分支审查 | `git diff <base>...HEAD` + 提交历史 + 关联规格 | **Tier 2 跨模型/跨会话盲审** |
+
+### 盲审与子代理委派契约
+
+- **严格盲审**：委派审查员时**只提供**「变更目标与 Spec/AC + `git diff` 范围 + `.agents/project/conventions.md`」，**严禁传入开发过程聊天记录或实现者自辩**。
+- **只读与后端选择**：审查员全程 `read-only`、禁止递归派发；跨模型盲审按 `.agents/project/agent-routing.md` 通过 `dev-orchestrate`（Tier 2，支持 Orca 或无头 CLI）执行；无外部 Agent 时降级为宿主原生 `diff-reviewer` 或提示人工新开干净会话审查。
 
 ## 六维审计清单
 

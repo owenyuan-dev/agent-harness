@@ -8,7 +8,7 @@
 | Tool | Rules entry | Skills location | Subagents | Mode |
 | :--- | :--- | :--- | :--- | :--- |
 | Claude | reads `AGENTS.md` natively | `.claude/skills/<name>/SKILL.md` | `.claude/agents/*.md` | mirror |
-| Codex | reads `AGENTS.md` natively | `.agents/skills/<name>/SKILL.md` | Codex-native mechanism | native |
+| Codex | reads `AGENTS.md` natively | `.agents/skills/<name>/SKILL.md` | `.codex/agents/*.toml` | native + agents |
 | Cursor | `.cursor/rules/ai-harness.mdc` | `.cursor/skills/<name>/SKILL.md` | `.cursor/agents/*.md` | entry + mirror |
 | GitHub Copilot | `.github/copilot-instructions.md` | `.github/skills/<name>/SKILL.md` | `.github/agents/*.md` | entry + mirror |
 | CodeBuddy | uses `AGENTS.md` as source (no entry generated) | `.codebuddy/skills/<name>/SKILL.md` | `.codebuddy/agents/*.md` | mirror |
@@ -18,6 +18,8 @@
 | Cline | reads `AGENTS.md` natively | `.cline/skills/<name>/SKILL.md` | no file-based subagents | mirror |
 | Windsurf | reads `AGENTS.md` natively | `.windsurf/skills/<name>/SKILL.md` | no file-based subagents | mirror |
 | Zed | reads `AGENTS.md` natively | `.agents/skills/<name>/SKILL.md` | no file-based subagents | native |
+| DeepSeek Harness (dsh) | reads `AGENTS.md` natively | `.agents/skills/<name>/SKILL.md` | runtime subagents (reads `.agents/agents/*.md`) | native |
+| Antigravity | reads `AGENTS.md` natively | `.agents/skills/<name>/SKILL.md` | runtime subagents (reads `.agents/agents/*.md`) | native |
 <!-- TOOL_MATRIX_END -->
 
 ## Deterministic gates

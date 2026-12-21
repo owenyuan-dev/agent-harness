@@ -8,6 +8,7 @@
 - [ ] `.agents/project/conventions.md` — real build/lint/type-check/test commands, generated files, coding conventions.
 - [ ] `.agents/project/testing-env.md` — local ports, test accounts, env vars, browser QA entry.
 - [ ] `.agents/project/task-system.md` — task provider and status mapping (default `none`).
+- [ ] `.agents/project/agent-routing.md` — optional multi-agent role routing and backend mapping (skipped in `minimal` profile; fill when using cross-model blind review or Orca / headless CLI orchestration).
 
 With `--profile=full`, run `node scripts/scan-project.mjs` to draft the structure and scripts.
 

@@ -861,7 +861,7 @@
     "category": "concepts",
     "anchor": "5-single-source-many-tools",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ARCHITECTURE.en.md#5-single-source-many-tools",
-    "text": "ADAPTER REGISTRY is the only tool matrix. It defines, per tool: rules entry (native AGENTS.md, router file, or none) skills directory subagent directory (when the tool supports file based agents) setup adapters materializes the entries; sync adapters detects drift. Current adapters: Claude Code, Codex, Cursor, Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline."
+    "text": "ADAPTER REGISTRY is the only tool matrix. It defines, per tool: rules entry (native AGENTS.md, router file, or none) skills directory subagent directory (when the tool supports file based agents) setup adapters materializes the entries (including .codex/agents/ .toml compiled with deterministic sandbox mode from .agents/agents/ .md); sync adapters detects drift. Current adapters: Claude Code, Codex, Cursor, Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline, Windsurf, Zed, DeepSeek Harness (dsh), and Antigravity."
   },
   {
     "title": "Architecture",
@@ -924,7 +924,7 @@
     "category": "concepts",
     "anchor": "四单源多端派生与无损升级机制",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ARCHITECTURE.md#四单源多端派生与无损升级机制",
-    "text": "1. 单源多端（ADAPTER REGISTRY） .agents/ 是唯一可编辑事实源。 setup adapters.mjs 按 .agents/stack profile.json 中的 tools 按需派生入口： claude / codebuddy / trae：增量同步一级 Skills 与 Subagents，自动清理已移除的旧技能； codex：原生直读 AGENTS.md + .agents/skills/，免复制； cursor：生成薄路由入口 .cursor/rules/ai harness.mdc（alwaysApply: true），并镜像 .cursor/skills/ 与 .cursor/agents/； copilot：生成带托管标记的 .github/copilot instructions.md，并镜像 .github/skills/ 与 .github/agents/（存在手写入口时仅跳过入口覆盖）。 opencode / gemini / cline / windsurf：原生读取 AGENTS.md，分别镜像 .opencode/skills + .opencode/agents、.gemini/skills、.cline/skills、.windsurf/skills； zed：原生读取 AGENTS.md 与 .agents/skills/，无需复制。 2. 无损升级（.template manifest.json） 每次初始化或升级都会记录托管文件的 SHA 256 指纹。 再次运行 upgrade 时： 永不覆盖 项目自有资产：.agents/project/、.agents/memory/、.agents/changes/； 保护你的自定义 ：若你修改过某个托管 Skill，升级不会覆盖，而是生成 .template new 供人工合并； 无损合并 .claude/settings.json ：保留你原有的 model、permissions 与自定义 Hook，不重复追加； 平滑去旧 ：从旧版四层架构升级时加 prune legacy，自动清掉废弃目录与旧扁平 Skill。"
+    "text": "1. 单源多端（ADAPTER REGISTRY） .agents/ 是唯一可编辑事实源。 setup adapters.mjs 按 .agents/stack profile.json 中的 tools 按需派生入口： claude / codebuddy / trae：增量同步一级 Skills 与 Subagents，自动清理已移除的旧技能； codex：原生直读 AGENTS.md + .agents/skills/，并由 .agents/agents/ .md 确定性派生 .codex/agents/ .toml（带 sandbox mode 权限与托管标记，不覆盖手写代理）； cursor：生成薄路由入口 .cursor/rules/ai harness.mdc（alwaysApply: true），并镜像 .cursor/skills/ 与 .cursor/agents/； copilot：生成带托管标记的 .github/copilot instructions.md，并镜像 .github/skills/ 与 .github/agents/（存在手写入口时仅跳过入口覆盖）。 opencode / gemini / cline / windsurf：原生读取 AGENTS.md，分别镜像 .opencode/skills + .opencode/agents、.gemini/skills、.cline/skills、.windsurf/skills； zed / dsh / antigravity：原生读取 AGENTS.md 与 .agents/skills/，无需复制（dsh 与 antigravity 运行时子代理直接复用 .agents/agents/ .md）。 2. 无损升级（.template manifest.json） 每次初始化或升级都会记录托管文件的 SHA 256 指纹。 再次运行 upgrade 时： 永不覆盖 项目自有资产：.agents/project/、.agents/memory/、.agents/changes/； 保护你的自定义 ：若你修改过某个托管 Skill，升级不会覆盖，而是生成 .template new 供人工合并； 无损合并 .claude/settings.json ：保留你原有的 model、permissions 与自定义 Hook，不重复追加； 平滑去旧 ：从旧版四层架构升级时加 prune legacy，自动清掉废弃目录与旧扁平 Skill。"
   },
   {
     "title": "架构与设计原理（Harness Architecture）",
@@ -969,7 +969,7 @@
     "category": "concepts",
     "anchor": "workflows-&-domain",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CATALOG.md#workflows-&-domain",
-    "text": "Skill Description Flavors Source : : : : design craft 无设计稿视觉品味（反 AI 模板脸）、物理微交互工艺、异步四态状态机与防御式 UI 布局规范。新页面设计、界面重构或 UI 走查前必读。触发词：UI 设计、视觉品味、交互体验、微交互、页面美化、异步四态、无障碍。 all shared/skills/design craft/SKILL.md dev bugfix 系统化 Bug 定位、最小修复与回归验证工作流。坚持先复现、再定位根因、补回归测试、严防掩盖症状。触发词：修 bug、报错、崩溃、线上问题、异常排查、回归修复。 all shared/skills/dev bugfix/SKILL.md dev development 多技术栈通用主开发工作流，覆盖新功能、PRD、页面、接口与全栈切片开发。严格执行先读后写、契约先行、分层验证与自审闭环。触发词：新功能、PRD、新需求、新页面、新接口、开发实现。 all shared/skills/dev development/SKILL.md dev discover 需求发现、商业验证、逐题盘问与微任务拆解。用于新产品立项、复杂功能调研、方案分歧澄清或需求拆解。触发词：产品调研、需求分析、竞品分析、值不值得做、盘问方案、拆解需求、PR/FAQ。 all shared/skills/dev discover/SKILL.md dev gate 研发全生命周期四阶段质量门禁：dor（开发前技术评审）、dod（提测前准入）、release（上线前 Go/Hold/No Go）、retro（迭代无指责复盘）。触发词：开发前评审、DoR、提测检查、DoD、上线前检查、迭代复盘。 all shared/skills/dev gate/SKILL.md dev orchestrate 多 Agent 编排协议：把需求拆成任务 DAG，派发给独立上下文的搜索 / 开发 / 测试 / 评审 Worker，主控只出文档、核证据与验收。触发词：多 Agent、编排、并行开发、任务 DAG、派发 worker、交叉评审、主控验收、Orca orchestration。 all shared/skills/dev orchestrate/SKILL.md dev refactor 行为不变前提下的架构重构与性能优化工作流。先锁定基线测试或性能基线，小步增量推进，严禁顺手夹带新需求。触发词：重构、解耦、降复杂度、性能优化、清理技术债、迁移改造。 all shared/skills/dev refactor/SKILL.md dev release 发版与上线检查工作流。串联发版门禁、合并策略、变更记录、健康验证与回滚预案，确保每次发布可预期、可观测、可回滚。触发词：发版、上线、发布"
+    "text": "Skill Description Flavors Source : : : : design craft 无设计稿视觉品味（反 AI 模板脸）、物理微交互工艺、异步四态状态机与防御式 UI 布局规范。新页面设计、界面重构或 UI 走查前必读。触发词：UI 设计、视觉品味、交互体验、微交互、页面美化、异步四态、无障碍。 all shared/skills/design craft/SKILL.md dev bugfix 系统化 Bug 定位、最小修复与回归验证工作流。坚持先复现、再定位根因、补回归测试、严防掩盖症状。触发词：修 bug、报错、崩溃、线上问题、异常排查、回归修复。 all shared/skills/dev bugfix/SKILL.md dev development 多技术栈通用主开发工作流，覆盖新功能、PRD、页面、接口与全栈切片开发。严格执行先读后写、契约先行、分层验证与自审闭环。触发词：新功能、PRD、新需求、新页面、新接口、开发实现。 all shared/skills/dev development/SKILL.md dev discover 需求发现、商业验证、逐题盘问与微任务拆解。用于新产品立项、复杂功能调研、方案分歧澄清或需求拆解。触发词：产品调研、需求分析、竞品分析、值不值得做、盘问方案、拆解需求、PR/FAQ。 all shared/skills/dev discover/SKILL.md dev gate 研发全生命周期四阶段质量门禁：dor（开发前技术评审）、dod（提测前准入）、release（上线前 Go/Hold/No Go）、retro（迭代无指责复盘）。触发词：开发前评审、DoR、提测检查、DoD、上线前检查、迭代复盘。 all shared/skills/dev gate/SKILL.md dev orchestrate 多 Agent 编排与跨引擎委派协议（后端无关）：支持 Tier 2 单任务跨模型盲审/调研/隔离实现，以及 Tier 3 任务 DAG 并行开发与证据验收。适配原生子代理、Orca 与无头 CLI（Codex / DSH / Antigravity 等）。触发词：多 Agent、编排、并行开发、任务 DAG、派发 worker、交叉评审、盲审、主控验收、Orca orchestration。 all shared/skills/dev orchestrate/SKILL.md dev refactor 行为不变前提下的架构重构与性能优化工作流。先锁定基线测试或性能基线，小步增量推进，严禁顺手夹带新需求。触发词：重构、解耦、降复杂度、性能优化、清理技术债、迁移改造。 all shared/skills/dev refactor/SKILL.md dev release 发版与上线检查工作"
   },
   {
     "title": "Skill Catalog",
@@ -1104,7 +1104,7 @@
     "category": "operations",
     "anchor": "1-fill-the-four-project-fact-files",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.en.md#1-fill-the-four-project-fact-files",
-    "text": "[ ] .agents/project/overview.md — positioning, layout, core flows, high risk modules. [ ] .agents/project/conventions.md — real build/lint/type check/test commands, generated files, coding conventions. [ ] .agents/project/testing env.md — local ports, test accounts, env vars, browser QA entry. [ ] .agents/project/task system.md — task provider and status mapping (default none). With profile=full, run node scripts/scan project.mjs to draft the structure and scripts."
+    "text": "[ ] .agents/project/overview.md — positioning, layout, core flows, high risk modules. [ ] .agents/project/conventions.md — real build/lint/type check/test commands, generated files, coding conventions. [ ] .agents/project/testing env.md — local ports, test accounts, env vars, browser QA entry. [ ] .agents/project/task system.md — task provider and status mapping (default none). [ ] .agents/project/agent routing.md — optional multi agent role routing and backend mapping (skipped in minimal profile; fill when using cross model blind review or Orca / headless CLI orchestration). With profile=full, run node scripts/scan project.mjs to draft the structure and scripts."
   },
   {
     "title": "Onboarding Checklist",
@@ -1158,7 +1158,7 @@
     "category": "operations",
     "anchor": "一填写-4-份核心项目事实（agentsproject）",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.md#一填写-4-份核心项目事实（agentsproject）",
-    "text": "初始化写入的 .agents/project/ 是精简骨架，决定了 AI 是否真正理解你的仓库边界、命令与高风险链路： [ ] .agents/project/overview.md — 项目定位、目录布局、核心业务链路与高风险模块（★★★ 必填） [ ] .agents/project/conventions.md — 构建 / Lint / 类型检查 / 测试真实命令、生成物禁手改清单、核心编码约定（★★★ 必填） [ ] .agents/project/testing env.md — 本地启动端口、测试账号、关键环境变量与浏览器验收入口（★★ 推荐，minimal 档可跳过） [ ] .agents/project/task system.md — 任务系统 Provider 与状态映射（默认 provider: none；安装 plugin=jira 或 plugin=github issues 后按实际填写） 若使用了 profile=full，可先运行 node scripts/scan project.mjs 自动扫描目录结构与脚本清单辅助填写。"
+    "text": "初始化写入的 .agents/project/ 是精简骨架，决定了 AI 是否真正理解你的仓库边界、命令与高风险链路： [ ] .agents/project/overview.md — 项目定位、目录布局、核心业务链路与高风险模块（★★★ 必填） [ ] .agents/project/conventions.md — 构建 / Lint / 类型检查 / 测试真实命令、生成物禁手改清单、核心编码约定（★★★ 必填） [ ] .agents/project/testing env.md — 本地启动端口、测试账号、关键环境变量与浏览器验收入口（★★ 推荐，minimal 档可跳过） [ ] .agents/project/task system.md — 任务系统 Provider 与状态映射（默认 provider: none；安装 plugin=jira 或 plugin=github issues 后按实际填写） [ ] .agents/project/agent routing.md — 多 Agent 路由与编排后端映射（★ 可选，minimal 档跳过；需要跨模型盲审或 Orca / CLI 编排时填写） 若使用了 profile=full，可先运行 node scripts/scan project.mjs 自动扫描目录结构与脚本清单辅助填写。"
   },
   {
     "title": "接入检查清单（CHECKLIST）",
@@ -1320,7 +1320,7 @@
     "category": "operations",
     "anchor": "global-install",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/EXTERNAL-SKILLS.en.md#global-install",
-    "text": "The installer defaults to dev orchestrate and links it into: ~/.agents/skills/ ~/.claude/skills/ ~/.codebuddy/skills/ Useful flags: dry run — print actions only. copy — copy instead of symlink. force — back up conflicts, then replace. uninstall — remove links that point to this source. targets=agents,claude — restrict targets. list [ json] — read only status: installed, copied, missing, foreign, dangling."
+    "text": "The installer defaults to dev orchestrate and links it into: ~/.agents/skills/ ~/.claude/skills/ ~/.codebuddy/skills/ Useful flags: dry run — print actions only. copy — copy instead of symlink. force — back up conflicts, then replace. uninstall — remove links that point to this source. targets=agents,claude — restrict or pick targets (agents, claude, codebuddy, dsh, antigravity). list [ json] — read only status: installed, copied, missing, foreign, dangling."
   },
   {
     "title": "Global Reuse and Distribution",
@@ -1329,7 +1329,7 @@
     "category": "operations",
     "anchor": "global-routing",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/EXTERNAL-SKILLS.en.md#global-routing",
-    "text": "Each CLI reads its own global instruction file. After installing, add one natural language route per CLI: CLI File Route : : : Codex ~/.codex/AGENTS.md Use the dev orchestrate skill for multi agent orchestration tasks. Claude Code ~/.claude/CLAUDE.md Use the dev orchestrate skill for multi agent orchestration tasks. CodeBuddy ~/.codebuddy/CODEBUDDY.md Use the dev orchestrate skill for multi agent orchestration tasks. Do not inline SKILL.md with @ imports; that defeats progressive disclosure."
+    "text": "Each CLI reads its own global instruction file. After installing, add one natural language route per CLI: CLI File Route : : : Codex ~/.codex/AGENTS.md Use the dev orchestrate skill for multi agent orchestration tasks. Claude Code ~/.claude/CLAUDE.md Use the dev orchestrate skill for multi agent orchestration tasks. CodeBuddy ~/.codebuddy/CODEBUDDY.md Use the dev orchestrate skill for multi agent orchestration tasks. DeepSeek Harness (dsh) reads ~/.agents/skills/ or targets=dsh (~/.dsh/skills/) Use the dev orchestrate skill for multi agent delegation or orchestration tasks. Antigravity discovers .agents/skills/ or targets=antigravity (~/.gemini/config/skills/) Use the dev orchestrate skill for multi agent delegation or orchestration tasks. Do not inline SKILL.md with @ imports; that defeats progressive disclosure."
   },
   {
     "title": "Global Reuse and Distribution",
@@ -1383,7 +1383,7 @@
     "category": "operations",
     "anchor": "常用命令",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/EXTERNAL-SKILLS.md#常用命令",
-    "text": "以下统一用 npm 入口；node shared/scripts/install global skills.mjs 与 npm 形式等价。 命令 说明 : : npm run ai:install global skills 安装默认 Skill 到三个默认目标 npm run ai:install global skills dry run 只打印将执行的动作，不落盘 npm run ai:install global skills copy 复制目录而非软链；目标为真实目录时备份后刷新（动作 updated），无需 force npm run ai:install global skills force 冲突时先备份再替换，备份到 /. skill backups/ .bak npm run ai:install global skills uninstall 仅删除“指向该 Skill 在本仓库源目录”的软链 npm run ai:install global skills targets=agents,claude 仅安装到指定目标（agents / claude / codebuddy） npm run ai:install global skills home=/custom/home 指定家目录（测试或多用户机器） npm run ai:install global skills source= skills= 指定单个 Skill 源目录（仅能与单个 skills 搭配） npm run ai:install global skills list 只读查看三个目标的安装状态，不创建目录、不写文件 npm run ai:install global skills list json 只读状态以 JSON 输出 { ok, entries } npm run ai:install global skills json 以 JSON 输出 { ok, actions } 带值参数（ targets、 home、 skills、 source）的 key=value 与 key value 两种写法均可。"
+    "text": "以下统一用 npm 入口；node shared/scripts/install global skills.mjs 与 npm 形式等价。 命令 说明 : : npm run ai:install global skills 安装默认 Skill 到三个默认目标 npm run ai:install global skills dry run 只打印将执行的动作，不落盘 npm run ai:install global skills copy 复制目录而非软链；目标为真实目录时备份后刷新（动作 updated），无需 force npm run ai:install global skills force 冲突时先备份再替换，备份到 /. skill backups/ .bak npm run ai:install global skills uninstall 仅删除“指向该 Skill 在本仓库源目录”的软链 npm run ai:install global skills targets=agents,claude 仅安装到指定目标（支持 agents / claude / codebuddy / dsh / antigravity） npm run ai:install global skills home=/custom/home 指定家目录（测试或多用户机器） npm run ai:install global skills source= skills= 指定单个 Skill 源目录（仅能与单个 skills 搭配） npm run ai:install global skills list 只读查看三个目标的安装状态，不创建目录、不写文件 npm run ai:install global skills list json 只读状态以 JSON 输出 { ok, entries } npm run ai:install global skills json 以 JSON 输出 { ok, actions } 带值参数（ targets、 home、 skills、 source）的 key=value 与 key value 两种写法均可。"
   },
   {
     "title": "全局复用与分发指南（EXTERNAL-SKILLS）",
@@ -1401,7 +1401,7 @@
     "category": "operations",
     "anchor": "全局路由（关键）",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/EXTERNAL-SKILLS.md#全局路由（关键）",
-    "text": "三个 CLI 的全局指令文件 互不读取 ，装完软链还需 各自写一行自然语言路由 ，按 Skill 名触发： CLI 全局指令文件 路由示例 : : : Codex ~/.codex/AGENTS.md 遇到多 Agent 并行编排任务时调用 dev orchestrate skill Claude Code ~/.claude/CLAUDE.md 遇到多 Agent 并行编排任务时调用 dev orchestrate skill CodeBuddy ~/.codebuddy/CODEBUDDY.md 遇到多 Agent 并行编排任务时调用 dev orchestrate skill 只写 自然语言触发句 ，不要写项目相对路径（全局文件要跨项目复用，路径会失效）。 不要用 @ 导入前缀 引用 SKILL.md——它会把整份 SKILL.md 内联进指令文件，破坏按需加载的渐进披露。"
+    "text": "三个 CLI 的全局指令文件 互不读取 ，装完软链还需 各自写一行自然语言路由 ，按 Skill 名触发： CLI 全局指令文件 路由示例 : : : Codex ~/.codex/AGENTS.md 遇到多 Agent 并行编排任务时调用 dev orchestrate skill Claude Code ~/.claude/CLAUDE.md 遇到多 Agent 并行编排任务时调用 dev orchestrate skill CodeBuddy ~/.codebuddy/CODEBUDDY.md 遇到多 Agent 并行编排任务时调用 dev orchestrate skill DeepSeek Harness (dsh) 原生读取 ~/.agents/skills/ 或 targets=dsh（~/.dsh/skills/） 在项目 AGENTS.md 或全局指令中提及按需调用 dev orchestrate Antigravity 原生发现项目 .agents/skills/ 或 targets=antigravity（~/.gemini/config/skills/） 遇到多 Agent 委派或编排任务时按需激活 dev orchestrate 只写 自然语言触发句 ，不要写项目相对路径（全局文件要跨项目复用，路径会失效）。 不要用 @ 导入前缀 引用 SKILL.md——它会把整份 SKILL.md 内联进指令文件，破坏按需加载的渐进披露。"
   },
   {
     "title": "全局复用与分发指南（EXTERNAL-SKILLS）",
@@ -1837,12 +1837,12 @@
   },
   {
     "title": "Playbook",
-    "section": "5. Multi-agent orchestration",
+    "section": "5. Multi-agent delegation and orchestration",
     "path": "docs/PLAYBOOK.en.md",
     "category": "concepts",
-    "anchor": "5-multi-agent-orchestration",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#5-multi-agent-orchestration",
-    "text": "Use dev orchestrate when work can be split into independent slices, crosses modules, or needs separate worktrees or reviewers. The controller owns the DAG, contracts, integration, and final evidence; workers own isolated implementation contexts."
+    "anchor": "5-multi-agent-delegation-and-orchestration",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#5-multi-agent-delegation-and-orchestration",
+    "text": "Tier 2 (single task cross agent delegation) : Keep coding in your main session and dispatch blind code reviews (Spec + git diff only, no chat transcript), deep read only research, or isolated QA to another agent (e.g., Codex or DSH via Orca or headless CLI) using .agents/project/agent routing.md. Tier 3 (parallel DAG orchestration) : Use dev orchestrate with .agents/changes/ / when work splits into 3+ file disjoint slices or needs separate worktrees. The controller owns the DAG, contracts, integration, and final evidence (acceptance.md); workers own isolated contexts."
   },
   {
     "title": "Playbook",
@@ -1909,12 +1909,12 @@
   },
   {
     "title": "日常实战剧本（Playbook / Cookbook）",
-    "section": "剧本 6：多 Agent 并行编排",
+    "section": "剧本 6：多 Agent 委派与并行编排（Tier 2 盲审 / Tier 3 DAG）",
     "path": "docs/PLAYBOOK.md",
     "category": "concepts",
-    "anchor": "剧本-6多-agent-并行编排",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.md#剧本-6多-agent-并行编排",
-    "text": "1. 主控用 dev discover（breakdown）把需求拆成 docs/plans/ /tasks.md 任务 DAG，并写好 task specs/。 2. 过 dev gate（dor）后按 DAG 分批派发 worker（同批 ≤4）：搜索只读共享，开发各开独立 worktree，测试与评审用独立会话。 3. worker 回报后主控核对证据；缺证据用 send 返工，[CRITICAL] 未清零不合入。 4. 全部通过后由 dev gate（dod）出具 acceptance.md，再进入 dev release。"
+    "anchor": "剧本-6多-agent-委派与并行编排（tier-2-盲审-tier-3-dag）",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.md#剧本-6多-agent-委派与并行编排（tier-2-盲审-tier-3-dag）",
+    "text": "场景 A（Tier 2 轻量跨模型盲审，高频推荐） 在主会话（如 Antigravity）完成开发与单测后，将 Spec + git diff 派发给异构 Agent（如 Codex / DSH）做只读盲审，绝不传入开发过程对话： 场景 B（Tier 3 完整任务 DAG 并行开发） 1. 主控用 npm run ai:change:new full + dev discover（breakdown）把需求拆成 .agents/changes/ /tasks.md 与 task specs/。 2. 过 dev gate（dor）后按 .agents/project/agent routing.md 分批派发 worker（同批 ≤4）：调研只读共享，开发各开独立 worktree，测试与盲审用独立会话或异构模型。 3. worker 回报后主控核对真实证据；缺证据即返工，[CRITICAL] 未清零不合入。 4. 全部通过后由 dev gate（dod）出具 acceptance.md 并执行 npm run ai:change:archive ，再进入 dev release。"
   },
   {
     "title": "agent-harness 后续开发排期（2026-12 ~ 2027-03）",
@@ -2103,7 +2103,7 @@
     "category": "concepts",
     "anchor": "entries-skills-and-subagents",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/TOOL-MATRIX.en.md#entries-skills-and-subagents",
-    "text": "Tool Rules entry Skills location Subagents Mode : : : : : Claude reads AGENTS.md natively .claude/skills/ /SKILL.md .claude/agents/ .md mirror Codex reads AGENTS.md natively .agents/skills/ /SKILL.md Codex native mechanism native Cursor .cursor/rules/ai harness.mdc .cursor/skills/ /SKILL.md .cursor/agents/ .md entry + mirror GitHub Copilot .github/copilot instructions.md .github/skills/ /SKILL.md .github/agents/ .md entry + mirror CodeBuddy uses AGENTS.md as source (no entry generated) .codebuddy/skills/ /SKILL.md .codebuddy/agents/ .md mirror Trae uses AGENTS.md as source (no entry generated) .trae/skills/ /SKILL.md .trae/agents/ .md mirror OpenCode reads AGENTS.md natively .opencode/skills/ /SKILL.md .opencode/agents/ .md mirror Gemini CLI reads AGENTS.md natively .gemini/skills/ /SKILL.md no file based subagents mirror Cline reads AGENTS.md natively .cline/skills/ /SKILL.md no file based subagents mirror Windsurf reads AGENTS.md natively .windsurf/skills/ /SKILL.md no file based subagents mirror Zed reads AGENTS.md natively .agents/skills/ /SKILL.md no file based subagents native"
+    "text": "Tool Rules entry Skills location Subagents Mode : : : : : Claude reads AGENTS.md natively .claude/skills/ /SKILL.md .claude/agents/ .md mirror Codex reads AGENTS.md natively .agents/skills/ /SKILL.md .codex/agents/ .toml native + agents Cursor .cursor/rules/ai harness.mdc .cursor/skills/ /SKILL.md .cursor/agents/ .md entry + mirror GitHub Copilot .github/copilot instructions.md .github/skills/ /SKILL.md .github/agents/ .md entry + mirror CodeBuddy uses AGENTS.md as source (no entry generated) .codebuddy/skills/ /SKILL.md .codebuddy/agents/ .md mirror Trae uses AGENTS.md as source (no entry generated) .trae/skills/ /SKILL.md .trae/agents/ .md mirror OpenCode reads AGENTS.md natively .opencode/skills/ /SKILL.md .opencode/agents/ .md mirror Gemini CLI reads AGENTS.md natively .gemini/skills/ /SKILL.md no file based subagents mirror Cline reads AGENTS.md natively .cline/skills/ /SKILL.md no file based subagents mirror Windsurf reads AGENTS.md natively .windsurf/skills/ /SKILL.md no file based subagents mirror Zed reads AGENTS.md natively .agents/skills/ /SKILL.md no file based subagents native DeepSeek Harness (dsh) reads AGENTS.md natively .agents/skills/ /SKILL.md runtime subagents ("
   },
   {
     "title": "Tool Matrix",
@@ -2148,7 +2148,7 @@
     "category": "concepts",
     "anchor": "入口skills-与-subagents",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/TOOL-MATRIX.md#入口skills-与-subagents",
-    "text": "工具 规则入口 Skills 落点 Subagents 适配模式 : : : : : Claude 原生读取 AGENTS.md .claude/skills/ /SKILL.md .claude/agents/ .md mirror Codex 原生读取 AGENTS.md .agents/skills/ /SKILL.md 使用 Codex 自身机制 native Cursor .cursor/rules/ai harness.mdc .cursor/skills/ /SKILL.md .cursor/agents/ .md entry + mirror GitHub Copilot .github/copilot instructions.md .github/skills/ /SKILL.md .github/agents/ .md entry + mirror CodeBuddy 以 AGENTS.md 为源（未生成入口） .codebuddy/skills/ /SKILL.md .codebuddy/agents/ .md mirror Trae 以 AGENTS.md 为源（未生成入口） .trae/skills/ /SKILL.md .trae/agents/ .md mirror OpenCode 原生读取 AGENTS.md .opencode/skills/ /SKILL.md .opencode/agents/ .md mirror Gemini CLI 原生读取 AGENTS.md .gemini/skills/ /SKILL.md 无文件级 subagent mirror Cline 原生读取 AGENTS.md .cline/skills/ /SKILL.md 无文件级 subagent mirror Windsurf 原生读取 AGENTS.md .windsurf/skills/ /SKILL.md 无文件级 subagent mirror Zed 原生读取 AGENTS.md .agents/skills/ /SKILL.md 无文件级 subagent native CodeBuddy / Trae 当前只镜像 Skills 与 Subagents，不生成专用规则入口；OpenCode / Gemini CLI / Cline 原生读取根 AGENTS.md。若所用版本不读取该文件，需在工具内手动指向。"
+    "text": "工具 规则入口 Skills 落点 Subagents 适配模式 : : : : : Claude 原生读取 AGENTS.md .claude/skills/ /SKILL.md .claude/agents/ .md mirror Codex 原生读取 AGENTS.md .agents/skills/ /SKILL.md .codex/agents/ .toml native + agents Cursor .cursor/rules/ai harness.mdc .cursor/skills/ /SKILL.md .cursor/agents/ .md entry + mirror GitHub Copilot .github/copilot instructions.md .github/skills/ /SKILL.md .github/agents/ .md entry + mirror CodeBuddy 以 AGENTS.md 为源（未生成入口） .codebuddy/skills/ /SKILL.md .codebuddy/agents/ .md mirror Trae 以 AGENTS.md 为源（未生成入口） .trae/skills/ /SKILL.md .trae/agents/ .md mirror OpenCode 原生读取 AGENTS.md .opencode/skills/ /SKILL.md .opencode/agents/ .md mirror Gemini CLI 原生读取 AGENTS.md .gemini/skills/ /SKILL.md 无文件级 subagent mirror Cline 原生读取 AGENTS.md .cline/skills/ /SKILL.md 无文件级 subagent mirror Windsurf 原生读取 AGENTS.md .windsurf/skills/ /SKILL.md 无文件级 subagent mirror Zed 原生读取 AGENTS.md .agents/skills/ /SKILL.md 无文件级 subagent native DeepSeek Harness (dsh) 原生读取 AGENTS.md .agents/skills/ /SKILL.md 运行时子代理（读取 .agents/agents/ .md） native Antigravity 原生读取 AGENTS.md .agents/skills/ /SKILL.md 运行时子代理（读取 .agents/agents/ .md） native CodeBuddy / Trae 当前只镜像 Skills 与 Subagents，不生成专用规则入口；OpenCode / Gemini CLI"
   },
   {
     "title": "多工具能力矩阵（TOOL-MATRIX）",

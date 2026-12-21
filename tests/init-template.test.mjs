@@ -133,8 +133,12 @@ test('dev-orchestrate skill ships with standard profile and stays out of minimal
 
     const skillDir = path.join(standard, '.agents', 'skills', 'dev-orchestrate');
     assert.equal(fs.existsSync(path.join(skillDir, 'SKILL.md')), true);
+    assert.equal(fs.existsSync(path.join(skillDir, 'references', 'subagent-protocol.md')), true);
     assert.equal(fs.existsSync(path.join(skillDir, 'references', 'orca-commands.md')), true);
+    assert.equal(fs.existsSync(path.join(skillDir, 'references', 'cli-backends.md')), true);
     assert.equal(fs.existsSync(path.join(skillDir, 'references', 'templates.md')), true);
+    assert.equal(fs.existsSync(path.join(standard, '.agents', 'project', 'agent-routing.md')), true);
+    assert.equal(fs.existsSync(path.join(minimal, '.agents', 'project', 'agent-routing.md')), false);
 
     const skillMd = fs.readFileSync(path.join(skillDir, 'SKILL.md'), 'utf-8');
     assert.match(skillMd, /^name: dev-orchestrate$/m);

@@ -8,7 +8,7 @@
 | 工具 | 规则入口 | Skills 落点 | Subagents | 适配模式 |
 | :--- | :--- | :--- | :--- | :--- |
 | Claude | 原生读取 `AGENTS.md` | `.claude/skills/<name>/SKILL.md` | `.claude/agents/*.md` | mirror |
-| Codex | 原生读取 `AGENTS.md` | `.agents/skills/<name>/SKILL.md` | 使用 Codex 自身机制 | native |
+| Codex | 原生读取 `AGENTS.md` | `.agents/skills/<name>/SKILL.md` | `.codex/agents/*.toml` | native + agents |
 | Cursor | `.cursor/rules/ai-harness.mdc` | `.cursor/skills/<name>/SKILL.md` | `.cursor/agents/*.md` | entry + mirror |
 | GitHub Copilot | `.github/copilot-instructions.md` | `.github/skills/<name>/SKILL.md` | `.github/agents/*.md` | entry + mirror |
 | CodeBuddy | 以 `AGENTS.md` 为源（未生成入口） | `.codebuddy/skills/<name>/SKILL.md` | `.codebuddy/agents/*.md` | mirror |
@@ -18,6 +18,8 @@
 | Cline | 原生读取 `AGENTS.md` | `.cline/skills/<name>/SKILL.md` | 无文件级 subagent | mirror |
 | Windsurf | 原生读取 `AGENTS.md` | `.windsurf/skills/<name>/SKILL.md` | 无文件级 subagent | mirror |
 | Zed | 原生读取 `AGENTS.md` | `.agents/skills/<name>/SKILL.md` | 无文件级 subagent | native |
+| DeepSeek Harness (dsh) | 原生读取 `AGENTS.md` | `.agents/skills/<name>/SKILL.md` | 运行时子代理（读取 `.agents/agents/*.md`） | native |
+| Antigravity | 原生读取 `AGENTS.md` | `.agents/skills/<name>/SKILL.md` | 运行时子代理（读取 `.agents/agents/*.md`） | native |
 <!-- TOOL_MATRIX_END -->
 
 > CodeBuddy / Trae 当前只镜像 Skills 与 Subagents，不生成专用规则入口；OpenCode / Gemini CLI / Cline 原生读取根 `AGENTS.md`。若所用版本不读取该文件，需在工具内手动指向。

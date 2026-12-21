@@ -1,72 +1,104 @@
-# 编排文档约定与模板
+# 编排文档约定与模板（统一落 `.agents/changes/<slug>/`）
+
+> 编排产物直接复用本仓标准变更目录 `.agents/changes/<slug>/`（通过 `npm run ai:change:new <slug> -- --full` 创建），与 `npm run ai:change:validate` / `ai:change:archive` 及 CI 门禁天然兼容。注意：生效中的变更文件内不得残留 `TBD` / `TODO` 占位符。
 
 ## 1. 目录约定
 
 ```text
-docs/plans/<YYYYMMDD-feature>/
-├── research.md        # 搜索 worker 产出，附来源链接
-├── spec.md            # 需求与验收标准（AC-1, AC-2 …）
-├── plan.md            # 技术方案、模块边界、风险
-├── tasks.md           # 任务表：ID / 角色 / 依赖 / 可改文件 / 证据
-├── task-specs/        # 每个任务一份，直接作为 --spec-file 传入
-├── reports/           # worker_done 报告留档
-└── acceptance.md      # 主控验收结论：AC → 证据 → 结论
+.agents/changes/<slug>/
+├── proposal.md        # 必填：背景、目标、不做（No-Go）、风险与方案（change validate 校验）
+├── tasks.md           # 必填：可勾选任务清单、## 验收 与 Verify: 命令（change validate 校验）
+├── design.md          # 可选（--full）：技术方案、取舍、模块边界与风险
+├── specs/             # 可选（--full）：ADDED / MODIFIED / REMOVED 需求增量
+├── research.md        # 编排扩展：调研 worker 产出（附来源链接或 文件:行号）
+├── task-specs/        # 编排扩展：每个派发任务一份自包含简报（--spec-file 传入）
+├── reports/           # 编排扩展：每次回执与返工报告留档（<task>.md / <task>-r<n>.md）
+└── acceptance.md      # 编排扩展：主控验收结论（AC → 证据 → 结论）
 ```
 
-## 2. `tasks.md` 任务表
+## 2. `tasks.md` 任务清单（兼容 `ai:change:validate`）
 
-| ID | 角色 | 依赖 | 可改范围 | 完成证据 | 状态 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| T1 | 搜索 | — | 只读 | `research.md` | 待派发 |
-| T2 | 开发 | T1 | `apps/api/src/order/**` | 测试输出 + commit | 待派发 |
-| T3 | 开发 | T1 | `apps/web/src/order/**` | 测试输出 + commit | 待派发 |
-| T4 | 测试 | T2, T3 | `e2e/**` | 报告 + 截图 | 待派发 |
-| T5 | 评审 | T2, T3 | 只读 | `[CRITICAL]` 清零意见 | 待派发 |
+```markdown
+# <slug> — 任务清单
 
-## 3. 任务说明模板（`task-specs/T2-api.md`）
+## 任务
+- [ ] T1 [调研 | 只读] 核查现有模块调用链 → `reports/T1-research.md`
+  Verify: `test -s .agents/changes/<slug>/research.md`
+- [ ] T2 [核心开发 | 依赖 T1 | `apps/api/src/order/**`] 实现订单查询接口
+  Verify: `pnpm test --filter api`
+- [ ] T3 [常规开发 | 依赖 T1 | `apps/web/src/order/**`] 接入订单列表与四态
+  Verify: `pnpm test --filter web`
+- [ ] T4 [盲审 | 依赖 T2,T3 | 只读] 异构模型六维盲审，`[CRITICAL]` 清零
+  Verify: `npm run ai:verify`
+
+## 验收
+- [ ] 全部 AC 均具备真实命令输出或截图证据，写入 `acceptance.md`
+  Verify: `npm run ai:change:validate <slug>`
+```
+
+## 3. Tier 2 快速盲审简报模板（`task-specs/T-review.md`）
+
+```markdown
+# T-review 独立盲审 <slug>
+
+角色：按 `.agents/agents/diff-reviewer.md` 与 `.agents/skills/dev-review/SKILL.md` 执行六维审查。
+目标：仅基于 Spec 与真实 diff 找出阻塞合入的缺陷与隐性风险。
+
+输入（严格盲审，不附带开发过程对话）：
+- `.agents/changes/<slug>/proposal.md`
+- `.agents/project/conventions.md`
+- 审查范围：`git diff <base>...HEAD`（或当前工作区 `git diff`）
+
+权限与红线：
+- 只读（`read-only`），严禁修改任何文件；
+- 严禁再派生下级子代理或外部编排。
+
+输出契约（写入 `reports/T-review.md`）：
+- 按 `[CRITICAL]` / `[MAJOR]` / `[MINOR]` 列出：`[级别] 文件:行号 — 事实 → 触发推演 → 修改建议`
+- 结论：`Approve` 或 `Request Changes` + 需人工重点复核的 High Risk 项
+```
+
+## 4. Tier 3 开发任务简报模板（`task-specs/T2-api.md`）
 
 ```markdown
 # T2 实现订单查询 API
 
-目标：按 spec.md#AC-2 提供订单查询接口。
+目标：按 `.agents/changes/<slug>/proposal.md` 与 `design.md` 交付订单查询接口。
 
 背景/输入：
-- docs/plans/<feature>/spec.md#AC-2
-- docs/plans/<feature>/plan.md#接口设计
+- `.agents/changes/<slug>/proposal.md`
+- `.agents/changes/<slug>/design.md`
+- `.agents/skills/dev-development/SKILL.md`
 
-允许修改：apps/api/src/order/**、apps/api/test/order/**
-禁止修改：packages/contracts/**（契约变更先 ask）
+允许修改：`apps/api/src/order/**`、`apps/api/test/order/**`
+禁止修改：`packages/contracts/**`、生成物与全局配置（需变更先追问，不要猜）
 
-完成标准（证据）：
-- `pnpm test --filter api` 通过，贴输出摘要
-- 给出 curl 请求/响应示例
+完成标准（必须贴真实输出）：
+- `pnpm test --filter api` 通过并附输出摘要
+- 给出关键接口请求/响应示例与异常边界用例结果
 - 变更文件清单 + commit hash
 
-交付物：分支 + reports/T2.md（按汇报模板）
-遇到歧义：用 ask 提问，不要猜。
+交付物：独立分支 + `.agents/changes/<slug>/reports/T2.md`（按汇报模板）
+红线：禁止再派生下级子代理或外部编排；遇到歧义先追问，不要猜。
 ```
 
-## 4. Worker 汇报模板（附在每个任务说明末尾）
+## 5. Worker 汇报模板（附在每个任务简报末尾）
 
 ```markdown
 结果：成功 / 部分完成 / 失败
-改动：文件列表、分支、commit
-证据：命令 + 输出摘要（测试、lint、构建）
+改动：文件列表、分支、commit（只读任务填“无文件改动”）
+证据：实跑命令 + 输出摘要（测试、lint、构建或 文件:行号 证据）
 未解决：阻塞点 / 风险 / 建议
 ```
 
 要求：证据必须是真实执行记录；未运行的命令不得写“通过”。
 
-## 5. `acceptance.md` 验收表
+## 6. `acceptance.md` 验收表与返工留档
 
 | AC | 验收标准 | 证据 | 结论 |
 | :--- | :--- | :--- | :--- |
-| AC-1 | 订单可按 ID 查询 | `GET /orders/:id` 示例响应 + 单测 | 通过 |
+| AC-1 | 订单可按 ID 查询 | `GET /orders/:id` 示例响应 + 单测输出 | 通过 |
 | AC-2 | 无权限返回 403 | 集成测试输出 | 通过 |
-| AC-3 | 查询 P95 < 200ms | 压测报告链接 | 不通过（缺报告） |
+| AC-3 | 审查 `[CRITICAL]` 清零 | `reports/T-review.md` 结论 `Approve` | 通过 |
 
-结论区固定四项：通过项 / 不通过项 / 返工任务 / 合并建议。
-
-## 6. 返工记录
-
-每次返工追加到 `reports/<task>-r<n>.md`，保留上一版报告，便于复盘定位“任务说明哪里没写清”。
+结论区固定四项：`通过项 / 不通过项 / 返工任务 / 合并建议`。每次返工追加到 `reports/<task>-r<n>.md`，保留上一版报告用于复盘“任务说明哪里没写清”。

@@ -15,12 +15,13 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { ADAPTER_REGISTRY } from './lib/adapter-registry.mjs';
+import { ADAPTER_REGISTRY, TOML_MANAGED_MARKER, renderCodexAgentToml } from './lib/adapter-registry.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
 const IS_TARGET_REPO = existsSync(join(ROOT, '.agents', 'skills'));
 const SOURCE_DIR = IS_TARGET_REPO ? join(ROOT, '.agents', 'skills') : join(ROOT, 'skills');
+const AGENTS_SOURCE_DIR = IS_TARGET_REPO ? join(ROOT, '.agents', 'agents') : join(ROOT, 'agents');
 
 const TOOL_DIRS = Object.fromEntries(
   Object.entries(ADAPTER_REGISTRY)
@@ -32,6 +33,12 @@ const ENTRY_TOOL_FILES = Object.fromEntries(
   Object.entries(ADAPTER_REGISTRY)
     .filter(([, cfg]) => typeof cfg.entryFile === 'function')
     .map(([key, cfg]) => [key, { label: cfg.label, file: cfg.entryFile(ROOT), flag: `--require-${key}` }]),
+);
+
+const TOML_AGENT_TOOLS = Object.fromEntries(
+  Object.entries(ADAPTER_REGISTRY)
+    .filter(([, cfg]) => cfg.agentsFormat === 'codex-toml' && typeof cfg.agentsDir === 'function')
+    .map(([key, cfg]) => [key, { label: cfg.label, dir: cfg.agentsDir(ROOT), flag: `--require-${key}` }]),
 );
 
 // 母仓强制存在的 10 个正交工作流 + 6 个领域能力 Skill
@@ -185,6 +192,47 @@ function main() {
         );
       } else {
         report.push(`✓ ${cfg.label} 薄入口一致`);
+      }
+    }
+  }
+
+  if (IS_TARGET_REPO && existsSync(AGENTS_SOURCE_DIR)) {
+    const sourceAgentFiles = readdirSync(AGENTS_SOURCE_DIR, { withFileTypes: true })
+      .filter(e => e.isFile() && e.name.endsWith('.md'))
+      .map(e => e.name)
+      .sort();
+
+    for (const [toolKey, cfg] of Object.entries(TOML_AGENT_TOOLS)) {
+      const forced = process.argv.includes(cfg.flag);
+      const hasTomlDir = existsSync(cfg.dir);
+      const active = forced || (configuredTools.has(toolKey) && hasTomlDir);
+      if (!active || sourceAgentFiles.length === 0) continue;
+
+      const issues = [];
+      if (!hasTomlDir) {
+        issues.push(`[缺失] ${cfg.dir.slice(ROOT.length + 1)} 不存在，请运行 npm run ai:setup-adapters`);
+      } else {
+        for (const file of sourceAgentFiles) {
+          const base = file.slice(0, -'.md'.length);
+          const tomlPath = join(cfg.dir, `${base}.toml`);
+          if (!existsSync(tomlPath)) {
+            issues.push(`[缺失] ${tomlPath.slice(ROOT.length + 1)} 不存在，请运行 npm run ai:setup-adapters`);
+            continue;
+          }
+          const actual = readFileSync(tomlPath, 'utf-8').replace(/\r\n/g, '\n');
+          if (!actual.startsWith(TOML_MANAGED_MARKER)) continue; // 保护手写代理
+          const expected = renderCodexAgentToml(readFileSync(join(AGENTS_SOURCE_DIR, file), 'utf-8'), base);
+          if (actual !== expected) {
+            issues.push(`[漂移] ${tomlPath.slice(ROOT.length + 1)} 与 .agents/agents/${file} 不一致，请运行 npm run ai:setup-adapters`);
+          }
+        }
+      }
+
+      if (issues.length > 0) {
+        totalIssues += issues.length;
+        report.push(`\n▶ ${cfg.label} Agents (${issues.length} 个问题)`, ...issues.map(i => `  ${i}`));
+      } else {
+        report.push(`✓ ${cfg.label} Agents (.toml) 一致`);
       }
     }
   }

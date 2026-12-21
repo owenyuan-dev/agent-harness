@@ -16,12 +16,13 @@ metadata:
 - 技术栈规范：按 `AGENTS.md` 动态栈区与 `.agents/stack-profile.json` 按需读取已装 Flavor Skill（**不要加载未安装的栈文档**）
 - 命中高风险链路（认证/权限/支付/配额/多租户/迁移/全局配置）必读：`.agents/skills/stability-security/SKILL.md`
 
-## 编排边界（何时交给 dev-orchestrate）
+## 编排与子代理委派边界（四级执行梯度）
 
-- 本 Skill 负责**单个切片内部**怎么做完；跨会话拆分、并行派发与主控验收归 `.agents/skills/dev-orchestrate/SKILL.md`。
-- 命中任一条即转编排：需求可拆 3 个以上独立切片、跨 2 个以上模块且可并行、需要独立 worktree 隔离、需要换会话或换厂商交叉评审。
-- 转编排时本 Skill 作为每个 worker 的执行规范被引用，汇报模板与 DoR/DoD 门禁不在此重复定义。
-- 单文件修复、强串行依赖、边界无法用一份 spec 说清的任务，留在本 Skill 内完成。
+- **Tier 0（主会话直做）**：≤3 文件、单模块、强串行或无法用一份 spec 说清边界的任务，留在本 Skill 内完成。
+- **Tier 1（同引擎子代理）**：跨模块只读探查委派 `code-researcher`，常规自审委派 `diff-reviewer`，补测试委派 `test-writer`（详见 `.agents/skills/memory-governance/SKILL.md`）。
+- **Tier 2（跨 Agent 单任务委派）**：高风险/复杂改动建议按 `.agents/project/agent-routing.md` 走 `dev-orchestrate`（Tier 2）派异构 Agent 盲审 diff 或独立 worktree 隔离实现。
+- **Tier 3（多 Agent DAG 编排）**：命中「可拆 ≥3 个文件互斥独立切片 / 跨 ≥2 模块并行 / 需多 worktree 隔离与主控验收」时移交 `.agents/skills/dev-orchestrate/SKILL.md`；此时本 Skill 作为各开发 Worker 的单切片执行规范被引用。
+- 降级：若当前处于 `minimal` 档或宿主无子代理，则退回主会话按本五阶段顺序执行。
 
 ## 五阶段执行流
 

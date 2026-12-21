@@ -12,6 +12,7 @@
 - [ ] `.agents/project/conventions.md` — 构建 / Lint / 类型检查 / 测试真实命令、生成物禁手改清单、核心编码约定（★★★ 必填）
 - [ ] `.agents/project/testing-env.md` — 本地启动端口、测试账号、关键环境变量与浏览器验收入口（★★ 推荐，`minimal` 档可跳过）
 - [ ] `.agents/project/task-system.md` — 任务系统 Provider 与状态映射（默认 `provider: none`；安装 `--plugin=jira` 或 `--plugin=github-issues` 后按实际填写）
+- [ ] `.agents/project/agent-routing.md` — 多 Agent 路由与编排后端映射（★ 可选，`minimal` 档跳过；需要跨模型盲审或 Orca / CLI 编排时填写）
 
 > 若使用了 `--profile=full`，可先运行 `node scripts/scan-project.mjs` 自动扫描目录结构与脚本清单辅助填写。
 

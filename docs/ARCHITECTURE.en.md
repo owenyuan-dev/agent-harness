@@ -20,7 +20,7 @@ AGENTS.md                 ≤50 lines, always loaded, routing + five hard rules
 .agents/
   skills/                 flat agent skills (workflows + domain packs + stack packs)
   agents/                 independent-context subagents
-  project/                four high-churn project fact files
+  project/                four core project fact files + optional agent-routing.md
   changes/                lightweight change specs
   memory/                 cross-session lessons committed to Git
 ```
@@ -54,7 +54,7 @@ Prompt
 - skills directory
 - subagent directory (when the tool supports file-based agents)
 
-`setup-adapters` materializes the entries; `sync-adapters` detects drift. Current adapters: Claude Code, Codex, Cursor, Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline.
+`setup-adapters` materializes the entries (including `.codex/agents/*.toml` compiled with deterministic `sandbox_mode` from `.agents/agents/*.md`); `sync-adapters` detects drift. Current adapters: Claude Code, Codex, Cursor, Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline, Windsurf, Zed, DeepSeek Harness (`dsh`), and Antigravity.
 
 ## 6. Lossless upgrades
 

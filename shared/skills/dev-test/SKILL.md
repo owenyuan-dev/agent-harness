@@ -11,10 +11,15 @@ metadata:
 
 ## 模式路由
 
-| 模式 | 场景 | 必读参考 |
-| :--- | :--- | :--- |
-| `impact` | 提测/发版前分析改动影响面与回归重点 | `.agents/skills/testing-qa/SKILL.md` |
-| `verify` | 开发后真页面交互、Console/Network/双视口验收 | `.agents/skills/testing-qa/references/browser-qa.md` |
+| 模式 | 场景 | 必读参考 | 推荐委派角色 |
+| :--- | :--- | :--- | :--- |
+| `impact` | 提测/发版前分析改动影响面与回归重点 | `.agents/skills/testing-qa/SKILL.md` | `code-researcher` / `test-writer`（Tier 1/2） |
+| `verify` | 开发后真页面交互、Console/Network/双视口验收 | `.agents/skills/testing-qa/references/browser-qa.md` | `qa-verifier`（Tier 1/2 只读独立会话） |
+
+### 测试委派边界
+
+- **无偏测试生成**：写自动化测试委派 `test-writer`（仅允许修改测试目录，严禁篡改业务源码），输入仅给 Spec/AC 与待测接口契约。
+- **独立运行态验收**：`qa-verifier` 全程只读、不改业务源码；长耗时回归或跨端验收可按 `.agents/project/agent-routing.md` 走 `dev-orchestrate`（Tier 2）隔离执行，并贴真实命令输出或截图证据。
 
 ## `impact` 模式流程
 

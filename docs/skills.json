@@ -41,7 +41,7 @@
   },
   {
     "name": "dev-orchestrate",
-    "description": "多 Agent 编排协议：把需求拆成任务 DAG，派发给独立上下文的搜索 / 开发 / 测试 / 评审 Worker，主控只出文档、核证据与验收。触发词：多 Agent、编排、并行开发、任务 DAG、派发 worker、交叉评审、主控验收、Orca orchestration。",
+    "description": "多 Agent 编排与跨引擎委派协议（后端无关）：支持 Tier 2 单任务跨模型盲审/调研/隔离实现，以及 Tier 3 任务 DAG 并行开发与证据验收。适配原生子代理、Orca 与无头 CLI（Codex / DSH / Antigravity 等）。触发词：多 Agent、编排、并行开发、任务 DAG、派发 worker、交叉评审、盲审、主控验收、Orca orchestration。",
     "flavors": "all",
     "kind": "core",
     "container": "Workflows & Domain",

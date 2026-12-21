@@ -37,7 +37,7 @@
 | `npm run ai:install-global-skills -- --copy` | 复制目录而非软链；目标为真实目录时备份后刷新（动作 `updated`），无需 `--force` |
 | `npm run ai:install-global-skills -- --force` | 冲突时先备份再替换，备份到 `<home>/.<target>-skill-backups/<skill>.bak-<时间戳>` |
 | `npm run ai:install-global-skills -- --uninstall` | 仅删除“指向该 Skill 在本仓库源目录”的软链 |
-| `npm run ai:install-global-skills -- --targets=agents,claude` | 仅安装到指定目标（`agents` / `claude` / `codebuddy`） |
+| `npm run ai:install-global-skills -- --targets=agents,claude` | 仅安装到指定目标（支持 `agents` / `claude` / `codebuddy` / `dsh` / `antigravity`） |
 | `npm run ai:install-global-skills -- --home=/custom/home` | 指定家目录（测试或多用户机器） |
 | `npm run ai:install-global-skills -- --source=<dir> --skills=<name>` | 指定单个 Skill 源目录（仅能与单个 `--skills` 搭配） |
 | `npm run ai:install-global-skills -- --list` | 只读查看三个目标的安装状态，不创建目录、不写文件 |
@@ -77,6 +77,8 @@
 | Codex | `~/.codex/AGENTS.md` | 遇到多 Agent 并行编排任务时调用 dev-orchestrate skill |
 | Claude Code | `~/.claude/CLAUDE.md` | 遇到多 Agent 并行编排任务时调用 dev-orchestrate skill |
 | CodeBuddy | `~/.codebuddy/CODEBUDDY.md` | 遇到多 Agent 并行编排任务时调用 dev-orchestrate skill |
+| DeepSeek Harness (`dsh`) | 原生读取 `~/.agents/skills/` 或 `--targets=dsh`（`~/.dsh/skills/`） | 在项目 `AGENTS.md` 或全局指令中提及按需调用 `dev-orchestrate` |
+| Antigravity | 原生发现项目 `.agents/skills/` 或 `--targets=antigravity`（`~/.gemini/config/skills/`） | 遇到多 Agent 委派或编排任务时按需激活 `dev-orchestrate` |
 
 - 只写**自然语言触发句**，不要写项目相对路径（全局文件要跨项目复用，路径会失效）。
 - **不要用 `@` 导入前缀**引用 SKILL.md——它会把整份 SKILL.md 内联进指令文件，破坏按需加载的渐进披露。
