@@ -37,6 +37,7 @@
 3. **确定性红线禁越**：严禁明文密钥入库、严禁手改生成物、严禁未带 `-- allow-destructive` 豁免的破坏性 DDL（由 `post-edit-check` 硬阻断）。
 4. **反自评偏差与真实验证**：复杂/高危改动委派 `diff-reviewer` 独立审查；未实际运行的测试命令严禁宣称通过。
 5. **标准交付五项**：每次收尾输出 `Summary` / `Changed Files` / `Risks & Compatibility` / `Tests & Validation` / `Human Review Focus`，非平凡踩坑写入 `.agents/memory/MEMORY.md`。
+6. **Docker 构建纪律**：Dockerfile 依赖安装层必须挂 BuildKit cache（`--mount=type=cache`：pnpm store / uv cache / m2）；worktree 内验证优先本地 dev/test，不重复全量 `docker compose up --build`，必须构建时只 build 改动服务；多架构构建只在 CI 执行。
 
 ## 5. 治理与门禁命令
 

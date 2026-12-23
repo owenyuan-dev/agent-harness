@@ -43,6 +43,13 @@ metadata:
    - 编码完成后执行 `dev-review`（self 模式，高危/复杂改动委派 `diff-reviewer` 独立上下文审查），`[CRITICAL]` 必须清零。
    - 沉淀非平凡踩坑到 `.agents/memory/MEMORY.md`。
 
+## Docker 构建约束（防缓存膨胀）
+
+- **依赖安装层必须挂 BuildKit cache mount**：pnpm `RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store pnpm install --frozen-lockfile --store-dir=/pnpm/store ...`；uv `RUN --mount=type=cache,target=/root/.cache/uv uv sync ...`；maven `RUN --mount=type=cache,target=/root/.m2 mvn ...`。
+- **不在 worktree 里全量构建**：worktree 内验证优先本地 `pnpm dev` / `pnpm test`（`pnpm infra:up` 只起 PG/Redis）；全栈镜像验证回主仓或单个验收 worktree 执行。
+- **必须构建时只 build 改动服务**：`docker compose --env-file .env -f infra/docker-compose.yml up -d --build --no-deps <service>`，不要 `up -d --build` 全量重建。
+- **本地不做多架构构建**：`--platform linux/amd64,linux/arm64` 仅用于 CI（GitHub Actions）。
+
 ## 标准交付五项（缺一不可）
 
 1. **Summary**：变更目的与核心方案。
