@@ -69,7 +69,7 @@ Most teams already have strong models. What still fails in practice is the engin
 - **One small entry point** — a ≤50-line `AGENTS.md` plus flat skills loaded on demand.
 - **Deterministic gates** — hooks block plaintext secrets, hand-edited generated files, unexamined destructive DDL, and contract drift with `exit 2`.
 - **One source, 11 agents** — Claude Code, Codex, Cursor, GitHub Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline, Windsurf, and Zed.
-- **37 skills** — ten orthogonal `dev-*` workflows, six domain packs, stack-specific packs, enhancements, and plugins.
+- **38 skills** — ten orthogonal `dev-*` workflows, seven domain packs, stack-specific packs, enhancements, and plugins.
 - **AI-first install** — no command checklist. Give your agent one prompt; it fetches the template, installs, verifies, and fills the project facts.
 - **Zero runtime dependencies** — Node 20+ built-ins only.
 
@@ -116,7 +116,7 @@ Your coding agent doesn't need a bigger prompt. It needs a harness.
 
 agent-harness:
 · one ≤50-line AGENTS.md
-· 37 flat agent skills
+· 38 flat agent skills
 · deterministic hard gates
 · 11 agents, zero runtime deps
 
@@ -131,7 +131,7 @@ Most AI coding failures are not model failures. They are harness failures: conte
 
 agent-harness is a multi-stack AI engineering harness built around one small AGENTS.md, flat on-demand skills, and deterministic hard gates.
 
-It supports 11 coding agents, ships 37 skills, and stays zero-dependency on Node 20+.
+It supports 11 coding agents, ships 38 skills, and stays zero-dependency on Node 20+.
 
 The part I care about most: installation is AI-first. You give your agent one prompt, it fetches the harness, verifies the project, and fills the project facts. No command checklist.
 

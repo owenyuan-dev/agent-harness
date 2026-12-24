@@ -25,7 +25,7 @@
 根 AGENTS.md（≤50 行，全局常驻，只留路由 + 5 条铁律 + 动态渲染的实装 Flavor 精确路径）
   ├── .agents/skills/              ← 一级平铺（原生兼容 Claude Code / Codex / OpenCode 自动发现）
   │     ├── dev-*/                 ← 10 个正交工作流（怎么推进任务：discover/development/bugfix/refactor/review/test/gate/release/task/orchestrate）
-  │     ├── <domain>/              ← 6 个通用领域包（怎么写好代码：engineering/stability/testing/design/git/memory）
+  │     ├── <domain>/              ← 7 个通用领域包（怎么写好代码：engineering/stability/testing/design/admin/git/memory）
   │     └── <flavor-skill>/        ← 所选技术栈规范（只装当前项目用到的栈，绝不注入无关栈噪音）
   ├── .agents/agents/              ← 8 个独立上下文专业子代理（反自评偏差 + 上下文隔离）
   ├── .agents/project/             ← 核心项目事实源（overview / conventions / testing-env / task-system + 可选 agent-routing）

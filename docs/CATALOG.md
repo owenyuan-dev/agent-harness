@@ -2,11 +2,11 @@
 
 > 由 `gen-skill-catalog.mjs` 从 SKILL.md frontmatter 自动生成，请勿手改；`npm run check:catalog` 会校验漂移。
 
-共 37 个 Skill。交互式浏览见 [catalog.html](./catalog.html)。
+共 38 个 Skill。交互式浏览见 [catalog.html](./catalog.html)。
 
 ## 目录
 
-- [Workflows & Domain](#workflows--domain) (16)
+- [Workflows & Domain](#workflows--domain) (17)
 - [Flavor: backend-java](#flavor-backend-java) (1)
 - [Flavor: backend-node](#flavor-backend-node) (1)
 - [Flavor: backend-python](#flavor-backend-python) (1)
@@ -25,6 +25,7 @@
 
 | Skill | Description | Flavors | Source |
 | :--- | :--- | :--- | :--- |
+| admin-console-craft | 运营后台 / 管理控制台治理：权限键单一来源与失败即拒绝、管理员身份与用户身份隔离、列表分页与载荷裁剪、首屏分包预算、视图接线清单与审计留痕。涉及后台页面、权限模型、RBAC 菜单、后台列表或后台性能优化前必读。触发词：admin、运营后台、管理后台、权限矩阵、RBAC、权限键、后台列表、游标分页、后台首屏、审计日志。 | all | `shared/skills/admin-console-craft/SKILL.md` |
 | design-craft | 无设计稿视觉品味（反 AI 模板脸）、物理微交互工艺、异步四态状态机与防御式 UI 布局规范。新页面设计、界面重构或 UI 走查前必读。触发词：UI 设计、视觉品味、交互体验、微交互、页面美化、异步四态、无障碍。 | all | `shared/skills/design-craft/SKILL.md` |
 | dev-bugfix | 系统化 Bug 定位、最小修复与回归验证工作流。坚持先复现、再定位根因、补回归测试、严防掩盖症状。触发词：修 bug、报错、崩溃、线上问题、异常排查、回归修复。 | all | `shared/skills/dev-bugfix/SKILL.md` |
 | dev-development | 多技术栈通用主开发工作流，覆盖新功能、PRD、页面、接口与全栈切片开发。严格执行先读后写、契约先行、分层验证与自审闭环。触发词：新功能、PRD、新需求、新页面、新接口、开发实现。 | all | `shared/skills/dev-development/SKILL.md` |

@@ -50,7 +50,7 @@ AGENTS.md                 唯一权威总入口（≤50 行，动态渲染实装
 .agents/
   skills/                 一级平铺 AAIF Skills（原生被 Claude / Codex / OpenCode 自动发现）
     dev-*/                10 个正交工作流（discover / development / bugfix / refactor / review / test / gate / release / task / orchestrate）
-    <domain>/             6 个高密度领域包（engineering-craft / stability-security / testing-qa / design-craft / git-delivery / memory-governance）
+    <domain>/             7 个高密度领域包（engineering-craft / stability-security / testing-qa / design-craft / admin-console-craft / git-delivery / memory-governance）
     <flavor-skill>/       所选技术栈专项 Skill（扁平安装）
   agents/                 8 个独立上下文专业子代理（diff-reviewer / code-researcher / test-writer / qa-verifier 等）
   project/                4 份高维护率事实源（overview / conventions / testing-env / task-system）
@@ -118,7 +118,7 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 - [docs/docs.html](./docs/docs.html) — 文档站统一导航页（快速开始 / 核心概念 / 运维 / 社区）
 - [docs/search.html](./docs/search.html) — 全站文档搜索（Markdown 标题与正文）
 - [docs/PAGES-SETUP.md](./docs/PAGES-SETUP.md) — GitHub Pages 启用与 `ENABLE_PAGES` 设置步骤
-- [docs/CATALOG.md](./docs/CATALOG.md) / [docs/catalog.html](./docs/catalog.html) — 自动生成的 37 个 Skill 目录与交互式搜索页
+- [docs/CATALOG.md](./docs/CATALOG.md) / [docs/catalog.html](./docs/catalog.html) — 自动生成的 38 个 Skill 目录与交互式搜索页
 - [docs/ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md) — 后续处理、季度排期与已定决策
 - [docs/GOOD-FIRST-ISSUES.md](./docs/GOOD-FIRST-ISSUES.md) — 可认领的新手任务
 - [docs/LAUNCH.zh-CN.md](./docs/LAUNCH.zh-CN.md) — GitHub description/topics、社交预览图与中文发布帖

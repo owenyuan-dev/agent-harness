@@ -1,6 +1,6 @@
 {
   "name": "agent-harness",
-  "version": "0.12.3",
+  "version": "0.12.4",
   "description": "Multi-stack AI engineering harness: one small AGENTS.md, flat agent skills, deterministic hard gates, and AI-first setup for 13 coding agents.",
   "repository": {
     "type": "git",

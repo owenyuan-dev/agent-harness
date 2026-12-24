@@ -21,6 +21,8 @@
  *       "tsType": "OrderStatus", "subsetAllowed": true }
  *   ]
  * }
+ * contractType：ts-dict（字面量字典）/ zod-enum（枚举 Schema）/ const-array（常量数组）；
+ * 实现侧可用 implMode: "object-keys" 从「键=标识 → 文案」的映射对象解析值域。
  * 默认形态：contract 指向 md，enumKey 为捕获值列表的正则（捕获组 1）。
  */
 import { readFileSync, existsSync } from 'node:fs';
@@ -68,6 +70,42 @@ function valuesFromUnion(src, typeName) {
   return vals.length ? [...new Set(vals)] : null;
 }
 
+function valuesFromZodEnum(src, enumName) {
+  const escaped = enumName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(
+    `(?:export\\s+)?const\\s+${escaped}\\s*=\\s*z\\.enum\\(\\s*\\[([\\s\\S]*?)\\]`,
+    'm'
+  );
+  const m = re.exec(src);
+  if (!m) return null;
+  const vals = [...m[1].matchAll(/['"`]([^'"`]+)['"`]/g)].map(x => x[1]);
+  return vals.length ? [...new Set(vals)] : null;
+}
+
+function valuesFromConstArray(src, arrayName) {
+  const escaped = arrayName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(
+    `(?:export\\s+)?const\\s+${escaped}\\s*(?::[^=]+)?=\\s*\\[([\\s\\S]*?)\\]`,
+    'm'
+  );
+  const m = re.exec(src);
+  if (!m) return null;
+  const vals = [...m[1].matchAll(/['"`]([^'"`]+)['"`]/g)].map(x => x[1]);
+  return vals.length ? [...new Set(vals)] : null;
+}
+
+function valuesFromObjectKeys(src, objectName) {
+  const escaped = objectName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const re = new RegExp(
+    `(?:export\\s+)?const\\s+${escaped}\\s*(?::[^=]+)?=\\s*\\{([\\s\\S]*?)\\n\\};`,
+    'm'
+  );
+  const m = re.exec(src);
+  if (!m) return null;
+  const vals = [...m[1].matchAll(/^\s*['"`]?([A-Za-z0-9_.-]+)['"`]?\s*:/gm)].map(x => x[1]);
+  return vals.length ? [...new Set(vals)] : null;
+}
+
 function readValues(pair, kind) {
   const isContract = kind === 'contract';
   const file = resolve(ROOT, isContract ? pair.contract : pair.ts);
@@ -75,8 +113,23 @@ function readValues(pair, kind) {
   const src = readFileSync(file, 'utf-8');
 
   if (!isContract) {
-    const vals = valuesFromUnion(src, pair.tsType) ?? valuesFromLiteralBlock(src, pair.tsType);
+    const vals =
+      pair.implMode === 'object-keys'
+        ? valuesFromObjectKeys(src, pair.tsType)
+        : (valuesFromUnion(src, pair.tsType) ?? valuesFromLiteralBlock(src, pair.tsType));
     if (!vals) fail(`无法解析实现值域: ${pair.ts} :: ${pair.tsType}`, 2);
+    return vals;
+  }
+
+  if (pair.contractType === 'zod-enum') {
+    const vals = valuesFromZodEnum(src, pair.contractEnum);
+    if (!vals) fail(`无法解析 Zod enum: ${pair.contract} :: ${pair.contractEnum}`, 2);
+    return vals;
+  }
+
+  if (pair.contractType === 'const-array') {
+    const vals = valuesFromConstArray(src, pair.contractEnum);
+    if (!vals) fail(`无法解析常量数组: ${pair.contract} :: ${pair.contractEnum}`, 2);
     return vals;
   }
 

@@ -5,7 +5,7 @@
 1. **L0 页面私有**：紧贴页面目录（Colocation），直接消费该页结构。
 2. **L1 领域组件**：同业务域 ≥ 2 页复用，入该域 `components/`。
 3. **L2 应用公共**：跨业务域 ≥ 3 处稳定复用且无业务文案。
-4. **L3 Monorepo 共享 UI 包（`packages/ui`）**：跨应用复用的纯设计系统原语（Button / Input / Modal / Toast / Skeleton / EmptyState / DataTable 等）。
+4. **L3 UI 原语层（共享设计系统包或各端自有 UI 套件）**：同端跨业务域稳定复用的纯设计系统原语（Button / Input / Modal / Toast / Skeleton / EmptyState / DataTable 等）；只有被第二个应用真实消费时才评估提取到共享包。
 
 **封装五铁律**：
 - 布尔开关 Props 超过 5 个 → 改为组合模式（Compound Components / Slots / Children）。

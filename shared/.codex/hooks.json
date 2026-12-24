@@ -1,37 +1,36 @@
 {
-  "$schema": "https://developers.openai.com/codex/hooks",
-  "comment": "Codex Hooks 配置。matcher 字段随版本变化，落地时以 /hooks 显示的事件结构为准。非 managed hook 需 trust 后运行。post-edit-check 与 scan-sensitive 命中确定性红线返回 exit 2 硬阻断。",
-  "UserPromptSubmit": [
-    {
-      "hooks": [
-        {
-          "type": "command",
-          "command": "node scripts/ai-hooks/scan-sensitive.mjs"
-        }
-      ]
-    }
-  ],
-  "PostToolUse": [
-    {
-      "matcher": {
-        "tool_name": "edit"
-      },
-      "hooks": [
-        {
-          "type": "command",
-          "command": "node scripts/ai-hooks/post-edit-check.mjs"
-        }
-      ]
-    }
-  ],
-  "Stop": [
-    {
-      "hooks": [
-        {
-          "type": "command",
-          "command": "node scripts/ai-hooks/stop-validate.mjs"
-        }
-      ]
-    }
-  ]
+  "description": "Codex Hooks 配置（顶层仅支持 description + hooks；非 managed command hook 需在 /hooks 中 trust 后运行）。scan-sensitive 与 post-edit-check 命中确定性红线时 exit 2 硬阻断。",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/ai-hooks/scan-sensitive.mjs"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/ai-hooks/post-edit-check.mjs"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/ai-hooks/stop-validate.mjs"
+          }
+        ]
+      }
+    ]
+  }
 }

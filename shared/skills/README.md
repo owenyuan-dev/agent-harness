@@ -18,7 +18,7 @@
 | `dev-task` | 任务系统 Provider 契约入口（默认人工清单；安装 `jira` / `github-issues` 插件后自动路由） |
 | `dev-orchestrate` | 后端无关多 Agent 编排与委派（Tier 2 跨模型盲审/单任务快派 + Tier 3 任务 DAG 与证据验收） |
 
-## 2. 通用领域能力 Skills（6 个高密度自包含包）
+## 2. 通用领域能力 Skills（7 个高密度自包含包）
 
 | 入口 | 覆盖领域 | 扁平 `references/` |
 | :--- | :--- | :--- |
@@ -26,6 +26,7 @@
 | `stability-security` | 安全防越权、SSRF/SSE、容错幂等、性能预算与高风险链路红线 | `performance.md`、`ssrf-and-sse-safety.md` |
 | `testing-qa` | L0–L4 分层验收、四象限测试、运行态验证与浏览器联调 | `browser-qa.md` |
 | `design-craft` | 视觉品味、异步四态、防溢出防御布局与微交互工艺 | `design-taste.md`、`interaction-craft.md` |
+| `admin-console-craft` | 运营后台权限模型、身份隔离、列表分页、首屏分包与视图接线 | — |
 | `git-delivery` | 提交规范、PR 拆分、分支合并、打标与安全回滚红线 | — |
 | `memory-governance` | 上下文经济、Subagent 委派隔离、复利记忆与架构体检 | — |
 

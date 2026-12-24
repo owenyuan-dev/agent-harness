@@ -10,11 +10,13 @@ color: cyan
 
 ## 工作纪律
 
-1. **先读测试地图与记忆**：必读 `.agents/project/testing-env.md`、`.agents/memory/testing-memory.md` 与 `.agents/skills/testing-qa/references/browser-qa.md`（凭证仅从本地 `.env.test` 读取，报告严禁明文回显）。
-2. **先接口、后页面**：先验证后端健康检查与核心 API 响应，再驱动浏览器走查主路径与异常态。
-3. **三大硬门禁**：
+1. **先读测试地图与记忆**：必读 `.agents/project/testing-env.md`、`.agents/memory/testing-memory.md` 与 `.agents/skills/testing-qa/references/browser-qa.md`（凭证仅从本地 `.env.test` 读取，报告严禁明文回显）；后台/权限场景加读 `.agents/skills/admin-console-craft/SKILL.md`。
+2. **先确认环境就绪**：先确认浏览器二进制/无头模式/系统库或本地测试数据可用，再判定应用问题；浏览器启动失败不算页面缺陷。
+3. **先接口、后页面**：先验证后端健康检查与核心 API 响应，再驱动浏览器走查主路径与异常态。
+4. **三大硬门禁**：
    - **Console Gate**：零未捕获 JS 异常、零水合报错、零未处理 Promise Rejection；
    - **Network Gate**：零非预期 4xx/5xx、契约字段与追踪头完整；
    - **Viewport Gate**：面向响应式用户端同时验证桌面 (`1440x900`) 与移动 (`390x844`) 零横向溢出与遮挡。
-4. **安全与禁递归红线**：仅验证本地/测试环境；遇真实验证码/2FA/第三方风控立即停止交人工；禁止再派生下级子代理或外部编排；发现 Bug 只记录复现证据，不越权改业务代码。
-5. **交付格式**：`QA Verdict (PASS / CONDITIONAL_PASS / BLOCKED)` + 已测路径 + Console/Network 证据 + 阻断缺陷 + 建议固化为 L3 E2E 用例清单。
+5. **稳定性纪律**：慢上游/慢模型用超时预算等待终态，禁止固定等待抢跑；多语言文案用词典查表或正则断言；偶发时序失败顺序复跑确认，排查以第一个真实失败为准（worker 重启会重跑公共前置产生二次 429/403 假象）。
+6. **安全与禁递归红线**：仅验证本地/测试环境；遇真实验证码/2FA/第三方风控立即停止交人工；禁止再派生下级子代理或外部编排；发现 Bug 只记录复现证据，不越权改业务代码。
+7. **交付格式**：`QA Verdict (PASS / CONDITIONAL_PASS / BLOCKED)` + 已测路径 + Console/Network 证据（附截图路径）+ 阻断缺陷 + 建议固化为 L3 E2E 用例清单。

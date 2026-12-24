@@ -15,6 +15,7 @@ metadata:
 - 领域基线：`.agents/skills/engineering-craft/SKILL.md`
 - 技术栈规范：按 `AGENTS.md` 动态栈区与 `.agents/stack-profile.json` 按需读取已装 Flavor Skill（**不要加载未安装的栈文档**）
 - 命中高风险链路（认证/权限/支付/配额/多租户/迁移/全局配置）必读：`.agents/skills/stability-security/SKILL.md`
+- 命中运营后台（权限模型 / 后台列表 / 后台首屏与分包）必读：`.agents/skills/admin-console-craft/SKILL.md`
 
 ## 编排与子代理委派边界（四级执行梯度）
 
@@ -38,6 +39,7 @@ metadata:
    - 界面改动同步遵守 `design-craft`（视觉品味 + 异步四态 + 防御布局）。
 4. **Verify（真实命令验证）**
    - 按 `testing-qa` 分层实跑对应测试、类型检查与 lint；交互类改动执行 `dev-test`（verify 模式）。
+   - 同改文档/演示站时，运行项目文档一致性门禁（链接、命令、脚本存在性），避免文档与实现二次漂移。
    - 禁止虚报未运行的命令结果。
 5. **Self-Review & Handoff（自审与交付）**
    - 编码完成后执行 `dev-review`（self 模式，高危/复杂改动委派 `diff-reviewer` 独立上下文审查），`[CRITICAL]` 必须清零。
@@ -46,7 +48,8 @@ metadata:
 ## Docker 构建约束（防缓存膨胀）
 
 - **依赖安装层必须挂 BuildKit cache mount**：pnpm `RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store pnpm install --frozen-lockfile --store-dir=/pnpm/store ...`；uv `RUN --mount=type=cache,target=/root/.cache/uv uv sync ...`；maven `RUN --mount=type=cache,target=/root/.m2 mvn ...`。
-- **不在 worktree 里全量构建**：worktree 内验证优先本地 `pnpm dev` / `pnpm test`（`pnpm infra:up` 只起 PG/Redis）；全栈镜像验证回主仓或单个验收 worktree 执行。
+- **不在 worktree 里全量构建**：worktree 内验证优先本地 `pnpm dev` / `pnpm test`（`pnpm infra:up` 只起数据库与缓存依赖）；全栈镜像验证回主仓或单个验收 worktree 执行。
+- **编排 project name 必须固定**：开发/测试编排文件显式写 `name: <app>-dev`，禁止沿用默认目录名（多仓同名目录会撞容器与卷，`down` 会误删别的仓库栈）。
 - **必须构建时只 build 改动服务**：`docker compose --env-file .env -f infra/docker-compose.yml up -d --build --no-deps <service>`，不要 `up -d --build` 全量重建。
 - **本地不做多架构构建**：`--platform linux/amd64,linux/arm64` 仅用于 CI（GitHub Actions）。
 

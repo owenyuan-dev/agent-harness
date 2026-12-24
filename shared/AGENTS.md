@@ -22,8 +22,8 @@
 - **安全、容错与性能**：`.agents/skills/stability-security/SKILL.md`
 - **分层测试与验证**：`.agents/skills/testing-qa/SKILL.md`
 - **视觉品味与微交互**：`.agents/skills/design-craft/SKILL.md`
-- **Git 提交与发布**：`.agents/skills/git-delivery/SKILL.md`
-- **复利记忆与子代理治理**：`.agents/skills/memory-governance/SKILL.md`
+- **运营后台治理**：`.agents/skills/admin-console-craft/SKILL.md`
+- **Git 提交与发布 / 复利记忆与子代理治理**：`.agents/skills/git-delivery/SKILL.md`、`.agents/skills/memory-governance/SKILL.md`
 
 ## 3. 已安装技术栈专项 Skills（由 `init-template` 按实装 Flavor 动态维护）
 

@@ -35,10 +35,10 @@ const FULL = ARGS.includes('--full');
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
 const REQUIRED_PROPOSAL_SECTIONS = [
-  ['## 背景', /^##\s+背景/m],
-  ['## 目标', /^##\s+目标/m],
-  ['## 不做（No-Go）', /^##\s+不做/m],
-  ['## 风险', /^##\s+风险/m],
+  ['## 背景', /^##\s+(?:\d+[.)]\s*)?背景/m],
+  ['## 目标', /^##\s+(?:\d+[.)]\s*)?(?:目标|背景与目标)/m],
+  ['## 不做（No-Go）', /^##\s+(?:\d+[.)]\s*)?(?:不做|非目标|Explicit\s+No-Go)/im],
+  ['## 风险', /^##\s+(?:\d+[.)]\s*)?风险/m],
 ];
 
 function fail(message, code = 2) {

@@ -307,6 +307,8 @@ test('generated project ships an AI harness CI workflow and preserves a custom o
     const content = fs.readFileSync(workflowPath, 'utf-8');
     assert.match(content, /npm run ai:verify -- --all/);
     assert.match(content, /npm run check/);
+    assert.match(content, /actions\/checkout@v7/);
+    assert.match(content, /node-version: '22'/);
 
     const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf-8'));
     assert.ok(pkg.scripts['ai:verify'], 'missing ai:verify script');

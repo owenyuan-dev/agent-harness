@@ -4,8 +4,36 @@
 
 ## [Unreleased]
 
+## [0.12.4] - 2026-12-24
+
+### Added
+- 新增通用领域 Skill `admin-console-craft`：运营后台权限键单一来源与 fail-closed、管理员身份隔离、游标分页与载荷裁剪、首屏分包预算、视图接线清单与审计留痕（沉淀自 AskSlot / Larvacean 的后台实践）。
+- `stability-security` 增补「多应用 / 多实例命名空间隔离」：认证 Cookie 前缀、浏览器本地状态、缓存/队列/幂等键前缀、本地编排 project name 固定。
+- `testing-qa` 增补慢上游超时等待、多语言断言与并行环境复跑纪律；`browser-qa` 增补对应验收要点。
+- `dev-review` / `diff-reviewer` 增补后台权限 fail-closed、管理端身份隔离、多应用命名空间与文档同步审查项。
+- `docs-sync-auditor` 增补文档站/演示站导航与深链、生成物禁手改、基线数字需附测量命令。
+- `memory-governance` 增补「跨项目复用踩坑回流上游模板」与模板漂移复核规则。
+- `engineering-craft` 新增 `references/workspace-build-order.md`：单仓多包产物重建顺序、类型声明链式重建、`dist` 重建后重启 dev server 与 worktree 依赖安装。
+- `ai-safety-governance` 新增检索质量与评测回归章节：配置变更清理作用域语义缓存、分数量纲阈值不可混用、拒答不暴露内部判据。
+- `testing-qa/references/browser-qa.md` 新增运行环境就绪（无显示/无系统浏览器）与稳定性纪律（首败优先、慢上游、多语言、并行复跑）。
+- `dev-release` 新增发布演练（迁移回放、备份恢复、限流演练与 scratch 隔离）；`dev-gate` DoD 增补文档门禁与后台权限/命名空间验证项。
+- `stability-security/references/performance.md` 新增首屏预算与分包（重库独立 chunk、按需预取、刷新保留旧数据）。
+- `admin-console-craft` 新增「视觉方向两遍法」（2–3 方向对比 → 确认 → Token 落地 → 减法自审）。
+- 7 个 agent 对齐新边界：`ui-ux-designer`（多方向对比 + 后台场景）、`qa-verifier`（环境就绪/首败优先/慢上游）、`test-writer`（夹具幂等/断言稳定）、`diff-reviewer`（只报 diff 引入 + 覆盖范围）、`code-researcher`（源码 vs 产物 + 影响面）、`planner`（AC/Verify/No-Go/并行边界）、`docs-sync-auditor`（项目事实源校准）；`memory-governance` 角色表同步。
+- `memory-governance` 的 Tier 2/3 编排与委派五铁律收敛为入口路由，统一由 `dev-orchestrate` 及其 `references/subagent-protocol.md` 承载，消除重复口径。
+- 生成项目的 `.github/workflows/ai-harness.yml` 与母仓对齐：`actions/checkout@v7`、`actions/setup-node@v7`、Node 22。
+
 ### Changed
+- `theme-governance` 增补模式 + 主题色正交维度、主题色 Token 边界与首屏初始化一致性要求。
+- `i18n-governance` 增补词典合并顺序（基础词典优先）、键集合对称与未映射错误码本地化兜底。
+- `engineering-craft` 的 UI 晋升 L3 改为中性表述（共享设计系统包或各端自有 UI 套件）。
+- `contract-sync-skill` 补充 `contract-check` 的 `zod-enum` / `const-array` / `object-keys` 解析模式；`shared/changes/README.md` 补充归档索引与 CI 门禁说明。
+- `change.mjs` 章节校验兼容编号标题与「非目标 / Explicit No-Go」写法。
 - 移除误带入的 Huida 文档助手挂件 `docs/assets/huida-widget.js` 及所有页面引用。
+
+### Fixed
+- `.codex/hooks.json` 修正为真实结构（顶层 `description` + `hooks`、`matcher` 为正则字符串），`doctor.mjs` 新增 Codex Hooks 结构与接线校验。
+- `contract-check.mjs` 支持 Zod 枚举、常量数组与对象键值域解析（先前会解析失败或误配）。
 
 ## [0.12.3] - 2026-12-17
 

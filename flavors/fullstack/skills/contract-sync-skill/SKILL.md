@@ -73,6 +73,8 @@ pnpm check:contract -- --scope <side>
 
 解析失败一律 exit 2，**禁止静默跳过**。
 
+`contract-check.manifest.json` 的 pair 支持 `contractType`: `ts-dict`（字面量字典）/ `zod-enum`（枚举 Schema）/ `const-array`（常量数组），实现侧可用 `implMode: "object-keys"` 从「键 = 标识 → 文案」的映射对象解析值域；配对必须人工确认（同名或值域 Jaccard ≥ 0.7），禁止运行时自动推断。
+
 ## §7 约束
 
 - 契约副本**禁手改**（重放比对 + MANIFEST sha256 双拦）；改字段/加状态 → 去后端真源改 → 重跑 sync。

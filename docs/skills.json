@@ -1,5 +1,13 @@
 [
   {
+    "name": "admin-console-craft",
+    "description": "运营后台 / 管理控制台治理：权限键单一来源与失败即拒绝、管理员身份与用户身份隔离、列表分页与载荷裁剪、首屏分包预算、视图接线清单与审计留痕。涉及后台页面、权限模型、RBAC 菜单、后台列表或后台性能优化前必读。触发词：admin、运营后台、管理后台、权限矩阵、RBAC、权限键、后台列表、游标分页、后台首屏、审计日志。",
+    "flavors": "all",
+    "kind": "core",
+    "container": "Workflows & Domain",
+    "source": "shared/skills/admin-console-craft/SKILL.md"
+  },
+  {
     "name": "design-craft",
     "description": "无设计稿视觉品味（反 AI 模板脸）、物理微交互工艺、异步四态状态机与防御式 UI 布局规范。新页面设计、界面重构或 UI 走查前必读。触发词：UI 设计、视觉品味、交互体验、微交互、页面美化、异步四态、无障碍。",
     "flavors": "all",

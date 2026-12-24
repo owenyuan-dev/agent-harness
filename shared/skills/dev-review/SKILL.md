@@ -20,14 +20,15 @@ metadata:
 
 - **严格盲审**：委派审查员时**只提供**「变更目标与 Spec/AC + `git diff` 范围 + `.agents/project/conventions.md`」，**严禁传入开发过程聊天记录或实现者自辩**。
 - **只读与后端选择**：审查员全程 `read-only`、禁止递归派发；跨模型盲审按 `.agents/project/agent-routing.md` 通过 `dev-orchestrate`（Tier 2，支持 Orca 或无头 CLI）执行；无外部 Agent 时降级为宿主原生 `diff-reviewer` 或提示人工新开干净会话审查。
+- **结论纪律**：只把 **diff 引入的问题** 计入本次准入，历史遗留标 `[pre-existing]`；审查报告要声明覆盖范围与未审文件。
 
 ## 六维审计清单
 
-1. **Security & High Risk**：鉴权与资源归属防越权（IDOR）、注入/SSRF、安全响应头与认证防爆破限流、生产关闭未鉴权 API 文档、密钥与日志脱敏、支付/配额/Webhook 幂等；若项目启用了 `ai-safety` 增强，加查 Prompt 边界隔离、Token 预算与结构化输出 Zod 校验。
+1. **Security & High Risk**：鉴权与资源归属防越权（IDOR）、注入/SSRF、安全响应头与认证防爆破限流、生产关闭未鉴权 API 文档、密钥与日志脱敏、支付/配额/Webhook 幂等；涉及后台时加查权限配置是否 fail-closed、管理端身份是否与普通用户隔离、多应用命名空间（Cookie / 存储 / 缓存键前缀）是否隔离；若项目启用了 `ai-safety` 增强，加查 Prompt 边界隔离、Token 预算与结构化输出 Zod 校验。
 2. **Correctness & Edge Cases**：空值、边界条件、并发竞态、错误分支是否静默吞错、状态机一致性。
 3. **Contract & Compatibility**：前后端契约一致、数据库迁移向后兼容（Expand-Contract）、无手改生成物。
 4. **Performance & Resilience**：N+1 查询、主线程阻塞、外部调用超时预算、有界队列与资源对称清理。
-5. **Maintainability**：单函数复杂度与嵌套、命名清晰、无过度抽象或隐式全局污染；若项目启用了 `i18n` / `theme` / `seo` 增强开关，分别核查 UI 可见文案是否外置至词典、色值是否全部消费语义 Token、公网页面元数据与 `robots`/`sitemap` 是否完备（违者记 `[MAJOR]`）。
+5. **Maintainability**：单函数复杂度与嵌套、命名清晰、无过度抽象或隐式全局污染；文档与命令 / 路径 / 基线数字是否随代码同步（生成物不得手改，改后需有文档一致性门禁证据）；若项目启用了 `i18n` / `theme` / `seo` 增强开关，分别核查 UI 可见文案是否外置至词典、色值是否全部消费语义 Token、公网页面元数据与 `robots`/`sitemap` 是否完备（违者记 `[MAJOR]`）。
 6. **Tests & Verification**：四象限覆盖（正常/边界/越权异常/幂等）、无虚报结果、无删弱断言。
 
 ## 问题分级与准入标准

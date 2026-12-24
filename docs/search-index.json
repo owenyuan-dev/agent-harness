@@ -118,12 +118,12 @@
   },
   {
     "title": "Changelog",
-    "section": "[Unreleased]",
+    "section": "[0.12.4] - 2026-12-24",
     "path": "CHANGELOG.md",
     "category": "community",
-    "anchor": "unreleased",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/CHANGELOG.md#unreleased",
-    "text": "Changed 移除误带入的 Huida 文档助手挂件 docs/assets/huida widget.js 及所有页面引用。"
+    "anchor": "0124---2026-12-24",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/CHANGELOG.md#0124---2026-12-24",
+    "text": "Added 新增通用领域 Skill admin console craft：运营后台权限键单一来源与 fail closed、管理员身份隔离、游标分页与载荷裁剪、首屏分包预算、视图接线清单与审计留痕（沉淀自 AskSlot / Larvacean 的后台实践）。 stability security 增补「多应用 / 多实例命名空间隔离」：认证 Cookie 前缀、浏览器本地状态、缓存/队列/幂等键前缀、本地编排 project name 固定。 testing qa 增补慢上游超时等待、多语言断言与并行环境复跑纪律；browser qa 增补对应验收要点。 dev review / diff reviewer 增补后台权限 fail closed、管理端身份隔离、多应用命名空间与文档同步审查项。 docs sync auditor 增补文档站/演示站导航与深链、生成物禁手改、基线数字需附测量命令。 memory governance 增补「跨项目复用踩坑回流上游模板」与模板漂移复核规则。 engineering craft 新增 references/workspace build order.md：单仓多包产物重建顺序、类型声明链式重建、dist 重建后重启 dev server 与 worktree 依赖安装。 ai safety governance 新增检索质量与评测回归章节：配置变更清理作用域语义缓存、分数量纲阈值不可混用、拒答不暴露内部判据。 testing qa/references/browser qa.md 新增运行环境就绪（无显示/无系统浏览器）与稳定性纪律（首败优先、慢上游、多语言、并行复跑）。 dev release 新增发布演练（迁移回放、备份恢复、限流演练与 scratch 隔离）；dev gate DoD 增补文档门禁与后台权限/命名空间验证项。 stability security/references/performance.md 新增首屏预算与分包（重库独立 chunk、按需预取、刷新保留旧数据）。 admin console craft 新增「视觉方向两遍法」（2–3 方向对比 → 确认 → Token 落地 → 减法自审）。 7 个 agent 对齐新边界：ui ux designer（多方向对比 + 后台场景）、qa verifier（环境就绪/首败优先/慢上游）、test writer（夹具幂等/断言稳定）、diff reviewer（只报 diff 引入 + 覆盖范围）、code researcher（源码 vs 产物 + 影响面）、planner（AC/Verify/No Go/并行边界）、docs sync auditor（项目事实源校准）；memory governance 角色表同步。 memory "
   },
   {
     "title": "Changelog",
@@ -672,7 +672,7 @@
     "category": "other",
     "anchor": "文档导航",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/README.zh-CN.md#文档导航",
-    "text": "QUICKSTART.md — 3 步快速接入与装配参数速查 docs/ARCHITECTURE.md — Harness 架构原理、AAIF 渐进披露与四阶段确定性 Hooks 闭环 docs/PLAYBOOK.md — 5 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级） docs/docs.html — 文档站统一导航页（快速开始 / 核心概念 / 运维 / 社区） docs/search.html — 全站文档搜索（Markdown 标题与正文） docs/PAGES SETUP.md — GitHub Pages 启用与 ENABLE PAGES 设置步骤 docs/CATALOG.md / docs/catalog.html — 自动生成的 37 个 Skill 目录与交互式搜索页 docs/ROADMAP 2027Q1.md — 后续处理、季度排期与已定决策 docs/GOOD FIRST ISSUES.md — 可认领的新手任务 docs/LAUNCH.zh CN.md — GitHub description/topics、社交预览图与中文发布帖 QUICKSTART.md / Architecture / Tool matrix / Playbook — 英文核心文档 docs/EXTENDING.md — 项目内无冲突定制与母仓 Flavor / Plugin 扩展指南 TEAM USAGE.md — 团队研发日常协作手册 docs/CHECKLIST.md — 接入检查与项目事实源清单 docs/MIGRATION 2026.md — 旧版模板升级与 archive/v1 legacy 归档找回指南 flavors/README.md — Flavor 矩阵与组合配方 enhancements/README.md — 5 大可选增强包说明与启用条件 starters/fullstack saas/README.md — 可选 Monorepo Starter 蓝图 CONTRIBUTING.md / SECURITY.md / CHANGELOG.md"
+    "text": "QUICKSTART.md — 3 步快速接入与装配参数速查 docs/ARCHITECTURE.md — Harness 架构原理、AAIF 渐进披露与四阶段确定性 Hooks 闭环 docs/PLAYBOOK.md — 5 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级） docs/docs.html — 文档站统一导航页（快速开始 / 核心概念 / 运维 / 社区） docs/search.html — 全站文档搜索（Markdown 标题与正文） docs/PAGES SETUP.md — GitHub Pages 启用与 ENABLE PAGES 设置步骤 docs/CATALOG.md / docs/catalog.html — 自动生成的 38 个 Skill 目录与交互式搜索页 docs/ROADMAP 2027Q1.md — 后续处理、季度排期与已定决策 docs/GOOD FIRST ISSUES.md — 可认领的新手任务 docs/LAUNCH.zh CN.md — GitHub description/topics、社交预览图与中文发布帖 QUICKSTART.md / Architecture / Tool matrix / Playbook — 英文核心文档 docs/EXTENDING.md — 项目内无冲突定制与母仓 Flavor / Plugin 扩展指南 TEAM USAGE.md — 团队研发日常协作手册 docs/CHECKLIST.md — 接入检查与项目事实源清单 docs/MIGRATION 2026.md — 旧版模板升级与 archive/v1 legacy 归档找回指南 flavors/README.md — Flavor 矩阵与组合配方 enhancements/README.md — 5 大可选增强包说明与启用条件 starters/fullstack saas/README.md — 可选 Monorepo Starter 蓝图 CONTRIBUTING.md / SECURITY.md / CHANGELOG.md"
   },
   {
     "title": "Agent Harness — Multi-Stack AI Engineering Harness",
@@ -951,7 +951,7 @@
     "category": "concepts",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CATALOG.md",
-    "text": "由 gen skill catalog.mjs 从 SKILL.md frontmatter 自动生成，请勿手改；npm run check:catalog 会校验漂移。 共 37 个 Skill。交互式浏览见 catalog.html。"
+    "text": "由 gen skill catalog.mjs 从 SKILL.md frontmatter 自动生成，请勿手改；npm run check:catalog 会校验漂移。 共 38 个 Skill。交互式浏览见 catalog.html。"
   },
   {
     "title": "Skill Catalog",
@@ -960,7 +960,7 @@
     "category": "concepts",
     "anchor": "目录",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CATALOG.md#目录",
-    "text": "Workflows & Domain (16) Flavor: backend java (1) Flavor: backend node (1) Flavor: backend python (1) Flavor: database (2) Flavor: fullstack (5) Flavor: react nextjs (3) Flavor: vue admin (2) Enhancement: ai safety (1) Enhancement: i18n (1) Enhancement: seo (1) Enhancement: theme (1) Plugin: github issues (1) Plugin: jira (1)"
+    "text": "Workflows & Domain (17) Flavor: backend java (1) Flavor: backend node (1) Flavor: backend python (1) Flavor: database (2) Flavor: fullstack (5) Flavor: react nextjs (3) Flavor: vue admin (2) Enhancement: ai safety (1) Enhancement: i18n (1) Enhancement: seo (1) Enhancement: theme (1) Plugin: github issues (1) Plugin: jira (1)"
   },
   {
     "title": "Skill Catalog",
@@ -969,7 +969,7 @@
     "category": "concepts",
     "anchor": "workflows-&-domain",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CATALOG.md#workflows-&-domain",
-    "text": "Skill Description Flavors Source : : : : design craft 无设计稿视觉品味（反 AI 模板脸）、物理微交互工艺、异步四态状态机与防御式 UI 布局规范。新页面设计、界面重构或 UI 走查前必读。触发词：UI 设计、视觉品味、交互体验、微交互、页面美化、异步四态、无障碍。 all shared/skills/design craft/SKILL.md dev bugfix 系统化 Bug 定位、最小修复与回归验证工作流。坚持先复现、再定位根因、补回归测试、严防掩盖症状。触发词：修 bug、报错、崩溃、线上问题、异常排查、回归修复。 all shared/skills/dev bugfix/SKILL.md dev development 多技术栈通用主开发工作流，覆盖新功能、PRD、页面、接口与全栈切片开发。严格执行先读后写、契约先行、分层验证与自审闭环。触发词：新功能、PRD、新需求、新页面、新接口、开发实现。 all shared/skills/dev development/SKILL.md dev discover 需求发现、商业验证、逐题盘问与微任务拆解。用于新产品立项、复杂功能调研、方案分歧澄清或需求拆解。触发词：产品调研、需求分析、竞品分析、值不值得做、盘问方案、拆解需求、PR/FAQ。 all shared/skills/dev discover/SKILL.md dev gate 研发全生命周期四阶段质量门禁：dor（开发前技术评审）、dod（提测前准入）、release（上线前 Go/Hold/No Go）、retro（迭代无指责复盘）。触发词：开发前评审、DoR、提测检查、DoD、上线前检查、迭代复盘。 all shared/skills/dev gate/SKILL.md dev orchestrate 多 Agent 编排与跨引擎委派协议（后端无关）：支持 Tier 2 单任务跨模型盲审/调研/隔离实现，以及 Tier 3 任务 DAG 并行开发与证据验收。适配原生子代理、Orca 与无头 CLI（Codex / DSH / Antigravity 等）。触发词：多 Agent、编排、并行开发、任务 DAG、派发 worker、交叉评审、盲审、主控验收、Orca orchestration。 all shared/skills/dev orchestrate/SKILL.md dev refactor 行为不变前提下的架构重构与性能优化工作流。先锁定基线测试或性能基线，小步增量推进，严禁顺手夹带新需求。触发词：重构、解耦、降复杂度、性能优化、清理技术债、迁移改造。 all shared/skills/dev refactor/SKILL.md dev release 发版与上线检查工作"
+    "text": "Skill Description Flavors Source : : : : admin console craft 运营后台 / 管理控制台治理：权限键单一来源与失败即拒绝、管理员身份与用户身份隔离、列表分页与载荷裁剪、首屏分包预算、视图接线清单与审计留痕。涉及后台页面、权限模型、RBAC 菜单、后台列表或后台性能优化前必读。触发词：admin、运营后台、管理后台、权限矩阵、RBAC、权限键、后台列表、游标分页、后台首屏、审计日志。 all shared/skills/admin console craft/SKILL.md design craft 无设计稿视觉品味（反 AI 模板脸）、物理微交互工艺、异步四态状态机与防御式 UI 布局规范。新页面设计、界面重构或 UI 走查前必读。触发词：UI 设计、视觉品味、交互体验、微交互、页面美化、异步四态、无障碍。 all shared/skills/design craft/SKILL.md dev bugfix 系统化 Bug 定位、最小修复与回归验证工作流。坚持先复现、再定位根因、补回归测试、严防掩盖症状。触发词：修 bug、报错、崩溃、线上问题、异常排查、回归修复。 all shared/skills/dev bugfix/SKILL.md dev development 多技术栈通用主开发工作流，覆盖新功能、PRD、页面、接口与全栈切片开发。严格执行先读后写、契约先行、分层验证与自审闭环。触发词：新功能、PRD、新需求、新页面、新接口、开发实现。 all shared/skills/dev development/SKILL.md dev discover 需求发现、商业验证、逐题盘问与微任务拆解。用于新产品立项、复杂功能调研、方案分歧澄清或需求拆解。触发词：产品调研、需求分析、竞品分析、值不值得做、盘问方案、拆解需求、PR/FAQ。 all shared/skills/dev discover/SKILL.md dev gate 研发全生命周期四阶段质量门禁：dor（开发前技术评审）、dod（提测前准入）、release（上线前 Go/Hold/No Go）、retro（迭代无指责复盘）。触发词：开发前评审、DoR、提测检查、DoD、上线前检查、迭代复盘。 all shared/skills/dev gate/SKILL.md dev orchestrate 多 Agent 编排与跨引擎委派协议（后端无关）：支持 Tier 2 单任务跨模型盲审/调研/隔离实现，以及 Tier 3 任务 DAG 并行开发与证据验收。适配原生子代理、Orca 与无头 CLI（Codex / DSH / Antigravity 等）。触发词：多 Agent、编排、并行开发、任务 DAG、派发 worker、交叉评审、"
   },
   {
     "title": "Skill Catalog",
@@ -1536,7 +1536,7 @@
     "category": "other",
     "anchor": "what-it-gives-you",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.md#what-it-gives-you",
-    "text": "One small entry point — a ≤50 line AGENTS.md plus flat skills loaded on demand. Deterministic gates — hooks block plaintext secrets, hand edited generated files, unexamined destructive DDL, and contract drift with exit 2. One source, 11 agents — Claude Code, Codex, Cursor, GitHub Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline, Windsurf, and Zed. 37 skills — ten orthogonal dev workflows, six domain packs, stack specific packs, enhancements, and plugins. AI first install — no command checklist. Give your agent one prompt; it fetches the template, installs, verifies, and fills the project facts. Zero runtime dependencies — Node 20+ built ins only."
+    "text": "One small entry point — a ≤50 line AGENTS.md plus flat skills loaded on demand. Deterministic gates — hooks block plaintext secrets, hand edited generated files, unexamined destructive DDL, and contract drift with exit 2. One source, 11 agents — Claude Code, Codex, Cursor, GitHub Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline, Windsurf, and Zed. 38 skills — ten orthogonal dev workflows, seven domain packs, stack specific packs, enhancements, and plugins. AI first install — no command checklist. Give your agent one prompt; it fetches the template, installs, verifies, and fills the project facts. Zero runtime dependencies — Node 20+ built ins only."
   },
   {
     "title": "Launch Kit",
@@ -1635,7 +1635,7 @@
     "category": "other",
     "anchor": "它提供什么",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#它提供什么",
-    "text": "一个很小的入口 ：≤50 行 AGENTS.md，Skills 按需加载。 确定性硬门禁 ：明文密钥、手改生成物、未豁免破坏性 DDL、契约漂移直接 exit 2。 一份源，11 个 Agent ：Claude Code、Codex、Cursor、GitHub Copilot、CodeBuddy、Trae、OpenCode、Gemini CLI、Cline、Windsurf、Zed。 37 个 Skill ：10 个正交 dev 工作流、6 个领域包、技术栈包、增强包与插件。 AI first 安装 ：不列命令清单。把一段提示词交给 AI，它自己拉取、安装、验证并填写项目事实。 零运行时依赖 ：只用 Node 20+ 内置模块。"
+    "text": "一个很小的入口 ：≤50 行 AGENTS.md，Skills 按需加载。 确定性硬门禁 ：明文密钥、手改生成物、未豁免破坏性 DDL、契约漂移直接 exit 2。 一份源，11 个 Agent ：Claude Code、Codex、Cursor、GitHub Copilot、CodeBuddy、Trae、OpenCode、Gemini CLI、Cline、Windsurf、Zed。 38 个 Skill ：10 个正交 dev 工作流、7 个领域包、技术栈包、增强包与插件。 AI first 安装 ：不列命令清单。把一段提示词交给 AI，它自己拉取、安装、验证并填写项目事实。 零运行时依赖 ：只用 Node 20+ 内置模块。"
   },
   {
     "title": "发布资料（中文）",

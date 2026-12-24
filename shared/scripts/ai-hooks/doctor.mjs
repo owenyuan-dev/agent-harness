@@ -6,7 +6,7 @@
  *   1. Node.js 版本（要求 >= 20）
  *   2. 根 AGENTS.md 与 .agents/stack-profile.json 完整性（无占位符残留）
  *   3. 一级 AAIF Skills 与旧版残留检测
- *   4. 四阶段确定性 Hooks 接线（.claude/settings.json / .codex/hooks.json）
+ *   4. 四阶段确定性 Hooks 接线（.claude/settings.json 与 .codex/hooks.json，含 Codex 结构校验）
  *   5. Adapter 一致性（sync-adapters.mjs）
  *   6. 规则防漂移巡检（check-ai-rules.mjs）与 .agents/.scaffold 状态
  *   7. Skill 软链有效性（.agents/skills、.claude/skills 的悬空链接）
@@ -28,6 +28,12 @@ const JSON_OUT = process.argv.includes('--json');
 
 const EXPECTED_CLAUDE_HOOKS = [
   { event: 'PreToolUse', script: 'scripts/ai-hooks/pre-tool-guard.mjs' },
+  { event: 'UserPromptSubmit', script: 'scripts/ai-hooks/scan-sensitive.mjs' },
+  { event: 'PostToolUse', script: 'scripts/ai-hooks/post-edit-check.mjs' },
+  { event: 'Stop', script: 'scripts/ai-hooks/stop-validate.mjs' },
+];
+
+const EXPECTED_CODEX_HOOKS = [
   { event: 'UserPromptSubmit', script: 'scripts/ai-hooks/scan-sensitive.mjs' },
   { event: 'PostToolUse', script: 'scripts/ai-hooks/post-edit-check.mjs' },
   { event: 'Stop', script: 'scripts/ai-hooks/stop-validate.mjs' },
@@ -188,6 +194,69 @@ function checkHooksWiring(profile) {
   return { id: 'hooks', status: 'pass', detail: '4 阶段确定性 Hooks 已全部接线并存在（PreToolUse / UserPromptSubmit / PostToolUse / Stop）' };
 }
 
+function checkCodexHooksWiring(profile) {
+  const tools = Array.isArray(profile?.tools) ? profile.tools : ['claude'];
+  if (profile?.hooksEnabled === false || !tools.includes('codex')) {
+    return { id: 'hooks-codex', status: 'pass', detail: '当前配置未启用 Codex Hooks（跳过检查）' };
+  }
+  const hooksPath = join(ROOT, '.codex', 'hooks.json');
+  if (!existsSync(hooksPath)) {
+    return { id: 'hooks-codex', status: 'warn', detail: '未找到 .codex/hooks.json（Codex Hooks 未接线）' };
+  }
+  let config;
+  try {
+    config = JSON.parse(readFileSync(hooksPath, 'utf-8'));
+  } catch (err) {
+    return { id: 'hooks-codex', status: 'fail', detail: `.codex/hooks.json JSON 解析失败：${err.message}` };
+  }
+
+  const allowedTopKeys = new Set(['description', 'hooks']);
+  const unknownKeys = Object.keys(config ?? {}).filter(k => !allowedTopKeys.has(k));
+  if (unknownKeys.length > 0) {
+    return {
+      id: 'hooks-codex',
+      status: 'fail',
+      detail: `.codex/hooks.json 顶层仅支持 description / hooks，发现非法字段: ${unknownKeys.join(', ')}`,
+    };
+  }
+  const events = config?.hooks;
+  if (!events || typeof events !== 'object' || Array.isArray(events)) {
+    return { id: 'hooks-codex', status: 'fail', detail: '.codex/hooks.json 缺少 hooks 事件对象' };
+  }
+
+  const missingHooks = [];
+  const missingScripts = [];
+  const badMatchers = [];
+  for (const req of EXPECTED_CODEX_HOOKS) {
+    const groups = events[req.event];
+    const wired = Array.isArray(groups) && groups.some(g =>
+      Array.isArray(g?.hooks) && g.hooks.some(h => typeof h?.command === 'string' && h.command.includes(req.script)),
+    );
+    if (!wired) missingHooks.push(req.event);
+    if (!existsSync(join(ROOT, req.script))) missingScripts.push(req.script);
+    if (Array.isArray(groups)) {
+      for (const group of groups) {
+        if (group?.matcher != null && typeof group.matcher !== 'string') badMatchers.push(req.event);
+      }
+    }
+  }
+
+  if (missingScripts.length > 0) {
+    return { id: 'hooks-codex', status: 'fail', detail: `Hook 脚本缺失: ${missingScripts.join(', ')}` };
+  }
+  if (badMatchers.length > 0) {
+    return {
+      id: 'hooks-codex',
+      status: 'fail',
+      detail: `.codex/hooks.json matcher 必须为正则字符串: ${badMatchers.join(', ')}`,
+    };
+  }
+  if (missingHooks.length > 0) {
+    return { id: 'hooks-codex', status: 'warn', detail: `.codex/hooks.json 缺少事件接线: ${missingHooks.join(', ')}` };
+  }
+  return { id: 'hooks-codex', status: 'pass', detail: 'Codex Hooks 结构合法且已接线（UserPromptSubmit / PostToolUse / Stop）' };
+}
+
 function checkProjectFacts() {
   const scaffold = existsSync(join(ROOT, '.agents', '.scaffold'));
   const overview = join(ROOT, '.agents', 'project', 'overview.md');
@@ -235,6 +304,7 @@ function main() {
   checks.push(checkSkillsLayout());
   checks.push(checkSkillLinks());
   checks.push(checkHooksWiring(profile));
+  checks.push(checkCodexHooksWiring(profile));
   checks.push(checkProjectFacts());
   checks.push(runSubCheck('sync-adapters', 'scripts/ai-hooks/sync-adapters.mjs', [], 'Adapter 一致性'));
   checks.push(runSubCheck('check-rules', 'scripts/check-ai-rules.mjs', [], '规则防漂移'));

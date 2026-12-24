@@ -67,7 +67,7 @@ llm
 - **一个很小的入口**：≤50 行 `AGENTS.md`，Skills 按需加载。
 - **确定性硬门禁**：明文密钥、手改生成物、未豁免破坏性 DDL、契约漂移直接 `exit 2`。
 - **一份源，11 个 Agent**：Claude Code、Codex、Cursor、GitHub Copilot、CodeBuddy、Trae、OpenCode、Gemini CLI、Cline、Windsurf、Zed。
-- **37 个 Skill**：10 个正交 `dev-*` 工作流、6 个领域包、技术栈包、增强包与插件。
+- **38 个 Skill**：10 个正交 `dev-*` 工作流、7 个领域包、技术栈包、增强包与插件。
 - **AI-first 安装**：不列命令清单。把一段提示词交给 AI，它自己拉取、安装、验证并填写项目事实。
 - **零运行时依赖**：只用 Node 20+ 内置模块。
 
@@ -114,7 +114,7 @@ AI 编程真正的瓶颈，不是模型，是 Harness。
 
 Agent Harness：
 · ≤50 行 AGENTS.md
-· 37 个一级平铺 Skills
+· 38 个一级平铺 Skills
 · 确定性硬门禁
 · 支持 11 个编程 Agent
 · 零运行时依赖
@@ -130,7 +130,7 @@ https://harness.owenyuan.dev/index.zh-CN.html
 
 模型已经够强，但上下文稀释、规则漂移、软提醒失效、自评偏差仍然是日常问题。
 
-Agent Harness 用一份精简 AGENTS.md、一级平铺 Skills 和确定性硬门禁解决这些问题，支持 11 个工具、37 个 Skill，零运行时依赖。
+Agent Harness 用一份精简 AGENTS.md、一级平铺 Skills 和确定性硬门禁解决这些问题，支持 11 个工具、38 个 Skill，零运行时依赖。
 
 最特别的是安装方式：不用记命令，把一段提示词交给 AI，它自己拉取仓库、安装、验证并填写项目事实。
 
