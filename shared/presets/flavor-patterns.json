@@ -46,25 +46,28 @@
         "deps": ["next", "react"],
         "files": []
       },
-      "generatedFiles": [".next/"]
+      "generatedFiles": [".next/", "next-env.d.ts"]
     },
     "backend-node": {
       "detect": {
         "deps": ["fastify", "@nestjs/core", "typescript"],
         "files": []
-      }
+      },
+      "migrationDirs": ["migrations/", "prisma/migrations/", "drizzle/"]
     },
     "backend-python": {
       "detect": {
         "deps": [],
         "files": ["pyproject.toml"]
-      }
+      },
+      "migrationDirs": ["alembic/versions/", "migrations/"]
     },
     "backend-java": {
       "detect": {
         "deps": [],
         "files": ["pom.xml"]
-      }
+      },
+      "migrationDirs": ["src/main/resources/db/migration/"]
     },
     "database": {
       "detect": {

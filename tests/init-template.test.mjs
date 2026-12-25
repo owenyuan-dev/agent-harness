@@ -43,7 +43,7 @@ test('profiles: minimal < standard < full and AGENTS.md renders exact flavor ski
 
       const agentsMd = fs.readFileSync(path.join(dirs[profile], 'AGENTS.md'), 'utf-8');
       assert.match(agentsMd, /\.agents\/stack-skills\.md/);
-      assert.ok(agentsMd.split('\\n').length <= 50, `AGENTS.md must be <=50 lines, got ${agentsMd.split('\\n').length}`);
+      assert.ok(agentsMd.split(/\r?\n/).length <= 50, `AGENTS.md must be <=50 lines, got ${agentsMd.split(/\r?\n/).length}`);
       const stackSkills = fs.readFileSync(path.join(dirs[profile], '.agents', 'stack-skills.md'), 'utf-8');
       assert.match(stackSkills, /\.agents\/skills\/nextjs-app-router-skill\/SKILL\.md/);
       assert.match(stackSkills, /\.agents\/skills\/nodejs-fastify-nestjs-skill\/SKILL\.md/);
@@ -248,7 +248,7 @@ test('non-Node root (pyproject.toml) renders direct node commands in AGENTS.md a
 
     assert.equal(fs.existsSync(path.join(dir, 'package.json')), false, 'should not create fake package.json in Python root');
     const agentsMd = fs.readFileSync(path.join(dir, 'AGENTS.md'), 'utf-8');
-    assert.ok(agentsMd.split('\\n').length <= 50, `non-Node AGENTS.md must be <=50 lines, got ${agentsMd.split('\\n').length}`);
+    assert.ok(agentsMd.split(/\r?\n/).length <= 50, `non-Node AGENTS.md must be <=50 lines, got ${agentsMd.split(/\r?\n/).length}`);
     assert.match(agentsMd, /node scripts\/ai-hooks\/setup-adapters\.mjs/);
     assert.match(agentsMd, /\.agents\/stack-skills\.md/);
     const stackSkills = fs.readFileSync(path.join(dir, '.agents', 'stack-skills.md'), 'utf-8');
@@ -397,5 +397,130 @@ test('--list-tools exposes every adapter and --no-ci skips the generated workflo
     assert.equal(fs.existsSync(path.join(dir, '.github', 'workflows', 'ai-harness.yml')), false);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('mother-repo-only generator scripts are never copied into generated projects', () => {
+  const dir = makeTmpDir('no-gen-scripts');
+  try {
+    const created = runInit(dir, ['--preset=frontend-web', '--profile=full', '--yes']);
+    assert.equal(created.status, 0, created.stderr);
+    for (const script of [
+      'install-global-skills.mjs',
+      'gen-docs-search.mjs',
+      'gen-extension-manifest.mjs',
+      'gen-skill-catalog.mjs',
+      'gen-tool-matrix.mjs',
+    ]) {
+      assert.equal(fs.existsSync(path.join(dir, 'scripts', script)), false, `${script} must not leak to target`);
+    }
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('--tools=codex enables codex hooks by default and respects --no-hooks without writing .claude/settings.json', () => {
+  const dirOn = makeTmpDir('codex-hooks-on');
+  const dirOff = makeTmpDir('codex-hooks-off');
+  try {
+    const rOn = runInit(dirOn, ['--preset=frontend-web', '--tools=codex', '--yes', '--setup']);
+    assert.equal(rOn.status, 0, rOn.stderr);
+    assert.equal(fs.existsSync(path.join(dirOn, '.codex', 'hooks.json')), true);
+    assert.equal(fs.existsSync(path.join(dirOn, '.claude', 'settings.json')), false);
+    const profOn = JSON.parse(fs.readFileSync(path.join(dirOn, '.agents', 'stack-profile.json'), 'utf-8'));
+    assert.equal(profOn.hooksEnabled, true);
+
+    const rOff = runInit(dirOff, ['--preset=frontend-web', '--tools=codex', '--no-hooks', '--yes', '--setup']);
+    assert.equal(rOff.status, 0, rOff.stderr);
+    assert.equal(fs.existsSync(path.join(dirOff, '.codex', 'hooks.json')), false);
+    const profOff = JSON.parse(fs.readFileSync(path.join(dirOff, '.agents', 'stack-profile.json'), 'utf-8'));
+    assert.equal(profOff.hooksEnabled, false);
+  } finally {
+    fs.rmSync(dirOn, { recursive: true, force: true });
+    fs.rmSync(dirOff, { recursive: true, force: true });
+  }
+});
+
+test('--upgrade prunes unmodified obsolete managed files from manifest while preserving customized ones', async () => {
+  const dir = makeTmpDir('manifest-prune');
+  try {
+    const r1 = runInit(dir, ['--preset=frontend-web', '--profile=standard', '--yes']);
+    assert.equal(r1.status, 0, r1.stderr);
+
+    // Inject two fake obsolete managed entries into old manifest: one unmodified, one modified locally
+    const manifestPath = path.join(dir, '.agents', '.template-manifest.json');
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+
+    const staleCleanRel = '.agents/skills/obsolete-clean/SKILL.md';
+    const staleDirtyRel = '.agents/skills/obsolete-dirty/SKILL.md';
+    fs.mkdirSync(path.join(dir, '.agents', 'skills', 'obsolete-clean'), { recursive: true });
+    fs.mkdirSync(path.join(dir, '.agents', 'skills', 'obsolete-dirty'), { recursive: true });
+    fs.writeFileSync(path.join(dir, staleCleanRel), '# old clean\n');
+    fs.writeFileSync(path.join(dir, staleDirtyRel), '# user edited\n');
+
+    const { createHash } = await import('node:crypto');
+    const cleanHash = createHash('sha256').update('# old clean\n').digest('hex');
+    manifest.files[staleCleanRel] = cleanHash;
+    manifest.files[staleDirtyRel] = '0000000000000000000000000000000000000000000000000000000000000000';
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
+
+    const r2 = runInit(dir, ['--upgrade', '--yes']);
+    assert.equal(r2.status, 0, r2.stderr);
+
+    assert.equal(fs.existsSync(path.join(dir, staleCleanRel)), false, 'unmodified obsolete file should be pruned');
+    assert.equal(fs.existsSync(path.join(dir, '.agents', 'skills', 'obsolete-clean')), false, 'empty parent dir should be removed');
+    assert.equal(fs.existsSync(path.join(dir, staleDirtyRel)), true, 'customized obsolete file must be preserved');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('--upgrade --diff reports removals safely, blocks symlink escape and non-canonical keys, and preserves --no-hooks', async () => {
+  const dir = makeTmpDir('prune-safety');
+  const outside = makeTmpDir('prune-outside');
+  try {
+    const r1 = runInit(dir, ['--preset=frontend-web', '--tools=codex', '--no-hooks', '--yes']);
+    assert.equal(r1.status, 0, r1.stderr);
+    assert.equal(fs.existsSync(path.join(dir, '.codex', 'hooks.json')), false);
+
+    // Prepare outside file behind an intermediate symlink directory inside target
+    const outsideSecret = path.join(outside, 'keep.txt');
+    fs.writeFileSync(outsideSecret, 'outside\n');
+    const symParent = path.join(dir, '.agents', 'skills', 'escaped-dir');
+    fs.symlinkSync(outside, symParent, 'dir');
+
+    const { createHash } = await import('node:crypto');
+    const manifestPath = path.join(dir, '.agents', '.template-manifest.json');
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf-8'));
+
+    // 1. Legit obsolete file for --diff preview
+    const legitObsolete = '.agents/skills/old-temp/SKILL.md';
+    fs.mkdirSync(path.join(dir, '.agents', 'skills', 'old-temp'), { recursive: true });
+    fs.writeFileSync(path.join(dir, legitObsolete), '# temp\n');
+    manifest.files[legitObsolete] = createHash('sha256').update('# temp\n').digest('hex');
+
+    // 2. Non-canonical key pointing at active managed AGENTS.md
+    manifest.files['./AGENTS.md'] = createHash('sha256').update(fs.readFileSync(path.join(dir, 'AGENTS.md'))).digest('hex');
+
+    // 3. Intermediate symlink escape target
+    manifest.files['.agents/skills/escaped-dir/keep.txt'] = createHash('sha256').update('outside\n').digest('hex');
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
+
+    // --diff reports - removal without modifying disk
+    const diffRes = runInit(dir, ['--upgrade', '--diff', '--yes']);
+    assert.equal(diffRes.status, 0, diffRes.stderr);
+    assert.match(diffRes.stdout, /- \.agents\/skills\/old-temp\/SKILL\.md/);
+    assert.equal(fs.existsSync(path.join(dir, legitObsolete)), true, '--diff must not delete files');
+
+    // Real upgrade prunes legit obsolete, protects AGENTS.md & outside file, and keeps hooksEnabled=false
+    const upRes = runInit(dir, ['--upgrade', '--yes']);
+    assert.equal(upRes.status, 0, upRes.stderr);
+    assert.equal(fs.existsSync(path.join(dir, legitObsolete)), false);
+    assert.equal(fs.existsSync(path.join(dir, 'AGENTS.md')), true, 'non-canonical key must not delete active AGENTS.md');
+    assert.equal(fs.existsSync(outsideSecret), true, 'symlink escape must not delete outside files');
+    assert.equal(fs.existsSync(path.join(dir, '.codex', 'hooks.json')), false, '--upgrade must preserve hooksEnabled=false');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(outside, { recursive: true, force: true });
   }
 });

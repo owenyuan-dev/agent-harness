@@ -15,7 +15,10 @@
  */
 
 import process from 'node:process';
-import { recordEvent } from './lib/metrics.mjs';
+import { recordEvent, resolveHookRoot } from './lib/metrics.mjs';
+
+const CWD_ARG = process.argv.find(a => a.startsWith('--cwd='))?.slice('--cwd='.length);
+const ROOT = resolveHookRoot(import.meta.url, CWD_ARG, 2);
 
 function readStdin() {
   return new Promise((resolve) => {
@@ -82,7 +85,7 @@ const BASH_BLOCK_RULES = [
 ];
 
 function block(rule, detail) {
-  recordEvent({ hook: 'PreToolUse', level: 'block', rule, detail: (detail || '').slice(0, 200) });
+  recordEvent({ hook: 'PreToolUse', level: 'block', rule, detail: (detail || '').slice(0, 200), root: ROOT });
   console.error(`\n⛔ AI Hook [PreToolUse] 已阻断（${rule}）。`);
   if (detail) console.error(`  目标：${detail}`);
   console.error('该高危操作须由人工确认并手动执行；禁止 AI 绕过安全红线。');

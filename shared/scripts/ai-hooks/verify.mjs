@@ -12,18 +12,21 @@
  *   node scripts/ai-hooks/verify.mjs --warn-only
  */
 import { spawnSync } from 'node:child_process';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { resolveHookRoot } from './lib/metrics.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CWD_ARG = process.argv.find(a => a.startsWith('--cwd='))?.slice('--cwd='.length);
-const ROOT = CWD_ARG ? resolve(CWD_ARG) : resolve(join(__dirname, '..', '..'));
+const ROOT = resolveHookRoot(import.meta.url, CWD_ARG, 2);
 const FORWARDED = process.argv.slice(2).filter(a => !a.startsWith('--cwd='));
+const HAS_MODE = FORWARDED.some(a => a === '--all' || a === '--changed' || a.startsWith('--file='));
+const ARGS = HAS_MODE ? FORWARDED : ['--changed', ...FORWARDED];
 const CHECKER = join(__dirname, 'post-edit-check.mjs');
 
-const result = spawnSync(process.execPath, [CHECKER, `--cwd=${ROOT}`, ...FORWARDED], {
-  stdio: 'inherit',
+const result = spawnSync(process.execPath, [CHECKER, `--cwd=${ROOT}`, ...ARGS], {
+  stdio: ['ignore', 'inherit', 'inherit'],
 });
 
 if (result.error) {

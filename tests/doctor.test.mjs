@@ -93,3 +93,68 @@ test('doctor flags dangling skill symlinks and counts valid ones', () => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('doctor validates codex hooks, flags orphan skill overrides, and check-ai-rules catches missing npm run scripts', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-doctor-codex-'));
+  try {
+    execFileSync(
+      process.execPath,
+      [INIT_SCRIPT, dir, '--preset=frontend-web', '--tools=codex', '--yes', '--setup'],
+      { cwd: ROOT, stdio: 'pipe' },
+    );
+
+    // Add one valid override and one orphan override
+    const overridesDir = path.join(dir, '.agents', 'overrides');
+    fs.mkdirSync(overridesDir, { recursive: true });
+    fs.writeFileSync(path.join(overridesDir, 'dev-development.md'), '- keep clean\n');
+    fs.writeFileSync(path.join(overridesDir, 'nonexistent-skill.md'), '- orphan\n');
+
+    const doctor = path.join(dir, 'scripts', 'ai-hooks', 'doctor.mjs');
+    const res = spawnSync(process.execPath, [doctor, '--json'], { cwd: dir, encoding: 'utf-8' });
+    assert.equal(res.status, 0, res.stderr);
+    const report = JSON.parse(res.stdout);
+    const byId = new Map(report.checks.map(c => [c.id, c]));
+    assert.equal(byId.get('hooks-codex')?.status, 'pass');
+    assert.equal(byId.get('skill-overrides')?.status, 'warn');
+    assert.match(byId.get('skill-overrides').detail, /nonexistent-skill/);
+
+    // Remove .scaffold and add a broken `npm run missing:cmd` into .agents/project/conventions.md
+    fs.rmSync(path.join(dir, '.agents', '.scaffold'), { force: true });
+    fs.writeFileSync(path.join(dir, '.agents', 'project', 'overview.md'), '# Overview\n');
+    fs.writeFileSync(path.join(dir, '.agents', 'project', 'testing-env.md'), '# Testing\n');
+    fs.writeFileSync(path.join(dir, '.agents', 'project', 'conventions.md'), 'Run `npm run definitely-missing-script` before commit.\n');
+
+    const rulesCheck = spawnSync(
+      process.execPath,
+      [path.join(dir, 'scripts', 'check-ai-rules.mjs'), `--cwd=${dir}`],
+      { cwd: dir, encoding: 'utf-8' },
+    );
+    assert.equal(rulesCheck.status, 1, 'check-ai-rules should fail on missing npm run script outside scaffold mode');
+    assert.match(rulesCheck.stderr, /definitely-missing-script/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('minimal profile passes check-ai-rules cleanly after removing .agents/.scaffold', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-minimal-rules-'));
+  try {
+    execFileSync(
+      process.execPath,
+      [INIT_SCRIPT, dir, '--preset=frontend-web', '--profile=minimal', '--yes', '--setup'],
+      { cwd: ROOT, stdio: 'pipe' },
+    );
+    fs.rmSync(path.join(dir, '.agents', '.scaffold'), { force: true });
+    fs.writeFileSync(path.join(dir, '.agents', 'project', 'overview.md'), '# Minimal Project\n');
+    fs.writeFileSync(path.join(dir, '.agents', 'project', 'conventions.md'), '# Conventions\n');
+
+    const rulesCheck = spawnSync(
+      process.execPath,
+      [path.join(dir, 'scripts', 'check-ai-rules.mjs'), `--cwd=${dir}`],
+      { cwd: dir, encoding: 'utf-8' },
+    );
+    assert.equal(rulesCheck.status, 0, `minimal check-ai-rules failed: ${rulesCheck.stderr}\n${rulesCheck.stdout}`);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

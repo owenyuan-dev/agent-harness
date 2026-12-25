@@ -145,11 +145,76 @@ export function createFileOps(context) {
     if (managed) recordManaged(dst, src);
   }
 
+  function pruneRemovedManagedFiles() {
+    const removed = [];
+    const preserved = [];
+    if (!upgrade || !oldManifest?.files || typeof oldManifest.files !== 'object') {
+      return { removed, preserved };
+    }
+    const targetAbs = path.resolve(target);
+    let realTarget;
+    try {
+      realTarget = fs.realpathSync(targetAbs);
+    } catch {
+      return { removed, preserved };
+    }
+    const realAgents = path.join(realTarget, '.agents');
+    const isInsideRealTarget = (p) => p === realTarget || p.startsWith(realTarget + path.sep);
+
+    for (const [rawRel, oldHash] of Object.entries(oldManifest.files)) {
+      const candidate = String(rawRel).replace(/\\/g, '/');
+      const abs = path.resolve(targetAbs, candidate);
+      if (!abs.startsWith(targetAbs + path.sep)) continue;
+      const normRel = path.relative(targetAbs, abs).split(path.sep).join('/');
+      if (!normRel || normRel === '..' || normRel.startsWith('../')) continue;
+      if (managedFiles.has(normRel)) continue;
+      if (!fs.existsSync(abs)) continue;
+      try {
+        if (fs.lstatSync(abs).isSymbolicLink() || !fs.statSync(abs).isFile()) continue;
+        const realDir = fs.realpathSync(path.dirname(abs));
+        if (!isInsideRealTarget(realDir)) {
+          console.warn(`  ⚠ 跳过越界符号链接目录内的文件: ${normRel}`);
+          continue;
+        }
+      } catch {
+        continue;
+      }
+      const currentHash = sha256File(abs);
+      if (currentHash !== oldHash && !force) {
+        console.log(`  ⚠ 上游已移除但本地已自定义，保留: ${normRel}`);
+        preserved.push(normRel);
+        continue;
+      }
+      console.log(`  清理已废弃托管文件: ${normRel}`);
+      removed.push(normRel);
+      if (!dryRun) {
+        fs.rmSync(abs, { force: true });
+        let dir = path.dirname(abs);
+        while (dir.startsWith(targetAbs + path.sep) && dir !== targetAbs) {
+          try {
+            const realDir = fs.realpathSync(dir);
+            if (!isInsideRealTarget(realDir) || realDir === realTarget || realDir === realAgents) break;
+            if (fs.readdirSync(realDir).length === 0) {
+              fs.rmdirSync(realDir);
+              dir = path.dirname(dir);
+            } else {
+              break;
+            }
+          } catch {
+            break;
+          }
+        }
+      }
+    }
+    return { removed, preserved };
+  }
+
   return {
     ensureDir,
     sha256: sha256File,
     writeTemplateManifest,
     writeManagedText,
     copyEntry,
+    pruneRemovedManagedFiles,
   };
 }

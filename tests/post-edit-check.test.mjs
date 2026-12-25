@@ -283,3 +283,119 @@ test('ignores Python .venv, __pycache__, and pytest test files for secret scanni
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('scans single edited file from PostToolUse stdin and writes metrics to --cwd root', () => {
+  const dir = setupGitFixture();
+  try {
+    fs.mkdirSync(path.join(dir, 'app'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'app', 'bad.ts'), 'export const bad = (1 as any);\n');
+    fs.writeFileSync(path.join(dir, 'app', 'clean.ts'), 'export const ok: number = 1;\n');
+
+    // Editing clean.ts via PostToolUse stdin must NOT re-scan app/bad.ts
+    const cleanRes = spawnSync(
+      process.execPath,
+      [path.join(dir, 'scripts', 'ai-hooks', 'post-edit-check.mjs'), `--cwd=${dir}`],
+      {
+        cwd: dir,
+        encoding: 'utf-8',
+        input: JSON.stringify({ tool_input: { file_path: path.join(dir, 'app', 'clean.ts') } }),
+      },
+    );
+    assert.equal(cleanRes.status, 0, cleanRes.stderr);
+    assert.doesNotMatch(cleanRes.stderr, /as any/);
+
+    // Editing app/bad.ts via PostToolUse stdin catches `as any` in root app/ dir and logs into target root
+    const badRes = spawnSync(
+      process.execPath,
+      [path.join(dir, 'scripts', 'ai-hooks', 'post-edit-check.mjs'), `--cwd=${dir}`],
+      {
+        cwd: dir,
+        encoding: 'utf-8',
+        input: JSON.stringify({ tool_input: { file_path: path.join(dir, 'app', 'bad.ts') } }),
+      },
+    );
+    assert.equal(badRes.status, 0, badRes.stderr);
+    assert.match(badRes.stderr, /as any/);
+
+    const targetLog = path.join(dir, '.agents', 'metrics', 'ai-events.log');
+    assert.ok(fs.existsSync(targetLog), 'metrics should be written into --cwd target directory');
+    const lines = fs.readFileSync(targetLog, 'utf-8').trim().split('\n').map(l => JSON.parse(l));
+    assert.equal(lines.length, 1);
+    assert.equal(lines[0].file, 'app/bad.ts');
+    assert.equal(fs.existsSync(path.join(ROOT, 'shared', '.agents', 'metrics', 'ai-events.log')), false);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('stop-validate logs routine reminders as info and warns on early-stage active changes', () => {
+  const dir = setupGitFixture();
+  try {
+    fs.mkdirSync(path.join(dir, 'src'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'src', 'feature.ts'), 'export const x = 1;\n');
+    const changeDir = path.join(dir, '.agents', 'changes', 'early-feat');
+    fs.mkdirSync(changeDir, { recursive: true });
+    fs.writeFileSync(path.join(changeDir, 'state.json'), JSON.stringify({ slug: 'early-feat', stage: 'discover', risk: 'normal' }));
+
+    const stopRes = spawnSync(
+      process.execPath,
+      [path.join(dir, 'scripts', 'ai-hooks', 'stop-validate.mjs'), `--cwd=${dir}`],
+      { cwd: dir, encoding: 'utf-8' },
+    );
+    assert.equal(stopRes.status, 0, stopRes.stderr);
+    assert.match(stopRes.stderr, /Workflow.*early-feat\(discover\)/);
+
+    const logFile = path.join(dir, '.agents', 'metrics', 'ai-events.log');
+    const events = fs.readFileSync(logFile, 'utf-8').trim().split('\n').map(l => JSON.parse(l));
+    const reviewEvent = events.find(e => e.rule === 'dev-review 自审');
+    const fiveItemsEvent = events.find(e => e.rule === '输出五项齐全');
+    const workflowEvent = events.find(e => e.rule === 'Workflow 阶段提醒');
+    assert.equal(reviewEvent?.level, 'info');
+    assert.equal(fiveItemsEvent?.level, 'info');
+    assert.equal(workflowEvent?.level, 'warning');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('handles --file=, --changed, and ignores out-of-root PostToolUse stdin paths without fallback noise', () => {
+  const dir = setupGitFixture();
+  try {
+    fs.mkdirSync(path.join(dir, 'app'), { recursive: true });
+    fs.writeFileSync(path.join(dir, 'app', 'bad.ts'), 'export const bad = (1 as any);\n');
+    fs.writeFileSync(path.join(dir, 'app', 'good.ts'), 'export const good = 1;\n');
+
+    // Out-of-root file_path in stdin must NOT fall back to scanning dirty app/bad.ts
+    const outsideRes = spawnSync(
+      process.execPath,
+      [path.join(dir, 'scripts', 'ai-hooks', 'post-edit-check.mjs'), `--cwd=${dir}`],
+      {
+        cwd: dir,
+        encoding: 'utf-8',
+        input: JSON.stringify({ tool_input: { file_path: '/tmp/outside-repo-file.ts' } }),
+      },
+    );
+    assert.equal(outsideRes.status, 0, outsideRes.stderr);
+    assert.doesNotMatch(outsideRes.stderr, /as any/);
+
+    // --file= targets only good.ts (clean)
+    const fileGood = runPostEdit(dir, ['--file=app/good.ts']);
+    assert.equal(fileGood.status, 0, fileGood.stderr);
+    assert.doesNotMatch(fileGood.stderr, /as any/);
+
+    // --changed explicitly scans all dirty files even if stdin is piped
+    const changedRes = spawnSync(
+      process.execPath,
+      [path.join(dir, 'scripts', 'ai-hooks', 'post-edit-check.mjs'), `--cwd=${dir}`, '--changed'],
+      {
+        cwd: dir,
+        encoding: 'utf-8',
+        input: JSON.stringify({ tool_input: { file_path: path.join(dir, 'app', 'good.ts') } }),
+      },
+    );
+    assert.equal(changedRes.status, 0, changedRes.stderr);
+    assert.match(changedRes.stderr, /as any/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

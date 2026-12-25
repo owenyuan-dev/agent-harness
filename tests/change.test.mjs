@@ -161,3 +161,127 @@ The system SHALL support token rotation.
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('change state machine enforces stage gates, high-risk review evidence, and feeds ROI cycle metrics', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-change-state-'));
+  try {
+    fs.mkdirSync(path.join(dir, '.agents', 'changes'), { recursive: true });
+    const created = runChange(dir, ['new', 'billing-mig', '--risk=high', '--tier=2']);
+    assert.equal(created.status, 0, created.stderr);
+
+    const changeDir = path.join(dir, '.agents', 'changes', 'billing-mig');
+    assert.ok(fs.existsSync(path.join(changeDir, 'state.json')));
+
+    const st0 = runChange(dir, ['status', '--json']);
+    assert.equal(st0.status, 0, st0.stderr);
+    const parsed0 = JSON.parse(st0.stdout);
+    assert.equal(parsed0.changes[0].stage, 'discover');
+    assert.equal(parsed0.changes[0].risk, 'high');
+    assert.equal(parsed0.changes[0].tier, 2);
+
+    // Advancing to dor before filling proposal/tasks must fail
+    const blockedDor = runChange(dir, ['advance', 'billing-mig', '--to=dor']);
+    assert.equal(blockedDor.status, 2);
+
+    fs.writeFileSync(path.join(changeDir, 'proposal.md'), `# billing-mig
+
+## 背景
+需要升级账单模型。
+
+## 目标
+支持幂等扣费与回滚。
+
+## 不做（No-Go）
+不改动历史已结算订单。
+
+## 风险
+High Risk：计费主链路。
+`);
+    fs.writeFileSync(path.join(changeDir, 'tasks.md'), `# billing-mig
+
+## 任务
+- [x] 新增幂等键与回滚脚本
+  Verify: \`npm test\`
+
+## 验收
+- [x] 并发重试零重复扣费
+  Verify: \`npm test\`
+`);
+
+    assert.equal(runChange(dir, ['advance', 'billing-mig', '--to=dor']).status, 0);
+    assert.equal(runChange(dir, ['advance', 'billing-mig', '--to=implement']).status, 0);
+    assert.equal(runChange(dir, ['advance', 'billing-mig', '--to=verify', '--evidence=npm test pass']).status, 0);
+
+    // High-risk change cannot jump straight to dod without review gate or evidence
+    const blockedDod = runChange(dir, ['advance', 'billing-mig', '--to=dod']);
+    assert.equal(blockedDod.status, 2);
+
+    assert.equal(runChange(dir, ['advance', 'billing-mig', '--to=review', '--evidence=diff-reviewer: 0 critical']).status, 0);
+    assert.equal(runChange(dir, ['advance', 'billing-mig', '--to=dod']).status, 0);
+    assert.equal(runChange(dir, ['archive', 'billing-mig']).status, 0);
+
+    // ROI report picks up archived change cycle time and excludes info reminders from interceptionRate
+    const metricsDir = path.join(dir, '.agents', 'metrics');
+    fs.mkdirSync(metricsDir, { recursive: true });
+    const month = new Date().toISOString().slice(0, 7);
+    const nowIso = new Date().toISOString();
+    fs.writeFileSync(
+      path.join(metricsDir, 'ai-events.log'),
+      [
+        JSON.stringify({ ts: nowIso, hook: 'PostToolUse', level: 'block', rule: '敏感信息' }),
+        JSON.stringify({ ts: nowIso, hook: 'PostToolUse', level: 'warning', rule: 'as-any' }),
+        JSON.stringify({ ts: nowIso, hook: 'Stop', level: 'info', rule: '输出五项齐全' }),
+      ].join('\n') + '\n',
+    );
+    const roiRes = spawnSync(
+      process.execPath,
+      [path.join(ROOT, 'shared', 'scripts', 'ai-roi-report.mjs'), `--cwd=${dir}`, `--month=${month}`, '--json'],
+      { cwd: ROOT, encoding: 'utf-8' },
+    );
+    assert.equal(roiRes.status, 0, roiRes.stderr);
+    const roi = JSON.parse(roiRes.stdout);
+    assert.equal(roi.gates.blocks, 1);
+    assert.equal(roi.gates.warnings, 1);
+    assert.equal(roi.gates.infoReminders, 1);
+    assert.equal(roi.gates.interceptionRate, 0.5);
+    assert.equal(roi.changes.count, 1);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('change supports legacy changes without state.json, validates invalid state, and keeps active state clean on archive collision', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-change-edge-'));
+  try {
+    const legacyDir = path.join(dir, '.agents', 'changes', 'legacy-item');
+    fs.mkdirSync(legacyDir, { recursive: true });
+    fs.writeFileSync(path.join(legacyDir, 'proposal.md'), '# legacy\n\n## 背景\nA\n## 目标\nB\n## 不做（No-Go）\nC\n## 风险\nD\n');
+    fs.writeFileSync(path.join(legacyDir, 'tasks.md'), '# legacy\n\n## 任务\n- [x] done\n  Verify: `npm test`\n## 验收\n- [x] ok\n  Verify: `npm test`\n');
+
+    // Legacy change without state.json works cleanly
+    assert.equal(runChange(dir, ['status', 'legacy-item', '--json']).status, 0);
+    assert.equal(runChange(dir, ['validate', 'legacy-item']).status, 0);
+    assert.equal(runChange(dir, ['archive', 'legacy-item']).status, 0);
+
+    // Archive collision must NOT corrupt active state.json into stage="archived"
+    assert.equal(runChange(dir, ['new', 'dup-item']).status, 0);
+    const dupDir = path.join(dir, '.agents', 'changes', 'dup-item');
+    fs.writeFileSync(path.join(dupDir, 'proposal.md'), '# dup\n\n## 背景\nA\n## 目标\nB\n## 不做（No-Go）\nC\n## 风险\nD\n');
+    fs.writeFileSync(path.join(dupDir, 'tasks.md'), '# dup\n\n## 任务\n- [x] done\n  Verify: `npm test`\n## 验收\n- [x] ok\n  Verify: `npm test`\n');
+    const date = new Date().toISOString().slice(0, 10);
+    fs.mkdirSync(path.join(dir, '.agents', 'changes', 'archive', `${date}_dup-item`), { recursive: true });
+
+    const collision = runChange(dir, ['archive', 'dup-item', '--json']);
+    assert.equal(collision.status, 2);
+    assert.equal(JSON.parse(collision.stdout).ok, false);
+    const stateAfter = JSON.parse(fs.readFileSync(path.join(dupDir, 'state.json'), 'utf-8'));
+    assert.equal(stateAfter.stage, 'discover', 'archive collision must not mutate active state.json');
+
+    // Active change with stage="archived" must fail validation
+    stateAfter.stage = 'archived';
+    fs.writeFileSync(path.join(dupDir, 'state.json'), JSON.stringify(stateAfter));
+    assert.equal(runChange(dir, ['validate', 'dup-item']).status, 2);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

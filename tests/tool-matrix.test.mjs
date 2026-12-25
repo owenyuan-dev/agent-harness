@@ -28,5 +28,7 @@ test('tool matrix docs are in sync with the adapter registry', () => {
       assert.ok(content.includes(`| ${label} |`), `${file} missing ${label}`);
     }
     assert.ok(content.includes('`.codex/agents/*.toml`'), `${file} missing codex toml agents column`);
+    assert.ok(content.includes('`.claude/settings.json`'), `${file} missing claude hooks column`);
+    assert.ok(content.includes('`.codex/hooks.json`'), `${file} missing codex hooks column`);
   }
 });

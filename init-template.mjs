@@ -70,7 +70,7 @@ const FILE_OPS = createFileOps({
   oldManifest: OLD_MANIFEST,
   managedFiles: MANAGED_FILES,
 });
-const { ensureDir, sha256, writeTemplateManifest, writeManagedText, copyEntry } = FILE_OPS;
+const { ensureDir, sha256, writeTemplateManifest, writeManagedText, copyEntry, pruneRemovedManagedFiles } = FILE_OPS;
 const CONTENT = createInstallContent({
   root: ROOT,
   target: TARGET,
@@ -327,7 +327,7 @@ jobs:
   writeManagedText(workflowPath, content);
 }
 
-function printDiff() {
+function printDiff(pruneReport = { removed: [], preserved: [] }) {
   const rows = [...MANAGED_FILES.entries()].map(([rel, expected]) => {
     const abs = path.join(TARGET, rel);
     let status = 'add';
@@ -339,9 +339,13 @@ function printDiff() {
       }
     }
     return { path: rel, status };
-  }).sort((a, b) => a.path.localeCompare(b.path));
+  });
+  for (const rel of pruneReport.removed || []) {
+    rows.push({ path: rel, status: 'remove' });
+  }
+  rows.sort((a, b) => a.path.localeCompare(b.path));
 
-  const summary = { add: 0, update: 0, same: 0 };
+  const summary = { add: 0, update: 0, same: 0, remove: 0 };
   for (const row of rows) summary[row.status]++;
 
   if (JSON_OUT) {
@@ -350,10 +354,10 @@ function printDiff() {
   }
   console.log('=== Diff（dry-run，未写盘）===');
   for (const row of rows) {
-    const marker = row.status === 'add' ? '+' : row.status === 'update' ? '~' : '=';
+    const marker = row.status === 'add' ? '+' : row.status === 'update' ? '~' : row.status === 'remove' ? '-' : '=';
     console.log(`  ${marker} ${row.path}`);
   }
-  console.log(`合计 ${rows.length}: add ${summary.add}, update ${summary.update}, same ${summary.same}`);
+  console.log(`合计 ${rows.length}: add ${summary.add}, update ${summary.update}, same ${summary.same}${summary.remove ? `, remove ${summary.remove}` : ''}`);
 }
 
 function writeStackProfile(flavors, enhancements, plugins, meta = {}, opts = {}) {
@@ -516,7 +520,7 @@ async function main() {
   --tools=<a,b,...>          派生工具：${['claude', ...Object.keys(ADAPTER_REGISTRY).filter(t => t !== 'claude')].map(t => t === 'claude' ? 'claude（默认）' : t).join(', ')}
   --plugin=<a,b,...>         可选插件：jira, github-issues（见 --list-plugins）
   --enhancement=<a,...>      可选增强：multi-project-config, i18n, theme, seo, ai-safety
-  --hooks / --no-hooks       自动无损合并 .claude/settings.json 四阶段 Hooks（claude 默认开启）
+  --hooks / --no-hooks       自动接线内置确定性 Hooks（claude / codex 默认开启）
   --git-hooks                写入 .githooks/pre-commit（需配合 git config core.hooksPath .githooks）
   --setup                    初始化后立即执行 setup-adapters 生成各端入口
   --upgrade                  升级已有项目（保留 project / memory / changes / 自定义配置）
@@ -637,7 +641,14 @@ async function main() {
     tools = ['claude'];
   }
 
-  const hooksEnabled = FORCE_HOOKS || (!NO_HOOKS && tools.includes('claude'));
+  const defaultHooksEnabled = tools.some(t => Boolean(ADAPTER_REGISTRY[t]?.hooksConfig));
+  const hooksEnabled = FORCE_HOOKS
+    ? true
+    : NO_HOOKS
+      ? false
+      : (UPGRADE && prevProfile?.hooksEnabled !== undefined)
+        ? Boolean(prevProfile.hooksEnabled)
+        : defaultHooksEnabled;
 
   console.log('═════════════════════════════════════════════════════');
   console.log(' Multi-Stack Harness Generator (AAIF AGENTS.md + dev-*)');
@@ -777,18 +788,23 @@ async function main() {
   }
 
   if (PRUNE_LEGACY) pruneLegacyAssets();
-  copyShared(profile, tools, flavors, plugins, enhancements);
+  copyShared(profile, tools, flavors, plugins, enhancements, { hooksEnabled });
   for (const f of flavors) copyFlavor(f, profile, tools);
   for (const e of enhancements) copyEnhancement(e);
   for (const p of plugins) copyPlugin(p);
-  if (hooksEnabled) wireClaudeHooks();
+  const shouldWireClaudeHooks = hooksEnabled && (
+    tools.includes('claude') ||
+    (FORCE_HOOKS && !tools.some(t => Boolean(ADAPTER_REGISTRY[t]?.hooksConfig)))
+  );
+  if (shouldWireClaudeHooks) wireClaudeHooks();
   if (ENABLE_GIT_HOOKS) wireGitPreCommitHook();
+  mergePackageJson(flavors, enhancements);
+  writeProjectCiWorkflow();
+  const pruneReport = pruneRemovedManagedFiles();
   writeTemplateManifest(PKG);
   writeStackProfile(flavors, enhancements, plugins, meta, { profile, tools, hooksEnabled, prevProfile });
   writeTemplateVersion(flavors, enhancements, plugins, meta, { profile, tools });
   writeScaffoldMarker();
-  mergePackageJson(flavors, enhancements);
-  writeProjectCiWorkflow();
 
   if (UPGRADE && fs.existsSync(path.join(TARGET, '.agents', 'project', 'project-overview.md'))) {
     console.log('\n  ℹ 检测到旧版 `.agents/project/project-overview.md`：已安全保留。建议将有效事实整合到新 4 份文件（overview.md / conventions.md / testing-env.md / task-system.md）后再清理旧 project 骨架文件。');
@@ -805,7 +821,7 @@ async function main() {
   if (!DRY_RUN) runSelfChecks();
 
   if (DIFF) {
-    printDiff();
+    printDiff(pruneReport);
     if (!JSON_OUT) console.log('\n✓ Diff 完成（dry-run，未写盘）');
     rl.close();
     return;
@@ -824,6 +840,7 @@ async function main() {
       dryRun: DRY_RUN,
       upgrade: UPGRADE,
       managedFiles: MANAGED_FILES.size,
+      prunedFiles: pruneReport.removed.length,
     });
   } else {
     console.log('\n✓ 初始化完成（主入口：AGENTS.md，命令族：dev-*）');

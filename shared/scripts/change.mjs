@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 /**
- * change.mjs — 轻量变更单生命周期（new / validate / archive / list）
+ * change.mjs — 轻量变更单状态机生命周期（new / status / advance / validate / archive / list）
  *
- * 变更目录：.agents/changes/<slug>/{proposal.md,tasks.md}
+ * 变更目录：.agents/changes/<slug>/{proposal.md,tasks.md,state.json}
  * 归档目录：.agents/changes/archive/YYYY-MM-DD_<slug>/
  *
+ * 阶段流转：discover → dor → implement → verify → review → dod → archived
+ *
  * 用法：
- *   node scripts/change.mjs new <slug>
- *   node scripts/change.mjs new <slug> --full   # 追加 design.md + specs/
+ *   node scripts/change.mjs new <slug> [--full] [--risk=normal|high] [--tier=0|1|2|3]
+ *   node scripts/change.mjs status [<slug>] [--json]
+ *   node scripts/change.mjs advance <slug> --to=<stage> [--note=<text>] [--evidence=<text>] [--force]
  *   node scripts/change.mjs validate [<slug>|--all] [--json]
  *   node scripts/change.mjs archive <slug>
  *   node scripts/change.mjs list [--json]
@@ -28,12 +31,34 @@ const ROOT = CWD_ARG
 const CHANGES_DIR = path.join(ROOT, '.agents', 'changes');
 const ARCHIVE_DIR = path.join(CHANGES_DIR, 'archive');
 const JSON_OUT = process.argv.includes('--json');
-const ARGS = process.argv.slice(2).filter(a => a !== '--json' && !a.startsWith('--cwd='));
-const COMMAND = ARGS[0];
-const SLUG = ARGS[1];
-const FULL = ARGS.includes('--full');
+const RAW_ARGS = process.argv.slice(2).filter(a => a !== '--json' && !a.startsWith('--cwd='));
+const COMMAND = RAW_ARGS[0];
+const POSITIONAL = RAW_ARGS.slice(1).filter(a => !a.startsWith('--'));
+const SLUG = POSITIONAL[0];
+const FULL = RAW_ARGS.includes('--full');
+const FORCE = RAW_ARGS.includes('--force');
+
+function getFlagValue(name) {
+  const prefix = `--${name}=`;
+  const found = RAW_ARGS.find(a => a.startsWith(prefix));
+  return found ? found.slice(prefix.length) : null;
+}
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const STAGES = ['discover', 'dor', 'implement', 'verify', 'review', 'dod', 'archived'];
+const ACTIVE_STAGES = new Set(STAGES.slice(0, -1));
+const VALID_RISKS = new Set(['normal', 'high']);
+
+const NEXT_STAGE_HINT = {
+  discover: '补齐 proposal.md / tasks.md，然后执行 dev-gate (dor) 并推进 --to=dor',
+  dor: '确认 DoR 通过后推进 --to=implement，按 dev-development / dev-orchestrate 执行切片',
+  implement: '完成切片并实跑验证后推进 --to=verify（含 dev-test）',
+  verify: '按 dev-review 委派独立盲审，清零 [CRITICAL] 后推进 --to=review',
+  review: '勾选全部 tasks.md 并过 dev-gate (dod) 后推进 --to=dod',
+  dod: '全部任务完成后执行 ai:change:archive <slug> 并沉淀非平凡经验到 .agents/memory/MEMORY.md',
+  archived: '已归档',
+};
+
 const REQUIRED_PROPOSAL_SECTIONS = [
   ['## 背景', /^##\s+(?:\d+[.)]\s*)?背景/m],
   ['## 目标', /^##\s+(?:\d+[.)]\s*)?(?:目标|背景与目标)/m],
@@ -41,8 +66,12 @@ const REQUIRED_PROPOSAL_SECTIONS = [
   ['## 风险', /^##\s+(?:\d+[.)]\s*)?风险/m],
 ];
 
-function fail(message, code = 2) {
-  console.error(`✗ ${message}`);
+function fail(message, code = 2, extra = {}) {
+  if (JSON_OUT) {
+    console.log(JSON.stringify({ ok: false, error: message, ...extra }, null, 2));
+  } else {
+    console.error(`✗ ${message}`);
+  }
   process.exit(code);
 }
 
@@ -73,22 +102,73 @@ function readIfExists(file) {
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf-8') : '';
 }
 
-function validateOne(slug, { requireChecked = false } = {}) {
+function countTasks(tasksContent) {
+  const checked = (tasksContent.match(/^\s*-\s+\[[xX]\]/gm) || []).length;
+  const unchecked = (tasksContent.match(/^\s*-\s+\[ \]/gm) || []).length;
+  return { checked, unchecked, total: checked + unchecked };
+}
+
+function readState(dir, slug) {
+  const statePath = path.join(dir, 'state.json');
+  if (!fs.existsSync(statePath)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(statePath, 'utf-8'));
+  } catch {
+    return { _invalid: true, slug };
+  }
+}
+
+function writeState(dir, state) {
+  fs.writeFileSync(path.join(dir, 'state.json'), JSON.stringify(state, null, 2) + '\n', 'utf-8');
+}
+
+function defaultState(slug, { risk = 'normal', tier = 0 } = {}) {
+  const now = new Date().toISOString();
+  return {
+    schemaVersion: 1,
+    slug,
+    stage: 'discover',
+    risk,
+    tier,
+    createdAt: now,
+    updatedAt: now,
+    gates: {},
+    history: [{ to: 'discover', at: now, note: 'created' }],
+  };
+}
+
+function detectHighRisk(proposalContent, state) {
+  if (state?.risk === 'high') return true;
+  return /\bHigh\s+Risk\b|高风险/i.test(proposalContent || '');
+}
+
+function validateOne(slug, { requireChecked = false, actionLabel = '归档' } = {}) {
   const dir = path.join(CHANGES_DIR, slug);
   const issues = [];
-  if (!fs.existsSync(dir)) return [`变更目录不存在: .agents/changes/${slug}`];
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return [`变更目录不存在: .agents/changes/${slug}`];
 
   const proposal = readIfExists(path.join(dir, 'proposal.md'));
   const tasks = readIfExists(path.join(dir, 'tasks.md'));
   const design = readIfExists(path.join(dir, 'design.md'));
+  const state = readState(dir, slug);
   const specsDir = path.join(dir, 'specs');
-  const specFiles = fs.existsSync(specsDir)
+  const specFiles = fs.existsSync(specsDir) && fs.statSync(specsDir).isDirectory()
     ? fs.readdirSync(specsDir, { withFileTypes: true })
       .filter(e => e.isFile() && e.name.endsWith('.md'))
       .map(e => path.join(specsDir, e.name))
     : [];
   if (!proposal) issues.push('缺少 proposal.md');
   if (!tasks) issues.push('缺少 tasks.md');
+
+  if (state) {
+    if (state._invalid) {
+      issues.push('state.json JSON 解析失败');
+    } else {
+      if (state.slug && state.slug !== slug) issues.push(`state.json slug(${state.slug}) 与目录(${slug})不一致`);
+      if (!ACTIVE_STAGES.has(state.stage)) issues.push(`state.json 包含无效阶段: ${state.stage}`);
+      if (state.risk && !VALID_RISKS.has(state.risk)) issues.push(`state.json 包含无效风险级别: ${state.risk}`);
+    }
+  }
 
   for (const [label, re] of REQUIRED_PROPOSAL_SECTIONS) {
     if (proposal && !re.test(proposal)) issues.push(`proposal.md 缺少章节: ${label}`);
@@ -111,13 +191,21 @@ function validateOne(slug, { requireChecked = false } = {}) {
   if (/\bTBD\b|\bTODO\b/.test([proposal, tasks, design, ...specFiles.map(readIfExists)].join('\n'))) {
     issues.push('仍存在 TBD/TODO 占位符');
   }
-  if (requireChecked && /^\s*-\s+\[ \]/m.test(tasks)) issues.push('仍有未完成任务，不能归档');
+  if (requireChecked && /^\s*-\s+\[ \]/m.test(tasks)) issues.push(`仍有未完成任务，不能${actionLabel}`);
 
   return issues;
 }
 
 function cmdNew() {
   if (!SLUG || !SLUG_RE.test(SLUG)) fail('用法: change new <slug>（小写字母/数字/连字符，最长 64）');
+  const rawRisk = getFlagValue('risk');
+  const risk = rawRisk === null ? 'normal' : rawRisk;
+  if (!VALID_RISKS.has(risk)) fail(`无效的 --risk 参数: ${risk || '(空)'}（可选: normal, high）`);
+  const rawTier = getFlagValue('tier');
+  if (rawTier !== null && rawTier.trim() === '') fail('无效的 --tier 参数: (空)（可选: 0, 1, 2, 3）');
+  const tier = rawTier === null ? 0 : Number(rawTier);
+  if (!Number.isInteger(tier) || tier < 0 || tier > 3) fail(`无效的 --tier 参数: ${rawTier}（可选: 0, 1, 2, 3）`);
+
   const dir = path.join(CHANGES_DIR, SLUG);
   if (fs.existsSync(dir)) fail(`变更目录已存在: .agents/changes/${SLUG}`);
   ensureDir(dir);
@@ -133,7 +221,7 @@ TBD
 TBD
 
 ## 风险
-TBD
+${risk === 'high' ? 'High Risk：TBD（补齐影响范围与回滚方案）' : 'TBD'}
 
 ## 方案
 TBD
@@ -148,6 +236,7 @@ TBD
 - [ ] 验收标准
   Verify: \`<command>\`
 `);
+  writeState(dir, defaultState(SLUG, { risk, tier }));
   if (FULL) {
     fs.writeFileSync(path.join(dir, 'design.md'), `# ${SLUG} — 技术设计
 
@@ -173,11 +262,114 @@ TBD
 ## REMOVED Requirements
 `);
   }
-  console.log(`✓ 已创建 .agents/changes/${SLUG}/（proposal.md + tasks.md${FULL ? ' + design.md + specs/' : ''}）`);
+  console.log(`✓ 已创建 .agents/changes/${SLUG}/（proposal.md + tasks.md + state.json${FULL ? ' + design.md + specs/' : ''}）`);
+}
+
+function buildStatusRecord(slug) {
+  const dir = path.join(CHANGES_DIR, slug);
+  const state = readState(dir, slug) || defaultState(slug);
+  const tasks = readIfExists(path.join(dir, 'tasks.md'));
+  const proposal = readIfExists(path.join(dir, 'proposal.md'));
+  const progress = countTasks(tasks);
+  const issues = validateOne(slug);
+  const stage = state._invalid ? 'invalid' : state.stage;
+  const risk = detectHighRisk(proposal, state) ? 'high' : (state.risk || 'normal');
+  return {
+    slug,
+    stage,
+    risk,
+    tier: state.tier ?? 0,
+    tasks: progress,
+    gates: Object.keys(state.gates || {}),
+    valid: issues.length === 0,
+    issues,
+    next: (NEXT_STAGE_HINT[stage] || '').replace('<slug>', slug),
+  };
+}
+
+function cmdStatus() {
+  const targets = SLUG ? [SLUG] : activeSlugs();
+  const slugDir = SLUG ? path.join(CHANGES_DIR, SLUG) : '';
+  if (SLUG && (!SLUG_RE.test(SLUG) || !fs.existsSync(slugDir) || !fs.statSync(slugDir).isDirectory())) {
+    fail(`变更目录不存在或 slug 非法: ${SLUG}`);
+  }
+  const rows = targets.map(buildStatusRecord);
+  if (JSON_OUT) {
+    console.log(JSON.stringify({ ok: true, changes: rows }, null, 2));
+    return;
+  }
+  if (rows.length === 0) {
+    console.log('✓ 当前无进行中的变更单');
+    return;
+  }
+  console.log('=== 变更单状态（Workflow State）===');
+  for (const r of rows) {
+    const taskStr = `${r.tasks.checked}/${r.tasks.total}`;
+    const gatesStr = r.gates.length ? r.gates.join(', ') : '(无)';
+    console.log(`\n▶ ${r.slug}  [stage=${r.stage} | risk=${r.risk} | tier=${r.tier} | tasks=${taskStr}]`);
+    console.log(`  已过门禁: ${gatesStr}`);
+    console.log(`  校验状态: ${r.valid ? '✓ 通过' : `✗ ${r.issues.length} 项待补（${r.issues.join('；')}）`}`);
+    console.log(`  下一步:   ${r.next}`);
+  }
+}
+
+function cmdAdvance() {
+  if (!SLUG || !SLUG_RE.test(SLUG)) fail('用法: change advance <slug> --to=<stage> [--note=<text>] [--evidence=<text>] [--force]');
+  const targetStage = getFlagValue('to');
+  if (!targetStage || !ACTIVE_STAGES.has(targetStage)) {
+    fail(`无效的 --to 阶段: ${targetStage || '(空)'}（可选: ${[...ACTIVE_STAGES].join(', ')}；归档请用 change archive）`);
+  }
+  const dir = path.join(CHANGES_DIR, SLUG);
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) fail(`变更目录不存在: .agents/changes/${SLUG}`);
+
+  const state = readState(dir, SLUG) || defaultState(SLUG);
+  if (state._invalid) fail(`state.json 解析失败，请先修复: .agents/changes/${SLUG}/state.json`);
+
+  const proposal = readIfExists(path.join(dir, 'proposal.md'));
+  const isHighRisk = detectHighRisk(proposal, state);
+  const note = getFlagValue('note') || undefined;
+  const evidence = getFlagValue('evidence') || undefined;
+
+  if (!FORCE) {
+    const requireChecked = targetStage === 'dod';
+    if (targetStage !== 'discover') {
+      const issues = validateOne(SLUG, { requireChecked, actionLabel: `推进到 ${targetStage}` });
+      if (issues.length > 0) {
+        if (JSON_OUT) {
+          console.log(JSON.stringify({ ok: false, slug: SLUG, targetStage, issues }, null, 2));
+        } else {
+          console.error(`✗ 无法推进 ${SLUG} 到 ${targetStage}：`);
+          for (const issue of issues) console.error(`  - ${issue}`);
+        }
+        process.exit(2);
+      }
+    }
+    if (targetStage === 'dod' && isHighRisk && !state.gates?.review && !evidence) {
+      fail(`High Risk 变更 ${SLUG} 进入 dod 前必须先记录 review 门禁（先 advance --to=review 或附 --evidence=<审查证据>）`);
+    }
+  }
+
+  const now = new Date().toISOString();
+  const prevStage = state.stage;
+  state.stage = targetStage;
+  state.risk = isHighRisk ? 'high' : (state.risk || 'normal');
+  state.updatedAt = now;
+  state.gates = state.gates || {};
+  state.gates[targetStage] = { at: now, ...(note ? { note } : {}), ...(evidence ? { evidence } : {}) };
+  state.history = Array.isArray(state.history) ? state.history : [];
+  state.history.push({ from: prevStage, to: targetStage, at: now, ...(note ? { note } : {}), ...(evidence ? { evidence } : {}) });
+  writeState(dir, state);
+
+  if (JSON_OUT) {
+    console.log(JSON.stringify({ ok: true, slug: SLUG, from: prevStage, to: targetStage, state }, null, 2));
+    return;
+  }
+  console.log(`✓ ${SLUG}: ${prevStage} → ${targetStage}`);
+  console.log(`  下一步: ${(NEXT_STAGE_HINT[targetStage] || '').replace('<slug>', SLUG)}`);
 }
 
 function cmdValidate() {
-  const all = ARGS.includes('--all') || !SLUG;
+  const all = RAW_ARGS.includes('--all') || !SLUG;
   const targets = all ? activeSlugs() : [SLUG];
   if (!all && (!SLUG || !SLUG_RE.test(SLUG))) fail('用法: change validate <slug> | --all');
   if (targets.length === 0) {
@@ -216,19 +408,38 @@ function updateArchiveIndex(date, slug) {
 
 function cmdArchive() {
   if (!SLUG || !SLUG_RE.test(SLUG)) fail('用法: change archive <slug>');
-  const issues = validateOne(SLUG, { requireChecked: true });
+  const issues = validateOne(SLUG, { requireChecked: true, actionLabel: '归档' });
   if (issues.length > 0) {
-    console.error(`✗ 无法归档 ${SLUG}：`);
-    for (const issue of issues) console.error(`  - ${issue}`);
+    if (JSON_OUT) {
+      console.log(JSON.stringify({ ok: false, slug: SLUG, issues }, null, 2));
+    } else {
+      console.error(`✗ 无法归档 ${SLUG}：`);
+      for (const issue of issues) console.error(`  - ${issue}`);
+    }
     process.exit(2);
   }
-  const date = new Date().toISOString().slice(0, 10);
+  const dir = path.join(CHANGES_DIR, SLUG);
+  const now = new Date().toISOString();
+  const date = now.slice(0, 10);
   const target = path.join(ARCHIVE_DIR, `${date}_${SLUG}`);
   if (fs.existsSync(target)) fail(`归档目录已存在: ${path.relative(ROOT, target)}`);
+
+  const state = readState(dir, SLUG);
+  if (state && !state._invalid) {
+    const prevStage = state.stage;
+    state.stage = 'archived';
+    state.updatedAt = now;
+    state.archivedAt = now;
+    state.history = Array.isArray(state.history) ? state.history : [];
+    state.history.push({ from: prevStage, to: 'archived', at: now });
+    writeState(dir, state);
+  }
+
   ensureDir(ARCHIVE_DIR);
-  fs.renameSync(path.join(CHANGES_DIR, SLUG), target);
+  fs.renameSync(dir, target);
   updateArchiveIndex(date, SLUG);
   console.log(`✓ 已归档到 ${path.relative(ROOT, target)}，并更新 archive/INDEX.md`);
+  console.log('  ℹ 若本次交付包含非平凡根因或踩坑，请同步沉淀到 .agents/memory/MEMORY.md。');
 }
 
 function cmdList() {
@@ -240,7 +451,11 @@ function cmdList() {
   }
   console.log('=== 进行中的变更单 ===');
   if (active.length === 0) console.log('  （无）');
-  for (const slug of active) console.log(`  - ${slug}`);
+  for (const slug of active) {
+    const state = readState(path.join(CHANGES_DIR, slug), slug);
+    const stageTag = state && !state._invalid ? ` [${state.stage}]` : '';
+    console.log(`  - ${slug}${stageTag}`);
+  }
   console.log('\n=== 已归档 ===');
   if (archived.length === 0) console.log('  （无）');
   for (const slug of archived) console.log(`  - ${slug}`);
@@ -249,6 +464,12 @@ function cmdList() {
 switch (COMMAND) {
   case 'new':
     cmdNew();
+    break;
+  case 'status':
+    cmdStatus();
+    break;
+  case 'advance':
+    cmdAdvance();
     break;
   case 'validate':
     cmdValidate();
@@ -261,8 +482,9 @@ switch (COMMAND) {
     break;
   default:
     console.log(`用法:
-  change new <slug>
-  change new <slug> --full
+  change new <slug> [--full] [--risk=normal|high] [--tier=0|1|2|3]
+  change status [<slug>] [--json]
+  change advance <slug> --to=<discover|dor|implement|verify|review|dod> [--note=...] [--evidence=...] [--force]
   change validate [<slug>|--all] [--json]
   change archive <slug>
   change list [--json]`);

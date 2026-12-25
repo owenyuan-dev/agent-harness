@@ -21,21 +21,23 @@ const END = '<!-- TOOL_MATRIX_END -->';
 const TARGETS = [
   {
     file: 'docs/TOOL-MATRIX.md',
-    headers: ['工具', '规则入口', 'Skills 落点', 'Subagents', '适配模式'],
+    headers: ['工具', '规则入口', 'Skills 落点', 'Subagents', '内置 Hooks', '适配模式'],
     native: '原生读取 `AGENTS.md`',
     source: '以 `AGENTS.md` 为源（未生成入口）',
     nativeAgents: '使用工具原生机制',
     runtimeAgents: '运行时子代理（读取 `.agents/agents/*.md`）',
     none: '无文件级 subagent',
+    noHooks: '无（用 `--git-hooks` / CI）',
   },
   {
     file: 'docs/TOOL-MATRIX.en.md',
-    headers: ['Tool', 'Rules entry', 'Skills location', 'Subagents', 'Mode'],
+    headers: ['Tool', 'Rules entry', 'Skills location', 'Subagents', 'Built-in hooks', 'Mode'],
     native: 'reads `AGENTS.md` natively',
     source: 'uses `AGENTS.md` as source (no entry generated)',
     nativeAgents: 'tool-native mechanism',
     runtimeAgents: 'runtime subagents (reads `.agents/agents/*.md`)',
     none: 'no file-based subagents',
+    noHooks: 'none (`--git-hooks` / CI)',
   },
 ];
 
@@ -48,10 +50,10 @@ function fmt(value) {
 }
 
 function renderTable(target) {
-  const [tool, rules, skills, agents, mode] = target.headers;
+  const [tool, rules, skills, agents, hooks, mode] = target.headers;
   const lines = [
-    `| ${tool} | ${rules} | ${skills} | ${agents} | ${mode} |`,
-    '| :--- | :--- | :--- | :--- | :--- |',
+    `| ${tool} | ${rules} | ${skills} | ${agents} | ${hooks} | ${mode} |`,
+    '| :--- | :--- | :--- | :--- | :--- | :--- |',
   ];
   for (const cfg of Object.values(ADAPTER_REGISTRY)) {
     const rulesEntry = typeof cfg.entryFile === 'function'
@@ -67,12 +69,15 @@ function renderTable(target) {
         : cfg.agentsKind === 'native'
           ? target.nativeAgents
           : target.none;
-    const mode = cfg.mode === 'native' && cfg.agentsDir
+    const hooksCell = cfg.hooksConfig
+      ? `\`${cfg.hooksConfig}\` (${(cfg.hooksStages || []).length} stages)`
+      : target.noHooks;
+    const modeCell = cfg.mode === 'native' && cfg.agentsDir
       ? 'native + agents'
       : [cfg.entryFile ? 'entry' : null, (cfg.skillsDir || cfg.agentsDir) ? 'mirror' : null]
         .filter(Boolean)
         .join(' + ') || cfg.mode;
-    lines.push(`| ${cfg.label} | ${fmt(rulesEntry)} | ${fmt(skillsDir)} | ${fmt(agentsDir)} | ${mode} |`);
+    lines.push(`| ${cfg.label} | ${fmt(rulesEntry)} | ${fmt(skillsDir)} | ${fmt(agentsDir)} | ${hooksCell} | ${modeCell} |`);
   }
   return lines.join('\n');
 }

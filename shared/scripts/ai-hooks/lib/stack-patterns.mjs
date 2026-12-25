@@ -27,7 +27,7 @@ export function loadProfile(root) {
 
 const ARRAY_KEYS = [
   'forbiddenDirectApis', 'browserGlobals', 'routeConfigFiles', 'pageDirs',
-  'generatedFiles', 'ormExts', 'migrationDirs', 'stateLibs',
+  'generatedFiles', 'ormExts', 'migrationDirs', 'stateLibs', 'scanPrefixes',
 ];
 
 /**

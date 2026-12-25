@@ -38,6 +38,7 @@ npm run ai:extension:remove -- my-extension
 ### 1. 项目专属约束放哪最安全？
 - **常规约定、命令与生成物清单** → 写进 `.agents/project/overview.md` 和 `.agents/project/conventions.md`（升级永不覆盖）。
 - **踩坑教训与“为什么这么写”** → 写进 `.agents/memory/MEMORY.md` 与主题记忆文件（升级永不覆盖）。
+- **为托管 Skill 追加项目专属红线（零 `.template-new` 冲突）** → 新建 `.agents/overrides/<skill-name>.md`，执行 `npm run ai:setup-adapters` 自动合并到各镜像工具的 `SKILL.md` 并通过 `check:adapters` 校验；原托管 Skill 保持干净，升级永不冲突。
 - **模块级专属约束（Monorepo 子应用差异）** → 在子目录建嵌套 `AGENTS.md`（如 `apps/admin/AGENTS.md`），遵循就近覆盖原则，不污染根目录。
 
 ### 2. 新增业务私有 Skill（不改模板托管 Skill）

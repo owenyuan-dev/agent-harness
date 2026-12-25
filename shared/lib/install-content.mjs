@@ -35,6 +35,10 @@ export const FULL_ONLY_SCRIPTS = new Set([
 
 export const MOTHER_REPO_ONLY_SCRIPTS = new Set([
   'install-global-skills.mjs',
+  'gen-docs-search.mjs',
+  'gen-extension-manifest.mjs',
+  'gen-skill-catalog.mjs',
+  'gen-tool-matrix.mjs',
 ]);
 
 export const MINIMAL_SCRIPTS = new Set([
@@ -54,7 +58,8 @@ export function createInstallContent({ root, target, upgrade, copyEntry, writeMa
     return !hasPkg && hasOther;
   }
 
-  function copyShared(profile, tools, flavors, plugins, enhancements = []) {
+  function copyShared(profile, tools, flavors, plugins, enhancements = [], opts = {}) {
+    const hooksEnabled = opts.hooksEnabled !== false;
     console.log(`【shared → .agents/ + 根 AGENTS.md（profile=${profile}, tools=${tools.join(',')}）】`);
     const renderedAgents = renderAgentsMd(flavors, plugins, enhancements, { root, nonNodeRoot: isNonNodeRoot() });
     writeManagedText(path.join(target, 'AGENTS.md'), renderedAgents);
@@ -123,7 +128,7 @@ export function createInstallContent({ root, target, upgrade, copyEntry, writeMa
       }
     }
 
-    if (tools.includes('codex')) {
+    if (tools.includes('codex') && hooksEnabled) {
       copyEntry(path.join(root, 'shared', '.codex'), path.join(target, '.codex'), false, true);
     }
     if (tools.includes('codebuddy')) {

@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -8,12 +10,17 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'shared', 'scripts', 'ai-hooks', 'pre-tool-guard.mjs');
 
 function runGuard(payload) {
-  const input = typeof payload === 'string' ? payload : JSON.stringify(payload);
-  return spawnSync(process.execPath, [SCRIPT], {
-    cwd: ROOT,
-    input,
-    encoding: 'utf-8',
-  });
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-guard-'));
+  try {
+    const input = typeof payload === 'string' ? payload : JSON.stringify(payload);
+    return spawnSync(process.execPath, [SCRIPT, `--cwd=${tmp}`], {
+      cwd: ROOT,
+      input,
+      encoding: 'utf-8',
+    });
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 }
 
 test('blocks destructive rm -rf targets while allowing safe local subdirs', () => {

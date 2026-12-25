@@ -4,7 +4,7 @@
  *
  * 检查三类硬性漂移：
  *   1. 反引号内的仓库相对路径是否真实存在（`.agents/` `src/` `apps/` `packages/` `scripts/` 等）
- *   2. 反引号内的 `pnpm <script>` 是否在根 package.json scripts 中有定义（若存在 package.json）
+ *   2. 反引号内的 `pnpm <script>` 与 `npm run <script>` 是否在根 package.json scripts 中有定义（若存在 package.json）
  *   3. `> 最后校准：YYYY-MM-DD` 是否超过 180 天未更新
  *
  * 权威源约定：以根 `AGENTS.md` + `.agents/` 为主（不再强依赖 `CLAUDE.md`）。
@@ -13,7 +13,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 
-const ROOT = process.cwd();
+const CWD_ARG = process.argv.find(a => a.startsWith('--cwd='))?.slice('--cwd='.length);
+const ROOT = CWD_ARG ? path.resolve(CWD_ARG) : process.cwd();
 const STALE_DAYS = 180;
 const PNPM_BUILTINS = new Set([
   'add', 'audit', 'dlx', 'exec', 'i', 'install', 'list', 'outdated',
@@ -25,9 +26,49 @@ const TARGETS = [
   '.codebuddy/rules',
   '.agents/workflows',
   '.agents/project',
+  '.agents/overrides',
   '.agents/changes',
   '.agents/templates',
 ];
+
+const WARN_AUDIT_TARGETS = [
+  '.agents/memory',
+  '.agents/skills',
+  '.agents/agents',
+];
+
+const OPTIONAL_HARNESS_PATHS = new Set([
+  '.agents/skills/dev-jira/SKILL.md',
+  '.agents/skills/dev-github/SKILL.md',
+  '.agents/skills/admin-console-craft/SKILL.md',
+  '.agents/skills/design-craft/SKILL.md',
+  '.agents/skills/dev-orchestrate/SKILL.md',
+  '.agents/skills/dev-orchestrate/references/subagent-protocol.md',
+  '.agents/skills/memory-governance/SKILL.md',
+  '.agents/project/agent-routing.md',
+  '.agents/project/testing-env.md',
+  '.agents/project/task-system.md',
+  '.agents/memory/testing-memory.md',
+  '.agents/changes/archive/',
+]);
+
+const MINIMAL_EXCLUDED_PATHS = new Set([
+  '.agents/skills/dev-discover/SKILL.md',
+  '.agents/skills/dev-refactor/SKILL.md',
+  '.agents/skills/dev-release/SKILL.md',
+  '.agents/skills/dev-task/SKILL.md',
+  '.agents/skills/git-delivery/SKILL.md',
+]);
+
+function loadProfileName() {
+  const file = path.join(ROOT, '.agents', 'stack-profile.json');
+  if (!fs.existsSync(file)) return 'standard';
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8')).profile ?? 'standard';
+  } catch {
+    return 'standard';
+  }
+}
 
 const ROOT_PREFIXES = [
   '.agents/',
@@ -132,6 +173,9 @@ function main() {
   // 脚手架模式：新接入项目的 .agents/project 尚未按实际重写，路径 / 脚本引用先按 warning 提示；
   // 删除 .agents/.scaffold 后自动转为硬门禁。
   const scaffold = process.argv.includes('--scaffold') || fs.existsSync(path.join(ROOT, '.agents', '.scaffold'));
+  const profileName = loadProfileName();
+  const isOptionalPath = (token) =>
+    OPTIONAL_HARNESS_PATHS.has(token) || (profileName === 'minimal' && MINIMAL_EXCLUDED_PATHS.has(token));
   const ctx = {
     now: Date.now(),
     allowPaths: new Set(allow.paths),
@@ -151,18 +195,22 @@ function main() {
 
     for (const match of content.matchAll(/`([^`\n]+)`/g)) {
       const token = normalizeToken(match[1]);
-      if (!looksLikeRepoPath(token) || ctx.allowPaths.has(token)) continue;
+      if (!looksLikeRepoPath(token) || ctx.allowPaths.has(token) || isOptionalPath(token)) continue;
       if (!existsInRepo(token)) {
         (ctx.scaffold ? ctx.warnings : ctx.errors).push(`${rel}: 路径不存在 \`${token}\``);
       }
     }
 
     if (ctx.packageScripts) {
-      for (const match of content.matchAll(/`pnpm\s+([a-z0-9][\w:-]*)/gi)) {
+      for (const match of content.matchAll(/`(?:pnpm\s+|npm\s+run\s+)([a-z0-9][\w:-]*)/gi)) {
+        const rawCmd = match[0];
         const script = match[1];
-        if (script.endsWith(':') || PNPM_BUILTINS.has(script) || ctx.allowScripts.has(script)) continue;
+        const isPnpm = /^`pnpm\s+/i.test(rawCmd);
+        if (script.endsWith(':') || (isPnpm && PNPM_BUILTINS.has(script)) || ctx.allowScripts.has(script)) continue;
+        if (profileName === 'minimal' && script === 'ai:roi') continue;
         if (!ctx.packageScripts.has(script)) {
-          (ctx.scaffold ? ctx.warnings : ctx.errors).push(`${rel}: pnpm 脚本不存在 \`pnpm ${script}\`（根 package.json 未定义）`);
+          const prefix = isPnpm ? 'pnpm' : 'npm run';
+          (ctx.scaffold ? ctx.warnings : ctx.errors).push(`${rel}: 脚本不存在 \`${prefix} ${script}\`（根 package.json 未定义）`);
         }
       }
     }
@@ -176,9 +224,32 @@ function main() {
     }
   }
 
+  // 对 .agents/memory、.agents/skills 与 .agents/agents 巡检路径与过期校准日期（告警不阻断历史记录与示例路径）
+  const auditFiles = [...new Set(WARN_AUDIT_TARGETS.flatMap(t => walk(t)))];
+  for (const rel of auditFiles) {
+    const content = fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const isMemory = rel.startsWith('.agents/memory/');
+    for (const match of content.matchAll(/`([^`\n]+)`/g)) {
+      const token = normalizeToken(match[1]);
+      if (!looksLikeRepoPath(token)) continue;
+      if (!isMemory && !token.startsWith('.agents/')) continue;
+      if (ctx.allowPaths.has(token) || isOptionalPath(token)) continue;
+      if (!existsInRepo(token)) {
+        ctx.warnings.push(`${rel}: 引用路径不存在 \`${token}\``);
+      }
+    }
+    const calib = content.match(/最后校准[：:]\s*(\d{4}-\d{2}-\d{2})/);
+    if (calib) {
+      const days = Math.floor((ctx.now - new Date(calib[1]).getTime()) / 86400000);
+      if (days > STALE_DAYS) {
+        ctx.warnings.push(`${rel}: 最后校准 ${calib[1]}，已超 ${days} 天（>${STALE_DAYS}）`);
+      }
+    }
+  }
+
   for (const w of ctx.warnings) console.warn(`[warn] ${w}`);
   for (const e of ctx.errors) console.error(`[error] ${e}`);
-  console.log(`[check:rules] 扫描 ${files.length} 个文件 / ${inlineCount} 处行内引用，errors=${ctx.errors.length} warnings=${ctx.warnings.length}${ctx.scaffold ? '（脚手架模式：删除 .agents/.scaffold 转硬门禁）' : ''}`);
+  console.log(`[check:rules] 扫描 ${files.length + auditFiles.length} 个文件 / ${inlineCount} 处行内引用，errors=${ctx.errors.length} warnings=${ctx.warnings.length}${ctx.scaffold ? '（脚手架模式：删除 .agents/.scaffold 转硬门禁）' : ''}`);
   if (ctx.errors.length > 0) process.exitCode = 1;
 }
 

@@ -17,13 +17,9 @@ metadata:
 - 命中高风险链路（认证/权限/支付/配额/多租户/迁移/全局配置）必读：`.agents/skills/stability-security/SKILL.md`
 - 命中运营后台（权限模型 / 后台列表 / 后台首屏与分包）必读：`.agents/skills/admin-console-craft/SKILL.md`
 
-## 编排与子代理委派边界（四级执行梯度）
+## 委派路由（完整梯度与协议见 `.agents/skills/dev-orchestrate/SKILL.md`）
 
-- **Tier 0（主会话直做）**：≤3 文件、单模块、强串行或无法用一份 spec 说清边界的任务，留在本 Skill 内完成。
-- **Tier 1（同引擎子代理）**：跨模块只读探查委派 `code-researcher`，常规自审委派 `diff-reviewer`，补测试委派 `test-writer`（详见 `.agents/skills/memory-governance/SKILL.md`）。
-- **Tier 2（跨 Agent 单任务委派）**：高风险/复杂改动建议按 `.agents/project/agent-routing.md` 走 `dev-orchestrate`（Tier 2）派异构 Agent 盲审 diff 或独立 worktree 隔离实现。
-- **Tier 3（多 Agent DAG 编排）**：命中「可拆 ≥3 个文件互斥独立切片 / 跨 ≥2 模块并行 / 需多 worktree 隔离与主控验收」时移交 `.agents/skills/dev-orchestrate/SKILL.md`；此时本 Skill 作为各开发 Worker 的单切片执行规范被引用。
-- 降级：若当前处于 `minimal` 档或宿主无子代理，则退回主会话按本五阶段顺序执行。
+- 默认 **Tier 0**（≤3 文件/单模块直做）；跨模块探查/自审/补测试走 **Tier 1**（`code-researcher` / `diff-reviewer` / `test-writer`）；高风险盲审或独立 worktree 开发走 **Tier 2**；≥3 互斥切片并行移交 **Tier 3**（`dev-orchestrate`）。角色映射见 `.agents/project/agent-routing.md`，`minimal` 档或无子代理宿主退回主会话顺序执行。
 
 ## 五阶段执行流
 
@@ -32,7 +28,7 @@ metadata:
    - 范围不明或存在多解时，切入 `dev-discover`（grill 模式）对齐关键决策；跨模块探查可委派 `code-researcher` 隔离上下文。
 2. **Design & Plan（方案与切片）**
    - 明确改动文件列表、契约变更与验证层级。
-   - **>3 文件 / 跨模块 / 高风险任务**必须先在 `.agents/changes/<slug>/` 落盘 `proposal.md` + `tasks.md`（推荐 `npm run ai:change:new <slug>`；高风险加 `-- --full` 生成 design 与 specs），确认后再写代码。
+   - **>3 文件 / 跨模块 / 高风险任务**先运行 `npm run ai:change:new <slug>`（高风险加 `-- --full --risk=high`）落盘 `proposal.md` + `tasks.md` + `state.json`，确认过 DoR 后 `npm run ai:change:advance <slug> -- --to=implement` 再写代码。
 3. **Implement（契约先行垂直切片）**
    - 全栈改动严守顺序：`Schema 迁移 → 共享契约 → 服务端实现与集成测试 → 客户端接入 → 回归`。
    - 遵守 `engineering-craft`：显式优于隐式、三次法则防过度抽象、禁止手改生成物（见 `.agents/project/conventions.md`）。

@@ -20,6 +20,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { listSkillOverrides } from './lib/adapter-registry.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const CWD_ARG = process.argv.find(a => a.startsWith('--cwd='))?.slice('--cwd='.length);
@@ -147,6 +148,22 @@ function checkSkillLinks() {
     return { id: 'skill-links', status: 'pass', detail: '未使用 Skill 软链（跳过）' };
   }
   return { id: 'skill-links', status: 'pass', detail: `${links} 个 Skill 软链全部有效` };
+}
+
+function checkSkillOverrides() {
+  const overrides = listSkillOverrides(ROOT);
+  if (overrides.length === 0) {
+    return { id: 'skill-overrides', status: 'pass', detail: '未使用 .agents/overrides/ 项目补丁（跳过）' };
+  }
+  const missing = overrides.filter(name => !existsSync(join(ROOT, '.agents', 'skills', name, 'SKILL.md')));
+  if (missing.length > 0) {
+    return {
+      id: 'skill-overrides',
+      status: 'warn',
+      detail: `${missing.length} 个孤立 override 未对应已装 Skill：${missing.join('、')}`,
+    };
+  }
+  return { id: 'skill-overrides', status: 'pass', detail: `${overrides.length} 个项目 Skill override 均有效（${overrides.join(', ')}）` };
 }
 
 function checkHooksWiring(profile) {
@@ -303,6 +320,7 @@ function main() {
   checks.push(...apResults);
   checks.push(checkSkillsLayout());
   checks.push(checkSkillLinks());
+  checks.push(checkSkillOverrides());
   checks.push(checkHooksWiring(profile));
   checks.push(checkCodexHooksWiring(profile));
   checks.push(checkProjectFacts());

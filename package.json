@@ -1,6 +1,6 @@
 {
   "name": "agent-harness",
-  "version": "0.12.4",
+  "version": "0.13.0",
   "description": "Multi-stack AI engineering harness: one small AGENTS.md, flat agent skills, deterministic hard gates, and AI-first setup for 13 coding agents.",
   "repository": {
     "type": "git",
@@ -69,6 +69,8 @@
     "ai:install-global-skills": "node shared/scripts/install-global-skills.mjs",
     "ai:verify": "node shared/scripts/ai-hooks/verify.mjs",
     "ai:change:new": "node shared/scripts/change.mjs new",
+    "ai:change:status": "node shared/scripts/change.mjs status",
+    "ai:change:advance": "node shared/scripts/change.mjs advance",
     "ai:change:validate": "node shared/scripts/change.mjs validate",
     "ai:change:archive": "node shared/scripts/change.mjs archive",
     "ai:change:list": "node shared/scripts/change.mjs list",

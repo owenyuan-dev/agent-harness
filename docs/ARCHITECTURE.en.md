@@ -21,7 +21,8 @@ AGENTS.md                 ≤50 lines, always loaded, routing + five hard rules
   skills/                 flat agent skills (workflows + domain packs + stack packs)
   agents/                 independent-context subagents
   project/                four core project fact files + optional agent-routing.md
-  changes/                lightweight change specs
+  changes/                lightweight change state machine (proposal.md + tasks.md + state.json)
+  overrides/              optional project skill overlays (<skill>.md, merged without upgrade conflicts)
   memory/                 cross-session lessons committed to Git
 ```
 
@@ -60,8 +61,9 @@ Prompt
 
 `.agents/.template-manifest.json` stores a SHA-256 fingerprint per managed file. On upgrade:
 
-- user-owned `.agents/project`, `.agents/memory`, and `.agents/changes` are never overwritten;
-- modified managed files are preserved and the new template is written as `<file>.template-new`;
+- user-owned `.agents/project`, `.agents/memory`, `.agents/changes`, and `.agents/overrides` are never overwritten;
+- modified managed files are preserved and the new template is written as `<file>.template-new` (or place project additions in `.agents/overrides/<skill>.md` for conflict-free upgrades);
+- obsolete managed files removed upstream are pruned automatically when unmodified locally (customized files are kept with a warning);
 - `.claude/settings.json` is merged without duplicating user hooks;
 - `ai:status` reports `clean / modified / missing / pending-merge`.
 

@@ -15,7 +15,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
-import { ADAPTER_REGISTRY, TOML_MANAGED_MARKER, renderCodexAgentToml } from './lib/adapter-registry.mjs';
+import { ADAPTER_REGISTRY, TOML_MANAGED_MARKER, composeSkillContent, renderCodexAgentToml } from './lib/adapter-registry.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..', '..');
@@ -41,13 +41,13 @@ const TOML_AGENT_TOOLS = Object.fromEntries(
     .map(([key, cfg]) => [key, { label: cfg.label, dir: cfg.agentsDir(ROOT), flag: `--require-${key}` }]),
 );
 
-// 母仓强制存在的 10 个正交工作流 + 6 个领域能力 Skill
+// 母仓强制存在的 10 个正交工作流 + 7 个领域能力 Skill
 const MOTHER_REQUIRED_SKILLS = [
   'dev-discover', 'dev-development', 'dev-bugfix', 'dev-refactor',
   'dev-review', 'dev-test', 'dev-gate', 'dev-release', 'dev-task',
   'dev-orchestrate',
   'engineering-craft', 'stability-security', 'testing-qa',
-  'design-craft', 'git-delivery', 'memory-governance',
+  'design-craft', 'admin-console-craft', 'git-delivery', 'memory-governance',
 ];
 
 // 核心工作流 Skill 必含依赖与红线关键词（按实际安装项校验，兼容 minimal / standard / full）
@@ -111,7 +111,10 @@ function checkSkillEntry(label, skill, expectedName, sourceContent = null) {
   if (name !== expectedName) {
     issues.push(`[${label} name] 期望 "${expectedName}"，实际 "${name}"`);
   }
-  if (sourceContent !== null && skill.content !== sourceContent) {
+  if (
+    sourceContent !== null &&
+    skill.content.replace(/\r\n/g, '\n') !== sourceContent.replace(/\r\n/g, '\n')
+  ) {
     issues.push(`[${label} 漂移] SKILL.md 内容与单一事实源不一致，请运行 npm run ai:setup-adapters`);
   }
   return issues;
@@ -158,9 +161,13 @@ function main() {
     const issues = [];
     const sourceSkill = sourceMap.has(name) ? readSkill(sourceMap.get(name)) : null;
 
+    const expectedMirrored = sourceSkill
+      ? (IS_TARGET_REPO ? composeSkillContent(name, sourceSkill.content, ROOT) : sourceSkill.content)
+      : null;
+
     for (const s of sides) {
       const entry = s.map.has(name) ? readSkill(s.map.get(name)) : null;
-      issues.push(...checkSkillEntry(s.label, entry, name, s.isSource ? null : (sourceSkill?.content ?? null)));
+      issues.push(...checkSkillEntry(s.label, entry, name, s.isSource ? null : expectedMirrored));
       if (s.isSource) {
         issues.push(...checkCoreContract(s.label, entry, name));
       }
@@ -248,4 +255,8 @@ function main() {
   console.log('\n✓ 全部 AAIF Skill 与单一事实源一致。');
 }
 
-main();
+export { main };
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main();
+}

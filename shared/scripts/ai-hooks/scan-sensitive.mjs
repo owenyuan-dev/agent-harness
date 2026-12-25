@@ -7,8 +7,11 @@
  */
 
 import process from 'node:process';
-import { recordEvent } from './lib/metrics.mjs';
+import { recordEvent, resolveHookRoot } from './lib/metrics.mjs';
 import { PROMPT_SENSITIVE_PATTERNS, findSensitiveHits } from './lib/sensitive-patterns.mjs';
+
+const CWD_ARG = process.argv.find(a => a.startsWith('--cwd='))?.slice('--cwd='.length);
+const ROOT = resolveHookRoot(import.meta.url, CWD_ARG, 2);
 
 function readStdin() {
   return new Promise((resolve) => {
@@ -43,7 +46,7 @@ async function main() {
 
   if (hits.length > 0) {
     for (const h of hits) {
-      recordEvent({ hook: 'UserPromptSubmit', level: 'block', rule: '敏感信息', detail: h });
+      recordEvent({ hook: 'UserPromptSubmit', level: 'block', rule: '敏感信息', detail: h, root: ROOT });
     }
     console.error('\n⛔ AI Hook [UserPromptSubmit] 检测到疑似敏感信息，已阻断：');
     for (const h of hits) console.error(`  - ${h}`);

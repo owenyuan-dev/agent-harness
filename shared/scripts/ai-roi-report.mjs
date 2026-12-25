@@ -13,13 +13,22 @@
  *   node scripts/ai-roi-report.mjs --json                 # 结构化输出
  */
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
+const args = process.argv.slice(2);
+const val = (name) => {
+  const prefix = `--${name}=`;
+  const found = args.find(a => a.startsWith(prefix));
+  return found ? found.slice(prefix.length) : null;
+};
+const CWD_ARG = val('cwd');
+
 // 兼容两种位置：母仓 shared/scripts/ 与目标项目 scripts/
 function findRoot() {
+  if (CWD_ARG) return resolve(CWD_ARG);
   let d = dirname(fileURLToPath(import.meta.url));
   while (d !== resolve(d, '..')) {
     if (existsSync(join(d, '.agents')) || existsSync(join(d, '.git'))) return d;
@@ -29,9 +38,8 @@ function findRoot() {
 }
 const ROOT = findRoot();
 const LOG = join(ROOT, '.agents', 'metrics', 'ai-events.log');
+const ARCHIVE_DIR = join(ROOT, '.agents', 'changes', 'archive');
 
-const args = process.argv.slice(2);
-const val = (name) => args.find(a => a.startsWith(`--${name}=`))?.split('=')[1] ?? null;
 const month = val('month') || new Date().toISOString().slice(0, 7);
 const baselineMonth = val('baseline');
 const JSON_OUT = args.includes('--json');
@@ -119,6 +127,7 @@ function readEvents(m) {
 function analyzeEvents(events) {
   const blocks = events.filter(e => e.level === 'block');
   const warnings = events.filter(e => e.level === 'warning');
+  const infoReminders = events.filter(e => e.level === 'info').length;
   const byRule = new Map();
   for (const e of [...blocks, ...warnings]) {
     byRule.set(e.rule, (byRule.get(e.rule) || 0) + 1);
@@ -128,14 +137,38 @@ function analyzeEvents(events) {
   return {
     blocks: blocks.length,
     warnings: warnings.length,
+    infoReminders,
     interceptionRate: denom ? blocks.length / denom : null,
     topRules,
     highRiskHits: events.filter(e => e.rule === 'High Risk').length,
   };
 }
 
+function analyzeArchivedChanges(m) {
+  if (!existsSync(ARCHIVE_DIR)) return { count: 0, avgCycleHours: null };
+  const durations = [];
+  for (const entry of readdirSync(ARCHIVE_DIR, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const statePath = join(ARCHIVE_DIR, entry.name, 'state.json');
+    if (!existsSync(statePath)) continue;
+    try {
+      const state = JSON.parse(readFileSync(statePath, 'utf-8'));
+      const archivedAt = typeof state.archivedAt === 'string' ? state.archivedAt : null;
+      const createdAt = typeof state.createdAt === 'string' ? state.createdAt : null;
+      if (!archivedAt || archivedAt.slice(0, 7) !== m || !createdAt) continue;
+      const diffMs = Date.parse(archivedAt) - Date.parse(createdAt);
+      if (!Number.isNaN(diffMs) && diffMs >= 0) durations.push(diffMs / 3600000);
+    } catch { /* ignore invalid state.json */ }
+  }
+  const avgCycleHours = durations.length
+    ? durations.reduce((a, b) => a + b, 0) / durations.length
+    : null;
+  return { count: durations.length, avgCycleHours };
+}
+
 const cur = analyzeCommits(readCommits(month));
 const ev = analyzeEvents(readEvents(month));
+const changes = analyzeArchivedChanges(month);
 const base = baselineMonth ? analyzeCommits(readCommits(baselineMonth)) : null;
 
 const leadReduction = base && base.avgLeadHours > 0
@@ -143,18 +176,20 @@ const leadReduction = base && base.avgLeadHours > 0
   : null;
 
 const pct = x => x == null ? '—' : `${(x * 100).toFixed(1)}%`;
-const hours = h => h > 0 ? `${h.toFixed(1)}h` : '—';
+const hours = h => (h != null && h > 0) ? `${h.toFixed(1)}h` : '—';
+const cycleHours = h => (h != null && h >= 0) ? `${h.toFixed(1)}h` : '—';
 
 const report = {
   month,
   baselineMonth,
   commits: cur,
   gates: ev,
+  changes,
   leadTimeReduction: leadReduction,
   caveats: [
     '一次通过率 = 1 - (返工提交 / AI 提交)，返工按 fix/revert 且引用已出现任务号近似判定。',
-    '交付周期 = 同一任务号首末提交时间差；仅反映 git 可见的提交节奏，不等于真实需求周期。',
-    '门禁拦截率 = block / (block + warning)，统计已触发的门禁，不代表线上缺陷率。',
+    '交付周期 = 同一任务号首末提交时间差；若使用变更单状态机，同步统计归档变更单 createdAt → archivedAt 周期。',
+    '门禁拦截率 = block / (block + warning)，仅计入实际违规与阻断（已排除 Stop 常规 info 提醒）。',
     '禁止用代码行数 / Token 消耗作为效能指标（古德哈特定律）。',
   ],
 };
@@ -177,7 +212,8 @@ L.push(`| AI 提交占比 | ${cur.totalCommits ? pct(cur.aiCommits / cur.totalCo
 L.push(`| **一次通过率** | ${pct(cur.firstPassRate)} | 1 − 返工提交 / AI 提交 |`);
 L.push(`| **交付周期** | ${hours(cur.avgLeadHours)} | 同任务号首末提交差均值（${cur.tasks} 个任务） |`);
 L.push(`| **交付周期缩短率** | ${leadReduction == null ? '—' : pct(leadReduction)} | ${base ? `对比 ${base.avgLeadHours ? hours(base.avgLeadHours) : '—'}` : '需 --baseline=<月> 参数'} |`);
-L.push(`| **门禁拦截率** | ${pct(ev.interceptionRate)} | ${ev.blocks} block / ${ev.blocks + ev.warnings} 触发 |`);
+L.push(`| **门禁拦截率** | ${pct(ev.interceptionRate)} | ${ev.blocks} block / ${ev.blocks + ev.warnings} 告警触发（另有 ${ev.infoReminders} 次 info 提醒） |`);
+L.push(`| **归档变更单周期** | ${changes.count ? cycleHours(changes.avgCycleHours) : '—'} | ${changes.count} 个归档变更单（state.json createdAt → archivedAt） |`);
 L.push('');
 L.push('## 2. 门禁与风险');
 L.push('');

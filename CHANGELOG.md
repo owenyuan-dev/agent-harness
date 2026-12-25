@@ -4,6 +4,26 @@
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-25
+
+### Added
+- 变更单状态机（`change.mjs`）：新增 `state.json`、`ai:change:status` 与 `ai:change:advance`（`discover → dor → implement → verify → review → dod → archived`），对 High Risk 变更进入 `dod` 强制校验 review 门禁/证据，并将归档变更单周期纳入 `ai:roi` 统计。
+- 项目 Skill Overlay（`.agents/overrides/<skill>.md`）：`setup-adapters` 自动合并、`sync-adapters` 校验一致性、`doctor` 检测孤立 override，定制托管 Skill 零 `.template-new` 冲突。
+- Manifest v2 自动孤儿清理：`--upgrade` 基于新旧 manifest 差集自动清理上游已移除且本地未修改的废弃托管文件（本地已自定义文件安全保留并告警），`--diff` 同步展示 `-` 删除项。
+- `ADAPTER_REGISTRY` 统一声明工具内置 Hooks（Claude `.claude/settings.json` / Codex `.codex/hooks.json`），`gen-tool-matrix.mjs` 自动生成「内置 Hooks」列并同步双语 `TOOL-MATRIX`。
+
+### Changed
+- `post-edit-check.mjs` 支持读取 `PostToolUse` stdin 单文件增量扫描与 `--file=` / `--changed` 模式；移除硬编码目录白名单，改为排除噪声目录并支持 `stackPatterns.scanPrefixes` 自定义。
+- `stop-validate.mjs` 常规收尾提醒降级为 `level: 'info'`（避免稀释 `ai:roi` 拦截率），并联动提醒处于 `discover`/`dor` 阶段但已有代码改动的活跃变更单。
+- `shared/AGENTS.md` 收口为 48 行（严格 ≤50 行），工作流按「主入口 5 + 横切 3 + 治理 2」清晰分层，去重各 `dev-*` Skill 中重复的 Tier 0–3 委派文案。
+- `check-ai-rules.mjs` 扩展覆盖 `.agents/memory`、`.agents/overrides`、`skills`/`agents` 内部路径巡检，并同时校验 `npm run <script>` 与 `pnpm <script>`。
+- `flavor-patterns.json` 补齐 Node / Python（Alembic）/ Java（Flyway）迁移目录与 `next-env.d.ts` 生成物模式。
+
+### Fixed
+- `metrics.mjs` 与全部 Hook 脚本统一通过 `resolveHookRoot()` 解析项目根并支持 `--cwd=`，修复母仓执行 `ai:verify` 或单测时错误写入 `shared/.agents/metrics/ai-events.log` 的问题。
+- `MOTHER_REPO_ONLY_SCRIPTS` 补齐 4 个母仓文档生成脚本（`gen-*.mjs`），防止安装/升级时泄漏到下游项目。
+- 修复 `--tools=codex` 时 `hooksEnabled`、`--no-hooks` 与 `--upgrade` 保留 `hooksEnabled: false` 的一致性问题，以及 `sync-adapters.mjs` 漏检 `admin-console-craft` 与 `AGENTS.md` 行数单测转义缺陷。
+
 ## [0.12.4] - 2026-12-24
 
 ### Added
@@ -214,6 +234,8 @@
 - **零依赖自动化单测**：新增 `tests/*.test.mjs`（Node 20+ 原生 `node:test`，**27 项用例全绿**，覆盖三档初始化、动态 `AGENTS.md`、无损 Hooks 合并、多工具按需派生、升级保留、增强包装配、硬阻断 Hooks 与契约同步），接入 `npm test` 与 GitHub Actions CI。
 
 ## [Unreleased]
+
+## [0.13.0] - 2026-12-25
 
 ### Added（多 Agent 编排协议）
 - 新增第 10 个正交工作流 `dev-orchestrate`：主控 + Worker 角色抽象、任务 DAG 派发、DoR/DoD 证据验收，配套 `references/orca-commands.md` 与 `references/templates.md`

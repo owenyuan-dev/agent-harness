@@ -15,19 +15,67 @@
  */
 import { execSync, spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { isAbsolute, join, relative, resolve, sep } from 'node:path';
 import process from 'node:process';
-import { fileURLToPath } from 'node:url';
-import { recordEvents } from './lib/metrics.mjs';
+import { recordEvents, resolveHookRoot } from './lib/metrics.mjs';
 import { loadStackPatterns } from './lib/stack-patterns.mjs';
 import { CODE_SENSITIVE_PATTERNS, findDestructiveDdl, findSensitiveHits } from './lib/sensitive-patterns.mjs';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
 const CWD_ARG = process.argv.find(a => a.startsWith('--cwd='))?.slice('--cwd='.length);
-const ROOT = CWD_ARG ? resolve(CWD_ARG) : resolve(join(__dirname, '..', '..'));
+const FILE_ARG = process.argv.find(a => a.startsWith('--file='))?.slice('--file='.length);
+const ROOT = resolveHookRoot(import.meta.url, CWD_ARG, 2);
 const WARN_ONLY = process.argv.includes('--warn-only');
 const STRICT_CONTRACT = process.argv.includes('--strict-contract');
 const SCAN_ALL = process.argv.includes('--all');
+const SCAN_CHANGED = process.argv.includes('--changed');
+
+function readStdin() {
+  return new Promise((resolveStdin) => {
+    let data = '';
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolveStdin(data);
+    };
+    if (process.stdin.isTTY) {
+      resolveStdin('');
+      return;
+    }
+    const timer = setTimeout(done, 1000);
+    timer.unref();
+    process.stdin.setEncoding('utf8');
+    process.stdin.on('data', (chunk) => {
+      data += chunk;
+    });
+    process.stdin.on('end', done);
+    process.stdin.on('error', done);
+  });
+}
+
+function toRelWithinRoot(filePath) {
+  if (!filePath || typeof filePath !== 'string') return null;
+  const abs = isAbsolute(filePath) ? resolve(filePath) : resolve(ROOT, filePath);
+  const rel = relative(ROOT, abs);
+  if (!rel || rel === '..' || rel.startsWith(`..${sep}`) || isAbsolute(rel)) return null;
+  return norm(rel);
+}
+
+function extractTargetFileFromStdin(raw) {
+  if (!raw || !raw.trim()) return { explicit: false, file: null };
+  try {
+    const input = JSON.parse(raw);
+    const toolInput = input?.tool_input || input?.toolInput || {};
+    const candidate = typeof toolInput.file_path === 'string'
+      ? toolInput.file_path
+      : (typeof toolInput.path === 'string' ? toolInput.path : '');
+    if (!candidate) return { explicit: false, file: null };
+    return { explicit: true, file: toRelWithinRoot(candidate) };
+  } catch {
+    return { explicit: false, file: null };
+  }
+}
 
 function runGit(args) {
   try {
@@ -57,25 +105,34 @@ function readRel(relPath) {
   }
 }
 
-const SCAN_PREFIXES = ['src/', 'apps/', 'packages/', 'server/', 'web/', 'mcp_server/', 'gateway-java/', 'eval/', 'migrations/', 'prisma/', 'drizzle/', 'db/'];
+const EXCLUDED_SEGMENTS = [
+  'node_modules/', '.git/', '.next/', 'dist/', 'build/', 'out/', 'coverage/',
+  '.venv/', '__pycache__/', '.agents/', '.claude/', '.codex/', '.cursor/',
+  '.github/', '.codebuddy/', '.trae/', '.opencode/', '.gemini/', '.cline/',
+  '.windsurf/', 'docs/', 'scripts/ai-hooks/',
+];
+const CODE_EXT_RE = /\.(?:ts|tsx|js|jsx|mjs|cjs|vue|nvue|py|java|kt|go|rs|sql|prisma|graphql|gql)$/i;
 const SECRET_SKIP_RE = /(?:^|\/)(?:sensitive-patterns\.mjs|.*\.example|.*\.md|.*\.lock|test_[^/]+\.py|[^/]+_test\.py)$|\.test\.|\.spec\./i;
 
 function norm(f) {
   return f.replace(/\\/g, '/');
 }
 
-function isScannable(f) {
+function isExcludedPath(n) {
+  const wrapped = `/${n}`;
+  return EXCLUDED_SEGMENTS.some(seg => n.startsWith(seg) || wrapped.includes(`/${seg}`));
+}
+
+function isScannable(f, patterns) {
   const n = norm(f);
-  if (
-    n.includes('node_modules/') ||
-    n.includes('/dist/') ||
-    n.includes('/.next/') ||
-    n.includes('/.venv/') ||
-    n.includes('/__pycache__/')
-  ) {
-    return false;
+  if (isExcludedPath(n)) return false;
+  if (Array.isArray(patterns?.scanPrefixes) && patterns.scanPrefixes.length > 0) {
+    return patterns.scanPrefixes.some(p => n.startsWith(p));
   }
-  return SCAN_PREFIXES.some(p => n.startsWith(p));
+  if (CODE_EXT_RE.test(n)) return true;
+  if (patterns?.ormExts?.some(e => n.endsWith(e))) return true;
+  if (patterns?.migrationDirs?.some(d => n.includes(d))) return true;
+  return false;
 }
 
 function escapeRe(s) {
@@ -149,14 +206,27 @@ function findHardcodedI18nHits(content) {
   return hits;
 }
 
-function main() {
-  const files = getChangedFiles();
+async function resolveTargetFiles() {
+  if (FILE_ARG) {
+    const rel = toRelWithinRoot(FILE_ARG);
+    return rel ? [rel] : [];
+  }
+  if (!SCAN_ALL && !SCAN_CHANGED) {
+    const raw = await readStdin();
+    const parsed = extractTargetFileFromStdin(raw);
+    if (parsed.explicit) return parsed.file ? [parsed.file] : [];
+  }
+  return getChangedFiles();
+}
+
+async function main() {
+  const files = await resolveTargetFiles();
   if (files.length === 0) process.exit(0);
 
   const patterns = loadStackPatterns(ROOT);
   const blocks = [];
   const warnings = [];
-  const codeFiles = files.filter(isScannable);
+  const codeFiles = files.filter(f => isScannable(f, patterns));
 
   for (const f of files) {
     const n = norm(f);
@@ -352,7 +422,11 @@ function main() {
     }
   }
 
-  recordEvents('PostToolUse', [...blocks, ...warnings].map(v => ({ level: v.level, rule: v.rule, file: v.file, detail: v.detail })));
+  recordEvents(
+    'PostToolUse',
+    [...blocks, ...warnings].map(v => ({ level: v.level, rule: v.rule, file: v.file, detail: v.detail })),
+    { root: ROOT },
+  );
 
   if (warnings.length > 0) {
     console.warn('\n⚠️  AI Hook [PostToolUse] 质量检测提示：\n');

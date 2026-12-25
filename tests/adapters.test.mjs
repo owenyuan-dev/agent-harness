@@ -184,3 +184,55 @@ test('renderCodexAgentToml escapes special characters and defaults to read-only 
   assert.ok(toml.includes('\\\\ and triple \\"\\"\\" quotes and trailing \\"'));
   assert.equal(toml.includes('\r'), false);
 });
+
+test('project skill overrides (.agents/overrides/<skill>.md) compose cleanly into mirrors without upgrade conflicts', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-overrides-'));
+  try {
+    const init = spawnSync(
+      process.execPath,
+      [INIT_SCRIPT, dir, '--preset=frontend-web', '--tools=claude,cursor', '--yes', '--setup'],
+      { cwd: ROOT, encoding: 'utf-8' },
+    );
+    assert.equal(init.status, 0, init.stderr);
+
+    const overridesDir = path.join(dir, '.agents', 'overrides');
+    fs.mkdirSync(overridesDir, { recursive: true });
+    fs.writeFileSync(
+      path.join(overridesDir, 'dev-development.md'),
+      '- All billing mutations must emit an audit event.\n',
+    );
+
+    const setupScript = path.join(dir, 'scripts', 'ai-hooks', 'setup-adapters.mjs');
+    const syncScript = path.join(dir, 'scripts', 'ai-hooks', 'sync-adapters.mjs');
+
+    const setupRes = spawnSync(process.execPath, [setupScript], { cwd: dir, encoding: 'utf-8' });
+    assert.equal(setupRes.status, 0, setupRes.stderr);
+
+    for (const toolBase of ['.claude', '.cursor']) {
+      const mirrored = fs.readFileSync(path.join(dir, toolBase, 'skills', 'dev-development', 'SKILL.md'), 'utf-8');
+      assert.match(mirrored, /PROJECT OVERRIDE: \.agents\/overrides\/dev-development\.md/);
+      assert.match(mirrored, /All billing mutations must emit an audit event/);
+    }
+
+    const syncRes = spawnSync(process.execPath, [syncScript, '--require-claude', '--require-cursor'], {
+      cwd: dir,
+      encoding: 'utf-8',
+    });
+    assert.equal(syncRes.status, 0, `${syncRes.stdout}\n${syncRes.stderr}`);
+
+    // Upgrading leaves base skill clean (no .template-new) and preserves overrides
+    const upgraded = spawnSync(
+      process.execPath,
+      [INIT_SCRIPT, dir, '--upgrade', '--yes', '--setup'],
+      { cwd: ROOT, encoding: 'utf-8' },
+    );
+    assert.equal(upgraded.status, 0, upgraded.stderr);
+    assert.equal(fs.existsSync(path.join(dir, '.agents', 'skills', 'dev-development', 'SKILL.md.template-new')), false);
+    assert.match(
+      fs.readFileSync(path.join(dir, '.claude', 'skills', 'dev-development', 'SKILL.md'), 'utf-8'),
+      /All billing mutations must emit an audit event/,
+    );
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

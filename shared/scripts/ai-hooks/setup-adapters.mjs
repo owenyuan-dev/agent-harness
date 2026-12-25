@@ -21,6 +21,8 @@ import {
   TOML_MANAGED_MARKER,
   buildCopilotEntry,
   buildCursorEntry,
+  composeSkillContent,
+  listSkillOverrides,
   renderCodexAgentToml,
 } from './lib/adapter-registry.mjs';
 
@@ -223,13 +225,26 @@ async function main() {
         await safeRm(join(dir, existing.name));
       }
     }
+    let overridesApplied = 0;
     for (const skill of skills) {
       const source = join(SOURCE_DIR, skill);
       const target = join(dir, skill);
       await safeRm(target);
       cpSync(source, target, { recursive: true });
+      const basePath = join(source, 'SKILL.md');
+      const baseContent = readFileSync(basePath, 'utf-8');
+      const composed = composeSkillContent(skill, baseContent, ROOT);
+      if (composed !== baseContent) {
+        writeFileSync(join(target, 'SKILL.md'), composed, 'utf-8');
+        overridesApplied++;
+      }
     }
-    console.log(`Skills 镜像(${cfg.label}): ${skills.length} 个一级 Skill`);
+    console.log(`Skills 镜像(${cfg.label}): ${skills.length} 个一级 Skill${overridesApplied ? `（合并 ${overridesApplied} 个项目 override）` : ''}`);
+  }
+
+  const allOverrides = listSkillOverrides(ROOT);
+  if (allOverrides.length > 0) {
+    console.log(`项目 Skill Overrides: ${allOverrides.join(', ')}（位于 .agents/overrides/，原生工具读取 Skill 时可一并参考）`);
   }
 
   console.log(`=== Adapter 生成完成（tools: ${tools.join(', ')}，共 ${skills.length} 个 AAIF Skill）===`);

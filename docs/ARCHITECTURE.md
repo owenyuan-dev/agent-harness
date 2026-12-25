@@ -29,7 +29,8 @@
   │     └── <flavor-skill>/        ← 所选技术栈规范（只装当前项目用到的栈，绝不注入无关栈噪音）
   ├── .agents/agents/              ← 8 个独立上下文专业子代理（反自评偏差 + 上下文隔离）
   ├── .agents/project/             ← 核心项目事实源（overview / conventions / testing-env / task-system + 可选 agent-routing）
-  ├── .agents/changes/             ← 轻量 Spec 变更目录（仅中大/高风险任务按需创建 proposal.md + tasks.md）
+  ├── .agents/changes/             ← 轻量 Spec 变更状态机（proposal.md + tasks.md + state.json，支持 status/advance）
+  ├── .agents/overrides/           ← 可选项目 Skill 补丁（<skill>.md，派生时自动合并，升级零冲突）
   └── .agents/memory/              ← 进 Git 的跨会话复利记忆（根因 / 修法 / 关联）
 ```
 
@@ -56,12 +57,12 @@
    │
    ▼  Agent 执行编辑 / 命令
    │
-   ▼  [3] PostToolUse → post-edit-check.mjs
+   ▼  [3] PostToolUse → post-edit-check.mjs（Hook 模式单文件增量扫描；verify / CI 全量扫描）
    │      • Hard Block (exit 2)：明文密钥入码 / 手改生成物 / 未豁免破坏性 DDL / 严格模式契约漂移
    │      • Soft Warn  (exit 0)：as any / Python async 阻塞 / Java WebFlux .block() / High Risk 链路提醒
    │
    ▼  [4] Stop → stop-validate.mjs
-          收尾提醒：高风险标记 / dev-review 自审 / 交付五项齐全
+          收尾提醒：高风险标记（warning）/ 变更单前置阶段提醒（warning）/ 常规自审与交付五项（info，不污染 ROI 告警分母）
 ```
 
 所有拦截与告警事件自动记入本地 `.agents/metrics/ai-events.log`，配合 `ai:roi` 聚合**一次通过率、交付周期、门禁拦截率**，用数据驱动规范迭代。
@@ -83,8 +84,9 @@
 ### 2. 无损升级（`.template-manifest.json`）
 - 每次初始化或升级都会记录托管文件的 SHA-256 指纹。
 - 再次运行 `--upgrade` 时：
-  - **永不覆盖**项目自有资产：`.agents/project/`、`.agents/memory/`、`.agents/changes/`；
-  - **保护你的自定义**：若你修改过某个托管 Skill，升级不会覆盖，而是生成 `<file>.template-new` 供人工合并；
+  - **永不覆盖**项目自有资产：`.agents/project/`、`.agents/memory/`、`.agents/changes/`、`.agents/overrides/`；
+  - **保护你的自定义**：若你修改过某个托管 Skill，升级不会覆盖，而是生成 `<file>.template-new` 供人工合并（更推荐把项目专属条款放进 `.agents/overrides/<skill>.md` 实现零冲突）；
+  - **自动清理废弃托管文件**：基于旧 manifest 与新 manifest 差集，自动移除上游已删除且本地未修改的孤儿托管文件（若本地已改过则安全保留并提示）；
   - **无损合并 `.claude/settings.json`**：保留你原有的 `model`、`permissions` 与自定义 Hook，不重复追加；
   - **平滑去旧**：从旧版四层架构升级时加 `--prune-legacy`，自动清掉废弃目录与旧扁平 Skill。
 

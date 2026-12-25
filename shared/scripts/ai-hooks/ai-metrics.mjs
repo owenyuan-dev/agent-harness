@@ -13,11 +13,12 @@
  */
 
 import { readFileSync, existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import process from 'node:process';
+import { resolveHookRoot } from './lib/metrics.mjs';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(__dirname, '..', '..');
+const CWD_ARG = process.argv.find(a => a.startsWith('--cwd='))?.slice('--cwd='.length);
+const ROOT = resolveHookRoot(import.meta.url, CWD_ARG, 2);
 const LOG_FILE = join(ROOT, '.agents', 'metrics', 'ai-events.log');
 
 // ---- 参数解析 ----
@@ -64,9 +65,9 @@ function summarize(events) {
   const byRule = by((e) => e.rule);
   const byLevel = by((e) => e.level);
 
-  // 高频违规 TOP10（warning + block，排除纯提醒类如「输出五项齐全」）
-  const REMIND_RULES = new Set(['输出五项齐全']);
-  const violations = events.filter((e) => !REMIND_RULES.has(e.rule));
+  // 高频违规 TOP10（仅统计 block / warning，排除 info 类常规提醒）
+  const REMIND_RULES = new Set(['输出五项齐全', 'dev-review 自审']);
+  const violations = events.filter((e) => e.level !== 'info' && !REMIND_RULES.has(e.rule));
   const topViolations = (() => {
     const m = new Map();
     for (const e of violations) {
