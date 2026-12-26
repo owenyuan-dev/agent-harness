@@ -35,6 +35,7 @@ export const FULL_ONLY_SCRIPTS = new Set([
 
 export const MOTHER_REPO_ONLY_SCRIPTS = new Set([
   'install-global-skills.mjs',
+  'gen-docs-manifest.mjs',
   'gen-docs-search.mjs',
   'gen-extension-manifest.mjs',
   'gen-skill-catalog.mjs',

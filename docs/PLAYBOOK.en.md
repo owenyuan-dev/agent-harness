@@ -1,6 +1,6 @@
 # Playbook
 
-> Five end-to-end scenarios for everyday work.
+> Six end-to-end scenarios for everyday work.
 
 ## 1. New feature or vertical slice
 
@@ -35,7 +35,12 @@
 4. For releases, use `dev-release`: gate, build smoke, merge, tag, rollback plan.
 5. Archive the change with `npm run ai:change:archive <slug>`.
 
-## 5. Multi-agent delegation and orchestration
+## 5. High-risk migrations & lossless upgrades
+
+1. **Destructive DDL exemption**: When `post-edit-check.mjs` blocks `DROP TABLE` / `DROP COLUMN` / `TRUNCATE` with `exit 2`, never bypass hooks; after review and backup verification, add `-- allow-destructive (<reason>)` directly on or above the SQL statement.
+2. **Lossless harness upgrade**: Run `node /path/to/agent-harness/init-template.mjs /path/to/project --upgrade --yes --setup` (or `npm run ai:update`). Manifest v2 automatically cleans orphaned managed files while keeping `.agents/project/`, `.agents/memory/`, `.agents/changes/`, and `.agents/overrides/` intact.
+
+## 6. Multi-agent delegation and orchestration
 
 - **Tier 2 (single-task cross-agent delegation)**: Keep coding in your main session and dispatch blind code reviews (`Spec + git diff` only, no chat transcript), deep read-only research, or isolated QA to another agent (e.g., Codex or DSH via Orca or headless CLI) using `.agents/project/agent-routing.md`.
 - **Tier 3 (parallel DAG orchestration)**: Use `dev-orchestrate` with `.agents/changes/<slug>/` when work splits into 3+ file-disjoint slices or needs separate worktrees. The controller owns the DAG, contracts, integration, and final evidence (`acceptance.md`); workers own isolated contexts.

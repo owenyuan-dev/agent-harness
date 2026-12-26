@@ -9,6 +9,6 @@
 3. **命令前缀约定**：工作流命令统一使用通用前缀 `dev-*`（10 个正交命令，严禁混入任何公司缩写）。
 4. **确定性红线优先于文档说教**：能由 `post-edit-check.mjs` / `scan-sensitive.mjs` / `check-*.mjs` 机器拦截的规则，优先下沉为确定性校验并补齐 `tests/*.test.mjs` 单测。
 5. **修改后必跑全量自检**：
-   - `npm run check`（`check:adapters` + `check:hygiene` + `check:skills` + `check:neutrality` + `check:links` + `check:presets` + `check:starters`）
-   - `npm test`（零依赖 `node:test` 单元测试套件）
+   - `npm run check`（12 项确定性门禁：`check:adapters` / `check:hygiene` / `check:skills` / `check:neutrality` / `check:links` / `check:presets` / `check:starters` / `check:changes` / `check:tool-matrix` / `check:extensions` / `check:catalog` / `check:search`）
+   - `npm test`（零依赖 `node:test` 单元测试套件，100+ 用例）
    - `node init-template.mjs /tmp/smoke-test --flavor=react-nextjs,backend-node,database,fullstack --dry-run --yes`（验证多栈合并无冲突）

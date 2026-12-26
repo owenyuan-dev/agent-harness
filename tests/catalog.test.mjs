@@ -22,7 +22,10 @@ test('skill catalog is generated from frontmatter and covers all containers', ()
   assert.ok(data.every(s => s.name && s.description && s.kind && s.container && s.source));
   assert.ok(data.some(s => s.name === 'dev-development' && s.kind === 'core'));
 
-  const html = fs.readFileSync(path.join(ROOT, 'docs', 'catalog.html'), 'utf-8');
-  assert.match(html, /skills\.json/);
-  assert.match(html, /Search skills/);
+  const vueCatalog = fs.readFileSync(
+    path.join(ROOT, 'site', '.vitepress', 'theme', 'SkillCatalog.vue'),
+    'utf-8',
+  );
+  assert.match(vueCatalog, /skills\.json/);
+  assert.match(vueCatalog, /Search skill/);
 });

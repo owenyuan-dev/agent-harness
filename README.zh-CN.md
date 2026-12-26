@@ -1,6 +1,6 @@
 # Agent Harness — Multi-Stack AI Engineering Harness
 
-[English](./README.md) | 简体中文 | [文档站](https://harness.owenyuan.dev/index.zh-CN.html)
+[English](./README.md) | 简体中文 | [文档站](https://harness.owenyuan.dev/zh/)
 
 > 一份精简 `AGENTS.md`（≤50 行）+ 一级平铺 AAIF `.agents/skills/` + 开箱即用的确定性硬门禁 Hooks，按需装配 `profile` 与 `tools`，零运行时依赖。
 
@@ -8,10 +8,10 @@
 
 模型基座能力已足够强，团队落地 AI Coding 真正卡住的是四件事，本仓分别给出确定性工程解法：
 
-1. **反 Context Bloat（拒绝上下文稀释）** → 打破 `rules/` + `workflows/` + `core/` + `dev-*` 四层套娃，收口为 **AAIF 双标准**：≤50 行 `AGENTS.md`（安装时动态渲染实装技术栈路径，零占位符断链）+ 一级平铺 `.agents/skills/<name>/SKILL.md` + 扁平 `references/`。
-2. **从软提醒到确定性硬传感器** → `post-edit-check.mjs` 与 `scan-sensitive.mjs` 内置 **Warn (`exit 0`) / Hard Block (`exit 2`)** 双级门禁（拦截明文密钥、手改生成物、未豁免破坏性 DDL、契约漂移），初始化默认无损接线到 `.claude/settings.json`。
-3. **单一事实源 + 按需装配** → 仅维护一份 `.agents/`，支持 `--profile=minimal|standard|full` 与 `--tools=claude,codex,cursor,copilot,codebuddy,trae,opencode,gemini,cline,windsurf,zed` 按需派生（默认仅 `claude`，不污染未启用工具目录），`ai:doctor` 一键体检、`check:adapters` 校验零漂移。
-4. **复利记忆与轻量 Spec** → 中大/高风险任务走 `.agents/changes/<slug>/{proposal.md,tasks.md}`，踩坑沉淀到进 Git 的 `.agents/memory/MEMORY.md`，配合 `ai:roi` 追踪一次通过率与硬拦截率。
+1. **反 Context Bloat（拒绝上下文稀释）** → 打破 `rules/` + `workflows/` + `core/` + `dev-*` 四层套娃，收口为 **AAIF 双标准**：≤50 行 `AGENTS.md` + `.agents/stack-skills.md` 实装技术栈清单 + 一级平铺 `.agents/skills/<name>/SKILL.md` + 扁平 `references/`。
+2. **从软提醒到确定性硬传感器** → `post-edit-check.mjs` 与 `scan-sensitive.mjs` 内置 **Warn (`exit 0`) / Hard Block (`exit 2`)** 双级门禁（拦截明文密钥、手改生成物、未豁免破坏性 DDL、契约漂移），初始化默认无损接线到 Claude Code（4 阶段 `.claude/settings.json`）与 Codex（3 阶段 `.codex/hooks.json`）。
+3. **单一事实源 + 13 工具按需装配** → 仅维护一份 `.agents/`，支持 `--profile=minimal|standard|full` 与 `--tools=claude,codex,cursor,copilot,codebuddy,trae,opencode,gemini,cline,windsurf,zed,dsh,antigravity` 按需派生（默认仅 `claude`，不污染未启用工具目录），`ai:doctor` 一键体检、`check:adapters` 校验零漂移。
+4. **复利记忆、变更状态机与零冲突定制** → 中大/高风险任务走 `.agents/changes/<slug>/` 状态机（`ai:change:status` / `ai:change:advance`），定制托管 Skill 走 `.agents/overrides/<skill>.md` 升级零冲突，踩坑沉淀到进 Git 的 `.agents/memory/MEMORY.md`，配合 `ai:roi` 追踪一次通过率与硬拦截率。
 
 一句话：**Agent = Model + Harness**。本仓提供的是可验证、可升级、零依赖的 Executable Harness。
 
@@ -75,10 +75,11 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 | `react-nextjs` | React 19 / Next.js 16 App Router、Vite SPA 边界、TanStack Query、Zustand、严格 TS |
 | `vue-admin` | Vue 3.5 / Naive UI 中后台、Pinia、Alova、Shadow DOM 可嵌入挂件 |
 | `backend-node` | Fastify 5 / NestJS、Drizzle / Prisma、BullMQ、Stripe Webhook 幂等 |
+| `backend-python` | FastAPI、Hybrid RAG、FastMCP、LangGraph HITL 与 Eval |
+| `backend-java` | Spring Boot 3 / WebFlux 企业后端 |
 | `database` | PostgreSQL / MySQL / pgvector、Drizzle / Prisma 迁移、Redis Lua 与队列 |
 | `fullstack` | 契约同步、双 Token 鉴权、SSE 流式 AI（AI SDK / LangGraph）、全栈测试 |
 
-`backend-python`（FastAPI / Hybrid RAG / FastMCP / LangGraph HITL / Eval）与 `backend-java`（Spring Boot 3 / WebFlux）已实战验证并内置可安装。
 旧版 `uni-app`、`admin-naive`、`vue-base` 及历史归档保留在 Git 标签 `archive/v1-legacy`，找回方式见 [docs/MIGRATION-2026.md](./docs/MIGRATION-2026.md)。
 
 ## 可选增强包（Enhancements）
@@ -112,22 +113,22 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 
 ## 文档导航
 
-- [QUICKSTART.md](./QUICKSTART.md) — 3 步快速接入与装配参数速查
-- [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) — Harness 架构原理、AAIF 渐进披露与四阶段确定性 Hooks 闭环
-- [docs/PLAYBOOK.md](./docs/PLAYBOOK.md) — 5 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级）
-- [docs/docs.html](./docs/docs.html) — 文档站统一导航页（快速开始 / 核心概念 / 运维 / 社区）
-- [docs/search.html](./docs/search.html) — 全站文档搜索（Markdown 标题与正文）
-- [docs/PAGES-SETUP.md](./docs/PAGES-SETUP.md) — GitHub Pages 启用与 `ENABLE_PAGES` 设置步骤
-- [docs/CATALOG.md](./docs/CATALOG.md) / [docs/catalog.html](./docs/catalog.html) — 自动生成的 38 个 Skill 目录与交互式搜索页
+- [QUICKSTART.zh-CN.md](./QUICKSTART.zh-CN.md) — 快速接入与装配参数速查
+- [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) — Harness 架构原理、AAIF 渐进披露与确定性 Hooks 闭环
+- [docs/PLAYBOOK.md](./docs/PLAYBOOK.md) — 6 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级 / 多 Agent 编排）
+- [docs/TOOL-MATRIX.md](./docs/TOOL-MATRIX.md) — 13 个工具适配器与内置 Hooks 能力矩阵（自动生成）
+- [docs/CATALOG.md](./docs/CATALOG.md) — 自动生成的 38 个 Skill 目录
+- [docs/PAGES-SETUP.md](./docs/PAGES-SETUP.md) — `site/` VitePress 双语文档站构建与托管指南
+- [docs/ASSISTANT.md](./docs/ASSISTANT.md) — AskSlot 文档站 AI 问答挂件与知识库增量同步指南
 - [docs/ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md) — 后续处理、季度排期与已定决策
 - [docs/GOOD-FIRST-ISSUES.md](./docs/GOOD-FIRST-ISSUES.md) — 可认领的新手任务
 - [docs/LAUNCH.zh-CN.md](./docs/LAUNCH.zh-CN.md) — GitHub description/topics、社交预览图与中文发布帖
 - [QUICKSTART.md](./QUICKSTART.md) / [Architecture](./docs/ARCHITECTURE.en.md) / [Tool matrix](./docs/TOOL-MATRIX.en.md) / [Playbook](./docs/PLAYBOOK.en.md) — 英文核心文档
-- [docs/EXTENDING.md](./docs/EXTENDING.md) — 项目内无冲突定制与母仓 Flavor / Plugin 扩展指南
+- [docs/EXTENDING.md](./docs/EXTENDING.md) — 项目内无冲突定制（`.agents/overrides/`）与母仓 Flavor / Plugin 扩展指南
 - [TEAM_USAGE.md](./TEAM_USAGE.md) — 团队研发日常协作手册
 - [docs/CHECKLIST.md](./docs/CHECKLIST.md) — 接入检查与项目事实源清单
 - [docs/MIGRATION-2026.md](./docs/MIGRATION-2026.md) — 旧版模板升级与 `archive/v1-legacy` 归档找回指南
-- [flavors/README.md](./flavors/README.md) — Flavor 矩阵与组合配方
+- [flavors/README.md](./flavors/README.md) — 7 个 Flavor 矩阵与组合配方
 - [enhancements/README.md](./enhancements/README.md) — 5 大可选增强包说明与启用条件
 - [starters/fullstack-saas/README.md](./starters/fullstack-saas/README.md) — 可选 Monorepo Starter 蓝图
 - [CONTRIBUTING.md](./CONTRIBUTING.md) / [SECURITY.md](./SECURITY.md) / [CHANGELOG.md](./CHANGELOG.md)

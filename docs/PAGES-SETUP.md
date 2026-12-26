@@ -1,63 +1,46 @@
-# GitHub Pages 设置指南
+# 文档站部署指南（VitePress + 静态托管）
 
-> 仓库：`owenyuan-dev/agent-harness`。Pages 必须由仓库管理员启用；GitHub Actions 的 `GITHUB_TOKEN` 无权创建 Pages 站点。
+> 仓库：`owenyuan-dev/agent-harness`  
+> 文档站入口：`site/`（独立 VitePress 双语静态站，不污染根仓零运行时依赖）  
+> 线上地址：`https://harness.owenyuan.dev/`
 
-**状态：已于 2026-12-17 启用并验证。**
+## 1. 本地预览与构建
 
-## 1. 启用 Pages
+```bash
+cd site
+npm install
+npm run docs:dev      # 本地实时预览
+npm run docs:build    # 构建纯静态产物至 site/.vitepress/dist
+```
 
-1. 打开仓库 **Settings → Pages**。
-2. 在 **Build and deployment → Source** 选择 **GitHub Actions**。
-3. 不需要选择分支或目录；站点内容由 `.github/workflows/pages.yml` 上传 `docs/` 目录。
+## 2. 启用 AskSlot 文档问答挂件（可选）
 
-## 2. 设置部署开关
+文档站源码默认不硬编码任何线上密钥或部署地址；构建时通过环境变量按需启用：
 
-1. 打开 **Settings → Secrets and variables → Actions**。
-2. 切换到 **Variables** 标签页。
-3. 点击 **New repository variable**：
-   - Name：`ENABLE_PAGES`
-   - Value：`true`
+```bash
+VITE_ASKSLOT_BASE_URL=https://askslot.owenyuan.dev \
+VITE_ASKSLOT_APP=ai-template-docs \
+VITE_ASKSLOT_WIDGET_KEY=<PUBLIC_WIDGET_KEY> \
+npm run docs:build
+```
 
-`pages.yml` 使用该变量做保护：未启用 Pages 时 job 直接跳过，避免每次 push 产生失败构建。
+详情见 [ASSISTANT.md](./ASSISTANT.md)。
 
-## 3. 触发首次部署
+## 3. 部署方式
 
-两种方式任选：
+### 方式 A：自有服务器静态托管（推荐）
 
-- 推送任意 `docs/**` 改动到 `main`；
-- 或在 **Actions → Pages → Run workflow** 手动运行。
+将 `site/.vitepress/dist/` 同步至服务器静态目录并由边缘反代（如 Caddy / Nginx）以 `file_server` 托管即可，零额外容器与运行时内存占用。
 
-## 4. 验证
+### 方式 B：GitHub Pages（Actions 构建）
 
-部署完成后访问：
+1. 在仓库 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**。
+2. 在 **Settings → Secrets and variables → Actions → Variables** 设置 `ENABLE_PAGES=true`（按需配置 `VITE_ASKSLOT_BASE_URL` / `VITE_ASKSLOT_APP` / `VITE_ASKSLOT_WIDGET_KEY`）。
+3. 推送文档改动或手动触发 `.github/workflows/pages.yml`（构建 `site/.vitepress/dist` 并发布）。
 
-- 首页：`https://harness.owenyuan.dev/`
-- 文档导航：`https://harness.owenyuan.dev/docs.html`
-- Skill Catalog：`https://harness.owenyuan.dev/catalog.html`
-- 搜索：`https://harness.owenyuan.dev/search.html`
-
-首次部署通常需要 1–2 分钟；若刚启用 Pages，可等待几分钟再刷新。
-
-## 5. 常见问题
-
-| 现象 | 原因 | 处理 |
-| :--- | :--- | :--- |
-| `Resource not accessible by integration` | Pages 未启用，或 workflow 无管理员权限 | 按第 1 步手工启用 Pages |
-| Pages job 一直 skipped | 没有设置 `ENABLE_PAGES=true` | 按第 2 步添加仓库变量 |
-| 404 | 首次部署未完成，或 Source 不是 GitHub Actions | 检查 Actions 运行结果与 Pages Source |
-| 旧页面未更新 | CDN 缓存 | 等待 1–2 分钟或强制刷新 |
-
-## 可选：管理员用 CLI 配置
-
-## 可选：文档助手
-
-文档站默认不加载外部助手。需要启用 AI 问答与联系表单时，按 [ASSISTANT.md](./ASSISTANT.md) 填写 `assets/docs-assistant.config.js`；未配置时脚本自动跳过，静态搜索保持可用。
-
-拥有仓库管理员权限且已登录 `gh` 时，可以：
+拥有仓库管理员权限且已登录 `gh` 时，也可以通过 CLI 启用：
 
 ```bash
 gh api --method POST /repos/owenyuan-dev/agent-harness/pages -f build_type=workflow
 gh variable set ENABLE_PAGES --body true -R owenyuan-dev/agent-harness
 ```
-
-普通 `GITHUB_TOKEN` 不具备创建 Pages 站点的权限，因此不能只靠 workflow 自动完成这一步。

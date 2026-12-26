@@ -5,3 +5,7 @@ node_modules/
 .spec-workflow/
 .zcf/
 .agents/metrics/ai-events.log
+site/src/
+site/.vitepress/cache/
+site/.vitepress/dist/
+site/node_modules/

@@ -14,13 +14,13 @@ With `--profile=full`, run `node scripts/scan-project.mjs` to draft the structur
 
 ## 2. Confirm stack and tool profile
 
-- [ ] Root `AGENTS.md` lists the exact `.agents/skills/<name>/SKILL.md` paths for installed flavors, with no placeholders.
+- [ ] `.agents/stack-skills.md` lists the exact `.agents/skills/<name>/SKILL.md` paths for installed flavors, with no placeholders.
 - [ ] `.agents/stack-profile.json` matches the actual `profile`, `tools`, `flavors`, `plugins`, and `enhancements`.
 - [ ] If `multi-project-config` is enabled, choose the env-matrix or `config/projects/<name>/` layout and document project names, domains, and build commands.
 
 ## 3. Confirm hard gates
 
-- [ ] `.claude/settings.json` contains the four hooks: `PreToolUse` → `pre-tool-guard.mjs`, `UserPromptSubmit` → `scan-sensitive.mjs`, `PostToolUse` → `post-edit-check.mjs`, `Stop` → `stop-validate.mjs`.
+- [ ] `.claude/settings.json` contains the four hooks: `PreToolUse` → `pre-tool-guard.mjs`, `UserPromptSubmit` → `scan-sensitive.mjs`, `PostToolUse` → `post-edit-check.mjs`, `Stop` → `stop-validate.mjs` (and `.codex/hooks.json` has the 3-stage hooks when `--tools=codex` is enabled).
 - [ ] If `--git-hooks` was used, run `git config core.hooksPath .githooks`.
 - [ ] If contract sync is enabled, configure `scripts/contract-sync.manifest.json` and run `npm run check:contract:sync`.
 

@@ -20,7 +20,7 @@
 
 ## 二、确认已装技术栈与动态路由
 
-- [ ] 检查根目录 `AGENTS.md` 中的「已安装技术栈专项 Skills」区块，确认所选 Flavors 对应的 `.agents/skills/<name>/SKILL.md` 路径齐全且无占位符残留。
+- [ ] 检查 `.agents/stack-skills.md`，确认所选 Flavors 对应的 `.agents/skills/<name>/SKILL.md` 路径齐全且无占位符残留。
 - [ ] 检查 `.agents/stack-profile.json` 中的 `profile`、`tools`、`flavors`、`plugins` 与实际项目一致。
 - [ ] 若安装了可选增强包 `multi-project-config`（多品牌/多租户构建期配置）：
   - [ ] 选定实施模式（env 双维度矩阵 或 `config/projects/<name>/` 目录化）
@@ -30,7 +30,7 @@
 
 ## 三、确认确定性硬门禁已生效
 
-- [ ] 检查 `.claude/settings.json` 已无损接入 4 条 Hooks（`PreToolUse` → `pre-tool-guard.mjs`、`UserPromptSubmit` → `scan-sensitive.mjs`、`PostToolUse` → `post-edit-check.mjs`、`Stop` → `stop-validate.mjs`）。
+- [ ] 检查 `.claude/settings.json` 已无损接入 4 条 Hooks（`PreToolUse` → `pre-tool-guard.mjs`、`UserPromptSubmit` → `scan-sensitive.mjs`、`PostToolUse` → `post-edit-check.mjs`、`Stop` → `stop-validate.mjs`）；若启用了 Codex（`--tools=codex`），同时检查 `.codex/hooks.json` 的 3 阶段内置 Hooks。
 - [ ] 若使用 Git 提交前拦截（初始化传 `--git-hooks`），执行：
   ```bash
   git config core.hooksPath .githooks

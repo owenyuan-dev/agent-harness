@@ -24,7 +24,7 @@ const TEXT_EXT = new Set([
   '.mjs', '.js', '.cjs', '.ts', '.tsx', '.py', '.sh',
 ]);
 
-const SKIP_DIRS = new Set(['.git', 'node_modules', '.claude', '.codebuddy', '.trae', '.agents']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', '.claude', '.codebuddy', '.trae', '.agents', 'dist', 'cache']);
 
 // 每条规则：id + 正则（全局）+ 说明。正则不要加 g 以外的 flag 之外的东西，
 // 脚本会在匹配时手动重置 lastIndex。

@@ -2,7 +2,7 @@
 
 > 由 `gen-skill-catalog.mjs` 从 SKILL.md frontmatter 自动生成，请勿手改；`npm run check:catalog` 会校验漂移。
 
-共 38 个 Skill。交互式浏览见 [catalog.html](./catalog.html)。
+共 38 个 Skill。交互式浏览见 [文档站 Skill 目录](https://harness.owenyuan.dev/zh/catalog)。
 
 ## 目录
 

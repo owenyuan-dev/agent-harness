@@ -233,9 +233,7 @@
 - **强化母仓校验门禁**：`check-skill-spec.mjs` 硬拦截二级嵌套与 `references/` 套娃；`check-links.mjs` 新增 `AGENTS.md` / `SKILL.md` 技能名路由校验；`sync-adapters.mjs` 全面对齐一级 AAIF Skill 与 `stack-profile.json` 配置工具。
 - **零依赖自动化单测**：新增 `tests/*.test.mjs`（Node 20+ 原生 `node:test`，**27 项用例全绿**，覆盖三档初始化、动态 `AGENTS.md`、无损 Hooks 合并、多工具按需派生、升级保留、增强包装配、硬阻断 Hooks 与契约同步），接入 `npm test` 与 GitHub Actions CI。
 
-## [Unreleased]
-
-## [0.13.0] - 2026-12-25
+## [0.10.0] - 2026-12-12
 
 ### Added（多 Agent 编排协议）
 - 新增第 10 个正交工作流 `dev-orchestrate`：主控 + Worker 角色抽象、任务 DAG 派发、DoR/DoD 证据验收，配套 `references/orca-commands.md` 与 `references/templates.md`

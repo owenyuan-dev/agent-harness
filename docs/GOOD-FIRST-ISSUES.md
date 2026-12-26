@@ -4,14 +4,11 @@
 
 | ID | Task | Likely files | Acceptance | Difficulty |
 | :--- | :--- | :--- | :--- | :---: |
-| GFI-1 | Add a Windsurf adapter | adapter registry, tool matrix, adapter test | `.windsurf/skills` mirror works; drift check passes | M |
-| GFI-2 | Add a Zed adapter | adapter registry, tool matrix, adapter test | `.zed/skills` or documented native path works | M |
-| GFI-3 | Generate the tool matrix from the adapter registry | setup/sync scripts, docs generator, tests | `docs/TOOL-MATRIX.md` is generated and CI checks drift | M |
-| GFI-4 | Add `--list-tools` to the installer | CLI spec, help, test | Lists registry keys and modes without writing files | S |
-| GFI-5 | Add Windows path and space-directory tests | tests, CI | Core init/upgrade tests pass on Windows | S |
-| GFI-6 | Add a Vue admin example | examples gallery | One command generates and verifies a Vue admin project | S |
-| GFI-7 | Add `ai:status --json` examples to docs | README, QUICKSTART | Copy-paste commands documented and verified | S |
-| GFI-8 | Add a generated-project CI badge example | docs, template | New projects can add a working badge | S |
+| GFI-1 | Add a Vue admin example | `examples/` | One command generates and verifies a Vue admin project | S |
+| GFI-2 | Add `ai:status --json` examples to docs | `README.md`, `QUICKSTART.md` | Copy-paste commands documented and verified | S |
+| GFI-3 | Add a generated-project CI badge example | `docs/`, `shared/templates/` | New projects can add a working badge | S |
+| GFI-4 | Add English translations for `TEAM_USAGE.md` and `CONTRIBUTING.md` | `TEAM_USAGE.en.md`, `CONTRIBUTING.en.md` | Bilingual parity passes `npm run check:all` | M |
+| GFI-5 | Migrate legacy `multi-project-config-skill.md` to AAIF `skills/<name>/SKILL.md` | `enhancements/multi-project-config/`, `extensions.json` | Passes `check:skills` and `check:catalog` | S |
 
 ## How to claim
 

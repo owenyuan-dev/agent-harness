@@ -12,12 +12,12 @@ agent-harness packages four deterministic answers:
 
 1. **Small always-on context** — one `AGENTS.md` plus on-demand skills, with a three-layer loading budget.
 2. **Hard gates, not reminders** — hooks block plaintext secrets, hand-edited generated files, unexempted destructive DDL, and contract drift with `exit 2`.
-3. **One source, many tools** — maintain `.agents/` once; derive Claude Code, Codex, Cursor, Copilot, CodeBuddy, and Trae entries.
-4. **Compounding memory** — cross-session lessons in `.agents/memory/MEMORY.md`; medium/high-risk work uses `.agents/changes/<slug>/`.
+3. **One source, many tools** — maintain `.agents/` once; derive entries for **13 coding agents** (`claude`, `codex`, `cursor`, `copilot`, `codebuddy`, `trae`, `opencode`, `gemini`, `cline`, `windsurf`, `zed`, `dsh`, `antigravity`), with native hooks for Claude Code (4 stages) and Codex (3 stages).
+4. **Compounding memory & change state machine** — cross-session lessons in `.agents/memory/MEMORY.md`; medium/high-risk work uses `.agents/changes/<slug>/` (`ai:change:status` / `ai:change:advance`) and conflict-free `.agents/overrides/<skill>.md` overlays.
 
 ## Start with your agent
 
-Paste this into Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, or Cline:
+Paste this into any supported coding agent (Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, Cline, Windsurf, Zed, DeepSeek Harness, Antigravity, etc.):
 
 > Read `AI-SETUP.md` and set up agent-harness in this repository. Use preset `<preset>`, profile `<profile>`, and tools `<tools>`. Run the one-click setup, verify the generated project, fill the four project fact files, remove the scaffold marker, and report the result. Do not ask me to run commands.
 
@@ -47,9 +47,11 @@ AGENTS.md                 Single authoritative entry point
 .agents/
   skills/                 Flat AAIF skills (workflows + domain packs + stack packs)
   agents/                 Independent-context subagents
-  project/                Four high-churn project fact files
+  project/                Four core project fact files (+ optional agent-routing.md)
   memory/                 Cross-session lessons (committed)
-  changes/                Lightweight change specs
+  changes/                Lightweight change specs & state machine
+  overrides/              Conflict-free project Skill overlays
+  stack-skills.md         Rendered list of installed flavor skill paths
   templates/              Engineering document templates
 flavors/                  Stack-specific skill packs
 enhancements/             Optional i18n / theme / seo / ai-safety packs

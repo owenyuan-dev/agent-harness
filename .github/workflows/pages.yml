@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - 'docs/**'
+      - 'site/**'
+      - 'README*.md'
+      - 'QUICKSTART*.md'
+      - 'AI-SETUP*.md'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -19,7 +23,7 @@ concurrency:
 
 jobs:
   deploy:
-    name: Deploy static docs
+    name: Build & Deploy VitePress docs
     if: vars.ENABLE_PAGES == 'true'
     runs-on: ubuntu-latest
     environment:
@@ -29,13 +33,30 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install site dependencies
+        working-directory: site
+        run: npm install --no-audit --no-fund
+
+      - name: Build VitePress site
+        working-directory: site
+        env:
+          VITE_ASKSLOT_BASE_URL: ${{ vars.VITE_ASKSLOT_BASE_URL }}
+          VITE_ASKSLOT_APP: ${{ vars.VITE_ASKSLOT_APP }}
+          VITE_ASKSLOT_WIDGET_KEY: ${{ vars.VITE_ASKSLOT_WIDGET_KEY }}
+        run: npm run docs:build
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
       - name: Upload static docs
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: site/.vitepress/dist
 
       - name: Deploy
         id: deployment

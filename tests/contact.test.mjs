@@ -12,7 +12,7 @@ test('public contact email is consistent across repository and docs site', () =>
   assert.equal(pkg.author.email, 'hello@owenyuan.dev');
   assert.equal(pkg.author.url, 'https://owenyuan.dev');
 
-  for (const file of ['README.md', 'README.zh-CN.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'docs/index.html', 'docs/catalog.html', 'docs/docs.html', 'docs/search.html']) {
+  for (const file of ['README.md', 'README.zh-CN.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'site/.vitepress/config.mts']) {
     assert.match(read(file), /hello@owenyuan\.dev/, `${file} missing contact email`);
   }
 });

@@ -20,12 +20,12 @@ const CHECK = process.argv.includes('--check');
 const BASE = 'https://github.com/owenyuan-dev/agent-harness/blob/main/';
 
 function categoryFor(file) {
-  if (file === 'docs/docs.html' || file === 'docs/catalog.html') return 'site';
-  if (/^(README|QUICKSTART)(\.en)?\.md$/.test(file)) return 'start';
-  if (/^(CONTRIBUTING|CODE_OF_CONDUCT|SECURITY|CHANGELOG)\.md$/.test(file)) return 'community';
-  if (/^docs\/(GOOD-FIRST-ISSUES|CHECKLIST|EXTENDING|EXTERNAL-SKILLS|MIGRATION-2026|ROADMAP-2027Q1)\.(en\.)?md$/.test(file)) return 'operations';
+  if (file.endsWith('.html') || file.startsWith('site/')) return 'site';
+  if (/^(README|QUICKSTART|AI-SETUP)(\.(en|zh-CN))?\.md$/.test(file)) return 'start';
+  if (/^(CONTRIBUTING|CODE_OF_CONDUCT|SECURITY|CHANGELOG|AGENTS)\.md$/.test(file)) return 'community';
+  if (/^docs\/(GOOD-FIRST-ISSUES|CHECKLIST|EXTENDING|EXTERNAL-SKILLS|MIGRATION-2026|ROADMAP-2027Q1|PAGES-SETUP|ASSISTANT|LAUNCH)(\.(en|zh-CN))?\.md$/.test(file)) return 'operations';
   if (file === 'TEAM_USAGE.md') return 'operations';
-  if (/^docs\/(ARCHITECTURE|PLAYBOOK|TOOL-MATRIX|CATALOG)/.test(file)) return 'concepts';
+  if (/^docs\/(ARCHITECTURE|PLAYBOOK|TOOL-MATRIX|CATALOG)(\.(en|zh-CN))?\.md$/.test(file)) return 'concepts';
   return 'other';
 }
 
@@ -95,76 +95,40 @@ for (const file of listMarkdown()) {
   entries.push(...entriesFor(file, content));
 }
 entries.push({
-  title: 'Documentation hub',
-  section: 'Navigation',
-  path: 'docs/docs.html',
+  title: 'Agent Harness Documentation',
+  section: 'Site Navigation',
+  path: 'site/index',
   category: 'site',
   anchor: '',
-  url: './docs.html',
+  url: 'https://harness.owenyuan.dev/',
   text: 'quickstart architecture tool matrix playbook catalog operations community',
 });
 entries.push({
   title: 'Skill Catalog',
   section: 'Search',
-  path: 'docs/catalog.html',
+  path: 'site/catalog',
   category: 'site',
   anchor: '',
-  url: './catalog.html',
-  text: 'search all skills by name description flavor container',
+  url: 'https://harness.owenyuan.dev/catalog',
+  text: 'search all 38 skills by name description flavor container',
 });
 entries.push({
-  title: 'Agent Harness 首页',
+  title: 'Agent Harness 中文文档站',
   section: '站点导航',
-  path: 'docs/index.zh-CN.html',
+  path: 'site/zh/index',
   category: 'site',
   anchor: '',
-  url: './index.zh-CN.html',
-  text: '多技术栈 AI 工程底座 quickstart 快速开始 工具 文档',
-});
-entries.push({
-  title: '文档导航（中文）',
-  section: '站点导航',
-  path: 'docs/docs.zh-CN.html',
-  category: 'site',
-  anchor: '',
-  url: './docs.zh-CN.html',
-  text: '快速开始 核心概念 运维 扩展 社区',
+  url: 'https://harness.owenyuan.dev/zh/',
+  text: '多技术栈 AI 工程底座 quickstart 快速开始 13 工具 38 Skill 文档',
 });
 entries.push({
   title: 'Skill 目录（中文）',
   section: '搜索',
-  path: 'docs/catalog.zh-CN.html',
+  path: 'site/zh/catalog',
   category: 'site',
   anchor: '',
-  url: './catalog.zh-CN.html',
-  text: '按名称 描述 Flavor 搜索全部 Skills',
-});
-entries.push({
-  title: '搜索（中文）',
-  section: '搜索',
-  path: 'docs/search.zh-CN.html',
-  category: 'site',
-  anchor: '',
-  url: './search.zh-CN.html',
-  text: '搜索文档标题与正文 分类 排序',
-});
-entries.push({
-  title: 'Agent Harness is now public',
-  section: 'Launch',
-  path: 'docs/blog.html',
-  category: 'site',
-  anchor: '',
-  url: './blog.html',
-  text: 'launch v0.12.0 AI coding agent harness AGENTS.md agent skills hard gates',
-});
-entries.push({
-  title: 'Agent Harness 正式发布',
-  section: '发布',
-  path: 'docs/blog.zh-CN.html',
-  category: 'site',
-  anchor: '',
-  url: './blog.zh-CN.html',
-  text: '发布 v0.12.0 AI 编程助手 Harness AGENTS.md Agent Skills 硬门禁',
+  url: 'https://harness.owenyuan.dev/zh/catalog',
+  text: '按名称 描述 Flavor 搜索全部 38 个 Skills',
 });
 
 const rendered = JSON.stringify(entries, null, 2) + '\n';

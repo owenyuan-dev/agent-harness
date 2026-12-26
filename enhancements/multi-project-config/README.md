@@ -26,7 +26,7 @@
 
 ## skill
 
-- [<multi-project-config>-skill.md](./<multi-project-config>-skill.md) — 多项目配置机制 / 构建期切换 / configCache / 模式 A 实施步骤 / 新增项目步骤（模式 B）。
+- [multi-project-config-skill.md](./multi-project-config-skill.md) — 多项目配置机制 / 构建期切换 / configCache / 模式 A 实施步骤 / 新增项目步骤（模式 B）。
 
 ## 接入 checklist
 

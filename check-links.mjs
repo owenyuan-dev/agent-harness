@@ -14,7 +14,7 @@ import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const SKIP = new Set(['.git', 'node_modules', '.spec-workflow', '.zcf']);
+const SKIP = new Set(['.git', 'node_modules', '.spec-workflow', '.zcf', 'site/src', 'site/.vitepress']);
 const SKIP_FILES = new Set(['CHANGELOG.md']);
 const findings = [];
 let checked = 0;
