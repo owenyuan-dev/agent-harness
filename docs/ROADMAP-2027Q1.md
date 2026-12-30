@@ -25,7 +25,7 @@
 
 1. **Skill 质量评测**：在静态 trigger/flavor 校验之上，增加可选的正反例触发用例与离线质量报告；真实模型 bench 只作为显式 opt-in，不进入默认 CI。
 2. **外部 Skill 来源治理**：若引入 `npx skills` / 外部仓库，增加 commit + content hash 锁定、`git.minimumAge` / `verifiedOnly` 策略与审计流程。
-3. **模板增强**：可选 ADR、领域术语表与可重跑验证计划模板，保持默认装配轻量。
+3. **模板增强**：已提供可选 ADR、领域术语表与可重跑验证计划模板（仅 `full` 档装配，`standard` 保持核心 6 份）。
 4. **装配策略复核**：基于真实项目度量 `minimal / standard / full` 的默认 Skill 集合，优先减少重复规则而非继续增加 Skill。
 5. **适配器按需扩展**：只根据真实使用反馈增加工具目标，不追求覆盖数量。
 

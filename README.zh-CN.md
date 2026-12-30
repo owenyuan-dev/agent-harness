@@ -56,7 +56,7 @@ AGENTS.md                 唯一权威总入口（≤50 行，动态渲染实装
   project/                4 份高维护率事实源（overview / conventions / testing-env / task-system）
   memory/                 跨会话复利记忆（进 git）
   changes/                轻量 Spec 变更目录（中大/高风险任务按需创建 proposal.md + tasks.md）
-  templates/              高频工程文档模板（standard 6 份 / full 追加 E2E 与复盘演进模板）
+  templates/              高频工程文档模板（standard 6 份 / full 追加 ADR、术语表、验证计划、复盘演进与 E2E 模板）
   presets/                栈识别与确定性 Hook 规则模式配置
 flavors/                  7 个技术栈 Flavor（react-nextjs / vue-admin / backend-node / backend-python / backend-java / database / fullstack）
 enhancements/             5 个可选增强包（i18n / theme / seo / ai-safety / multi-project-config）

@@ -54,6 +54,13 @@ test('profiles: minimal < standard < full and AGENTS.md renders exact flavor ski
       assert.equal(fs.existsSync(path.join(dirs[profile], '.agents', 'agents')), profile !== 'minimal');
       assert.equal(fs.existsSync(path.join(dirs[profile], '.agents', 'templates')), profile !== 'minimal');
       assert.equal(fs.existsSync(path.join(dirs[profile], '.agents', 'templates', 'e2e')), profile === 'full');
+      for (const template of ['adr-template.md', 'glossary-template.md', 'verification-plan-template.md']) {
+        assert.equal(
+          fs.existsSync(path.join(dirs[profile], '.agents', 'templates', template)),
+          profile === 'full',
+          `${template} should only be installed in full profile`,
+        );
+      }
     }
 
     const counts = {
