@@ -14,7 +14,7 @@
 | CodeBuddy | uses `AGENTS.md` as source (no entry generated) | `.codebuddy/skills/<name>/SKILL.md` | `.codebuddy/agents/*.md` | none (`--git-hooks` / CI) | mirror |
 | Trae | uses `AGENTS.md` as source (no entry generated) | `.trae/skills/<name>/SKILL.md` | `.trae/agents/*.md` | none (`--git-hooks` / CI) | mirror |
 | OpenCode | reads `AGENTS.md` natively | `.opencode/skills/<name>/SKILL.md` | `.opencode/agents/*.md` | none (`--git-hooks` / CI) | mirror |
-| Gemini CLI | reads `AGENTS.md` natively | `.gemini/skills/<name>/SKILL.md` | no file-based subagents | none (`--git-hooks` / CI) | mirror |
+| Gemini CLI | GEMINI.md | `.gemini/skills/<name>/SKILL.md` | no file-based subagents | none (`--git-hooks` / CI) | entry + mirror |
 | Cline | reads `AGENTS.md` natively | `.cline/skills/<name>/SKILL.md` | no file-based subagents | none (`--git-hooks` / CI) | mirror |
 | Windsurf | reads `AGENTS.md` natively | `.windsurf/skills/<name>/SKILL.md` | no file-based subagents | none (`--git-hooks` / CI) | mirror |
 | Zed | reads `AGENTS.md` natively | `.agents/skills/<name>/SKILL.md` | no file-based subagents | none (`--git-hooks` / CI) | native |

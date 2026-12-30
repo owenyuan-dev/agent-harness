@@ -167,6 +167,33 @@ export function buildCopilotEntry(skills) {
   ].join('\n');
 }
 
+export function buildGeminiEntry(skills) {
+  const workflowSkills = skills.filter(s => s.startsWith('dev-'));
+  const otherSkills = skills.filter(s => !s.startsWith('dev-'));
+  return [
+    MANAGED_MARKER,
+    '',
+    '# GEMINI.md — AI Engineering Harness Router',
+    '',
+    '> 根 `AGENTS.md` 与 `.agents/` 是项目唯一权威源。Gemini CLI 默认读取 `GEMINI.md`；本文件是自动派生的薄路由入口，禁止手改。',
+    '',
+    '## 执行前必读',
+    '',
+    '1. 先读根 `AGENTS.md`、`.agents/project/overview.md`、`.agents/project/conventions.md` 与 `.agents/memory/MEMORY.md`。',
+    '2. 按任务只加载对应的 1–2 个 Skill；Skills 位于 `.agents/skills/`，Gemini CLI 可通过 `.agents/skills` 别名发现。',
+    '3. 严禁明文密钥入库、手改生成物或执行未带 `-- allow-destructive` 豁免的破坏性 DDL。',
+    '',
+    '## Workflow Skills',
+    '',
+    ...workflowSkills.map(s => `- \`${s}\`: \`.agents/skills/${s}/SKILL.md\``),
+    '',
+    '## Domain & Stack Skills',
+    '',
+    ...otherSkills.map(s => `- \`${s}\`: \`.agents/skills/${s}/SKILL.md\``),
+    '',
+  ].join('\n');
+}
+
 export const ADAPTER_REGISTRY = {
   claude: {
     label: 'Claude',
@@ -228,10 +255,11 @@ export const ADAPTER_REGISTRY = {
   },
   gemini: {
     label: 'Gemini CLI',
-    mode: 'mirror',
-    rulesEntry: 'AGENTS.md',
+    mode: 'entry',
+    entryFile: root => join(root, 'GEMINI.md'),
     skillsDir: root => join(root, '.gemini', 'skills'),
     agentsDir: null,
+    render: buildGeminiEntry,
   },
   cline: {
     label: 'Cline',

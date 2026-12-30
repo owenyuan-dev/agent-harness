@@ -7,6 +7,7 @@
  * - `codex`：原生直接读取根 `AGENTS.md` + `.agents/skills/`，无需复制副本。
  * - `cursor`：生成薄路由入口 `.cursor/rules/ai-harness.mdc`（`alwaysApply: true`），并镜像 `.cursor/skills/` 与 `.cursor/agents/`。
  * - `copilot`：生成薄路由入口 `.github/copilot-instructions.md`（带托管标记，绝不覆盖手写文件），并镜像 `.github/skills/` 与 `.github/agents/`。
+ * - `gemini`：生成薄路由入口 `GEMINI.md`（Gemini CLI 默认读取），并镜像 `.gemini/skills/`。
  * - `memory` 镜像默认 opt-in，需显式传入 `--sync-memory`。
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -21,6 +22,7 @@ import {
   TOML_MANAGED_MARKER,
   buildCopilotEntry,
   buildCursorEntry,
+  buildGeminiEntry,
   composeSkillContent,
   listSkillOverrides,
   renderCodexAgentToml,

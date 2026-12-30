@@ -14,7 +14,7 @@
 | CodeBuddy | 以 `AGENTS.md` 为源（未生成入口） | `.codebuddy/skills/<name>/SKILL.md` | `.codebuddy/agents/*.md` | 无（用 `--git-hooks` / CI） | mirror |
 | Trae | 以 `AGENTS.md` 为源（未生成入口） | `.trae/skills/<name>/SKILL.md` | `.trae/agents/*.md` | 无（用 `--git-hooks` / CI） | mirror |
 | OpenCode | 原生读取 `AGENTS.md` | `.opencode/skills/<name>/SKILL.md` | `.opencode/agents/*.md` | 无（用 `--git-hooks` / CI） | mirror |
-| Gemini CLI | 原生读取 `AGENTS.md` | `.gemini/skills/<name>/SKILL.md` | 无文件级 subagent | 无（用 `--git-hooks` / CI） | mirror |
+| Gemini CLI | GEMINI.md | `.gemini/skills/<name>/SKILL.md` | 无文件级 subagent | 无（用 `--git-hooks` / CI） | entry + mirror |
 | Cline | 原生读取 `AGENTS.md` | `.cline/skills/<name>/SKILL.md` | 无文件级 subagent | 无（用 `--git-hooks` / CI） | mirror |
 | Windsurf | 原生读取 `AGENTS.md` | `.windsurf/skills/<name>/SKILL.md` | 无文件级 subagent | 无（用 `--git-hooks` / CI） | mirror |
 | Zed | 原生读取 `AGENTS.md` | `.agents/skills/<name>/SKILL.md` | 无文件级 subagent | 无（用 `--git-hooks` / CI） | native |
