@@ -31,6 +31,7 @@ metadata:
    - 顺序：`数据模型/迁移 → 共享契约 → 服务端实现与单测 → 客户端接入 → 回归验收`。
    - 每条任务写清：修改范围、输入输出契约、验收标准（Given/When/Then）、风险级别。
 4. 中大或高风险需求落盘 `.agents/changes/<slug>/proposal.md` 与 `tasks.md`（见 `.agents/changes/README.md`）。
+5. 重大且难逆的架构取舍可落 ADR（`.agents/templates/adr-template.md`，full 档提供或手动复制）；领域术语变化同步术语表（`.agents/templates/glossary-template.md`）。
 
 ## 3. 子代理与跨 Agent 委派
 

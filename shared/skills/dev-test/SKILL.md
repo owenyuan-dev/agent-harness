@@ -33,3 +33,4 @@ metadata:
 2. 走查主路径 + 至少 1 条异常/空态路径，核验 **Console 0 未捕获报错**、**Network 0 非预期 4xx/5xx**、桌面 `1440x900` + 移动 `390x844` 无布局溢出。
 3. 遇真实验证码/2FA/风控立即暂停交人工；验收完成后输出通过项、阻断项与建议固化为 L3 自动化用例的路径。
 4. 慢上游、多语言与偶发时序失败按 `.agents/skills/testing-qa/references/browser-qa.md` §3 处理（首败优先、顺序复跑、禁止固定等待抢跑）。
+5. 需要把关键流程验证固化为可重跑资产时，参考 `.agents/templates/verification-plan-template.md`（full 档提供或手动复制）并写入变更单或 `.agents/project/testing-env.md`。
