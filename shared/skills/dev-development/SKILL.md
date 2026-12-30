@@ -31,10 +31,12 @@ metadata:
    - **>3 文件 / 跨模块 / 高风险任务**先运行 `npm run ai:change:new <slug>`（高风险加 `-- --full --risk=high`）落盘 `proposal.md` + `tasks.md` + `state.json`，确认过 DoR 后 `npm run ai:change:advance <slug> -- --to=implement` 再写代码。
 3. **Implement（契约先行垂直切片）**
    - 全栈改动严守顺序：`Schema 迁移 → 共享契约 → 服务端实现与集成测试 → 客户端接入 → 回归`。
+   - 行为变更先确认测试 seam；优先写失败测试（red）再最小实现（green），测试成本高时保留最小复现脚本/命令并记录证据。
    - 遵守 `engineering-craft`：显式优于隐式、三次法则防过度抽象、禁止手改生成物（见 `.agents/project/conventions.md`）。
    - 界面改动同步遵守 `design-craft`（视觉品味 + 异步四态 + 防御布局）。
 4. **Verify（真实命令验证）**
    - 按 `testing-qa` 分层实跑对应测试、类型检查与 lint；交互类改动执行 `dev-test`（verify 模式）。
+   - 对关键流程保留可重跑验证资产（启动/健康检查/驱动/证据/清理），避免一次性手工验证；证据写入变更单或交付报告。
    - 同改文档/演示站时，运行项目文档一致性门禁（链接、命令、脚本存在性），避免文档与实现二次漂移。
    - 禁止虚报未运行的命令结果。
 5. **Self-Review & Handoff（自审与交付）**

@@ -1,13 +1,14 @@
-# agent-harness 后续开发排期（2026-12 ~ 2027-03）
+# agent-harness 开发排期与完成记录（2026-12 ~ 2027-03）
 
-> 编制日期：2026-12-16
-> 基线版本：v0.3.0 + 已合并的 P0/P1（提交 89e2dad）
-> 文档定位：本季度唯一的排期事实源；迭代评审后更新，不另建重复路线图。
-> 当前状态：v0.11.0 已准备发布；英文默认文档与 AI-first 接入完成；GitHub Pages 已上线。
+> 编制日期：2026-12-16（2026-12-30 更新）
+> 历史基线：v0.3.0 + 已合并的 P0/P1（提交 89e2dad）
+> 当前基线：v0.13.0；38 个 Skill / 13 个适配器 / 128 项零依赖单测；文档站已迁至 `site/` VitePress
+> 文档定位：排期与完成记录的唯一事实源；§0–§13 保留 2026-12-16 的历史计划，实际进度以 §14–§17 为准。
+> 当前状态：v0.13.0 已发布；2026-12-30 完成外部参考技能精简吸收（pstack / potato-skills / mattpocock-skills）。
 
-## 0. 后续处理（立即执行，2026-12-17 ~ 12-31）
+## 0. 历史后续处理（2026-12-17 ~ 12-31，已归档）
 
-> 原则：v0.4.0 发布前只做稳定性、发布工程与文档，不引入新功能。
+> 原则（历史）：v0.4.0 发布前只做稳定性、发布工程与文档，不引入新功能；后续版本已按 §15 完成记录继续演进。
 
 | ID | 事项 | 当前状态 | 完成标准 | 截止 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -18,7 +19,7 @@
 | FUP-5 | Release workflow + 校验和 | 已完成 | 打 tag 自动生成 Release 与 SHA256 | 12-24 |
 | FUP-6 | CI Node 20/22/24 矩阵 | 已完成 | 三个版本全绿 | 12-26 |
 | FUP-7 | 生成项目 CI 模板（`ai:verify` + `change validate`） | 已完成 | 新项目开箱即有 CI 门禁 | 12-29 |
-| FUP-8 | 发布回归：多工具 smoke + 二次 upgrade + tag | 已完成 | v0.4.0 与 v0.7.0 均已发布 | 12-31 |
+| FUP-8 | 发布回归：多工具 smoke + 二次 upgrade + tag | 已完成 | v0.4.0 与 v0.7.0 均已发布，后续已发布至 v0.13.0 | 12-31 |
 
 ## 1. 季度目标
 
@@ -141,7 +142,7 @@
 | npm 发布暂缓 | 少一个分发渠道 | 本季度以 `npx github` + skills.sh 为主；npm 作为 Q2 评估项 |
 | Windows 路径与软链差异 | 安装器失败 | S0 起加 CI 矩阵；路径统一 `path.join`，测试含空格目录 |
 | `npx skills` 网络不稳定 | CI 偶发失败 | 独立可选 job；本地路径校验作为主门禁 |
-| 文档站引入构建依赖 | 违背零依赖 | 使用静态 Markdown + GitHub Pages，不引入站点框架 |
+| 文档站引入构建依赖 | 主仓零依赖边界 | `site/` 使用独立 VitePress 子包（v0.13.0 迁移），主仓脚本与生成项目保持零运行时依赖 |
 | 范围蔓延 | 季度目标失焦 | 适配器本季度最多 3 个；市场/付费能力明确暂缓 |
 
 ## 10. 每周节奏
@@ -181,22 +182,23 @@
 | :--- | :--- | :--- | :--- |
 | npm 发布策略 | 仅 `npx github` / 发布 npm scoped 包 / 两者并行 | **已定：本季度不发布 npm**，保留 `npx github` + skills.sh；Q2 再评估 | 已定 |
 | 首批 3 个适配器 | Windsurf / Cline / Roo / OpenCode / Gemini / Kiro 中选三 | **已定：OpenCode / Gemini CLI / Cline**（均为开源生态，Roo 备选） | 已定 |
-| 文档站方案 | 静态 Markdown + GitHub Pages / 站点框架 | **已定：静态 Markdown + GitHub Pages**，保持零构建；需要搜索时再评估 VitePress（MIT） | 已定 |
+| 文档站方案 | 静态 Markdown + GitHub Pages / 站点框架 | **已定（历史）：静态 Markdown + GitHub Pages**；v0.13.0 已迁移至 `site/` VitePress，`docs/` 保留 Markdown 源与搜索索引 | 已定 |
 | 版本节奏 | 每 4 周 minor / 按需发布 | 按推荐执行：每 4–6 周一个 minor，紧急修复走 patch | 已定 |
 | Agensi | 暂缓 / 免费试点 / 付费上架 | **已定：本季度暂缓**，先完成英文文档与独立打包验证 | 已定 |
 
 **决策记录**
 
 - 2026-12-16：npm 本季度不发布；首批适配器选 OpenCode / Gemini CLI / Cline；文档站采用静态 Markdown + GitHub Pages；版本节奏按每 4–6 周 minor 执行；Agensi 继续暂缓。
+- 2026-12-26：文档站迁移至 `site/` VitePress，保留 `docs/` Markdown 源与 `docs/search-index.json` 生成链路；旧 `docs/*.html` 退役（由 `tests/site.test.mjs` 守护）。
 
 ## 14. 跟踪看板
 
 | 状态 | 事项 |
 | :--- | :--- |
-| Done | v0.7.0 发布；迁移/锁文件/更新闭环；严格 CLI；9 个适配器；changes v2；英文文档/文档站/examples；工具矩阵自动生成；76 项单测 |
+| Done | v0.13.0 发布；变更单状态机、Skill Overlay、Manifest v2 孤儿清理、增量 Hooks；13 个适配器；38 个 Skill；VitePress 文档站；128 项单测；2026-12-30 参考技能精简吸收 |
 | Review | 无 |
-| Doing | Q2 规划：Pages 启用、更多适配器、全量英文文档、扩展 manifest |
-| Backlog | 遥测（opt-in）、托管 catalog、Agensi（暂缓） |
+| Doing | 无 |
+| Backlog | 可选 formal verification 扩展包、Skill 触发/评测基准、可选的全局 Skill 统一清单、遥测（opt-in）、托管 catalog、Agensi（暂缓） |
 | Blocked | 无 |
 
 **更新规则**
@@ -225,6 +227,10 @@
 | 2026-12-16 | v0.9.0 发布 | `--list-tools` / `--no-ci`、install-content 拆分、第三方扩展机制；81 项单测 |
 | 2026-12-16 | v0.10.0 发布 | Skill Catalog、扩展机制、Pages 安全开关；82 项单测；Release 资产已上传 |
 | 2026-12-17 | GitHub Pages 上线 | 首页、docs.html、catalog.html、search.html 与索引文件均验证 200 |
+| 2026-12-24 | v0.12.4 发布 | `admin-console-craft`、后台/安全/测试/浏览器 QA 增补、7 个 agent 对齐新边界 |
+| 2026-12-25 | v0.13.0 发布 | 变更单状态机、Skill Overlay、Manifest v2 孤儿清理、增量 Hooks、13 工具矩阵、106 项单测 |
+| 2026-12-26 | VitePress 文档站迁移 | `site/` 双语站与搜索索引生成、AskSlot 可选组件、旧 `docs/*.html` 退役 |
+| 2026-12-30 | 参考技能精简吸收 | pstack 证据化审查/原则、potato 负向校验、mattpocock 盘问/TDD seam/文档写作原则；新增 `tests/check-skill-spec.test.mjs`（22 项） |
 
 ## 16. Q1 复盘与 Q2 候选
 
@@ -241,6 +247,7 @@
 - 规格流程：changes v2（proposal / tasks / design / specs）+ validate / archive + 生成项目 CI 模板。
 - 分发与文档：skills.sh 发现配置、静态文档站、英文核心文档、examples gallery、Issue/PR 模板与 good-first-issues。
 - 质量：76 项零依赖单测；Linux Node 20/22/24 CI；Windows cross-platform job；工具矩阵与 adapter registry 零漂移。
+- 2026-12 后续：v0.12.4 / v0.13.0；13 个工具适配器；38 个 Skill；128 项单测；VitePress 双语文档站；参考技能精简吸收。
 
 ### 未完成 / 外部依赖
 
@@ -264,7 +271,7 @@
 - [x] 第三方 extension 安装机制：validate / add / list / remove。
 - [x] Skill Catalog 自动生成与 `check:catalog` 门禁。
 - [x] 交互式 Catalog（`docs/catalog.html`）与 `docs/skills.json`。
-- [x] 文档站统一导航页 `docs/docs.html` 与站内链测试。
+- [x] 文档站统一导航页 `docs/docs.html` 与站内链测试（历史；v0.13.0 已迁移至 `site/` VitePress，旧 HTML 退役）。
 - [x] 文档站全站搜索（分类筛选 + 相关度/标题/路径/章节排序）与页内锚点导航。
 - [x] Pages 启用与 `ENABLE_PAGES` 设置指南（`docs/PAGES-SETUP.md`）。
 - [x] 仓库管理员已启用 Pages；`pages.yml` 首次部署成功，首页/Docs/Catalog/Search 均返回 200。

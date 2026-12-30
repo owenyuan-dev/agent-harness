@@ -110,6 +110,18 @@ metadata:
 - **一级平铺 & 扁平 references**：禁止新建二级分组目录或 `references/<sub-dir>/`（由 `npm run check:skills` 硬拦截）。
 - **确定性脚本必须带单测**：修改或新增 `shared/scripts/` 逻辑时，必须在 `tests/*.test.mjs` 使用 Node 20+ 原生 `node:test` 补齐自动化测试。
 
+### 4. Skill 与 Agent 文档写作原则
+
+新增或修改 `SKILL.md`、`AGENTS.md` 与 `references/` 时，遵循以下约束，避免常驻上下文膨胀与触发失效：
+
+1. **上下文指针（context pointer）**：每一行常驻引用都写清“材料是什么 + 哪些分支需要读它”。一个分支只保留一个触发短语，同义改写应合并；正文已经表达的身份信息不要在指针里重复。
+2. **两种负载**：常驻 `AGENTS.md` 与 Skill `description` 消耗 context load（每轮 token 与注意力）；`references/` 与深层文档消耗 cognitive load（人的索引成本）。常驻文件只留路由、铁律和完成判据，长参考一律按需披露。
+3. **信息层级与渐进披露**：文件内步骤优先；所有分支共用的规则内联；只有部分分支需要的清单下沉到单层 `references/<topic>.md`，并在主文件写明触发条件。
+4. **步骤必须有完成判据**：每个步骤写清“什么证据表示这一步完成”；不写无法检查的“确保质量”“适当优化”。
+5. **单源事实（one home per fact）**：同一规则只保留一个权威位置，其他文档用指针链接；能由 `check` / Hook / 单测拦截的规则，不反复写在文档里。
+6. **分支用表格或列表**：多选一、条件分支、模式路由用表格或列表呈现，避免埋在长段落里；段落只写“为什么”。
+7. **修改后自检**：至少运行 `npm run check:skills`、`npm run check:links` 与 `npm run check:neutrality`；新增或修改共享脚本时补齐 `tests/*.test.mjs`。
+
 ---
 
 ## 延伸阅读：跨项目全局复用

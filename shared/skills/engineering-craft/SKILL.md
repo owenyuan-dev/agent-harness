@@ -41,3 +41,4 @@ metadata:
 5. 是否有下线清理路径？
 
 > 组件四级晋升、方法“三次法则 + 删除测试”、Port/Adapter 边界与业务反哺模板剥离红线见 `references/reusable-abstraction.md`。
+> 判断顺序与极简原则速查见 `references/decision-principles.md`；本文件只保留当前任务必须遵守的最小规则。

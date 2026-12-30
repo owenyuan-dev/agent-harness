@@ -10,18 +10,50 @@
  *   - 顶层只允许 name / description / license / compatibility / metadata / allowed-tools
  *   - metadata.applicable_flavors 必填
  *
- * 用法：node check-skill-spec.mjs
+ * 用法：
+ *   node check-skill-spec.mjs
+ *   node check-skill-spec.mjs --root <dir>
  */
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { dirname, join, basename } from 'node:path';
+import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
+import { dirname, join, basename, resolve } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = dirname(fileURLToPath(import.meta.url));
+const DEFAULT_ROOT = dirname(fileURLToPath(import.meta.url));
 const ALLOWED = new Set(['name', 'description', 'license', 'compatibility', 'metadata', 'allowed-tools']);
 const errors = [];
 const warnings = [];
+const seenNames = new Map();
 let scanned = 0;
+
+function parseRoot(argv) {
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index];
+    if (arg === '--root') {
+      const value = argv[index + 1];
+      if (!value || value.startsWith('-')) {
+        console.error('✗ --root 需要一个目录参数');
+        process.exit(2);
+      }
+      return resolve(value);
+    }
+    if (arg.startsWith('--root=')) {
+      const value = arg.slice('--root='.length);
+      if (!value) {
+        console.error('✗ --root 需要一个目录参数');
+        process.exit(2);
+      }
+      return resolve(value);
+    }
+  }
+  return DEFAULT_ROOT;
+}
+
+const ROOT = parseRoot(process.argv.slice(2));
+if (!existsSync(ROOT) || !statSync(ROOT).isDirectory()) {
+  console.error(`✗ --root 不是有效目录: ${ROOT}`);
+  process.exit(2);
+}
 
 function parseFrontmatter(content) {
   const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(content);
@@ -102,10 +134,15 @@ function checkSkillRoot(rootRel) {
     if (name && name !== dir) errors.push(`${skillMdRel}: name(${name}) 与目录(${dir}) 不一致`);
     if (name && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) errors.push(`${skillMdRel}: name 含非法字符`);
     if (name.length > 64) errors.push(`${skillMdRel}: name 超过 64 字符`);
+    if (name) {
+      if (seenNames.has(name)) errors.push(`${skillMdRel}: name(${name}) 与 ${seenNames.get(name)} 重复`);
+      else seenNames.set(name, skillMdRel);
+    }
 
-    const descText = desc.replace(/^"|"$/g, '');
+    const descText = desc.replace(/^["']|["']$/g, '');
     if (descText.length > 1024) errors.push(`${skillMdRel}: description ${descText.length} 字符（上限 1024）`);
     if (descText.endsWith('…')) errors.push(`${skillMdRel}: description 被截断`);
+    if (descText && descText.length < 8) warnings.push(`${skillMdRel}: description 过短（建议写清触发场景）`);
 
     for (const key of fm.top) {
       if (!ALLOWED.has(key)) errors.push(`${skillMdRel}: 顶层字段 ${key} 不在规范允许列表（应放 metadata）`);
@@ -118,6 +155,8 @@ function checkSkillRoot(rootRel) {
 
     const lines = content.split(/\r?\n/).length;
     if (lines > 200) warnings.push(`${skillMdRel}: ${lines} 行（建议控制在 200 行以内并拆分至扁平 references/）`);
+    const body = content.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, '').trim();
+    if (!body) warnings.push(`${skillMdRel}: 正文为空（只校验 frontmatter 无法约束执行行为）`);
   }
 }
 

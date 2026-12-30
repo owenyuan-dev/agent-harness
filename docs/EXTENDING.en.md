@@ -43,6 +43,18 @@ Do not edit `extensions.json` by hand.
 3. Regenerate `docs/TOOL-MATRIX.md` and `docs/TOOL-MATRIX.en.md`.
 4. Run `npm run check` and `npm test`.
 
+## 6. Writing rules for skills and agent docs
+
+When adding or editing `SKILL.md`, `AGENTS.md`, or `references/`, keep the always-on context small and the trigger wording exact:
+
+1. **Context pointer**: every always-on reference must state what the material is and which branches should read it. Keep one trigger phrase per branch; collapse synonyms and drop identity the body already carries.
+2. **Two loads**: always-loaded files consume context load (tokens and attention every turn); disclosed references consume cognitive load (the human's index). Keep routing, hard rules, and completion criteria in the main file; push long checklists behind a pointer.
+3. **Progressive disclosure**: inline what every branch needs; move what only some branches need to a flat `references/<topic>.md` and state the reach condition in the main file.
+4. **Completion criteria**: every step ends with an observable condition. Avoid vague instructions that cannot be checked.
+5. **One home per fact**: keep each rule in one authoritative place and link to it elsewhere. If a check, hook, or test can enforce it, do not repeat it as prose.
+6. **Branches as tables or lists**: use a table or short list for modes and conditional paths; reserve prose for the why.
+7. **Run the gates**: after skill edits, run `npm run check:skills`, `npm run check:links`, and `npm run check:neutrality`; add `tests/*.test.mjs` coverage when shared scripts change.
+
 ## Related
 
 - [Tool matrix](./TOOL-MATRIX.en.md)
