@@ -2,7 +2,7 @@
 
 > 编制日期：2026-12-16（2026-12-30 更新）
 > 历史基线：v0.3.0 + 已合并的 P0/P1（提交 89e2dad）
-> 当前基线：v0.13.0；38 个 Skill / 13 个适配器 / 128 项零依赖单测；文档站已迁至 `site/` VitePress
+> 当前基线：v0.13.0；38 个 Skill / 13 个适配器 / 130 项零依赖单测；文档站已迁至 `site/` VitePress
 > 文档定位：排期与完成记录的唯一事实源；§0–§13 保留 2026-12-16 的历史计划，实际进度以 §14–§17 为准。
 > 当前状态：v0.13.0 已发布；2026-12-30 完成外部参考技能精简吸收（pstack / potato-skills / mattpocock-skills）。
 
@@ -195,7 +195,7 @@
 
 | 状态 | 事项 |
 | :--- | :--- |
-| Done | v0.13.0 发布；变更单状态机、Skill Overlay、Manifest v2 孤儿清理、增量 Hooks；13 个适配器；38 个 Skill；VitePress 文档站；128 项单测；2026-12-30 参考技能精简吸收 |
+| Done | v0.13.0 发布；变更单状态机、Skill Overlay、Manifest v2 孤儿清理、增量 Hooks；13 个适配器；38 个 Skill；VitePress 文档站；130 项单测；2026-12-30 参考技能精简吸收 |
 | Review | 无 |
 | Doing | 无 |
 | Backlog | 可选 formal verification 扩展包、Skill 触发/评测基准、可选的全局 Skill 统一清单、遥测（opt-in）、托管 catalog、Agensi（暂缓） |
@@ -230,7 +230,7 @@
 | 2026-12-24 | v0.12.4 发布 | `admin-console-craft`、后台/安全/测试/浏览器 QA 增补、7 个 agent 对齐新边界 |
 | 2026-12-25 | v0.13.0 发布 | 变更单状态机、Skill Overlay、Manifest v2 孤儿清理、增量 Hooks、13 工具矩阵、106 项单测 |
 | 2026-12-26 | VitePress 文档站迁移 | `site/` 双语站与搜索索引生成、AskSlot 可选组件、旧 `docs/*.html` 退役 |
-| 2026-12-30 | 参考技能精简吸收 | pstack 证据化审查/原则、potato 负向校验、mattpocock 盘问/TDD seam/文档写作原则；新增 `tests/check-skill-spec.test.mjs`（22 项） |
+| 2026-12-30 | 参考技能精简吸收 | pstack 证据化审查/原则、potato 负向校验、mattpocock 盘问/TDD seam/文档写作原则；新增 `tests/check-skill-spec.test.mjs`（24 项） |
 
 ## 16. Q1 复盘与 Q2 候选
 
@@ -247,7 +247,7 @@
 - 规格流程：changes v2（proposal / tasks / design / specs）+ validate / archive + 生成项目 CI 模板。
 - 分发与文档：skills.sh 发现配置、静态文档站、英文核心文档、examples gallery、Issue/PR 模板与 good-first-issues。
 - 质量：76 项零依赖单测；Linux Node 20/22/24 CI；Windows cross-platform job；工具矩阵与 adapter registry 零漂移。
-- 2026-12 后续：v0.12.4 / v0.13.0；13 个工具适配器；38 个 Skill；128 项单测；VitePress 双语文档站；参考技能精简吸收。
+- 2026-12 后续：v0.12.4 / v0.13.0；13 个工具适配器；38 个 Skill；130 项单测；VitePress 双语文档站；参考技能精简吸收。
 
 ### 未完成 / 外部依赖
 

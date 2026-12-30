@@ -2,7 +2,7 @@
 name: contract-sync-skill
 description: "后端契约资产同步与消费：接口联调找端点/核对字段/查枚举与状态字典/确认契约变更/同步前端 TS 契约副本时使用。真源 = 后端契约仓 docs/api（catalog + detail/contract.d.ts + ts/{enums,literals}.ts），同步副本锚定 tag 并由 MANIFEST 记录。触发词：接口对接、字段核对、状态码含义、后端接口变更、契约缺口、同步契约、check:contract。"
 metadata:
-  applicable_flavors: "fullstack,react-nextjs,admin-naive,uni-app"
+  applicable_flavors: "fullstack,react-nextjs"
 ---
 
 # 契约同步与消费（实战版 · 多端双档）

@@ -1,6 +1,6 @@
 # flavors/fullstack — 全栈跨端契约、认证安全与 AI 流式协同场景层
 
-> 连接前端（Vue3 / React / Next.js / uni-app）与后端（Node / Python / Java + DB/Redis）的跨边界工程协议。解决全栈开发最常见的“前后端字段漂移、雪花大数精度丢失、水平越权、Webhook 重放、SSE 缓冲卡死与断连白烧 Token”六大顽疾。
+> 连接前端（Vue3 / React / Next.js）与后端（Node / Python / Java + DB/Redis）的跨边界工程协议。解决全栈开发最常见的“前后端字段漂移、雪花大数精度丢失、水平越权、Webhook 重放、SSE 缓冲卡死与断连白烧 Token”六大顽疾。
 
 ## 包含资产
 - `skills/fullstack-contract-delivery-skill/SKILL.md`：契约先行交付顺序（DB → 后端 → 契约 → 前端 → 联调）、`int64` 字符串铁律、统一错误码与 `X-Request-ID` 贯通。

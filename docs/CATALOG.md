@@ -72,11 +72,11 @@
 
 | Skill | Description | Flavors | Source |
 | :--- | :--- | :--- | :--- |
-| contract-sync-skill | 后端契约资产同步与消费：接口联调找端点/核对字段/查枚举与状态字典/确认契约变更/同步前端 TS 契约副本时使用。真源 = 后端契约仓 docs/api（catalog + detail/contract.d.ts + ts/{enums,literals}.ts），同步副本锚定 tag 并由 MANIFEST 记录。触发词：接口对接、字段核对、状态码含义、后端接口变更、契约缺口、同步契约、check:contract。 | fullstack,react-nextjs,admin-naive,uni-app | `flavors/fullstack/skills/contract-sync-skill/SKILL.md` |
+| contract-sync-skill | 后端契约资产同步与消费：接口联调找端点/核对字段/查枚举与状态字典/确认契约变更/同步前端 TS 契约副本时使用。真源 = 后端契约仓 docs/api（catalog + detail/contract.d.ts + ts/{enums,literals}.ts），同步副本锚定 tag 并由 MANIFEST 记录。触发词：接口对接、字段核对、状态码含义、后端接口变更、契约缺口、同步契约、check:contract。 | fullstack,react-nextjs | `flavors/fullstack/skills/contract-sync-skill/SKILL.md` |
 | fullstack-auth-security-skill | Use when implementing authentication (JWT access/refresh rotation, OAuth), RBAC/multi-tenant row isolation, file uploads, URL fetching, or Stripe/WeChat/WeCom payment and messaging webhooks across frontend and backend. | fullstack,react-nextjs,backend-node,backend-python,backend-java | `flavors/fullstack/skills/fullstack-auth-security-skill/SKILL.md` |
 | fullstack-contract-delivery-skill | Use when building end-to-end fullstack features spanning database, backend APIs (Node/Python/Java), and frontend clients (React/Next.js/Vue/uni-app). Enforces contract-first vertical slice delivery, int64 ID safety, and trace propagation. | fullstack,react-nextjs,backend-node,backend-python,backend-java | `flavors/fullstack/skills/fullstack-contract-delivery-skill/SKILL.md` |
 | fullstack-streaming-ai-skill | Use when building fullstack AI chat, Generative UI cards, Server-Sent Events (SSE) endpoints, Nginx reverse-proxy streaming configs, human-in-the-loop (HITL) approval resumes, or real-time async task progress bars. | fullstack,react-nextjs,backend-node,backend-python,backend-java | `flavors/fullstack/skills/fullstack-streaming-ai-skill/SKILL.md` |
-| fullstack-testing-skill | TypeScript 全栈 Monorepo（Fastify 5 + Drizzle + Next.js 16 + Vite Admin）自动化测试实战规范：Vitest + app.inject() + Playwright E2E + Playwright MCP + Drizzle 幂等 Seed。 | fullstack | `flavors/fullstack/skills/fullstack-testing-skill/SKILL.md` |
+| fullstack-testing-skill | TypeScript 全栈 Monorepo（Fastify 5 + Drizzle + Next.js 16 + Vite Admin）自动化测试实战规范：Vitest + app.inject() + Playwright E2E + Playwright MCP + Drizzle 幂等 Seed。触发词：全栈测试、Vitest、Playwright E2E、Drizzle Seed、测试规范。 | fullstack | `flavors/fullstack/skills/fullstack-testing-skill/SKILL.md` |
 
 ## Flavor: react-nextjs
 

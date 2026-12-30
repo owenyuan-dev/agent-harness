@@ -54,6 +54,11 @@ if (!existsSync(ROOT) || !statSync(ROOT).isDirectory()) {
   console.error(`✗ --root 不是有效目录: ${ROOT}`);
   process.exit(2);
 }
+const KNOWN_FLAVORS = new Set(
+  existsSync(join(ROOT, 'flavors'))
+    ? readdirSync(join(ROOT, 'flavors'), { withFileTypes: true }).filter(e => e.isDirectory()).map(e => e.name)
+    : [],
+);
 
 function parseFrontmatter(content) {
   const m = /^---\r?\n([\s\S]*?)\r?\n---/.exec(content);
@@ -143,6 +148,9 @@ function checkSkillRoot(rootRel) {
     if (descText.length > 1024) errors.push(`${skillMdRel}: description ${descText.length} 字符（上限 1024）`);
     if (descText.endsWith('…')) errors.push(`${skillMdRel}: description 被截断`);
     if (descText && descText.length < 8) warnings.push(`${skillMdRel}: description 过短（建议写清触发场景）`);
+    if (descText && !/(触发词|Trigger|Triggers|Use when|Use for|Use this)/i.test(descText)) {
+      warnings.push(`${skillMdRel}: description 未包含触发词/触发场景（建议补充「触发词：…」或 "Use when ..."）`);
+    }
 
     for (const key of fm.top) {
       if (!ALLOWED.has(key)) errors.push(`${skillMdRel}: 顶层字段 ${key} 不在规范允许列表（应放 metadata）`);
@@ -151,6 +159,14 @@ function checkSkillRoot(rootRel) {
       errors.push(`${skillMdRel}: 缺 metadata`);
     } else if (!('applicable_flavors' in fm.meta)) {
       errors.push(`${skillMdRel}: metadata 缺 applicable_flavors`);
+    } else {
+      const flavors = String(fm.meta.applicable_flavors).split(/[,\s]+/).map(s => s.trim()).filter(Boolean);
+      if (flavors.length === 0) errors.push(`${skillMdRel}: metadata.applicable_flavors 为空`);
+      for (const flavor of flavors) {
+        if (flavor !== 'all' && !KNOWN_FLAVORS.has(flavor)) {
+          errors.push(`${skillMdRel}: applicable_flavors 含未知 flavor: ${flavor}`);
+        }
+      }
     }
 
     const lines = content.split(/\r?\n/).length;

@@ -11,7 +11,7 @@ const SCRIPT = path.join(ROOT, 'check-skill-spec.mjs');
 
 const VALID_SKILL = `---
 name: demo-skill
-description: "Valid demo skill description for testing."
+description: "Valid demo skill description. Use when testing."
 metadata:
   applicable_flavors: "all"
 ---
@@ -112,6 +112,18 @@ test('rejects missing metadata', () => {
 test('rejects metadata without applicable_flavors', () => {
   const content = VALID_SKILL.replace('  applicable_flavors: "all"', '  other: "x"');
   expectFailure({ [skillFile()]: content }, 'metadata 缺 applicable_flavors');
+});
+
+test('rejects unknown applicable_flavors', () => {
+  const content = VALID_SKILL.replace('  applicable_flavors: "all"', '  applicable_flavors: "unknown-flavor"');
+  expectFailure({ [skillFile()]: content }, 'applicable_flavors 含未知 flavor: unknown-flavor');
+});
+
+test('warns when description lacks trigger wording', () => {
+  const content = VALID_SKILL.replace(/description: .*/, 'description: "A valid demo skill description."');
+  const result = runSkillSpec({ [skillFile()]: content });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /description 未包含触发词\/触发场景/);
 });
 
 test('rejects disallowed top-level frontmatter field', () => {

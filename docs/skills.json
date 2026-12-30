@@ -178,7 +178,7 @@
   {
     "name": "contract-sync-skill",
     "description": "后端契约资产同步与消费：接口联调找端点/核对字段/查枚举与状态字典/确认契约变更/同步前端 TS 契约副本时使用。真源 = 后端契约仓 docs/api（catalog + detail/contract.d.ts + ts/{enums,literals}.ts），同步副本锚定 tag 并由 MANIFEST 记录。触发词：接口对接、字段核对、状态码含义、后端接口变更、契约缺口、同步契约、check:contract。",
-    "flavors": "fullstack,react-nextjs,admin-naive,uni-app",
+    "flavors": "fullstack,react-nextjs",
     "kind": "flavor",
     "container": "Flavor: fullstack",
     "source": "flavors/fullstack/skills/contract-sync-skill/SKILL.md"
@@ -209,7 +209,7 @@
   },
   {
     "name": "fullstack-testing-skill",
-    "description": "TypeScript 全栈 Monorepo（Fastify 5 + Drizzle + Next.js 16 + Vite Admin）自动化测试实战规范：Vitest + app.inject() + Playwright E2E + Playwright MCP + Drizzle 幂等 Seed。",
+    "description": "TypeScript 全栈 Monorepo（Fastify 5 + Drizzle + Next.js 16 + Vite Admin）自动化测试实战规范：Vitest + app.inject() + Playwright E2E + Playwright MCP + Drizzle 幂等 Seed。触发词：全栈测试、Vitest、Playwright E2E、Drizzle Seed、测试规范。",
     "flavors": "fullstack",
     "kind": "flavor",
     "container": "Flavor: fullstack",
