@@ -564,7 +564,7 @@
     "category": "start",
     "anchor": "architecture",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/README.md#architecture",
-    "text": "Start with AI SETUP.md and QUICKSTART.md, then read Architecture, Tool matrix, and Playbook. The quarterly plan is in ROADMAP 2027Q1.md (Chinese). Operational guides: Onboarding checklist, Extending, Global reuse. Distribution kit: docs/LAUNCH.md — GitHub description/topics, social preview, and launch posts."
+    "text": "Start with AI SETUP.md and QUICKSTART.md, then read Architecture, Tool matrix, and Playbook. The current plan and history index are in ROADMAP 2027Q1.md (Chinese). Operational guides: Onboarding checklist, Extending, Global reuse. Distribution kit: docs/LAUNCH.md — GitHub description/topics, social preview, and launch posts."
   },
   {
     "title": "Agent Harness — Multi-Stack AI Engineering Harness",
@@ -681,7 +681,7 @@
     "category": "start",
     "anchor": "文档导航",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/README.zh-CN.md#文档导航",
-    "text": "QUICKSTART.zh CN.md — 快速接入与装配参数速查 docs/ARCHITECTURE.md — Harness 架构原理、AAIF 渐进披露与确定性 Hooks 闭环 docs/PLAYBOOK.md — 6 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级 / 多 Agent 编排） docs/TOOL MATRIX.md — 13 个工具适配器与内置 Hooks 能力矩阵（自动生成） docs/CATALOG.md — 自动生成的 38 个 Skill 目录 docs/PAGES SETUP.md — site/ VitePress 双语文档站构建与托管指南 docs/ASSISTANT.md — AskSlot 文档站 AI 问答挂件与知识库增量同步指南 docs/ROADMAP 2027Q1.md — 后续处理、季度排期与已定决策 docs/GOOD FIRST ISSUES.md — 可认领的新手任务 docs/LAUNCH.zh CN.md — GitHub description/topics、社交预览图与中文发布帖 QUICKSTART.md / Architecture / Tool matrix / Playbook — 英文核心文档 docs/EXTENDING.md — 项目内无冲突定制（.agents/overrides/）与母仓 Flavor / Plugin 扩展指南 TEAM USAGE.md — 团队研发日常协作手册 docs/CHECKLIST.md — 接入检查与项目事实源清单 docs/MIGRATION 2026.md — 旧版模板升级与 archive/v1 legacy 归档找回指南 flavors/README.md — 7 个 Flavor 矩阵与组合配方 enhancements/README.md — 5 大可选增强包说明与启用条件 starters/fullstack saas/README.md — 可选 Monorepo Starter 蓝图 CONTRIBUTING.md / SECURITY.md / CHANGELOG.md"
+    "text": "QUICKSTART.zh CN.md — 快速接入与装配参数速查 docs/ARCHITECTURE.md — Harness 架构原理、AAIF 渐进披露与确定性 Hooks 闭环 docs/PLAYBOOK.md — 6 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级 / 多 Agent 编排） docs/TOOL MATRIX.md — 13 个工具适配器与内置 Hooks 能力矩阵（自动生成） docs/CATALOG.md — 自动生成的 38 个 Skill 目录 docs/PAGES SETUP.md — site/ VitePress 双语文档站构建与托管指南 docs/ASSISTANT.md — AskSlot 文档站 AI 问答挂件与知识库增量同步指南 docs/ROADMAP 2027Q1.md — 当前状态、后续计划与历史归档入口 docs/GOOD FIRST ISSUES.md — 可认领的新手任务 docs/LAUNCH.zh CN.md — GitHub description/topics、社交预览图与中文发布帖 QUICKSTART.md / Architecture / Tool matrix / Playbook — 英文核心文档 docs/EXTENDING.md — 项目内无冲突定制（.agents/overrides/）与母仓 Flavor / Plugin 扩展指南 TEAM USAGE.md — 团队研发日常协作手册 docs/CHECKLIST.md — 接入检查与项目事实源清单 docs/MIGRATION 2026.md — 旧版模板升级与 archive/v1 legacy 归档找回指南 flavors/README.md — 7 个 Flavor 矩阵与组合配方 enhancements/README.md — 5 大可选增强包说明与启用条件 starters/fullstack saas/README.md — 可选 Monorepo Starter 蓝图 CONTRIBUTING.md / SECURITY.md / CHANGELOG.md"
   },
   {
     "title": "Agent Harness — Multi-Stack AI Engineering Harness",

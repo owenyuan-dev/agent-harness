@@ -59,7 +59,7 @@ scripts/                  Zero-dependency hooks, adapters, and checks
 tests/                    node:test suite
 ```
 
-Start with [AI-SETUP.md](./AI-SETUP.md) and [QUICKSTART.md](./QUICKSTART.md), then read [Architecture](./docs/ARCHITECTURE.en.md), [Tool matrix](./docs/TOOL-MATRIX.en.md), and [Playbook](./docs/PLAYBOOK.en.md). The quarterly plan is in [ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md) (Chinese).
+Start with [AI-SETUP.md](./AI-SETUP.md) and [QUICKSTART.md](./QUICKSTART.md), then read [Architecture](./docs/ARCHITECTURE.en.md), [Tool matrix](./docs/TOOL-MATRIX.en.md), and [Playbook](./docs/PLAYBOOK.en.md). The current plan and history index are in [ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md) (Chinese).
 
 Operational guides: [Onboarding checklist](./docs/CHECKLIST.en.md), [Extending](./docs/EXTENDING.en.md), [Global reuse](./docs/EXTERNAL-SKILLS.en.md).
 

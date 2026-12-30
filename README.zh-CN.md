@@ -120,7 +120,7 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 - [docs/CATALOG.md](./docs/CATALOG.md) — 自动生成的 38 个 Skill 目录
 - [docs/PAGES-SETUP.md](./docs/PAGES-SETUP.md) — `site/` VitePress 双语文档站构建与托管指南
 - [docs/ASSISTANT.md](./docs/ASSISTANT.md) — AskSlot 文档站 AI 问答挂件与知识库增量同步指南
-- [docs/ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md) — 后续处理、季度排期与已定决策
+- [docs/ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md) — 当前状态、后续计划与历史归档入口
 - [docs/GOOD-FIRST-ISSUES.md](./docs/GOOD-FIRST-ISSUES.md) — 可认领的新手任务
 - [docs/LAUNCH.zh-CN.md](./docs/LAUNCH.zh-CN.md) — GitHub description/topics、社交预览图与中文发布帖
 - [QUICKSTART.md](./QUICKSTART.md) / [Architecture](./docs/ARCHITECTURE.en.md) / [Tool matrix](./docs/TOOL-MATRIX.en.md) / [Playbook](./docs/PLAYBOOK.en.md) — 英文核心文档
