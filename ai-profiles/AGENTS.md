@@ -57,5 +57,7 @@
 ## 6. 全局工具约定
 
 - 共享 skills 唯一来源：`~/.agents/skills`（供各支持该目录的 Agent 自动发现/共用）。
+- Codex 在项目目录会原生发现项目内 `.agents/skills`；全局共享技能来自 `~/.agents/skills`，Codex 系统技能来自 `~/.codex/skills/.system`。项目级 `dev-*` / Flavor / Enhancement 以项目 `.agents/skills` 为准，不安装同名全局 `dev-*`。
+- 项目未受 Codex 信任时不会加载项目 `.codex/config.toml` 与 Hooks；首次打开项目按提示 Trust，或在 `~/.codex/config.toml` 写入 `[projects."<path>"] trust_level = "trusted"`。
 - 共享 MCP 与 provider 配置：`~/.config/ai-profiles/`，修改后执行 `ai-sync`（或 `python3 ~/.config/ai-profiles/sync.py`）。
 - 遇到多 Agent 并行编排、任务派发、交叉评审或需要独立 worktree 隔离的任务时，若项目提供 `.agents/skills/dev-orchestrate`（如 ai-template standard/full）则调用该 Skill；否则按当前项目可用的编排能力处理。

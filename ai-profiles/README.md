@@ -16,6 +16,16 @@ npm run profiles:test                  # python3 ai-profiles/test_sync.py
 
 部署只同步白名单文件；覆盖前把有差异的文件备份到 `~/.config/ai-profiles/backup-deploy-<stamp>/`，不会触碰 `keys.env`、`aliases.zsh`、`claude/`、`backups/`。
 
+## 新电脑首次初始化
+
+1. 安装 Node 20+、Python 3.12+、git；按需安装 `codex` / `claude` / `dsh` / `zcode`。
+2. clone 母仓到 `~/projects/ai-template`，在仓库根执行 `npm run profiles:deploy -- --template-root=$HOME/projects/ai-template`。
+3. 通过安全通道导入 `~/.config/ai-profiles/keys.env` 并执行 `chmod 600`（不要提交到 Git）；macOS 可用 `ai-sync keys push/restore`。
+4. 执行 `python3 ~/.config/ai-profiles/sync.py`，再用 `python3 ~/.config/ai-profiles/sync.py --check` 确认无漂移。
+5. 全局共享 skills 位于 `~/.agents/skills/`（Codex 会自动作为 Skill root 发现）。从旧机器安全同步该目录与 `~/.agents/.skill-lock.json`，或按 `global-skills.json` 执行 `ai-sync skills apply`；不要全局安装同名 `dev-*`。
+6. 业务项目按顺序执行：clone → `pnpm install` → `pnpm run ai:materialize` → `pnpm run ai:setup-adapters` → `pnpm run ai:mcp` → `pnpm run ai:doctor` → `pnpm run check`。非 pnpm 项目使用自包含脚本或直接调用母仓脚本。
+7. 验证 Codex：在项目目录执行 `codex debug prompt-input | rg 'Skill roots|dev-development'` 与 `codex mcp list`；首次打开项目按提示 Trust，或写入 `[projects."<path>"] trust_level = "trusted"`。
+
 | 文件 | 说明 |
 | :--- | :--- |
 | `providers.json` | provider / 模型 / 默认模型 / `anthropic` 端点 / `cliAlias` 唯一数据源（4 个渠道，默认 `opencode-go` + `deepseek-v4.1-flash`） |
