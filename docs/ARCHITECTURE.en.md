@@ -83,6 +83,9 @@ Prompt
 ## See also
 
 - [Quickstart](../QUICKSTART.md)
+- [AI Usage Guide](./AI-USAGE.en.md)
+- [Agent Delegation](./AGENT-DELEGATION.en.md)
+- [Skill Authoring](./SKILL-AUTHORING.en.md)
 - [Tool matrix](./TOOL-MATRIX.en.md)
 - [Playbook](./PLAYBOOK.en.md)
 - [中文架构说明](./ARCHITECTURE.md)

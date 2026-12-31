@@ -123,3 +123,9 @@ node /path/to/agent-harness/init-template.mjs /path/to/your-project --upgrade --
 4. 全部通过后由 `dev-gate`（dod）出具 `acceptance.md`，执行 `npm run ai:change:archive <slug>`，再进入 `dev-release`。
 
 **完成判据**：每条 AC 有可验证证据；`acceptance.md` 完整；变更单已归档；未通过独立复核的改动不合入。
+
+## 相关
+
+- [AI-USAGE.md](./AI-USAGE.md) — 任务输入、工作流选择与验收
+- [AGENT-DELEGATION.md](./AGENT-DELEGATION.md) — 多 Agent 委派与跨引擎调用
+- [CHECKLIST.md](./CHECKLIST.md) — 接入与验收清单

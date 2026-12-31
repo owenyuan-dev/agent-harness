@@ -85,6 +85,8 @@ Start with [AI-SETUP.md](./AI-SETUP.md) and [QUICKSTART.md](./QUICKSTART.md), th
 
 Examples and starter: [30-second demo](./examples/README.en.md), [Full-Stack SaaS Starter](./starters/fullstack-saas/README.en.md).
 
+AI usage: [AI Usage Guide](./docs/AI-USAGE.en.md), [Agent Delegation](./docs/AGENT-DELEGATION.en.md), [Skill Authoring](./docs/SKILL-AUTHORING.en.md).
+
 Operational guides: [Onboarding checklist](./docs/CHECKLIST.en.md), [Extending](./docs/EXTENDING.en.md), [Global reuse](./docs/EXTERNAL-SKILLS.en.md).
 
 Distribution kit: [docs/LAUNCH.md](./docs/LAUNCH.md) — GitHub description/topics, social preview, and launch posts.

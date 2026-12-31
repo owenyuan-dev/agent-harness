@@ -70,6 +70,16 @@ test('public docs routes exclude maintainer and historical pages and include exa
   }
   assert.ok(routes.has('/examples'));
   assert.ok(routes.has('/starter-fullstack-saas'));
+  for (const route of [
+    '/ai-usage',
+    '/agent-delegation',
+    '/skill-authoring',
+    '/zh/ai-usage',
+    '/zh/agent-delegation',
+    '/zh/skill-authoring',
+  ]) {
+    assert.ok(routes.has(route), `public site should include ${route}`);
+  }
 
   const config = fs.readFileSync(path.join(SITE, '.vitepress', 'config.mts'), 'utf-8');
   assert.doesNotMatch(config, /AskSlot|pages-setup|migration-2026/);

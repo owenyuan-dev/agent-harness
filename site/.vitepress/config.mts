@@ -58,6 +58,14 @@ export default defineConfig({
             ],
           },
           {
+            text: 'AI Usage & Optimization',
+            items: [
+              { text: 'AI Usage Guide', link: '/ai-usage' },
+              { text: 'Agent Delegation', link: '/agent-delegation' },
+              { text: 'Skill Authoring', link: '/skill-authoring' },
+            ],
+          },
+          {
             text: 'Extending & Community',
             items: [
               { text: 'Extending & Overlays', link: '/extending' },
@@ -102,6 +110,14 @@ export default defineConfig({
               { text: '7 个技术栈 Flavor', link: '/zh/flavors' },
               { text: '5 大可选增强包', link: '/zh/enhancements' },
               { text: '28 个 Skill 目录', link: '/zh/catalog' },
+            ],
+          },
+          {
+            text: 'AI 使用与优化',
+            items: [
+              { text: 'AI 使用指南', link: '/zh/ai-usage' },
+              { text: '多 Agent 委派与跨引擎调用', link: '/zh/agent-delegation' },
+              { text: 'Skill 编写与优化', link: '/zh/skill-authoring' },
             ],
           },
           {

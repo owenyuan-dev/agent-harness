@@ -51,6 +51,8 @@ Agent Harness 是一套面向多技术栈仓库的 AI 工程底座：
 ## 下一步
 
 - [AI-SETUP.zh-CN.md](./AI-SETUP.zh-CN.md) — 完整安装提示词
+- [docs/AI-USAGE.md](./docs/AI-USAGE.md) — AI 使用指南与任务输入模板
+- [docs/AGENT-DELEGATION.md](./docs/AGENT-DELEGATION.md) — 多 Agent 委派与跨引擎调用
 - [docs/CHECKLIST.md](./docs/CHECKLIST.md) — 接入检查清单
 - [docs/PLAYBOOK.md](./docs/PLAYBOOK.md) — 6 个日常实战剧本
 - [examples/README.md](./examples/README.md) — 30 秒 Demo

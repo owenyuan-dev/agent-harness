@@ -135,6 +135,9 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 
 - [AI-SETUP.zh-CN.md](./AI-SETUP.zh-CN.md) — 交给 AI 的完整安装提示词与验收标准
 - [QUICKSTART.zh-CN.md](./QUICKSTART.zh-CN.md) — 快速接入与装配参数速查
+- [docs/AI-USAGE.md](./docs/AI-USAGE.md) — AI 使用指南、工作流选择与任务输入模板
+- [docs/AGENT-DELEGATION.md](./docs/AGENT-DELEGATION.md) — 多 Agent 委派、跨引擎调用与证据验收
+- [docs/SKILL-AUTHORING.md](./docs/SKILL-AUTHORING.md) — Skill 编写、触发词设计与优化校验
 - [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) — Harness 架构原理、AAIF 渐进披露与确定性 Hooks 闭环
 - [docs/PLAYBOOK.md](./docs/PLAYBOOK.md) — 6 个端到端实战剧本（新功能 / BugFix / 重构 / 高风险迁移 / 发版复盘 / 多 Agent 编排）
 - [docs/TOOL-MATRIX.md](./docs/TOOL-MATRIX.md) — 13 个工具适配器与内置 Hooks 能力矩阵（自动生成）

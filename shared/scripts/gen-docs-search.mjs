@@ -25,7 +25,7 @@ function categoryFor(file) {
   if (/^(CONTRIBUTING|CODE_OF_CONDUCT|SECURITY|CHANGELOG|AGENTS)\.md$/.test(file)) return 'community';
   if (/^docs\/(GOOD-FIRST-ISSUES|CHECKLIST|EXTENDING|EXTERNAL-SKILLS|ROADMAP-2027Q1|LAUNCH)(\.(en|zh-CN))?\.md$/.test(file)) return 'operations';
   if (file === 'TEAM_USAGE.md') return 'operations';
-  if (/^docs\/(ARCHITECTURE|PLAYBOOK|TOOL-MATRIX|CATALOG)(\.(en|zh-CN))?\.md$/.test(file)) return 'concepts';
+  if (/^docs\/(ARCHITECTURE|PLAYBOOK|TOOL-MATRIX|CATALOG|AI-USAGE|AGENT-DELEGATION|SKILL-AUTHORING)(\.(en|zh-CN))?\.md$/.test(file)) return 'concepts';
   return 'other';
 }
 

@@ -27,7 +27,7 @@ node shared/scripts/gen-docs-manifest.mjs \
   --out /tmp/ai-template-kb-manifest.json
 ```
 
-预期输出：27 篇公开文档 + 28 个 Skill，共 55 项。
+预期输出：33 篇公开文档 + 28 个 Skill，共 61 项。
 
 ## 3. 校验清单并执行增量同步
 

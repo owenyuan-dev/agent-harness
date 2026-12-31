@@ -108,6 +108,9 @@
 ## 五、相关延伸阅读
 
 - [QUICKSTART.md](../QUICKSTART.md) — AI-first 快速接入与常用参数速查
+- [AI-USAGE.md](./AI-USAGE.md) — AI 使用、工作流选择与任务输入
+- [AGENT-DELEGATION.md](./AGENT-DELEGATION.md) — 多 Agent 委派与跨引擎调用
+- [SKILL-AUTHORING.md](./SKILL-AUTHORING.md) — Skill 编写与优化
 - [PLAYBOOK.md](./PLAYBOOK.md) — 6 个日常高频端到端实战剧本
 - [EXTENDING.md](./EXTENDING.md) — 在项目内定制私有 Skill 或向母仓贡献新 Flavor / Plugin
 - [TOOL-MATRIX.md](./TOOL-MATRIX.md) — 各工具入口、Skills 落点与硬门禁能力矩阵

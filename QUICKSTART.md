@@ -51,6 +51,8 @@ See [docs/CHECKLIST.en.md](./docs/CHECKLIST.en.md) for the full checklist.
 ## Next steps
 
 - [AI-SETUP.md](./AI-SETUP.md) — full setup prompt
+- [docs/AI-USAGE.en.md](./docs/AI-USAGE.en.md) — AI usage guide and task inputs
+- [docs/AGENT-DELEGATION.en.md](./docs/AGENT-DELEGATION.en.md) — multi-agent delegation and cross-engine calls
 - [docs/CHECKLIST.en.md](./docs/CHECKLIST.en.md) — onboarding checklist
 - [docs/PLAYBOOK.en.md](./docs/PLAYBOOK.en.md) — six everyday scenarios
 - [examples/README.en.md](./examples/README.en.md) — 30-second demo

@@ -546,7 +546,7 @@
     "category": "start",
     "anchor": "next-steps",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.md#next-steps",
-    "text": "AI SETUP.md — full setup prompt docs/CHECKLIST.en.md — onboarding checklist docs/PLAYBOOK.en.md — six everyday scenarios examples/README.en.md — 30 second demo docs/ARCHITECTURE.en.md — architecture and design 中文快速开始"
+    "text": "AI SETUP.md — full setup prompt docs/AI USAGE.en.md — AI usage guide and task inputs docs/AGENT DELEGATION.en.md — multi agent delegation and cross engine calls docs/CHECKLIST.en.md — onboarding checklist docs/PLAYBOOK.en.md — six everyday scenarios examples/README.en.md — 30 second demo docs/ARCHITECTURE.en.md — architecture and design 中文快速开始"
   },
   {
     "title": "AI 快速开始",
@@ -609,7 +609,7 @@
     "category": "start",
     "anchor": "下一步",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.zh-CN.md#下一步",
-    "text": "AI SETUP.zh CN.md — 完整安装提示词 docs/CHECKLIST.md — 接入检查清单 docs/PLAYBOOK.md — 6 个日常实战剧本 examples/README.md — 30 秒 Demo docs/ARCHITECTURE.md — 架构与设计原理 English quickstart"
+    "text": "AI SETUP.zh CN.md — 完整安装提示词 docs/AI USAGE.md — AI 使用指南与任务输入模板 docs/AGENT DELEGATION.md — 多 Agent 委派与跨引擎调用 docs/CHECKLIST.md — 接入检查清单 docs/PLAYBOOK.md — 6 个日常实战剧本 examples/README.md — 30 秒 Demo docs/ARCHITECTURE.md — 架构与设计原理 English quickstart"
   },
   {
     "title": "Agent Harness — Multi-Stack AI Engineering Harness",
@@ -663,7 +663,7 @@
     "category": "start",
     "anchor": "architecture",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/README.md#architecture",
-    "text": "Start with AI SETUP.md and QUICKSTART.md, then read Architecture, Tool matrix, and Playbook. The current plan and history index are in ROADMAP 2027Q1.md (Chinese). Examples and starter: 30 second demo, Full Stack SaaS Starter. Operational guides: Onboarding checklist, Extending, Global reuse. Distribution kit: docs/LAUNCH.md — GitHub description/topics, social preview, and launch posts."
+    "text": "Start with AI SETUP.md and QUICKSTART.md, then read Architecture, Tool matrix, and Playbook. The current plan and history index are in ROADMAP 2027Q1.md (Chinese). Examples and starter: 30 second demo, Full Stack SaaS Starter. AI usage: AI Usage Guide, Agent Delegation, Skill Authoring. Operational guides: Onboarding checklist, Extending, Global reuse. Distribution kit: docs/LAUNCH.md — GitHub description/topics, social preview, and launch posts."
   },
   {
     "title": "Agent Harness — Multi-Stack AI Engineering Harness",
@@ -798,7 +798,7 @@
     "category": "start",
     "anchor": "文档导航",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/README.zh-CN.md#文档导航",
-    "text": "AI SETUP.zh CN.md — 交给 AI 的完整安装提示词与验收标准 QUICKSTART.zh CN.md — 快速接入与装配参数速查 docs/ARCHITECTURE.md — Harness 架构原理、AAIF 渐进披露与确定性 Hooks 闭环 docs/PLAYBOOK.md — 6 个端到端实战剧本（新功能 / BugFix / 重构 / 高风险迁移 / 发版复盘 / 多 Agent 编排） docs/TOOL MATRIX.md — 13 个工具适配器与内置 Hooks 能力矩阵（自动生成） docs/CATALOG.md — 自动生成的 28 个 Skill 目录 examples/README.md — 30 秒 Demo 与多场景示例 docs/ROADMAP 2027Q1.md — 当前状态、后续计划与历史归档入口 docs/GOOD FIRST ISSUES.md — 可认领的新手任务 docs/LAUNCH.zh CN.md — GitHub description/topics、社交预览图与中文发布帖 QUICKSTART.md / Architecture / Tool matrix / Playbook — 英文核心文档 docs/EXTENDING.md — 项目内无冲突定制（.agents/overrides/）与母仓 Flavor / Plugin 扩展指南 TEAM USAGE.md — 团队研发日常协作手册 docs/CHECKLIST.md — 接入检查与项目事实源清单 flavors/README.md — 7 个 Flavor 矩阵与组合配方 enhancements/README.md — 5 大可选增强包说明与启用条件 starters/fullstack saas/README.md — 可选 Monorepo Starter 蓝图 CONTRIBUTING.md / SECURITY.md / CHANGELOG.md"
+    "text": "AI SETUP.zh CN.md — 交给 AI 的完整安装提示词与验收标准 QUICKSTART.zh CN.md — 快速接入与装配参数速查 docs/AI USAGE.md — AI 使用指南、工作流选择与任务输入模板 docs/AGENT DELEGATION.md — 多 Agent 委派、跨引擎调用与证据验收 docs/SKILL AUTHORING.md — Skill 编写、触发词设计与优化校验 docs/ARCHITECTURE.md — Harness 架构原理、AAIF 渐进披露与确定性 Hooks 闭环 docs/PLAYBOOK.md — 6 个端到端实战剧本（新功能 / BugFix / 重构 / 高风险迁移 / 发版复盘 / 多 Agent 编排） docs/TOOL MATRIX.md — 13 个工具适配器与内置 Hooks 能力矩阵（自动生成） docs/CATALOG.md — 自动生成的 28 个 Skill 目录 examples/README.md — 30 秒 Demo 与多场景示例 docs/ROADMAP 2027Q1.md — 当前状态、后续计划与历史归档入口 docs/GOOD FIRST ISSUES.md — 可认领的新手任务 docs/LAUNCH.zh CN.md — GitHub description/topics、社交预览图与中文发布帖 QUICKSTART.md / Architecture / Tool matrix / Playbook — 英文核心文档 docs/EXTENDING.md — 项目内无冲突定制（.agents/overrides/）与母仓 Flavor / Plugin 扩展指南 TEAM USAGE.md — 团队研发日常协作手册 docs/CHECKLIST.md — 接入检查与项目事实源清单 flavors/README.md — 7 个 Flavor 矩阵与组合配方 enhancements/README.md — 5 大可选增强包说明与启用条件 starters/fullstack saas/README.md — 可选 Monorepo Starter 蓝图 CONTRIBUTING.md / SECURITY.md / CHANGELOG.md"
   },
   {
     "title": "Agent Harness — Multi-Stack AI Engineering Harness",
@@ -936,6 +936,330 @@
     "text": "场景 命令 : : 同步各端工具入口 npm run ai:setup adapters 校验 Adapter 一致性与规则防漂移 npm run check 校验前后端契约副本漂移 npm run check:contract:sync 生成团队级 AI 效能 ROI 报告 npm run ai:roi 从母仓无损升级底座 node /path/to/agent harness/init template.mjs . upgrade yes setup"
   },
   {
+    "title": "Multi-Agent Delegation and Cross-Engine Calls",
+    "section": "Overview",
+    "path": "docs/AGENT-DELEGATION.en.md",
+    "category": "concepts",
+    "anchor": "",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.en.md",
+    "text": "When to use multiple agents, how to configure routing, how to bound inputs, and how to accept delegated work with evidence."
+  },
+  {
+    "title": "Multi-Agent Delegation and Cross-Engine Calls",
+    "section": "When multi-agent work helps",
+    "path": "docs/AGENT-DELEGATION.en.md",
+    "category": "concepts",
+    "anchor": "when-multi-agent-work-helps",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.en.md#when-multi-agent-work-helps",
+    "text": "Good fits: Independent context blind review to reduce self review bias. Cross engine research or heterogeneous model verification. Parallel implementation slices with disjoint file ownership. Isolated execution contexts that keep the main session clean. Poor fits: Single file, small, clearly bounded changes. Work that requires tight real time collaboration in one working tree. Tasks without acceptance criteria that would make worker output verifiable."
+  },
+  {
+    "title": "Multi-Agent Delegation and Cross-Engine Calls",
+    "section": "Tier 2 vs Tier 3",
+    "path": "docs/AGENT-DELEGATION.en.md",
+    "category": "concepts",
+    "anchor": "tier-2-vs-tier-3",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.en.md#tier-2-vs-tier-3",
+    "text": "Mode Use for Controller owns Worker owns : : : : Tier 2 single task delegation Blind review, research, isolated QA, one focused implementation Main coding context, inputs, acceptance One bounded task without scope creep Tier 3 task DAG 3+ file disjoint slices, parallel implementation Task breakdown, contracts, integration, final acceptance One isolated slice in a separate worktree or session Prefer Tier 2 by default; enter Tier 3 only when parallelism clearly outweighs coordination cost."
+  },
+  {
+    "title": "Multi-Agent Delegation and Cross-Engine Calls",
+    "section": "Routing configuration",
+    "path": "docs/AGENT-DELEGATION.en.md",
+    "category": "concepts",
+    "anchor": "routing-configuration",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.en.md#routing-configuration",
+    "text": "Before delegating, confirm .agents/project/agent routing.md: Available roles: code researcher, diff reviewer, test writer, qa verifier, and others. Engine/backend per role: Claude Code, Codex, DeepSeek Harness, Antigravity, Orca, or a headless CLI. Read only vs writable boundaries, worktree requirements, and failure reporting. Role definitions come from shared/agents/. After npm run ai:setup adapters, Claude receives .claude/agents/ .md and Codex receives .codex/agents/ .toml; native tools read .agents/agents/ .md directly. Run npm run ai:doctor to verify the derived entries."
+  },
+  {
+    "title": "Multi-Agent Delegation and Cross-Engine Calls",
+    "section": "Input boundaries",
+    "path": "docs/AGENT-DELEGATION.en.md",
+    "category": "concepts",
+    "anchor": "input-boundaries",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.en.md#input-boundaries",
+    "text": "Blind review and read only research should receive only: The approved spec / proposal.md / tasks.md. The target branch git diff or an explicit file list. Acceptance criteria and known risks. Never pass: Development chat transcripts or model self justification. Plaintext secrets, production credentials, or real user data. Unrelated historical change specs or the whole repository. Writable workers use separate worktrees; keep each batch to at most four workers to control review and merge cost."
+  },
+  {
+    "title": "Multi-Agent Delegation and Cross-Engine Calls",
+    "section": "Delegation prompt template",
+    "path": "docs/AGENT-DELEGATION.en.md",
+    "category": "concepts",
+    "anchor": "delegation-prompt-template",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.en.md#delegation-prompt-template",
+    "text": "For cross engine calls, agent routing.md selects the backend. Do not hardcode a specific CLI command in a skill or project fact, or the routing will break when the tool changes."
+  },
+  {
+    "title": "Multi-Agent Delegation and Cross-Engine Calls",
+    "section": "Evidence-based acceptance",
+    "path": "docs/AGENT-DELEGATION.en.md",
+    "category": "concepts",
+    "anchor": "evidence-based-acceptance",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.en.md#evidence-based-acceptance",
+    "text": "The controller must verify, not just read summaries: Every acceptance criterion has reproducible evidence (test output, command result, diff, log, or screenshot). All [CRITICAL] findings are cleared; otherwise do not merge. Changes stay inside the assigned boundary; shared contract changes are reported immediately. Tier 3 produces acceptance.md and archives the change with npm run ai:change:archive ."
+  },
+  {
+    "title": "Multi-Agent Delegation and Cross-Engine Calls",
+    "section": "Common failure modes",
+    "path": "docs/AGENT-DELEGATION.en.md",
+    "category": "concepts",
+    "anchor": "common-failure-modes",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.en.md#common-failure-modes",
+    "text": "Shared working tree : multiple writers editing the same directories create untraceable conflicts. Unbounded delegation : no explicit input, output format, or completion criteria. Chat transcript as input : blind review is contaminated by the development process. Summaries without evidence : workers claim completion without reproducible proof. Over parallelism : tasks or worker counts exceed what the controller can integrate safely."
+  },
+  {
+    "title": "Multi-Agent Delegation and Cross-Engine Calls",
+    "section": "Related",
+    "path": "docs/AGENT-DELEGATION.en.md",
+    "category": "concepts",
+    "anchor": "related",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.en.md#related",
+    "text": "PLAYBOOK.en.md — multi agent orchestration scenario AI USAGE.en.md — task inputs and acceptance SKILL AUTHORING.en.md — skill authoring and optimization CHECKLIST.en.md — project facts and acceptance checklist"
+  },
+  {
+    "title": "多 Agent 委派与跨引擎调用指南",
+    "section": "Overview",
+    "path": "docs/AGENT-DELEGATION.md",
+    "category": "concepts",
+    "anchor": "",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.md",
+    "text": "说明什么时候使用多 Agent、如何配置路由、如何控制输入边界，以及如何用证据验收委派结果。"
+  },
+  {
+    "title": "多 Agent 委派与跨引擎调用指南",
+    "section": "什么时候需要多 Agent",
+    "path": "docs/AGENT-DELEGATION.md",
+    "category": "concepts",
+    "anchor": "什么时候需要多-agent",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.md#什么时候需要多-agent",
+    "text": "适合委派的场景： 需要独立上下文做只读盲审，降低自评偏差。 需要跨引擎调研或异构模型复核。 可拆成文件不重叠的并行实现切片。 需要隔离执行环境，避免污染主会话上下文。 不适合委派的场景： 单文件、小范围、边界清晰的修改。 需要强实时协作、共享同一工作树的改动。 没有明确验收标准，无法判断 worker 结果是否合格。"
+  },
+  {
+    "title": "多 Agent 委派与跨引擎调用指南",
+    "section": "Tier 2 与 Tier 3",
+    "path": "docs/AGENT-DELEGATION.md",
+    "category": "concepts",
+    "anchor": "tier-2-与-tier-3",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.md#tier-2-与-tier-3",
+    "text": "模式 适用 主控职责 Worker 职责 : : : : Tier 2 单任务委派 盲审、调研、隔离 QA、单点实现 保留开发上下文、提供输入、验收结果 只完成一个边界清晰的任务，不扩散范围 Tier 3 任务 DAG 3+ 文件不重叠切片、并行开发 拆解任务、维护契约、整合与最终验收 在独立 worktree 或独立会话完成分配切片 高频场景优先 Tier 2；只有并行收益明显大于协调成本时再进入 Tier 3。"
+  },
+  {
+    "title": "多 Agent 委派与跨引擎调用指南",
+    "section": "路由配置",
+    "path": "docs/AGENT-DELEGATION.md",
+    "category": "concepts",
+    "anchor": "路由配置",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.md#路由配置",
+    "text": "委派前先确认 .agents/project/agent routing.md： 列出可用角色：code researcher、diff reviewer、test writer、qa verifier 等。 标明每个角色对应的引擎或后端：Claude Code、Codex、DeepSeek Harness、Antigravity、Orca 或无头 CLI。 写明只读 / 可写边界、是否使用独立 worktree、失败时如何回报。 角色定义来自 shared/agents/。运行 npm run ai:setup adapters 后，Claude 会派生 .claude/agents/ .md，Codex 会派生 .codex/agents/ .toml；其他原生工具直接读取 .agents/agents/ .md。运行 npm run ai:doctor 可检查派生结果。"
+  },
+  {
+    "title": "多 Agent 委派与跨引擎调用指南",
+    "section": "委派输入边界",
+    "path": "docs/AGENT-DELEGATION.md",
+    "category": "concepts",
+    "anchor": "委派输入边界",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.md#委派输入边界",
+    "text": "盲审与只读调研必须只传必要材料： 已确认的 Spec / proposal.md / tasks.md。 目标分支的 git diff 或明确文件清单。 验收标准与已知风险。 不要传入： 开发过程聊天记录与模型自我辩解。 明文密钥、生产凭证、真实用户数据。 与当前任务无关的历史变更单或整仓文档。 写代码的 worker 使用独立 worktree；同一批 worker 控制在 4 个以内，避免审查与合并成本失控。"
+  },
+  {
+    "title": "多 Agent 委派与跨引擎调用指南",
+    "section": "委派提示词模板",
+    "path": "docs/AGENT-DELEGATION.md",
+    "category": "concepts",
+    "anchor": "委派提示词模板",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.md#委派提示词模板",
+    "text": "跨引擎调用时，由 agent routing.md 决定具体后端；不要把某个 CLI 命令硬编码进 Skill 或项目事实，避免换工具后失效。"
+  },
+  {
+    "title": "多 Agent 委派与跨引擎调用指南",
+    "section": "证据验收",
+    "path": "docs/AGENT-DELEGATION.md",
+    "category": "concepts",
+    "anchor": "证据验收",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.md#证据验收",
+    "text": "主控不能只看 worker 的总结，必须核对： 每条验收标准是否有可复现证据（测试输出、命令结果、diff、日志或截图）。 [CRITICAL] 是否清零；未清零不得合入。 变更是否越过分配边界；是否修改了共享契约却未通知主控。 Tier 3 完成后是否产出 acceptance.md，并通过 npm run ai:change:archive 归档变更单。"
+  },
+  {
+    "title": "多 Agent 委派与跨引擎调用指南",
+    "section": "常见失败模式",
+    "path": "docs/AGENT-DELEGATION.md",
+    "category": "concepts",
+    "anchor": "常见失败模式",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.md#常见失败模式",
+    "text": "共享工作树 ：多个写代码的 worker 改同一目录，冲突与覆盖难以追溯。 委派无边界 ：没有明确输入、输出格式和完成判据。 把聊天记录当输入 ：盲审被开发过程污染，失去独立性。 只收总结不收证据 ：worker 声称完成，但无法复现或验证。 过度并行 ：任务拆分过细或 worker 过多，协调成本高于收益。"
+  },
+  {
+    "title": "多 Agent 委派与跨引擎调用指南",
+    "section": "相关",
+    "path": "docs/AGENT-DELEGATION.md",
+    "category": "concepts",
+    "anchor": "相关",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AGENT-DELEGATION.md#相关",
+    "text": "PLAYBOOK.md — 多 Agent 编排剧本 AI USAGE.md — AI 使用与任务输入 SKILL AUTHORING.md — Skill 编写与优化 CHECKLIST.md — 项目事实与验收清单"
+  },
+  {
+    "title": "AI Usage Guide",
+    "section": "Overview",
+    "path": "docs/AI-USAGE.en.md",
+    "category": "concepts",
+    "anchor": "",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.en.md",
+    "text": "For developers working in repositories with agent harness installed: how to start tasks, choose workflows, control context, and accept results with evidence."
+  },
+  {
+    "title": "AI Usage Guide",
+    "section": "Core principles",
+    "path": "docs/AI-USAGE.en.md",
+    "category": "concepts",
+    "anchor": "core-principles",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.en.md#core-principles",
+    "text": "1. Use the sources of truth : read the root AGENTS.md, .agents/project/, and .agents/memory/MEMORY.md instead of guessing project context. 2. Keep context small : load only the skills and references/ needed for the current task; do not paste the whole repository or long logs. 3. Define acceptance before implementation : specify goals, boundaries, acceptance criteria, and risk markers; a claim without evidence is not done. 4. Let scripts enforce deterministic rules : secrets, generated files, destructive DDL, and contract drift are blocked by hooks and ai:verify, not by reminders."
+  },
+  {
+    "title": "AI Usage Guide",
+    "section": "Workflow selection",
+    "path": "docs/AI-USAGE.en.md",
+    "category": "concepts",
+    "anchor": "workflow-selection",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.en.md#workflow-selection",
+    "text": "Scenario Workflow Typical mode : : : Unclear scope, product discovery, trade offs dev discover product / grill / breakdown New feature, page, API, fullstack slice dev development contract first → implement → self review Bug reproduction and minimal fix dev bugfix failing test first, then root cause fix Behavior preserving refactor or performance dev refactor lock baseline → small increments Pre commit self review or PR review dev review self / pr Impact analysis and runtime QA dev test impact / verify Pre development, pre QA, release, retro dev gate dor / dod / release / retro Release, merge, rollback plan dev release gates → build smoke → release Task system operations dev task route through the project provider Multi agent blind review or parallel work dev orchestrate Tier 2 / Tier 3"
+  },
+  {
+    "title": "AI Usage Guide",
+    "section": "Task input template",
+    "path": "docs/AI-USAGE.en.md",
+    "category": "concepts",
+    "anchor": "task-input-template",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.en.md#task-input-template",
+    "text": "Weak input: optimize this module. Actionable input: Use dev refactor to refactor the order state calculation module. Preserve external behavior, lock the existing test baseline first, do not mix in new requirements, compare key path latency, and add regression tests."
+  },
+  {
+    "title": "AI Usage Guide",
+    "section": "Small changes and change specs",
+    "path": "docs/AI-USAGE.en.md",
+    "category": "concepts",
+    "anchor": "small-changes-and-change-specs",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.en.md#small-changes-and-change-specs",
+    "text": "Change size Recommendation : : ≤3 files, non high risk, clear scope Use dev development, dev bugfix, or dev refactor directly Cross module or more than 3 files Write proposal.md and tasks.md under .agents/changes/ / before implementation High risk path or long migration Use a full change spec and staged verification; run npm run ai:change:new full when needed Manage change state with npm run ai:change:status, npm run ai:change:advance, and npm run ai:change:archive ."
+  },
+  {
+    "title": "AI Usage Guide",
+    "section": "Context budget",
+    "path": "docs/AI-USAGE.en.md",
+    "category": "concepts",
+    "anchor": "context-budget",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.en.md#context-budget",
+    "text": "Keep the root AGENTS.md small; stack details belong in .agents/stack skills.md and flavor skills. Load domain workflows on demand; move long checklists into single level references/ .md instead of keeping every branch rule in SKILL.md. Prefer file paths, acceptance criteria, and focused diffs over full logs or unrelated history. In pnpm runtime projects, ai harness context checks skill/agent descriptions, active changes, and MCP exposure against budget."
+  },
+  {
+    "title": "AI Usage Guide",
+    "section": "Acceptance checklist",
+    "path": "docs/AI-USAGE.en.md",
+    "category": "concepts",
+    "anchor": "acceptance-checklist",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.en.md#acceptance-checklist",
+    "text": "At the end of every task, verify: The report includes Summary, Changed Files, Risks & Compatibility, Tests & Validation, and Human Review Focus. Tests & Validation lists commands actually run and their results, not “should pass”. All [CRITICAL] findings are cleared; unresolved risks are listed under Risks & Compatibility. .agents/project/conventions.md and the generated file rules are respected. Non trivial lessons are recorded in .agents/memory/MEMORY.md."
+  },
+  {
+    "title": "AI Usage Guide",
+    "section": "Common anti-patterns",
+    "path": "docs/AI-USAGE.en.md",
+    "category": "concepts",
+    "anchor": "common-anti-patterns",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.en.md#common-anti-patterns",
+    "text": "Oversized task : combining refactor, new feature, and dependency upgrade in one conversation. No baseline : refactoring or optimizing without locked tests/metrics, making behavior preservation unprovable. Bypassing gates : deleting hooks, using no verify, or editing generated files instead of fixing the root cause. Self review only : writing and reviewing in the same context misses permission, concurrency, and test gaps. Unbounded delegation : passing full chat history to multiple agents, polluting conclusions and losing evidence."
+  },
+  {
+    "title": "AI Usage Guide",
+    "section": "Related",
+    "path": "docs/AI-USAGE.en.md",
+    "category": "concepts",
+    "anchor": "related",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.en.md#related",
+    "text": "QUICKSTART.md — quickstart PLAYBOOK.en.md — six end to end scenarios AGENT DELEGATION.en.md — multi agent delegation and cross engine calls SKILL AUTHORING.en.md — skill authoring and optimization CHECKLIST.en.md — onboarding and acceptance checklist"
+  },
+  {
+    "title": "AI 使用指南（AI Usage）",
+    "section": "Overview",
+    "path": "docs/AI-USAGE.md",
+    "category": "concepts",
+    "anchor": "",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.md",
+    "text": "面向已接入 agent harness 的目标仓库研发成员：如何发起任务、选择工作流、控制上下文，并用证据验收 AI 的交付。"
+  },
+  {
+    "title": "AI 使用指南（AI Usage）",
+    "section": "核心原则",
+    "path": "docs/AI-USAGE.md",
+    "category": "concepts",
+    "anchor": "核心原则",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.md#核心原则",
+    "text": "1. 让事实源说话 ：先读根 AGENTS.md、.agents/project/ 与 .agents/memory/MEMORY.md，不要靠猜测补全项目背景。 2. 最小上下文 ：只加载当前任务需要的 Skill 与 references/，不要把整仓文档或长日志一次性塞进对话。 3. 验收先于实现 ：任务输入里写清目标、边界、验收标准与风险标记；没有证据的“已完成”不算完成。 4. 确定性规则交给脚本 ：密钥、生成物、破坏性 DDL、契约漂移由 Hooks 与 ai:verify 拦截，不靠口头提醒。"
+  },
+  {
+    "title": "AI 使用指南（AI Usage）",
+    "section": "工作流选择",
+    "path": "docs/AI-USAGE.md",
+    "category": "concepts",
+    "anchor": "工作流选择",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.md#工作流选择",
+    "text": "场景 工作流 典型模式 : : : 需求不清、立项、方案分歧 dev discover product / grill / breakdown 新功能、页面、接口、全栈切片 dev development 契约先行 → 实现 → 自审 缺陷复现与最小修复 dev bugfix 先写失败测试，再修根因 行为不变重构、性能优化 dev refactor 锁定基线 → 小步演进 提交前自审、PR 独立审查 dev review self / pr 影响面分析、运行态验收 dev test impact / verify 开发前、提测前、上线前、复盘 dev gate dor / dod / release / retro 发版、合并、回滚预案 dev release 门禁 → 构建验证 → 发布 任务系统查看与流转 dev task 按项目 Provider 路由 多 Agent 盲审、并行开发 dev orchestrate Tier 2 / Tier 3"
+  },
+  {
+    "title": "AI 使用指南（AI Usage）",
+    "section": "任务输入模板",
+    "path": "docs/AI-USAGE.md",
+    "category": "concepts",
+    "anchor": "任务输入模板",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.md#任务输入模板",
+    "text": "模糊任务示例：帮我优化一下这个模块。 可执行任务示例：请使用 dev refactor 重构订单状态计算模块；保持外部行为不变，先锁定现有测试基线，禁止夹带新需求，完成后对比关键路径耗时并补充回归测试。"
+  },
+  {
+    "title": "AI 使用指南（AI Usage）",
+    "section": "小改动与变更单",
+    "path": "docs/AI-USAGE.md",
+    "category": "concepts",
+    "anchor": "小改动与变更单",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.md#小改动与变更单",
+    "text": "改动规模 建议 : : ≤3 文件、非高风险、边界清晰 直接使用 dev development / dev bugfix / dev refactor 跨模块、超过 3 文件、契约变更 在 .agents/changes/ / 落盘 proposal.md 与 tasks.md，确认后再实现 高风险链路、长期迁移 使用完整变更单与分阶段验证，必要时运行 npm run ai:change:new full 变更单状态可通过 npm run ai:change:status、npm run ai:change:advance 与 npm run ai:change:archive 管理。"
+  },
+  {
+    "title": "AI 使用指南（AI Usage）",
+    "section": "上下文预算",
+    "path": "docs/AI-USAGE.md",
+    "category": "concepts",
+    "anchor": "上下文预算",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.md#上下文预算",
+    "text": "根 AGENTS.md 保持精简；技术栈细节放在 .agents/stack skills.md 与 Flavor Skill 中。 领域工作流按需加载；长清单拆入单层 references/ .md，不要把所有分支规则常驻在 SKILL.md。 任务输入优先给文件路径、验收标准和关键 diff，不粘贴整份日志或无关历史。 pnpm 运行时项目可运行 ai harness context 检查 Skill / Agent 描述、活跃 changes 与 MCP 暴露面是否超预算。"
+  },
+  {
+    "title": "AI 使用指南（AI Usage）",
+    "section": "交付验收",
+    "path": "docs/AI-USAGE.md",
+    "category": "concepts",
+    "anchor": "交付验收",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.md#交付验收",
+    "text": "每次任务结束至少核对： 是否输出 Summary / Changed Files / Risks & Compatibility / Tests & Validation / Human Review Focus 五项。 Tests & Validation 是否包含实际运行的命令与结果，而不是“应该通过”。 [CRITICAL] 问题是否清零；未解决风险是否明确写入 Risks & Compatibility。 是否遵守 .agents/project/conventions.md 与生成物禁手改清单。 非平凡踩坑是否沉淀到 .agents/memory/MEMORY.md。"
+  },
+  {
+    "title": "AI 使用指南（AI Usage）",
+    "section": "常见反模式",
+    "path": "docs/AI-USAGE.md",
+    "category": "concepts",
+    "anchor": "常见反模式",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.md#常见反模式",
+    "text": "任务过大 ：把“重构 + 新功能 + 升级依赖”塞进一次对话，导致审查与回滚边界不清。 没有基线 ：重构或性能优化前不锁定测试/指标，无法证明行为不变。 绕过门禁 ：遇到 Hook 阻断就删除 Hook、加 no verify 或改生成物，而不是修复根因。 自评替代独立审查 ：同一上下文写完又审，容易放过权限、并发与测试缺口。 无边界委派 ：把整段聊天记录交给多个 Agent，导致结论互相污染且无法追溯证据。"
+  },
+  {
+    "title": "AI 使用指南（AI Usage）",
+    "section": "相关",
+    "path": "docs/AI-USAGE.md",
+    "category": "concepts",
+    "anchor": "相关",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/AI-USAGE.md#相关",
+    "text": "QUICKSTART.zh CN.md — 快速开始 PLAYBOOK.md — 6 个端到端实战剧本 AGENT DELEGATION.md — 多 Agent 委派与跨引擎调用 SKILL AUTHORING.md — Skill 编写与优化 CHECKLIST.md — 接入与验收清单"
+  },
+  {
     "title": "Architecture",
     "section": "Overview",
     "path": "docs/ARCHITECTURE.en.md",
@@ -1023,7 +1347,7 @@
     "category": "concepts",
     "anchor": "see-also",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ARCHITECTURE.en.md#see-also",
-    "text": "Quickstart Tool matrix Playbook 中文架构说明"
+    "text": "Quickstart AI Usage Guide Agent Delegation Skill Authoring Tool matrix Playbook 中文架构说明"
   },
   {
     "title": "架构与设计原理（Harness Architecture）",
@@ -1077,7 +1401,7 @@
     "category": "concepts",
     "anchor": "五相关延伸阅读",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ARCHITECTURE.md#五相关延伸阅读",
-    "text": "QUICKSTART.md — AI first 快速接入与常用参数速查 PLAYBOOK.md — 6 个日常高频端到端实战剧本 EXTENDING.md — 在项目内定制私有 Skill 或向母仓贡献新 Flavor / Plugin TOOL MATRIX.md — 各工具入口、Skills 落点与硬门禁能力矩阵"
+    "text": "QUICKSTART.md — AI first 快速接入与常用参数速查 AI USAGE.md — AI 使用、工作流选择与任务输入 AGENT DELEGATION.md — 多 Agent 委派与跨引擎调用 SKILL AUTHORING.md — Skill 编写与优化 PLAYBOOK.md — 6 个日常高频端到端实战剧本 EXTENDING.md — 在项目内定制私有 Skill 或向母仓贡献新 Flavor / Plugin TOOL MATRIX.md — 各工具入口、Skills 落点与硬门禁能力矩阵"
   },
   {
     "title": "Skill Catalog",
@@ -1908,6 +2232,15 @@
     "text": "Use when : you need cross model blind review, cross engine research, or parallel work with file disjoint slices. Tier 2: single task cross model blind review (recommended) Tier 3: parallel task DAG 1. Use npm run ai:change:new full + dev discover (breakdown) to create tasks.md and task specs/. 2. Pass dev gate (dor), then dispatch workers through agent routing.md in batches of at most four: shared read only research, isolated worktrees for implementation, and separate sessions or heterogeneous models for tests and review. 3. The controller verifies real evidence from every worker; missing evidence means rework, and unresolved [CRITICAL] findings block integration. 4. After all checks pass, dev gate (dod) produces acceptance.md, then run npm run ai:change:archive and enter dev release. Completion criteria : every acceptance criterion has verifiable evidence; acceptance.md is complete; the change is archived; unreviewed work is not merged."
   },
   {
+    "title": "Playbook",
+    "section": "Related",
+    "path": "docs/PLAYBOOK.en.md",
+    "category": "concepts",
+    "anchor": "related",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#related",
+    "text": "AI USAGE.en.md — task inputs, workflow selection, and acceptance AGENT DELEGATION.en.md — multi agent delegation and cross engine calls CHECKLIST.en.md — onboarding and acceptance checklist"
+  },
+  {
     "title": "日常实战剧本（Playbook / Cookbook）",
     "section": "Overview",
     "path": "docs/PLAYBOOK.md",
@@ -1980,6 +2313,15 @@
     "text": "适用 ：需要异构模型盲审、跨引擎调研，或可拆分为多个文件不重叠的并行任务。 Tier 2：单任务跨模型盲审（高频推荐） Tier 3：任务 DAG 并行开发 1. 用 npm run ai:change:new full + dev discover（breakdown）拆出 tasks.md 与 task specs/。 2. 过 dev gate（dor）后按 agent routing.md 分批派发 worker（同批 ≤4）：调研只读共享，开发各开独立 worktree，测试与盲审用独立会话或异构模型。 3. worker 回报后主控核对真实证据；缺证据即返工，[CRITICAL] 未清零不合入。 4. 全部通过后由 dev gate（dod）出具 acceptance.md，执行 npm run ai:change:archive ，再进入 dev release。 完成判据 ：每条 AC 有可验证证据；acceptance.md 完整；变更单已归档；未通过独立复核的改动不合入。"
   },
   {
+    "title": "日常实战剧本（Playbook / Cookbook）",
+    "section": "相关",
+    "path": "docs/PLAYBOOK.md",
+    "category": "concepts",
+    "anchor": "相关",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.md#相关",
+    "text": "AI USAGE.md — 任务输入、工作流选择与验收 AGENT DELEGATION.md — 多 Agent 委派与跨引擎调用 CHECKLIST.md — 接入与验收清单"
+  },
+  {
     "title": "agent-harness 路线图（2027 Q1）",
     "section": "Overview",
     "path": "docs/ROADMAP-2027Q1.md",
@@ -2032,6 +2374,186 @@
     "anchor": "5-明确暂缓",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ROADMAP-2027Q1.md#5-明确暂缓",
     "text": "遥测与托管 catalog（需先有隐私与 opt in 设计）。 npm 正式发布决策（当前以 npx github 与 skills.sh 为主）。 50+ 工具全覆盖与付费 Skill 打包。"
+  },
+  {
+    "title": "Skill Authoring and Optimization Guide",
+    "section": "Overview",
+    "path": "docs/SKILL-AUTHORING.en.md",
+    "category": "concepts",
+    "anchor": "",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.en.md",
+    "text": "How to design, write, split, and validate flat AAIF skills without context bloat or trigger collisions."
+  },
+  {
+    "title": "Skill Authoring and Optimization Guide",
+    "section": "When to add a skill",
+    "path": "docs/SKILL-AUTHORING.en.md",
+    "category": "concepts",
+    "anchor": "when-to-add-a-skill",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.en.md#when-to-add-a-skill",
+    "text": "Good reasons: A reusable workflow or domain capability with a clear trigger. Repeated practices that should become steps, completion criteria, and anti patterns. A capability that needs its own description for automatic routing. Avoid adding a skill for: Single project conventions: put them in .agents/project/ or .agents/overrides/ .md. One off task notes: put them in .agents/changes/ /. High overlap capabilities: merge, move detail into references/, or write an override. Knowledge prose with no executable steps."
+  },
+  {
+    "title": "Skill Authoring and Optimization Guide",
+    "section": "Directory and naming",
+    "path": "docs/SKILL-AUTHORING.en.md",
+    "category": "concepts",
+    "anchor": "directory-and-naming",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.en.md#directory-and-naming",
+    "text": "All skills stay flat, with the directory name matching frontmatter name in lowercase kebab case: No nested grouping directories such as core/ /. references/ is single level only: references/ .md. Enhancements normally extend through enhancement governance plus on demand references rather than adding a standalone skill per enhancement."
+  },
+  {
+    "title": "Skill Authoring and Optimization Guide",
+    "section": "Frontmatter template",
+    "path": "docs/SKILL-AUTHORING.en.md",
+    "category": "concepts",
+    "anchor": "frontmatter-template",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.en.md#frontmatter-template",
+    "text": "name: matches the directory name. description: explains capability, when to use it, and parseable trigger words; keep within 1024 characters. metadata.applicable flavors: all or real flavor names. Keep the body within 200 lines; move long checklists into single level references/."
+  },
+  {
+    "title": "Skill Authoring and Optimization Guide",
+    "section": "Writing trigger words",
+    "path": "docs/SKILL-AUTHORING.en.md",
+    "category": "concepts",
+    "anchor": "writing-trigger-words",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.en.md#writing-trigger-words",
+    "text": "Triggers drive routing: Use domain and action words likely to appear in real tasks, such as “idempotency”, “contract sync”, or “slow SQL”. Avoid standalone generic words such as “code”, “optimize”, or “issue”. Avoid overlap with adjacent skills; npm run check:skills warns on cross skill duplicates. Add a positive case and an unexpected negative case in shared/eval/skill trigger cases.json for each new skill."
+  },
+  {
+    "title": "Skill Authoring and Optimization Guide",
+    "section": "Progressive disclosure and references",
+    "path": "docs/SKILL-AUTHORING.en.md",
+    "category": "concepts",
+    "anchor": "progressive-disclosure-and-references",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.en.md#progressive-disclosure-and-references",
+    "text": "Use a three layer loading budget: 1. Always on layer : name and description for routing only. 2. Trigger layer : load SKILL.md after the task matches; include steps, boundaries, and completion criteria. 3. Deep dive layer : move branch specific checklists into references/ .md and state when to read them. Keep rules shared by every branch in SKILL.md; move long lists, mode branches, and examples into references."
+  },
+  {
+    "title": "Skill Authoring and Optimization Guide",
+    "section": "Single source of truth and overrides",
+    "path": "docs/SKILL-AUTHORING.en.md",
+    "category": "concepts",
+    "anchor": "single-source-of-truth-and-overrides",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.en.md#single-source-of-truth-and-overrides",
+    "text": "Keep each rule in one authoritative location; other docs point to it. Do not edit derived directories such as .claude/skills/ or fork a managed skill. Put project specific additions in .agents/overrides/ .md, then run npm run ai:setup adapters to merge them into tool mirrors. Project facts and commands belong in .agents/project/; lessons belong in .agents/memory/MEMORY.md."
+  },
+  {
+    "title": "Skill Authoring and Optimization Guide",
+    "section": "Validation and evaluation",
+    "path": "docs/SKILL-AUTHORING.en.md",
+    "category": "concepts",
+    "anchor": "validation-and-evaluation",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.en.md#validation-and-evaluation",
+    "text": "After adding or changing a skill, run: Run npm run check before committing to cover every deterministic gate. Offline trigger cases live in shared/eval/skill trigger cases.json."
+  },
+  {
+    "title": "Skill Authoring and Optimization Guide",
+    "section": "Optimization checklist",
+    "path": "docs/SKILL-AUTHORING.en.md",
+    "category": "concepts",
+    "anchor": "optimization-checklist",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.en.md#optimization-checklist",
+    "text": "[ ] Does description explain “what + when + trigger words”? [ ] Does it overlap with an existing skill's responsibility or triggers? [ ] Is SKILL.md within 200 lines, with branch detail moved to single level references? [ ] Does every step have completion criteria and evidence requirements? [ ] Is each rule single sourced instead of duplicated across files? [ ] Are positive and unexpected trigger cases present? [ ] Does npm run check pass?"
+  },
+  {
+    "title": "Skill Authoring and Optimization Guide",
+    "section": "Related",
+    "path": "docs/SKILL-AUTHORING.en.md",
+    "category": "concepts",
+    "anchor": "related",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.en.md#related",
+    "text": "EXTENDING.en.md — project customization and mother repo extensions AI USAGE.en.md — task inputs and acceptance AGENT DELEGATION.en.md — multi agent delegation CATALOG.md — current skill catalog"
+  },
+  {
+    "title": "Skill 编写与优化指南",
+    "section": "Overview",
+    "path": "docs/SKILL-AUTHORING.md",
+    "category": "concepts",
+    "anchor": "",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.md",
+    "text": "说明如何设计、编写、拆分和验证一级平铺 AAIF Skill，避免上下文膨胀与触发冲突。"
+  },
+  {
+    "title": "Skill 编写与优化指南",
+    "section": "什么时候新增 Skill",
+    "path": "docs/SKILL-AUTHORING.md",
+    "category": "concepts",
+    "anchor": "什么时候新增-skill",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.md#什么时候新增-skill",
+    "text": "适合新增： 跨项目复用、可被明确任务触发的工作流或领域能力。 已有重复做法需要固化为步骤、完成判据与反模式。 需要独立 description 参与自动路由的能力。 不建议新增： 只属于单个项目的约定：写入 .agents/project/ 或 .agents/overrides/ .md。 一次性任务说明：写入 .agents/changes/ /。 与现有 Skill 高度重叠：优先合并、下沉 references/ 或写 override。 仅作为知识散文、没有可执行步骤的内容。"
+  },
+  {
+    "title": "Skill 编写与优化指南",
+    "section": "目录与命名",
+    "path": "docs/SKILL-AUTHORING.md",
+    "category": "concepts",
+    "anchor": "目录与命名",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.md#目录与命名",
+    "text": "所有 Skill 必须一级平铺，目录名与 frontmatter name 一致，使用小写 kebab case： 禁止二级分组目录（如 core/ /）。 references/ 只允许单层扁平文件：references/ .md。 Enhancement 通常通过 enhancement governance + 按需 references 扩展，不再为每个增强新增独立 Skill。"
+  },
+  {
+    "title": "Skill 编写与优化指南",
+    "section": "frontmatter 模板",
+    "path": "docs/SKILL-AUTHORING.md",
+    "category": "concepts",
+    "anchor": "frontmatter-模板",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.md#frontmatter-模板",
+    "text": "name：与目录名一致。 description：说明能力、适用时机与可解析的「触发词：…」；长度控制在 1024 字符以内。 metadata.applicable flavors：all 或真实存在的 Flavor 列表。 正文控制在 200 行以内，长清单下沉到单层 references/。"
+  },
+  {
+    "title": "Skill 编写与优化指南",
+    "section": "写好触发词",
+    "path": "docs/SKILL-AUTHORING.md",
+    "category": "concepts",
+    "anchor": "写好触发词",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.md#写好触发词",
+    "text": "触发词决定 Skill 是否能被正确路由： 使用任务中最可能出现的领域词与动作词，例如“并发幂等”“契约同步”“慢 SQL”。 避免过泛词（如“代码”“优化”“问题”）单独作为触发词。 避免与相邻 Skill 重复；npm run check:skills 会告警跨 Skill 重叠。 在 shared/eval/skill trigger cases.json 中为新增 Skill 补正向用例与 unexpected 负向覆盖。"
+  },
+  {
+    "title": "Skill 编写与优化指南",
+    "section": "渐进披露与 references",
+    "path": "docs/SKILL-AUTHORING.md",
+    "category": "concepts",
+    "anchor": "渐进披露与-references",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.md#渐进披露与-references",
+    "text": "采用三层加载预算： 1. 常驻层 ：name 与 description，只负责路由。 2. 触发层 ：命中任务后才读 SKILL.md，写清步骤、边界与完成判据。 3. 深挖层 ：分支专用清单拆入 references/ .md，并在主文件写明何时读取。 优先把“所有分支共用”的规则留在 SKILL.md；只把长清单、模式分支与示例下沉到 references。"
+  },
+  {
+    "title": "Skill 编写与优化指南",
+    "section": "单源事实与项目 override",
+    "path": "docs/SKILL-AUTHORING.md",
+    "category": "concepts",
+    "anchor": "单源事实与项目-override",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.md#单源事实与项目-override",
+    "text": "同一规则只保留一个权威位置，其他文档用指针链接。 不要直接修改派生目录（如 .claude/skills/）或复制一份托管 Skill。 项目专属补充写入 .agents/overrides/ .md，再运行 npm run ai:setup adapters 合并到各工具镜像。 项目事实与命令写入 .agents/project/，踩坑经验写入 .agents/memory/MEMORY.md。"
+  },
+  {
+    "title": "Skill 编写与优化指南",
+    "section": "校验与评测",
+    "path": "docs/SKILL-AUTHORING.md",
+    "category": "concepts",
+    "anchor": "校验与评测",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.md#校验与评测",
+    "text": "新增或修改 Skill 后至少运行： 提交前运行 npm run check 覆盖全部确定性门禁。离线触发用例位于 shared/eval/skill trigger cases.json。"
+  },
+  {
+    "title": "Skill 编写与优化指南",
+    "section": "优化清单",
+    "path": "docs/SKILL-AUTHORING.md",
+    "category": "concepts",
+    "anchor": "优化清单",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.md#优化清单",
+    "text": "[ ] description 是否说清“做什么 + 何时用 + 触发词”？ [ ] 是否有与现有 Skill 重叠的职责或触发词？ [ ] SKILL.md 是否 ≤200 行，分支细节是否下沉到单层 references？ [ ] 每一步是否有完成判据与证据要求？ [ ] 是否遵守单源事实，避免在多个文件重复规则？ [ ] 是否补充正向与 unexpected 触发用例？ [ ] 是否通过 npm run check？"
+  },
+  {
+    "title": "Skill 编写与优化指南",
+    "section": "相关",
+    "path": "docs/SKILL-AUTHORING.md",
+    "category": "concepts",
+    "anchor": "相关",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/SKILL-AUTHORING.md#相关",
+    "text": "EXTENDING.md — 项目内定制与母仓扩展 AI USAGE.md — AI 使用与任务输入 AGENT DELEGATION.md — 多 Agent 委派 CATALOG.md — 当前 Skill 目录"
   },
   {
     "title": "Tool Matrix",

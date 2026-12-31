@@ -8,6 +8,9 @@ export const DOC_ROUTES = [
   // English docs (root locale: /)
   { src: 'AI-SETUP.md', dest: 'ai-setup.md', route: '/ai-setup', lang: 'en', category: 'start' },
   { src: 'QUICKSTART.md', dest: 'quickstart.md', route: '/quickstart', lang: 'en', category: 'start' },
+  { src: 'docs/AI-USAGE.en.md', dest: 'ai-usage.md', route: '/ai-usage', lang: 'en', category: 'concepts' },
+  { src: 'docs/AGENT-DELEGATION.en.md', dest: 'agent-delegation.md', route: '/agent-delegation', lang: 'en', category: 'concepts' },
+  { src: 'docs/SKILL-AUTHORING.en.md', dest: 'skill-authoring.md', route: '/skill-authoring', lang: 'en', category: 'concepts' },
   { src: 'examples/README.en.md', dest: 'examples.md', route: '/examples', lang: 'en', category: 'start' },
   { src: 'starters/fullstack-saas/README.en.md', dest: 'starter-fullstack-saas.md', route: '/starter-fullstack-saas', lang: 'en', category: 'start' },
   { src: 'docs/ARCHITECTURE.en.md', dest: 'architecture.md', route: '/architecture', lang: 'en', category: 'concepts' },
@@ -23,6 +26,9 @@ export const DOC_ROUTES = [
   // Chinese docs (/zh/)
   { src: 'AI-SETUP.zh-CN.md', dest: 'zh/ai-setup.md', route: '/zh/ai-setup', lang: 'zh-CN', category: 'start' },
   { src: 'QUICKSTART.zh-CN.md', dest: 'zh/quickstart.md', route: '/zh/quickstart', lang: 'zh-CN', category: 'start' },
+  { src: 'docs/AI-USAGE.md', dest: 'zh/ai-usage.md', route: '/zh/ai-usage', lang: 'zh-CN', category: 'concepts' },
+  { src: 'docs/AGENT-DELEGATION.md', dest: 'zh/agent-delegation.md', route: '/zh/agent-delegation', lang: 'zh-CN', category: 'concepts' },
+  { src: 'docs/SKILL-AUTHORING.md', dest: 'zh/skill-authoring.md', route: '/zh/skill-authoring', lang: 'zh-CN', category: 'concepts' },
   { src: 'docs/ARCHITECTURE.md', dest: 'zh/architecture.md', route: '/zh/architecture', lang: 'zh-CN', category: 'concepts' },
   { src: 'docs/TOOL-MATRIX.md', dest: 'zh/tool-matrix.md', route: '/zh/tool-matrix', lang: 'zh-CN', category: 'concepts' },
   { src: 'docs/PLAYBOOK.md', dest: 'zh/playbook.md', route: '/zh/playbook', lang: 'zh-CN', category: 'concepts' },

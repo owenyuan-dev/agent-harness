@@ -123,3 +123,9 @@ and return a severity-ranked defect list with every [CRITICAL] cleared.
 4. After all checks pass, `dev-gate` (dod) produces `acceptance.md`, then run `npm run ai:change:archive <slug>` and enter `dev-release`.
 
 **Completion criteria**: every acceptance criterion has verifiable evidence; `acceptance.md` is complete; the change is archived; unreviewed work is not merged.
+
+## Related
+
+- [AI-USAGE.en.md](./AI-USAGE.en.md) — task inputs, workflow selection, and acceptance
+- [AGENT-DELEGATION.en.md](./AGENT-DELEGATION.en.md) — multi-agent delegation and cross-engine calls
+- [CHECKLIST.en.md](./CHECKLIST.en.md) — onboarding and acceptance checklist
