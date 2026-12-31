@@ -102,7 +102,7 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 | `post-edit-check.mjs` | **Hard Block (`exit 2`)**：明文密钥、手改生成物、未带 `-- allow-destructive` 豁免的破坏性 DDL、严格模式契约漂移；**Warn (`exit 0`)**：`as any`、异步阻塞、High Risk 链路提醒 |
 | `scan-sensitive.mjs` | **Hard Block (`exit 2`)**：拦截含真实密钥 / 私钥 / 生产凭证的 Prompt |
 | `npm run check:adapters` | 一级 AAIF Skill 与各派生端一致性校验 |
-| `npm run check:skills` | AAIF 一级平铺、扁平 `references/`、`name` / `description` / `metadata` 硬校验 |
+| `npm run check:skills` | AAIF 规范硬校验 + 离线触发用例校验（expected/unexpected 与触发词覆盖） |
 | `npm run check:links` | Markdown 链接、仓库路径与技能名路由可达性硬门禁 |
 | `npm run check:neutrality` | `shared/` 与根文档语言/框架中性门禁 |
 | `npm run check:hygiene` | 开源脱敏硬门禁（内部路径、品牌、域名、Jira 前缀） |

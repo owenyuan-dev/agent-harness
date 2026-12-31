@@ -414,6 +414,7 @@ test('mother-repo-only generator scripts are never copied into generated project
     assert.equal(created.status, 0, created.stderr);
     for (const script of [
       'install-global-skills.mjs',
+      'check-skill-triggers.mjs',
       'gen-docs-search.mjs',
       'gen-extension-manifest.mjs',
       'gen-skill-catalog.mjs',

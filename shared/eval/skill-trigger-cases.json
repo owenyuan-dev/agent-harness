@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "coverage": {
+    "minPositivePerSkill": 1,
+    "minUnexpectedPerSkill": 1,
+    "minCases": 18
+  },
+  "cases": [
+    {
+      "id": "admin-console-positive",
+      "input": "帮我设计运营后台的权限矩阵和审计日志",
+      "expected": ["admin-console-craft"],
+      "unexpected": ["dev-review", "dev-test", "dev-bugfix", "design-craft"]
+    },
+    {
+      "id": "design-craft-positive",
+      "input": "这个界面的视觉品味和异步四态怎么提升",
+      "expected": ["design-craft"],
+      "unexpected": ["admin-console-craft", "dev-development", "dev-review"]
+    },
+    {
+      "id": "dev-bugfix-positive",
+      "input": "线上问题反复报错，先帮我异常排查",
+      "expected": ["dev-bugfix"],
+      "unexpected": ["dev-refactor", "dev-release", "testing-qa"]
+    },
+    {
+      "id": "dev-development-positive",
+      "input": "根据 PRD 开发实现新功能的后端接口",
+      "expected": ["dev-development"],
+      "unexpected": ["dev-bugfix", "dev-review", "dev-discover"]
+    },
+    {
+      "id": "dev-discover-positive",
+      "input": "先做产品调研和竞品分析，判断值不值得做",
+      "expected": ["dev-discover"],
+      "unexpected": ["dev-development", "dev-gate", "design-craft"]
+    },
+    {
+      "id": "dev-gate-positive",
+      "input": "帮我做开发前评审，确认 DoR 是否通过",
+      "expected": ["dev-gate"],
+      "unexpected": ["dev-release", "dev-development", "dev-review"]
+    },
+    {
+      "id": "dev-orchestrate-positive",
+      "input": "把这批任务拆成任务 DAG，派发 worker 并行开发",
+      "expected": ["dev-orchestrate"],
+      "unexpected": ["dev-task", "dev-review", "dev-gate"]
+    },
+    {
+      "id": "dev-refactor-positive",
+      "input": "帮我重构这块代码并清理技术债",
+      "expected": ["dev-refactor"],
+      "unexpected": ["dev-bugfix", "dev-development", "engineering-craft"]
+    },
+    {
+      "id": "dev-release-positive",
+      "input": "帮我做发布检查，准备发版上线",
+      "expected": ["dev-release"],
+      "unexpected": ["dev-gate", "git-delivery", "dev-development"]
+    },
+    {
+      "id": "dev-review-positive",
+      "input": "请做一次代码审查，重点检查安全",
+      "expected": ["dev-review"],
+      "unexpected": ["git-delivery", "dev-release", "testing-qa"]
+    },
+    {
+      "id": "dev-task-positive",
+      "input": "帮我领取任务并记录工时，查看任务状态",
+      "expected": ["dev-task"],
+      "unexpected": ["dev-orchestrate", "dev-gate", "git-delivery"]
+    },
+    {
+      "id": "dev-test-positive",
+      "input": "帮我分析这次改动的影响面分析，列出测试重点",
+      "expected": ["dev-test"],
+      "unexpected": ["testing-qa", "dev-bugfix", "dev-release"]
+    },
+    {
+      "id": "engineering-craft-positive",
+      "input": "这次组件封装是否过度设计，帮忙看看 API 契约和可读性",
+      "expected": ["engineering-craft"],
+      "unexpected": ["dev-refactor", "dev-review", "design-craft"]
+    },
+    {
+      "id": "git-delivery-positive",
+      "input": "帮我写 commit message 和提交信息，然后合并分支",
+      "expected": ["git-delivery"],
+      "unexpected": ["dev-review", "dev-release", "dev-bugfix"]
+    },
+    {
+      "id": "memory-governance-positive",
+      "input": "把这次踩坑做记忆沉淀，控制上下文并完成交接",
+      "expected": ["memory-governance"],
+      "unexpected": ["dev-orchestrate", "engineering-craft", "dev-review"]
+    },
+    {
+      "id": "stability-security-positive",
+      "input": "检查这次改动的高风险越权与幂等，补充超时降级",
+      "expected": ["stability-security"],
+      "unexpected": ["dev-review", "dev-gate", "testing-qa"]
+    },
+    {
+      "id": "testing-qa-positive",
+      "input": "帮我设计单元测试和集成测试的分层方案",
+      "expected": ["testing-qa"],
+      "unexpected": ["dev-test", "dev-bugfix", "dev-review"]
+    },
+    {
+      "id": "no-skill-weather",
+      "input": "今天天气怎么样，顺便推荐一首歌",
+      "expected": [],
+      "unexpected": [
+        "admin-console-craft",
+        "design-craft",
+        "dev-bugfix",
+        "dev-development",
+        "dev-discover",
+        "dev-gate"
+      ]
+    },
+    {
+      "id": "no-skill-restaurant",
+      "input": "帮我查一下附近有什么好吃的餐厅",
+      "expected": [],
+      "unexpected": [
+        "dev-orchestrate",
+        "dev-refactor",
+        "dev-release",
+        "dev-review",
+        "dev-task",
+        "dev-test"
+      ]
+    },
+    {
+      "id": "no-skill-diary",
+      "input": "给这段旅行日记润色一下文字",
+      "expected": [],
+      "unexpected": [
+        "engineering-craft",
+        "git-delivery",
+        "memory-governance",
+        "stability-security",
+        "testing-qa"
+      ]
+    }
+  ]
+}
