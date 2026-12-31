@@ -8,7 +8,7 @@
 
 ### 0. 扩展清单（extensions.json）
 
-母仓根目录的 `extensions.json` 由 `node shared/scripts/gen-extension-manifest.mjs` 从 `flavors/`、`enhancements/`、`plugins/` 自动生成，列出每个扩展的路径、Skills、规则文件与关联 preset。第三方工具或文档站可据此发现扩展，不要手改。
+母仓根目录的 `extensions.json` 由 `node shared/scripts/gen-extension-manifest.mjs` 从 `flavors/`、`enhancements/`、`plugins/` 自动生成，列出每个扩展的路径、Skills、references、规则文件与关联 preset。第三方工具或文档站可据此发现扩展，不要手改。
 
 ```bash
 node shared/scripts/gen-extension-manifest.mjs          # 重新生成
@@ -73,6 +73,18 @@ metadata:
 }
 ```
 
+### 5. Profile / bundle 与 pnpm 运行时
+
+- `.agents/stack-profile.json` 的 `profile`、`bundles`、`skills`、`excludeSkills`、`agents` 控制项目装配；`profiles/` 定义三档预设、bundle 与上下文预算。
+- `init-template` 默认生成自包含脚本模式；已迁移的 pnpm 项目通过依赖 `agent-harness` 使用 `ai-harness`（`setup-adapters` / `doctor` / `context` / `materialize` / `migrate-runtime`），不再复制通用脚本。
+- `ai-harness materialize --prune` 只物化项目选中的 Skill/Agent，保留项目私有 Skill；更新/裁剪的旧版本进入 `.agents/.materialize-backups/`（建议加入 `.gitignore`）。
+- `ai-harness context` 报告 Skill/Agent 描述、活跃 changes 与 MCP 暴露面，用于持续控制上下文预算。
+
+### 6. Enhancement 与项目级视觉定制
+
+- 治理型 Enhancement 共用 `enhancement-governance`，每个增强包把细则放在 `enhancements/<name>/references/<topic>.md`，并在 `shared/lib/enhancements.mjs` 登记映射；启用时只物化对应 reference。
+- 项目专属的组件路径、设计系统文档、构建/检查命令写入 `.agents/overrides/admin-console-craft.md` 等项目 override，不要为此新增一个重复 Skill。
+
 ---
 
 ## 二、向 `agent-harness` 母仓贡献新能力
@@ -120,7 +132,8 @@ metadata:
 4. **步骤必须有完成判据**：每个步骤写清“什么证据表示这一步完成”；不写无法检查的“确保质量”“适当优化”。
 5. **单源事实（one home per fact）**：同一规则只保留一个权威位置，其他文档用指针链接；能由 `check` / Hook / 单测拦截的规则，不反复写在文档里。
 6. **分支用表格或列表**：多选一、条件分支、模式路由用表格或列表呈现，避免埋在长段落里；段落只写“为什么”。
-7. **修改后自检**：至少运行 `npm run check:skills`、`npm run check:links` 与 `npm run check:neutrality`；新增或修改共享脚本时补齐 `tests/*.test.mjs`。
+7. **规则单源**：同一规则只写在唯一权威 Skill 中（规则单源地图见 [shared/skills/README.md](../shared/skills/README.md) §6）；Agent 与次级 Skill 只写职责边界和指针，不复述阈值、清单与门禁。
+8. **修改后自检**：至少运行 `npm run check:skills`、`npm run check:links` 与 `npm run check:neutrality`；新增或修改共享脚本时补齐 `tests/*.test.mjs`。
 
 ---
 

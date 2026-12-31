@@ -12,13 +12,14 @@
  *   node scripts/ai-hooks/sync-adapters.mjs --require-claude
  */
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { join, dirname } from 'node:path';
+import { join, dirname, resolve } from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { ADAPTER_REGISTRY, TOML_MANAGED_MARKER, composeSkillContent, renderCodexAgentToml } from './lib/adapter-registry.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(__dirname, '..', '..');
+const CWD_ARG = process.argv.find(a => a.startsWith('--cwd='))?.slice('--cwd='.length);
+const ROOT = CWD_ARG ? resolve(CWD_ARG) : join(__dirname, '..', '..');
 const IS_TARGET_REPO = existsSync(join(ROOT, '.agents', 'skills'));
 const SOURCE_DIR = IS_TARGET_REPO ? join(ROOT, '.agents', 'skills') : join(ROOT, 'skills');
 const AGENTS_SOURCE_DIR = IS_TARGET_REPO ? join(ROOT, '.agents', 'agents') : join(ROOT, 'agents');

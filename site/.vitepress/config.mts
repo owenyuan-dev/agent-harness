@@ -6,7 +6,7 @@ export default defineConfig({
   srcDir: 'src',
   title: 'Agent Harness',
   description:
-    'Multi-stack AI engineering harness: compact AGENTS.md, 38 flat AAIF skills, deterministic hard gates, and 13 coding agent adapters.',
+    'Multi-stack AI engineering harness: compact AGENTS.md, 31 flat AAIF skills, deterministic hard gates, and 13 coding agent adapters.',
   cleanUrls: true,
   lastUpdated: true,
   ignoreDeadLinks: [/^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(?:\/|$)/],
@@ -44,7 +44,7 @@ export default defineConfig({
               { text: 'Architecture', link: '/architecture' },
               { text: 'Tool Matrix (13 Agents)', link: '/tool-matrix' },
               { text: 'Playbook (6 Scenarios)', link: '/playbook' },
-              { text: 'Skill Catalog (38)', link: '/catalog' },
+              { text: 'Skill Catalog (31)', link: '/catalog' },
             ],
           },
           {
@@ -91,7 +91,7 @@ export default defineConfig({
               { text: '6 大实战剧本', link: '/zh/playbook' },
               { text: '7 个技术栈 Flavor', link: '/zh/flavors' },
               { text: '5 大可选增强包', link: '/zh/enhancements' },
-              { text: '38 个 Skill 目录', link: '/zh/catalog' },
+              { text: '31 个 Skill 目录', link: '/zh/catalog' },
             ],
           },
           {

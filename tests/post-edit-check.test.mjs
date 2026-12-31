@@ -148,9 +148,11 @@ test('i18n hardcoded copy check stays silent by default and activates only when 
     execFileSync('git', ['commit', '-q', '-m', 'chore: init'], { cwd: dirOn });
 
     // Verify skill and AGENTS.md injection
-    assert.ok(fs.existsSync(path.join(dirOn, '.agents', 'skills', 'i18n-governance', 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join(dirOn, '.agents', 'skills', 'enhancement-governance', 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join(dirOn, '.agents', 'skills', 'enhancement-governance', 'references', 'i18n.md')));
+    assert.equal(fs.existsSync(path.join(dirOn, '.agents', 'skills', 'enhancement-governance', 'references', 'theme.md')), false);
     const stackSkills = fs.readFileSync(path.join(dirOn, '.agents', 'stack-skills.md'), 'utf-8');
-    assert.match(stackSkills, /i18n-governance/);
+    assert.match(stackSkills, /enhancement-governance/);
 
     // Dictionary files under packages/i18n/ are ignored
     fs.mkdirSync(path.join(dirOn, 'packages', 'i18n', 'src'), { recursive: true });
@@ -217,9 +219,11 @@ test('theme hardcoded color check stays silent by default and activates only whe
     execFileSync('git', ['add', '.'], { cwd: dirOn });
     execFileSync('git', ['commit', '-q', '-m', 'chore: init'], { cwd: dirOn });
 
-    assert.ok(fs.existsSync(path.join(dirOn, '.agents', 'skills', 'theme-governance', 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join(dirOn, '.agents', 'skills', 'enhancement-governance', 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join(dirOn, '.agents', 'skills', 'enhancement-governance', 'references', 'theme.md')));
+    assert.equal(fs.existsSync(path.join(dirOn, '.agents', 'skills', 'enhancement-governance', 'references', 'i18n.md')), false);
     const stackSkills = fs.readFileSync(path.join(dirOn, '.agents', 'stack-skills.md'), 'utf-8');
-    assert.match(stackSkills, /theme-governance/);
+    assert.match(stackSkills, /enhancement-governance/);
 
     // Semantic token classes pass cleanly
     fs.mkdirSync(path.join(dirOn, 'apps', 'web', 'src'), { recursive: true });

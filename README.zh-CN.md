@@ -32,6 +32,18 @@ AI 会完成：
 
 完整提示词见 [AI-SETUP.zh-CN.md](./AI-SETUP.zh-CN.md)，分步说明见 [QUICKSTART.zh-CN.md](./QUICKSTART.zh-CN.md)。
 
+## 装配档位选择（按项目规模选最小够用）
+
+以 `fullstack-react-node` 实测为基线（不同 preset 会随 Flavor Skill 数量略有差异）：
+
+| 档位 | 推荐场景 | 规模（fullstack-react-node） | 包含内容 |
+| :--- | :--- | :--- | :--- |
+| `minimal` | **小项目推荐**：单人 / 单服务 / 原型 / 低风险仓库 | 13 Skill / 70 文件 | 8 个核心共享 Skill + 合并后的 Flavor Skill + 2 份项目事实 + 1 份记忆；不含 agents、templates 与编排/发布/任务流 |
+| `standard`（默认） | 中小团队、多模块、需要独立审查 / 测试 / 门禁 | 17 Skill / 4 agents / 6 templates / 93 文件 | 核心/验证/设计/治理共 12 个共享 Skill + Flavor Skill、核心 4 agents、6 模板与完整 Hooks |
+| `full` | 大型 / 高风险 / 长期跨端维护 | 22 Skill / 119 文件 | `standard` + ADR / 术语表 / 验证计划 / 复盘 / E2E 模板 + 契约同步脚本 |
+
+选择规则：不确定或小型项目优先 `--profile=minimal`；需要独立 `diff-reviewer`、`dev-orchestrate` 或标准模板时选 `standard`；只有确实需要完整模板与契约同步资产时才选 `full`。
+
 
 ## 全局复用（本机装一次，所有项目可用）
 
@@ -41,7 +53,14 @@ AI 会完成：
 npm run ai:install-global-skills
 ```
 
-默认安装 `dev-orchestrate` 到 `~/.agents/skills`、`~/.claude/skills`、`~/.codebuddy/skills`。装完后还需在三个 CLI 的全局指令文件各写一行路由（如 Codex `~/.codex/AGENTS.md`），三种复用路径与升级 / 回滚详见 [docs/EXTERNAL-SKILLS.md](./docs/EXTERNAL-SKILLS.md)。
+脚本示例默认安装 `dev-orchestrate` 到 `~/.agents/skills`、`~/.claude/skills`、`~/.codebuddy/skills`。若项目本身也提供同名 `dev-*`，请改用独立命名或项目内物化（避免 Claude Code Personal > Project 覆盖）；装完后还需在各 CLI 的全局指令文件写一行路由，三种复用路径与升级 / 回滚详见 [docs/EXTERNAL-SKILLS.md](./docs/EXTERNAL-SKILLS.md)。
+
+## 机器全局配置与 pnpm 运行时
+
+- `ai-profiles/`：机器级 provider / MCP packs / 全局 AGENTS / 全局 Skill 清单源；在仓库根执行 `npm run profiles:deploy` 白名单同步到 `~/.config/ai-profiles/`，保留 `keys.env`、备份与生成物。
+- `bin/ai-harness.mjs`：已迁移的 pnpm 项目通过依赖 `agent-harness` 调用 `ai-harness`（Hooks / adapters / doctor / change / context / materialize / mcp），不再复制通用脚本；`init-template` 默认仍生成自包含脚本模式，`ai-harness migrate-runtime` 可辅助迁移。`ai-harness mcp` 只把非默认 MCP packs 写入项目 `.mcp.json`（Claude Code）与受管 `.codex/config.toml`（Codex）；DSH / ZCode 仍读取全局 packs，机器级切换用 `ai-sync --mcp-packs=core,ui`。
+- `profiles/`：定义 `minimal` / `standard` / `full`、bundle 与上下文预算；`ai-harness context` 统计暴露面，`ai-harness materialize --prune` 按项目选择物化 Skill / Agent。
+- 全局不直接安装 `dev-*` 同名 Skill（Claude Code 为 Personal > Project）；跨项目复用 Skill 通过库与锁文件在项目内物化。
 
 ## 架构（AAIF 双层正交体系）
 
@@ -52,7 +71,7 @@ AGENTS.md                 唯一权威总入口（≤50 行，动态渲染实装
     dev-*/                10 个正交工作流（discover / development / bugfix / refactor / review / test / gate / release / task / orchestrate）
     <domain>/             7 个高密度领域包（engineering-craft / stability-security / testing-qa / design-craft / admin-console-craft / git-delivery / memory-governance）
     <flavor-skill>/       所选技术栈专项 Skill（扁平安装）
-  agents/                 8 个独立上下文专业子代理（diff-reviewer / code-researcher / test-writer / qa-verifier 等）
+  agents/                 独立上下文专业子代理（按 profile：minimal 0 / standard 4 / full 8）
   project/                4 份高维护率事实源（overview / conventions / testing-env / task-system）
   memory/                 跨会话复利记忆（进 git）
   changes/                轻量 Spec 变更目录（中大/高风险任务按需创建 proposal.md + tasks.md）
@@ -61,6 +80,9 @@ AGENTS.md                 唯一权威总入口（≤50 行，动态渲染实装
 flavors/                  7 个技术栈 Flavor（react-nextjs / vue-admin / backend-node / backend-python / backend-java / database / fullstack）
 enhancements/             5 个可选增强包（i18n / theme / seo / ai-safety / multi-project-config）
 plugins/                  任务系统适配：jira / github-issues（可选，默认不装）
+profiles/                 项目装配预设、bundle 与上下文预算
+ai-profiles/              机器级配置源（provider / MCP / 全局 AGENTS / 全局 Skill 清单）
+bin/ai-harness.mjs        pnpm 运行时统一 CLI 入口
 starters/                 fullstack-saas Monorepo 蓝图（可选）
 scripts/                  零依赖 Node 脚本（硬门禁 Hooks、按需 Adapter、契约同步、ROI 度量）
 tests/                    Node 20+ 原生 node:test 零依赖单测套件
@@ -86,10 +108,10 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 
 | Enhancement | 定位与能力 |
 | :--- | :--- |
-| `i18n` | 多语言词典与零硬编码治理（`i18n-governance` Skill + 开关门控 `PostToolUse` 硬编码检测） |
-| `theme` | 浅色/深色语义 Design Tokens 治理（`theme-governance` Skill + 开关门控散色检测） |
-| `seo` | 公网 Web/SaaS 落地页 SEO、OG 社交卡片、`robots`/`sitemap` 与后台 `noindex` 治理 |
-| `ai-safety` | 大模型/RAG/Agent 安全治理（Prompt 防注入、结构化输出校验、Token 预算熔断与脱敏日志） |
+| `i18n` | 多语言词典与零硬编码治理（`enhancement-governance` + `references/i18n.md` + 开关门控 `PostToolUse` 硬编码检测） |
+| `theme` | 浅色/深色语义 Design Tokens 治理（`enhancement-governance` + `references/theme.md` + 开关门控散色检测） |
+| `seo` | 公网 Web/SaaS 落地页 SEO、OG 社交卡片、`robots`/`sitemap` 与后台 `noindex` 治理（`enhancement-governance` + `references/seo.md`） |
+| `ai-safety` | 大模型/RAG/Agent 安全治理（`enhancement-governance` + `references/ai-safety.md`：Prompt 防注入、结构化输出校验、Token 预算熔断与脱敏日志） |
 | `multi-project-config` | 单仓库多品牌 / 多项目构建期配置治理 |
 
 详见 [enhancements/README.md](./enhancements/README.md)。
@@ -117,7 +139,7 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 - [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) — Harness 架构原理、AAIF 渐进披露与确定性 Hooks 闭环
 - [docs/PLAYBOOK.md](./docs/PLAYBOOK.md) — 6 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级 / 多 Agent 编排）
 - [docs/TOOL-MATRIX.md](./docs/TOOL-MATRIX.md) — 13 个工具适配器与内置 Hooks 能力矩阵（自动生成）
-- [docs/CATALOG.md](./docs/CATALOG.md) — 自动生成的 38 个 Skill 目录
+- [docs/CATALOG.md](./docs/CATALOG.md) — 自动生成的 28 个 Skill 目录
 - [docs/PAGES-SETUP.md](./docs/PAGES-SETUP.md) — `site/` VitePress 双语文档站构建与托管指南
 - [docs/ASSISTANT.md](./docs/ASSISTANT.md) — AskSlot 文档站 AI 问答挂件与知识库增量同步指南
 - [docs/ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md) — 当前状态、后续计划与历史归档入口

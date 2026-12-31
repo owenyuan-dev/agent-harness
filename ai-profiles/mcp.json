@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "defaultPacks": ["core"],
+  "packs": {
+    "core": ["context7", "open-websearch", "mcp-deepwiki"],
+    "ui": ["Playwright"],
+    "spec": ["spec-workflow"],
+    "code": ["serena"]
+  },
+  "servers": {
+    "context7": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@4.9.13"],
+      "env": {}
+    },
+    "open-websearch": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "open-websearch@2.2.0"],
+      "env": {
+        "MODE": "stdio",
+        "DEFAULT_SEARCH_ENGINE": "duckduckgo",
+        "ALLOWED_SEARCH_ENGINES": "duckduckgo,bing,brave"
+      }
+    },
+    "spec-workflow": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@pimzino/spec-workflow-mcp@2.2.5"],
+      "env": {}
+    },
+    "mcp-deepwiki": {
+      "transport": "http",
+      "url": "https://mcp.deepwiki.com/mcp"
+    },
+    "Playwright": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.87"],
+      "env": {}
+    },
+    "serena": {
+      "transport": "stdio",
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/oraios/serena@1d7a441269972ab66590696bb29aaa02b4066e9d",
+        "serena",
+        "start-mcp-server",
+        "--context",
+        "ide-assistant",
+        "--enable-web-dashboard",
+        "false"
+      ],
+      "env": {}
+    }
+  }
+}

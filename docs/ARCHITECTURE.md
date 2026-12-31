@@ -26,8 +26,9 @@
   ├── .agents/skills/              ← 一级平铺（原生兼容 Claude Code / Codex / OpenCode 自动发现）
   │     ├── dev-*/                 ← 10 个正交工作流（怎么推进任务：discover/development/bugfix/refactor/review/test/gate/release/task/orchestrate）
   │     ├── <domain>/              ← 7 个通用领域包（怎么写好代码：engineering/stability/testing/design/admin/git/memory）
+  │     ├── enhancement-governance/ ← 可选增强统一入口（i18n / theme / seo / ai-safety 按启用项读取 references）
   │     └── <flavor-skill>/        ← 所选技术栈规范（只装当前项目用到的栈，绝不注入无关栈噪音）
-  ├── .agents/agents/              ← 8 个独立上下文专业子代理（反自评偏差 + 上下文隔离）
+  ├── .agents/agents/              ← 独立上下文专业子代理（按 profile：minimal 0 / standard 4 / full 8）
   ├── .agents/project/             ← 核心项目事实源（overview / conventions / testing-env / task-system + 可选 agent-routing）
   ├── .agents/changes/             ← 轻量 Spec 变更状态机（proposal.md + tasks.md + state.json，支持 status/advance）
   ├── .agents/overrides/           ← 可选项目 Skill 补丁（<skill>.md，派生时自动合并，升级零冲突）
@@ -89,6 +90,19 @@
   - **自动清理废弃托管文件**：基于旧 manifest 与新 manifest 差集，自动移除上游已删除且本地未修改的孤儿托管文件（若本地已改过则安全保留并提示）；
   - **无损合并 `.claude/settings.json`**：保留你原有的 `model`、`permissions` 与自定义 Hook，不重复追加；
   - **平滑去旧**：从旧版四层架构升级时加 `--prune-legacy`，自动清掉废弃目录与旧扁平 Skill。
+
+### 3. 装配档位（最小够用）
+
+`--profile` 控制复制到目标仓库的资产面，默认 `standard`。小型项目优先 `minimal`，避免为一两个页面或接口背负完整的编排、发布、任务与模板体系；需要独立 `diff-reviewer` 或标准工程模板时升到 `standard`；需要 `dev-orchestrate`、发现/发布工作流、完整模板与契约同步脚本时选 `full`。以 `fullstack-react-node` 实测：`minimal` 13 Skill / 70 文件，`standard` 17 Skill / 4 agents / 6 templates / 93 文件，`full` 22 Skill / 8 agents / 11 templates / 119 文件。
+
+### 4. 机器全局配置与 pnpm 运行时
+
+- `ai-profiles/` 是机器级配置源，经 `npm run profiles:deploy` 白名单同步到 `~/.config/ai-profiles/`；保留密钥与备份。
+- 已迁移的 pnpm 项目通过依赖 `agent-harness` 调用 `bin/ai-harness.mjs`，统一执行 Hooks、adapters、doctor、change、context 与 materialize；`init-template` 默认仍保留自包含脚本模式，迁移时可用 `ai-harness migrate-runtime` 清理旧 manifest。
+- `profiles/` 定义 profile、bundle 与上下文预算；`ai-harness materialize --prune` 只物化项目选中的 Skill/Agent，并保留项目私有 Skill。
+- 4 个治理型 Enhancement 共用 `enhancement-governance`，细节以单层扁平 `references/<topic>.md` 按启用项物化，避免常驻 Skill 数与描述字符膨胀。
+- `ai-harness mcp` 只把非默认 packs 写入项目 `.mcp.json`（Claude Code）与受管 `.codex/config.toml`（Codex），不覆盖全局 `core`。
+- 全局不安装 `dev-*` 同名 Skill（Claude Code 为 Personal > Project）；可复用 Skill 通过库与锁文件在项目内物化。
 
 ---
 

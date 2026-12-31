@@ -11,7 +11,7 @@
  * - `memory` 镜像默认 opt-in，需显式传入 `--sync-memory`。
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
@@ -29,7 +29,8 @@ import {
 } from './lib/adapter-registry.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(__dirname, '..', '..');
+const CWD_ARG = process.argv.find(a => a.startsWith('--cwd='))?.slice('--cwd='.length);
+const ROOT = CWD_ARG ? resolve(CWD_ARG) : join(__dirname, '..', '..');
 const SOURCE_DIR = existsSync(join(ROOT, '.agents', 'skills'))
   ? join(ROOT, '.agents', 'skills')
   : join(ROOT, 'skills');

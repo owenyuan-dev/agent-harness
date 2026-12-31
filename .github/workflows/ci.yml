@@ -34,6 +34,9 @@ jobs:
       - name: 零依赖单元测试（node:test）
         run: npm run test:coverage
 
+      - name: ai-profiles 源校验与渲染测试（Python 标准库）
+        run: npm run profiles:test
+
       - name: 提交前通用硬门禁（全量扫描）
         run: npm run ai:verify -- --all
 

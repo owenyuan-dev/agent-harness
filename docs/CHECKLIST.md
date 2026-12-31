@@ -14,7 +14,7 @@
 - [ ] `.agents/project/task-system.md` — 任务系统 Provider 与状态映射（默认 `provider: none`；安装 `--plugin=jira` 或 `--plugin=github-issues` 后按实际填写）
 - [ ] `.agents/project/agent-routing.md` — 多 Agent 路由与编排后端映射（★ 可选，`minimal` 档跳过；需要跨模型盲审或 Orca / CLI 编排时填写）
 
-> 若使用了 `--profile=full`，可先运行 `node scripts/scan-project.mjs` 自动扫描目录结构与脚本清单辅助填写。
+> 若使用了 `--profile=full`，可先运行 `npm run scan:project`（或 `ai-harness scan`）自动扫描目录结构与脚本清单辅助填写。
 
 ---
 
@@ -22,6 +22,7 @@
 
 - [ ] 检查 `.agents/stack-skills.md`，确认所选 Flavors 对应的 `.agents/skills/<name>/SKILL.md` 路径齐全且无占位符残留。
 - [ ] 检查 `.agents/stack-profile.json` 中的 `profile`、`tools`、`flavors`、`plugins` 与实际项目一致。
+- [ ] 已接入 pnpm 运行时的项目运行 `ai-harness context`，确认 Skill/Agent 描述、活跃 changes 与 MCP 暴露面在预算内；自包含脚本模式人工核对 `.agents/skills` 数量与 `description` 长度。
 - [ ] 若安装了可选增强包 `multi-project-config`（多品牌/多租户构建期配置）：
   - [ ] 选定实施模式（env 双维度矩阵 或 `config/projects/<name>/` 目录化）
   - [ ] 登记 `<PROJECT_NAMES>` 及每项目域名 / 构建命令矩阵到 `.agents/project/conventions.md`

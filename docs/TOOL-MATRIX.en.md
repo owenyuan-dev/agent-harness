@@ -32,6 +32,11 @@
 
 The gate scripts are shared: `pre-tool-guard.mjs`, `scan-sensitive.mjs`, `post-edit-check.mjs` (incremental single-file scan under Hook stdin), `stop-validate.mjs`. Other tools get the same blocking logic through `ai:verify` or a pre-commit hook.
 
+## Runtime modes
+
+- **Self-contained scripts mode** (`init-template` default): use `node scripts/...` or `npm run` aliases.
+- **pnpm runtime mode** (migrated projects): depend on `agent-harness` and use `ai-harness setup-adapters` / `ai-harness sync-adapters` / `ai-harness hook <name>`; hook configs point to `node_modules/agent-harness/bin/ai-harness.mjs`.
+
 ## Verify
 
 ```bash

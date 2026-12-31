@@ -1,6 +1,6 @@
 ---
 name: nodejs-fastify-nestjs-skill
-description: Use when developing, refactoring, or reviewing Node.js TypeScript backend services (Fastify, NestJS, Prisma/Drizzle, BullMQ). Enforces event-loop safety, layered architecture, schema validation, transaction boundaries, and graceful shutdown.
+description: "Use when developing, refactoring, or reviewing Node.js TypeScript backend services (Fastify, NestJS, Prisma/Drizzle, BullMQ). Enforces event-loop safety, layered architecture, schema validation, transaction boundaries, and graceful shutdown. Trigger words: Fastify, NestJS, Node.js backend, Node 后端, 事件循环."
 metadata:
   applicable_flavors: "backend-node,fullstack"
 ---

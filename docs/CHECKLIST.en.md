@@ -10,12 +10,13 @@
 - [ ] `.agents/project/task-system.md` — task provider and status mapping (default `none`).
 - [ ] `.agents/project/agent-routing.md` — optional multi-agent role routing and backend mapping (skipped in `minimal` profile; fill when using cross-model blind review or Orca / headless CLI orchestration).
 
-With `--profile=full`, run `node scripts/scan-project.mjs` to draft the structure and scripts.
+With `--profile=full`, run `npm run scan:project` (or `ai-harness scan`) to draft the structure and scripts.
 
 ## 2. Confirm stack and tool profile
 
 - [ ] `.agents/stack-skills.md` lists the exact `.agents/skills/<name>/SKILL.md` paths for installed flavors, with no placeholders.
 - [ ] `.agents/stack-profile.json` matches the actual `profile`, `tools`, `flavors`, `plugins`, and `enhancements`.
+- [ ] For pnpm-runtime projects, `ai-harness context` confirms skill/agent descriptions, active changes, and MCP exposure are within budget; self-contained projects can review `.agents/skills` count and `description` length manually.
 - [ ] If `multi-project-config` is enabled, choose the env-matrix or `config/projects/<name>/` layout and document project names, domains, and build commands.
 
 ## 3. Confirm hard gates

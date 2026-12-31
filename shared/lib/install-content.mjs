@@ -6,6 +6,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { collectDynamicStackSkills, renderAgentsMd } from './render.mjs';
+import { getEnhancementSkill, selectedEnhancementSkills } from './enhancements.mjs';
+
+function readJsonFile(file, fallback = null) {
+  try { return JSON.parse(fs.readFileSync(file, 'utf-8')); } catch { return fallback; }
+}
 
 export const MINIMAL_SKILLS = new Set([
   'dev-development',
@@ -62,10 +67,34 @@ export function createInstallContent({ root, target, upgrade, copyEntry, writeMa
 
   function copyShared(profile, tools, flavors, plugins, enhancements = [], opts = {}) {
     const hooksEnabled = opts.hooksEnabled !== false;
+    const profileDef = readJsonFile(path.join(root, 'profiles', `${profile}.json`), null);
+    const bundleDef = readJsonFile(path.join(root, 'profiles', 'bundles.json'), { bundles: {} });
+    const selectedBundles = Array.isArray(opts.bundles) ? opts.bundles : (profileDef?.bundles || []);
+    const selectedSkills = new Set();
+    for (const bundleName of selectedBundles) {
+      const bundle = bundleDef?.bundles?.[bundleName];
+      for (const skill of bundle?.skills || []) selectedSkills.add(skill);
+    }
+    for (const skill of opts.skills || []) selectedSkills.add(skill);
+    for (const skill of selectedEnhancementSkills(enhancements)) selectedSkills.add(skill);
+    for (const skill of opts.excludeSkills || []) selectedSkills.delete(skill);
+    const hasProfileSelection = Array.isArray(opts.bundles) || selectedBundles.length > 0 || (opts.skills?.length ?? 0) > 0;
+    const selectedAgents = new Set(
+      Array.isArray(opts.agents) ? opts.agents : (profileDef?.agents || []),
+    );
+    for (const agent of opts.excludeAgents || []) selectedAgents.delete(agent);
+    const templateSelection = profileDef?.templates || [];
+    const copyAllTemplates = profile === 'full' || templateSelection.includes('all');
     console.log(`【shared → .agents/ + 根 AGENTS.md（profile=${profile}, tools=${tools.join(',')}）】`);
-    const renderedAgents = renderAgentsMd(flavors, plugins, enhancements, { root, nonNodeRoot: isNonNodeRoot() });
+    const renderedAgents = renderAgentsMd(flavors, plugins, enhancements, {
+      root,
+      nonNodeRoot: isNonNodeRoot(),
+      selectedSkills: hasProfileSelection ? selectedSkills : null,
+    });
     writeManagedText(path.join(target, 'AGENTS.md'), renderedAgents);
-    const stackSkills = collectDynamicStackSkills(flavors, plugins, enhancements, root);
+    const stackSkills = collectDynamicStackSkills(flavors, plugins, enhancements, root, {
+      exclude: new Set(opts.excludeSkills || []),
+    });
     writeManagedText(
       path.join(target, '.agents', 'stack-skills.md'),
       `# Installed Stack Skills\n\n> 由 agent-harness 自动生成，请勿手改；升级会刷新本文件。\n\n${stackSkills}\n`,
@@ -77,7 +106,11 @@ export function createInstallContent({ root, target, upgrade, copyEntry, writeMa
     const skillsSrc = path.join(root, 'shared', 'skills');
     for (const entry of fs.readdirSync(skillsSrc, { withFileTypes: true })) {
       if (entry.isDirectory()) {
-        if (profile === 'minimal' && !MINIMAL_SKILLS.has(entry.name)) continue;
+        if (hasProfileSelection) {
+          if (!selectedSkills.has(entry.name)) continue;
+        } else if (profile === 'minimal' && !MINIMAL_SKILLS.has(entry.name)) {
+          continue;
+        }
         copyEntry(path.join(skillsSrc, entry.name), path.join(target, '.agents', 'skills', entry.name), false, true);
       } else if (profile !== 'minimal' && entry.name === 'README.md') {
         copyEntry(path.join(skillsSrc, entry.name), path.join(target, '.agents', 'skills', entry.name), false, true);
@@ -103,14 +136,23 @@ export function createInstallContent({ root, target, upgrade, copyEntry, writeMa
     copyEntry(path.join(root, 'shared', 'changes'), path.join(target, '.agents', 'changes'), false, false);
 
     if (profile !== 'minimal') {
-      copyEntry(path.join(root, 'shared', 'agents'), path.join(target, '.agents', 'agents'), false, true);
+      if (profileDef && Array.isArray(profileDef.agents)) {
+        for (const agent of selectedAgents) {
+          const src = path.join(root, 'shared', 'agents', `${agent}.md`);
+          if (!fs.existsSync(src)) continue;
+          copyEntry(src, path.join(target, '.agents', 'agents', `${agent}.md`), false, true);
+        }
+      } else {
+        copyEntry(path.join(root, 'shared', 'agents'), path.join(target, '.agents', 'agents'), false, true);
+      }
     }
 
-    if (profile === 'full') {
+    if (copyAllTemplates) {
       copyEntry(path.join(root, 'shared', 'templates'), path.join(target, '.agents', 'templates'), false, true);
-    } else if (profile === 'standard') {
+    } else if (profile !== 'minimal') {
       const tplSrc = path.join(root, 'shared', 'templates');
-      for (const name of STANDARD_TEMPLATES) {
+      const templates = templateSelection.length > 0 ? templateSelection : [...STANDARD_TEMPLATES];
+      for (const name of templates) {
         copyEntry(path.join(tplSrc, name), path.join(target, '.agents', 'templates', name), false, true);
       }
     }
@@ -179,13 +221,18 @@ export function createInstallContent({ root, target, upgrade, copyEntry, writeMa
     if (fs.existsSync(skillsSrc)) {
       console.log(`【enhancements/${e} → .agents/skills/ + .agents/enhancements/${e}】`);
       copyEntry(skillsSrc, path.join(target, '.agents', 'skills'), false, true);
-      for (const entry of fs.readdirSync(base)) {
-        if (entry === 'skills' || entry === 'package.json.snippet') continue;
-        copyEntry(path.join(base, entry), path.join(target, '.agents', 'enhancements', e, entry), false, true);
-      }
     } else {
       console.log(`【enhancements/${e} → .agents/enhancements/${e}】`);
-      copyEntry(base, path.join(target, '.agents', 'enhancements', e), false, true);
+    }
+    for (const entry of fs.readdirSync(base)) {
+      if (entry === 'skills' || entry === 'references' || entry === 'package.json.snippet') continue;
+      copyEntry(path.join(base, entry), path.join(target, '.agents', 'enhancements', e, entry), false, true);
+    }
+    const mapping = getEnhancementSkill(e);
+    if (mapping) {
+      const refSrc = path.join(base, 'references', mapping.reference);
+      const refDst = path.join(target, '.agents', 'skills', mapping.skill, 'references', mapping.reference);
+      copyEntry(refSrc, refDst, false, true);
     }
   }
 

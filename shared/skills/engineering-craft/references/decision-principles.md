@@ -1,51 +1,47 @@
-# Engineering Decision Principles（判断顺序与极简原则）
+# Engineering Decision Principles（判断顺序与取舍细则）
 
-> 本文件是 `engineering-craft` 的按需参考，不常驻上下文。先按任务命中的原则执行，不要一次全量宣读。
+> 本文件是 `engineering-craft` 的按需参考，不常驻上下文。四条底层信条、认知负荷红线与全局资产准入五问以 `SKILL.md` 为单一权威，本文件只补充判断顺序与取舍细则，不重复主文规则。
 
-## 1. 先删后加（Laziness Protocol）
-
-先删除死代码、重复校验、过时分支与无用配置，再用更小改法解决问题。删除比新增更优先；不能删时先复用已有能力。
-
-## 2. 根因优先（Attack the Premise）
+## 1. 根因优先（Attack the Premise）
 
 同一前提下的多个修法连续失败两次，停下来把前提写出来并直接验证它。不要继续叠加建立在错误前提上的补丁。
 
-## 3. 数据与状态先行（Foundational Thinking）
+## 2. 数据与状态先行（Foundational Thinking）
 
 先选核心类型、数据结构、所有权与状态迁移，再写流程；共享可变状态先隔离，再考虑串行化。数据结构正确时下游代码会更简单。
 
-## 4. 边界与爆炸半径（Blast Radius）
+## 3. 边界与爆炸半径（Blast Radius）
 
 改动不只影响 diff：列出调用方、运行态行为、外部契约与持久化数据。找出“只要成立就安全”的一两个关键事实，用可重跑命令或测试证明；无法证明的明确标未验证。
 
-## 5. 先证后改（Prove It Works）
+## 4. 先证后改（Prove It Works）
 
 只认可重跑的命令、测试、运行态输出或可核对证据；区分“已证实”与“需运行时验证”。禁止把推测写成结论。
 
-## 6. 深模块与接口即测试面（Deep Modules）
+## 5. 深模块与接口即测试面（Deep Modules）
 
-让接口简单、实现有深度；测试放在公开 seam，而不是内部实现。用删除测试判断抽象是否值得：删掉它若只是把复杂度搬走，就不该存在。
+让接口简单、实现有深度；测试放在公开 seam，而不是内部实现。抽象是否值得的“三次法则 + 删除测试”见 `reusable-abstraction.md` §2。
 
-## 7. 最小读者负载（Minimize Reader Load）
+## 6. 最小读者负载（Minimize Reader Load）
 
 减少概念层数、隐藏状态与可变范围；合并单调用方包装，使用统一领域词。读代码的人不需要在脑中维护额外状态。
 
-## 8. 可验证小步（Sequence Verifiable Units）
+## 7. 可验证小步（Sequence Verifiable Units）
 
 一次只推进一个垂直切片，每步先写完成判据再动手；完成一步并验证后再进入下一步。
 
-## 9. 先迁调用方，再删旧 API
+## 8. 先迁调用方，再删旧 API
 
 内部无兼容义务时可快速切换；存在公共契约或外部调用方时走 Expand-Contract：先并存新形态，再分批迁移，最后删除旧形态。
 
-## 10. 单源事实（One Home per Fact）
+## 9. 单源事实（One Home per Fact）
 
 同一事实只写一处，其余位置用指针链接；避免重复规则与散落定义。能由确定性校验拦截的规则，不靠文档反复嘱咐。
 
-## 11. 幂等与可恢复（Idempotent Operations）
+## 10. 幂等与可恢复（Idempotent Operations）
 
 生成、迁移、同步与清理操作应可重跑；失败可恢复，部分成功不留脏状态，资源释放与创建对称。
 
-## 12. 先隔离，再并行（Separate Before Serializing）
+## 11. 先隔离，再并行（Separate Before Serializing）
 
 并行任务优先独立目录、独立输出与独立工作区；共享可变状态是最后手段，必须明确合并与回滚方式。

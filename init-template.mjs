@@ -115,10 +115,10 @@ const LEGACY_SKILL_DIRS = [
 
 const ENHANCEMENT_OPTIONS = [
   { name: 'multi-project-config', desc: '多租户/多品牌同仓配置化构建（单项目跳过）' },
-  { name: 'i18n', desc: '多语言/国际化文案治理（i18n-governance Skill + PostToolUse 硬编码文案开关检测，单语言项目跳过）' },
-  { name: 'theme', desc: '颜色主题与明暗模式治理（theme-governance Skill + PostToolUse 硬编码散色开关检测，单主题项目跳过）' },
-  { name: 'seo', desc: '公网 Web SEO 与社交分享元数据治理（seo-governance Skill，内网/纯后端项目跳过）' },
-  { name: 'ai-safety', desc: 'AI 应用安全、Prompt 防护与 Token 成本治理（ai-safety-governance Skill，非 AI 项目跳过）' },
+  { name: 'i18n', desc: '多语言/国际化文案治理（enhancement-governance references/i18n.md + PostToolUse 硬编码文案开关检测，单语言项目跳过）' },
+  { name: 'theme', desc: '颜色主题与明暗模式治理（enhancement-governance references/theme.md + PostToolUse 硬编码散色开关检测，单主题项目跳过）' },
+  { name: 'seo', desc: '公网 Web SEO 与社交分享元数据治理（enhancement-governance references/seo.md，内网/纯后端项目跳过）' },
+  { name: 'ai-safety', desc: 'AI 应用安全、Prompt 防护与 Token 成本治理（enhancement-governance references/ai-safety.md，非 AI 项目跳过）' },
 ];
 
 const PLUGIN_OPTIONS = [
@@ -386,6 +386,11 @@ function writeStackProfile(flavors, enhancements, plugins, meta = {}, opts = {})
       : enhancements.includes('theme')
         ? { theme: { enabled: true, strict: false } }
         : {}),
+    ...(prev?.bundles ? { bundles: prev.bundles } : {}),
+    ...(prev?.skills ? { skills: prev.skills } : {}),
+    ...(prev?.excludeSkills ? { excludeSkills: prev.excludeSkills } : {}),
+    ...(prev?.agents ? { agents: prev.agents } : {}),
+    ...(prev?.excludeAgents ? { excludeAgents: prev.excludeAgents } : {}),
     ...(prev?.stackPatterns ? { stackPatterns: prev.stackPatterns } : {}),
     updatedAt: new Date().toISOString().slice(0, 10),
   };
@@ -516,7 +521,7 @@ async function main() {
 常用选项：
   --preset=<id>              使用预置技术栈组合（见 --list-presets）
   --flavor=<a,b,...>         手动指定技术栈（见 --list-flavors）
-  --profile=<level>          装配档位：minimal | standard（默认）| full
+  --profile=<level>          装配档位：minimal（小项目推荐）| standard（默认，中小团队）| full（大型/高风险）
   --tools=<a,b,...>          派生工具：${['claude', ...Object.keys(ADAPTER_REGISTRY).filter(t => t !== 'claude')].map(t => t === 'claude' ? 'claude（默认）' : t).join(', ')}
   --plugin=<a,b,...>         可选插件：jira, github-issues（见 --list-plugins）
   --enhancement=<a,...>      可选增强：multi-project-config, i18n, theme, seo, ai-safety
@@ -656,6 +661,9 @@ async function main() {
   console.log(`目标仓库: ${TARGET}`);
   console.log(`运行模式: ${DRY_RUN ? '预览(dry-run)' : '实写'}${UPGRADE ? ' + 升级(--upgrade)' : ''}${FORCE ? ' + 强制覆盖' : ''}${YES ? ' + 非交互(--yes)' : ''}`);
   console.log(`装配档位: profile=${profile} | tools=${tools.join(',')} | hooks=${hooksEnabled ? 'on' : 'off'}\n`);
+  if (!PROFILE_ARG && !UPGRADE && profile === 'standard') {
+    console.log('  ℹ 小项目可选 --profile=minimal 减重（仅 8 个核心 shared Skill，不含 agents/templates）\n');
+  }
   if (UPGRADE && !OLD_MANIFEST) console.warn('  ⚠ 未找到 .agents/.template-manifest.json：首次升级无法区分自定义文件，将按模板覆盖托管资产，建议先备份。');
 
   const validNames = new Set(FLAVOR_OPTIONS.map(f => f.name));
@@ -788,7 +796,14 @@ async function main() {
   }
 
   if (PRUNE_LEGACY) pruneLegacyAssets();
-  copyShared(profile, tools, flavors, plugins, enhancements, { hooksEnabled });
+  copyShared(profile, tools, flavors, plugins, enhancements, {
+    hooksEnabled,
+    bundles: prevProfile?.bundles,
+    skills: prevProfile?.skills,
+    excludeSkills: prevProfile?.excludeSkills,
+    agents: prevProfile?.agents,
+    excludeAgents: prevProfile?.excludeAgents,
+  });
   for (const f of flavors) copyFlavor(f, profile, tools);
   for (const e of enhancements) copyEnhancement(e);
   for (const p of plugins) copyPlugin(p);

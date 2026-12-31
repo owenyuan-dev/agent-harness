@@ -75,7 +75,7 @@ layout: home
 hero:
   name: Agent Harness
   text: Multi-Stack AI Engineering Harness
-  tagline: One compact AGENTS.md (≤50 lines), 38 flat AAIF skills, deterministic exit-2 hard gates, and 13 coding agent adapters — zero runtime dependencies.
+  tagline: One compact AGENTS.md (≤50 lines), 31 flat AAIF skills, deterministic exit-2 hard gates, and 13 coding agent adapters — zero runtime dependencies.
   actions:
     - theme: brand
       text: AI-First Setup
@@ -84,7 +84,7 @@ hero:
       text: Quickstart
       link: /quickstart
     - theme: alt
-      text: Skill Catalog (38)
+      text: Skill Catalog (31)
       link: /catalog
 
 features:
@@ -95,7 +95,7 @@ features:
   - title: 13 Coding Agent Adapters
     details: Maintain .agents/ once and derive Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, Cline, Windsurf, Zed, DSH, Antigravity, and more.
   - title: Built-in AI Docs Q&A
-    details: Powered by AskSlot RAG over the v0.13.0 documentation and 38 skill cards with clickable section citations.
+    details: Powered by AskSlot RAG over the v0.13.0 documentation and 31 skill cards with clickable section citations.
 ---
 `,
 );
@@ -108,7 +108,7 @@ layout: home
 hero:
   name: Agent Harness
   text: 多技术栈 AI 工程底座
-  tagline: 一份精简 AGENTS.md（≤50 行）+ 38 个一级平铺 AAIF Skill + exit 2 确定性硬门禁 + 13 个编码 Agent 适配器，零运行时依赖。
+  tagline: 一份精简 AGENTS.md（≤50 行）+ 31 个一级平铺 AAIF Skill + exit 2 确定性硬门禁 + 13 个编码 Agent 适配器，零运行时依赖。
   actions:
     - theme: brand
       text: 交给 AI 一键接入
@@ -117,7 +117,7 @@ hero:
       text: 快速开始
       link: /zh/quickstart
     - theme: alt
-      text: 38 个 Skill 目录
+      text: 31 个 Skill 目录
       link: /zh/catalog
 
 features:
@@ -128,7 +128,7 @@ features:
   - title: 一份事实源，13 个工具
     details: 维护一份 .agents/，按需派生 Claude Code、Codex、Cursor、Copilot、OpenCode、Gemini CLI、Windsurf、Zed、DSH、Antigravity 等入口。
   - title: 站内 AskSlot 文档问答
-    details: 接入 AskSlot 混合检索 RAG，支持中英文文档与 38 个 Skill 精准问答及原文锚点直达。
+    details: 接入 AskSlot 混合检索 RAG，支持中英文文档与 31 个 Skill 精准问答及原文锚点直达。
 ---
 `,
 );
@@ -142,7 +142,7 @@ title: Skill Catalog
 
 # Skill Catalog
 
-Browse and filter all 38 flat AAIF skills across workflows, domain packs, stack flavors, enhancements, and plugins.
+Browse and filter all 31 flat AAIF skills across workflows, domain packs, stack flavors, enhancements, and plugins.
 
 <SkillCatalog locale="en" />
 `,
@@ -156,7 +156,7 @@ title: Skill 目录
 
 # Skill 目录
 
-浏览与筛选全仓 38 个一级平铺 AAIF Skill（涵盖工作流、领域包、技术栈 Flavor、增强包与插件）。
+浏览与筛选全仓 31 个一级平铺 AAIF Skill（涵盖工作流、领域包、技术栈 Flavor、增强包与插件）。
 
 <SkillCatalog locale="zh-CN" />
 `,

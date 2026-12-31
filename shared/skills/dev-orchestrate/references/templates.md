@@ -2,7 +2,18 @@
 
 > 编排产物直接复用本仓标准变更目录 `.agents/changes/<slug>/`（通过 `npm run ai:change:new <slug> -- --full` 创建），与 `npm run ai:change:validate` / `ai:change:archive` 及 CI 门禁天然兼容。注意：生效中的变更文件内不得残留 `TBD` / `TODO` 占位符。
 
-## 1. 目录约定
+## 1. 派发简报自检清单（编排补充项）
+
+派发前除 `dev-gate`（`dor`）外，主控逐项核对任务简报：
+
+- [ ] 单一目标与背景，引用可直接点击的 Spec/AC/文件路径
+- [ ] 明确允许修改路径与禁止修改路径（越界先追问）
+- [ ] 可执行的完成标准与必须回传的证据（命令输出 / 截图 / commit）
+- [ ] 交付物路径与汇报模板
+- [ ] 歧义处理原则（“遇歧义先追问，不猜测”）
+- [ ] 禁止递归派生声明与熔断预算
+
+## 2. 目录约定
 
 ```text
 .agents/changes/<slug>/
@@ -16,7 +27,7 @@
 └── acceptance.md      # 编排扩展：主控验收结论（AC → 证据 → 结论）
 ```
 
-## 2. `tasks.md` 任务清单（兼容 `ai:change:validate`）
+## 3. `tasks.md` 任务清单（兼容 `ai:change:validate`）
 
 ```markdown
 # <slug> — 任务清单
@@ -36,7 +47,7 @@
   Verify: `npm run ai:change:validate <slug>`
 ```
 
-## 3. Tier 2 快速盲审简报模板（`task-specs/T-review.md`）
+## 4. Tier 2 快速盲审简报模板（`task-specs/T-review.md`）
 
 ```markdown
 # T-review 独立盲审 <slug>
@@ -58,7 +69,7 @@
 - 结论：`Approve` 或 `Request Changes` + 需人工重点复核的 High Risk 项
 ```
 
-## 4. Tier 3 开发任务简报模板（`task-specs/T2-api.md`）
+## 5. Tier 3 开发任务简报模板（`task-specs/T2-api.md`）
 
 ```markdown
 # T2 实现订单查询 API
@@ -82,7 +93,7 @@
 红线：禁止再派生下级子代理或外部编排；遇到歧义先追问，不要猜。
 ```
 
-## 5. Worker 汇报模板（附在每个任务简报末尾）
+## 6. Worker 汇报模板（附在每个任务简报末尾）
 
 ```markdown
 结果：成功 / 部分完成 / 失败
@@ -93,7 +104,7 @@
 
 要求：证据必须是真实执行记录；未运行的命令不得写“通过”。
 
-## 6. `acceptance.md` 验收表与返工留档
+## 7. `acceptance.md` 验收表与返工留档
 
 | AC | 验收标准 | 证据 | 结论 |
 | :--- | :--- | :--- | :--- |

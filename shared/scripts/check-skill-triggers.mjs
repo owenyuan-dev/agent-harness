@@ -2,12 +2,13 @@
 /**
  * check-skill-triggers.mjs — 离线触发用例校验（不调用模型、不联网）
  *
- * 规则：
- *   - 每个用例的 expected Skill 必须命中该 Skill 的至少一个「触发词」；
+ * 扫描 shared / flavors / enhancements / plugins 下的全部一级 SKILL.md：
+ *   - 每个 Skill 必须能从 description 解析出「触发词：…」或 "Trigger words: …"；
+ *   - 每个用例的 expected Skill 必须命中至少一个触发词；
  *   - expected 为空时必须不命中任何 Skill；
  *   - unexpected Skill 必须不被触发词命中；
- *   - 每个 shared Skill 至少有一个正向用例和一个 unexpected 负向覆盖；
- *   - 用例 id/input、Skill 名与触发词均需合法且唯一。
+ *   - 每个 Skill 至少有一个正向用例和一个 unexpected 负向覆盖；
+ *   - 跨 Skill 重复或包含的触发词输出告警（不阻断，便于人工收敛）。
  *
  * 用法：
  *   node shared/scripts/check-skill-triggers.mjs
@@ -49,9 +50,9 @@ if (!existsSync(ROOT) || !statSync(ROOT).isDirectory()) {
   process.exit(2);
 }
 
-const SKILLS_DIR = join(ROOT, 'shared', 'skills');
 const CASES_FILE = join(ROOT, 'shared', 'eval', 'skill-trigger-cases.json');
 const errors = [];
+const warnings = [];
 
 function parseFrontmatter(content) {
   const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(content);
@@ -64,7 +65,7 @@ function parseFrontmatter(content) {
 }
 
 function extractTriggers(description) {
-  const match = description.match(/触发词[:：]\s*([^\n]+)/);
+  const match = description.match(/(?:触发词|trigger words?)\s*[:：]\s*([^\n]+)/i);
   if (!match) return [];
   return match[1]
     .split(/[,，、;；]+/)
@@ -72,32 +73,64 @@ function extractTriggers(description) {
     .filter(Boolean);
 }
 
-function loadSkills() {
-  const skills = new Map();
-  if (!existsSync(SKILLS_DIR) || !statSync(SKILLS_DIR).isDirectory()) {
-    errors.push(`shared/skills 目录不存在: ${SKILLS_DIR}`);
-    return skills;
-  }
-  for (const entry of readdirSync(SKILLS_DIR, { withFileTypes: true })) {
+function normalizePhrase(phrase) {
+  return phrase
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .replace(/^["'“”`]+|["'“”`]+$/g, '')
+    .trim();
+}
+
+function scanSkillDir(dir, container, skills, seenNames, counts) {
+  if (!existsSync(dir) || !statSync(dir).isDirectory()) return;
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
-    const skillFile = join(SKILLS_DIR, entry.name, 'SKILL.md');
+    const skillFile = join(dir, entry.name, 'SKILL.md');
     if (!existsSync(skillFile)) continue;
+    const rel = skillFile.slice(ROOT.length + 1).replace(/\\/g, '/');
     const fm = parseFrontmatter(readFileSync(skillFile, 'utf-8'));
     if (!fm) {
-      errors.push(`shared/skills/${entry.name}/SKILL.md: 缺 frontmatter`);
+      errors.push(`${rel}: 缺 frontmatter`);
       continue;
     }
     const name = (fm.header.match(/^name:\s*(\S+)/m) || [])[1] || entry.name;
+    if (name !== entry.name) {
+      errors.push(`${rel}: name(${name}) 与目录(${entry.name}) 不一致`);
+    }
+    if (seenNames.has(name)) {
+      errors.push(`${rel}: Skill 名称重复（已存在于 ${seenNames.get(name)}）`);
+      continue;
+    }
+    seenNames.set(name, rel);
     const triggers = extractTriggers(fm.description);
     if (triggers.length === 0) {
-      errors.push(`shared/skills/${entry.name}/SKILL.md: description 缺少可解析的「触发词：…」`);
+      errors.push(`${rel}: description 缺少可解析的「触发词：…」或 "Trigger words: …"`);
     }
-    if (name !== entry.name) {
-      errors.push(`shared/skills/${entry.name}/SKILL.md: name(${name}) 与目录(${entry.name}) 不一致`);
-    }
-    skills.set(entry.name, { name: entry.name, triggers });
+    skills.set(name, { name, container, triggers, path: rel });
+    counts[container] = (counts[container] || 0) + 1;
   }
-  return skills;
+}
+
+function loadSkills() {
+  const skills = new Map();
+  const seenNames = new Map();
+  const counts = { shared: 0, flavor: 0, enhancement: 0, plugin: 0 };
+
+  scanSkillDir(join(ROOT, 'shared', 'skills'), 'shared', skills, seenNames, counts);
+
+  for (const [container, parent] of [
+    ['flavor', 'flavors'],
+    ['enhancement', 'enhancements'],
+    ['plugin', 'plugins'],
+  ]) {
+    const base = join(ROOT, parent);
+    if (!existsSync(base) || !statSync(base).isDirectory()) continue;
+    for (const entry of readdirSync(base, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      scanSkillDir(join(base, entry.name, 'skills'), container, skills, seenNames, counts);
+    }
+  }
+  return { skills, counts };
 }
 
 function phraseMatches(input, phrase) {
@@ -127,9 +160,51 @@ function matchedSkills(input, skills) {
   return matches;
 }
 
+function detectTriggerOverlaps(skills) {
+  const owners = new Map();
+  for (const skill of skills.values()) {
+    const seenInSkill = new Set();
+    for (const trigger of skill.triggers) {
+      const norm = normalizePhrase(trigger);
+      if (!norm) continue;
+      if (seenInSkill.has(norm)) {
+        warnings.push(`Skill ${skill.name} 内触发词重复: "${norm}"`);
+        continue;
+      }
+      seenInSkill.add(norm);
+      if (!owners.has(norm)) owners.set(norm, []);
+      owners.get(norm).push({ skill: skill.name, trigger });
+    }
+  }
+
+  const entries = [...owners.entries()].sort(([left], [right]) => left.localeCompare(right));
+  for (const [norm, list] of entries) {
+    const names = [...new Set(list.map((item) => item.skill))];
+    if (names.length > 1) {
+      warnings.push(`触发词重叠: "${norm}" 同时出现在 ${names.join(', ')}`);
+    }
+  }
+
+  for (const [shortNorm, shortList] of entries) {
+    if (shortNorm.length < 4) continue;
+    const shortSkills = new Set(shortList.map((item) => item.skill));
+    for (const [longNorm, longList] of entries) {
+      if (shortNorm === longNorm || !longNorm.includes(shortNorm)) continue;
+      for (const shortSkill of shortSkills) {
+        for (const longItem of longList) {
+          if (longItem.skill !== shortSkill) {
+            warnings.push(`触发词包含: ${shortSkill}:"${shortNorm}" 包含于 ${longItem.skill}:"${longNorm}"`);
+          }
+        }
+      }
+    }
+  }
+  return [...new Set(warnings)];
+}
+
 function readCases() {
   if (!existsSync(CASES_FILE)) {
-    errors.push(`缺少用例文件: shared/eval/skill-trigger-cases.json`);
+    errors.push('缺少用例文件: shared/eval/skill-trigger-cases.json');
     return null;
   }
   try {
@@ -198,7 +273,7 @@ function validateCases(data, skills) {
     const overlap = expected.filter((name) => unexpected.includes(name));
     if (overlap.length) errors.push(`${label}: expected 与 unexpected 重叠: ${overlap.join(', ')}`);
     for (const name of [...expected, ...unexpected]) {
-      if (!skills.has(name)) errors.push(`${label}: 引用了不存在的 shared Skill: ${name}`);
+      if (!skills.has(name)) errors.push(`${label}: 引用了不存在的 Skill: ${name}`);
     }
     const matches = matchedSkills(input, skills);
     const matchedNames = matches.map((match) => match.name);
@@ -235,12 +310,18 @@ function validateCases(data, skills) {
   }
 }
 
-const skills = loadSkills();
+const { skills, counts } = loadSkills();
+detectTriggerOverlaps(skills);
 const data = readCases();
 if (data && skills.size > 0) validateCases(data, skills);
 
+const containerSummary = Object.entries(counts)
+  .filter(([, count]) => count > 0)
+  .map(([kind, count]) => `${kind} ${count}`)
+  .join(' / ');
 console.log('=== Skill 离线触发用例校验 ===');
-console.log(`扫描 ${skills.size} 个 shared Skill，${data?.cases?.length ?? 0} 条用例，硬错误 ${errors.length}`);
+console.log(`扫描 ${skills.size} 个 Skill（${containerSummary}），${data?.cases?.length ?? 0} 条用例，硬错误 ${errors.length}，触发词告警 ${warnings.length}`);
+for (const warning of warnings) console.log(`  ⚠ ${warning}`);
 for (const error of errors) console.error(`✗ ${error}`);
 if (errors.length) {
   console.error(`\n✗ 离线触发用例未通过（${errors.length} 处错误）。`);

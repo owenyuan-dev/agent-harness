@@ -10,7 +10,7 @@
 | :--- | :--- | :--- |
 | `PROJECT_PATH` | `.` | 要接入的仓库 |
 | `PRESET` | `auto` | `frontend-web`、`backend-node`、`backend-python`、`backend-java`、`fullstack-react-node` 或 `auto` |
-| `PROFILE` | `standard` | `minimal`、`standard`、`full` |
+| `PROFILE` | `standard` | `minimal`（小项目推荐）、`standard`（中小团队/多模块默认）、`full`（大型/高风险） |
 | `TOOLS` | `claude` | 逗号分隔：`claude`、`codex`、`cursor`、`copilot`、`codebuddy`、`trae`、`opencode`、`gemini`、`cline`、`windsurf`、`zed` |
 | `ENHANCEMENTS` | 空 | `i18n`、`theme`、`seo`、`ai-safety`、`multi-project-config` |
 | `PLUGINS` | 空 | `jira`、`github-issues` |
@@ -53,6 +53,7 @@
 步骤：
 1. 检查仓库：语言、包管理器、入口、测试命令与高风险模块。
 2. 确定 PRESET。若为 auto，从仓库选择最接近的 preset 并说明理由。
+   确定 PROFILE：小项目或不确定时选 `minimal`；需要独立审查/测试/门禁与标准模板时选 `standard`；只有确实需要完整模板与契约同步资产时选 `full`。在汇报中说明选择理由。
 3. 克隆模板到临时目录，对 PROJECT_PATH 执行一键安装：
    - 使用 scripts/one-click-setup.mjs，传入 --target、--preset、--profile、--tools，以及可选 --enhancement/--plugin。
    - 不要绕过 --yes；一键脚本已内置。

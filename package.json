@@ -19,10 +19,13 @@
   "private": true,
   "files": [
     "init-template.mjs",
+    "bin/",
     "shared/",
     "flavors/",
     "enhancements/",
     "plugins/",
+    "profiles/",
+    "ai-profiles/",
     "starters/",
     "skills.sh.json",
     "extensions.json",
@@ -32,13 +35,14 @@
     "QUICKSTART.zh-CN.md",
     "AI-SETUP.md",
     "AI-SETUP.zh-CN.md",
-    "scripts/one-click-setup.mjs",
+    "scripts/",
     "CHANGELOG.md",
     "LICENSE",
     "docs/",
     "!shared/.agents/"
   ],
   "bin": {
+    "ai-harness": "./bin/ai-harness.mjs",
     "agent-harness": "./init-template.mjs",
     "agent-harness-setup": "./scripts/one-click-setup.mjs",
     "ai-template": "./init-template.mjs",
@@ -68,6 +72,11 @@
     "check:search": "node shared/scripts/gen-docs-search.mjs --check",
     "ai:roi": "node shared/scripts/ai-roi-report.mjs",
     "ai:install-global-skills": "node shared/scripts/install-global-skills.mjs",
+    "profiles:deploy": "node scripts/deploy-ai-profiles.mjs",
+    "profiles:test": "python3 ai-profiles/test_sync.py",
+    "check:profiles": "python3 ai-profiles/test_sync.py",
+    "context:budget": "node scripts/context-budget.mjs",
+    "skills:materialize": "node scripts/materialize-skills.mjs",
     "ai:verify": "node shared/scripts/ai-hooks/verify.mjs",
     "ai:change:new": "node shared/scripts/change.mjs new",
     "ai:change:status": "node shared/scripts/change.mjs status",
@@ -89,7 +98,7 @@
     "hooks:install": "git config core.hooksPath .githooks",
     "test": "node --test tests/*.test.mjs",
     "test:coverage": "node --test --experimental-test-coverage tests/*.test.mjs",
-    "check:all": "npm run check && npm test"
+    "check:all": "npm run check && npm run profiles:test && npm test"
   },
   "keywords": [
     "ai",

@@ -54,7 +54,70 @@ function withCases(cases, coverage = { minPositivePerSkill: 1, minUnexpectedPerS
 test('accepts a valid offline trigger fixture', () => {
   const result = run();
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /扫描 2 个 shared Skill，3 条用例，硬错误 0/);
+  assert.match(result.stdout, /扫描 2 个 Skill（shared 2），3 条用例，硬错误 0，触发词告警 0/);
+});
+
+test('scans shared, flavor, enhancement, and plugin skills', () => {
+  const result = run({
+    'flavors/demo-flavor/skills/demo-flavor-skill/SKILL.md': skill('demo-flavor-skill', 'gamma'),
+    'enhancements/demo-enh/skills/demo-enh-skill/SKILL.md': skill('demo-enh-skill', 'delta'),
+    'plugins/demo-plugin/skills/demo-plugin-skill/SKILL.md': skill('demo-plugin-skill', 'epsilon'),
+    'shared/eval/skill-trigger-cases.json': JSON.stringify({
+      version: 1,
+      coverage: { minPositivePerSkill: 1, minUnexpectedPerSkill: 1, minCases: 5 },
+      cases: [
+        { id: 'a', input: 'alpha', expected: ['demo-a'], unexpected: ['demo-b'] },
+        { id: 'b', input: 'beta', expected: ['demo-b'], unexpected: ['demo-a'] },
+        { id: 'f', input: 'gamma', expected: ['demo-flavor-skill'], unexpected: ['demo-enh-skill'] },
+        { id: 'e', input: 'delta', expected: ['demo-enh-skill'], unexpected: ['demo-plugin-skill'] },
+        { id: 'p', input: 'epsilon', expected: ['demo-plugin-skill'], unexpected: ['demo-flavor-skill'] },
+        { id: 'none', input: 'nothing matches here', expected: [], unexpected: ['demo-a', 'demo-b', 'demo-flavor-skill', 'demo-enh-skill', 'demo-plugin-skill'] },
+      ],
+    }),
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /扫描 5 个 Skill（shared 2 \/ flavor 1 \/ enhancement 1 \/ plugin 1）/);
+});
+
+test('accepts English Trigger words lists', () => {
+  const english = '---\nname: demo-en\ndescription: "Use when working on English task. Trigger words: english-task, demo flow."\nmetadata:\n  applicable_flavors: "all"\n---\n\n# demo-en\n';
+  const result = run({
+    'shared/skills/demo-en/SKILL.md': english,
+    'shared/eval/skill-trigger-cases.json': JSON.stringify({
+      version: 1,
+      coverage: { minPositivePerSkill: 0, minUnexpectedPerSkill: 0, minCases: 1 },
+      cases: [{ id: 'en', input: 'handle english-task now', expected: ['demo-en'] }],
+    }),
+  });
+  assert.equal(result.status, 0, result.stderr);
+});
+
+test('warns on duplicate trigger words across skills without failing', () => {
+  const result = run({
+    'shared/skills/demo-b/SKILL.md': skill('demo-b', 'alpha'),
+    'shared/eval/skill-trigger-cases.json': JSON.stringify({
+      version: 1,
+      coverage: { minPositivePerSkill: 0, minUnexpectedPerSkill: 0, minCases: 1 },
+      cases: [{ id: 'a', input: 'alpha', expected: ['demo-a'] }],
+    }),
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /触发词重叠: "alpha" 同时出现在 demo-a, demo-b/);
+  assert.match(result.stdout, /触发词告警 1/);
+});
+
+test('warns when a long trigger phrase is contained in another skill trigger', () => {
+  const result = run({
+    'shared/skills/demo-a/SKILL.md': skill('demo-a', 'alpha beta'),
+    'shared/skills/demo-b/SKILL.md': skill('demo-b', 'alpha beta gamma'),
+    'shared/eval/skill-trigger-cases.json': JSON.stringify({
+      version: 1,
+      coverage: { minPositivePerSkill: 0, minUnexpectedPerSkill: 0, minCases: 1 },
+      cases: [{ id: 'a', input: 'alpha beta', expected: ['demo-a'] }],
+    }),
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /触发词包含: demo-a:"alpha beta" 包含于 demo-b:"alpha beta gamma"/);
 });
 
 test('supports --root=<dir> syntax', () => {
@@ -114,7 +177,7 @@ test('rejects unknown referenced skill', () => {
     { id: 'b', input: 'beta', expected: ['demo-b'], unexpected: ['demo-a'] },
   ]));
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /不存在的 shared Skill: missing-skill/);
+  assert.match(result.stderr, /不存在的 Skill: missing-skill/);
 });
 
 test('rejects duplicate id and duplicate input', () => {
@@ -151,7 +214,7 @@ test('rejects skill without parseable trigger list', () => {
     'shared/skills/demo-b/SKILL.md': `---\nname: demo-b\ndescription: "No trigger list."\nmetadata:\n  applicable_flavors: "all"\n---\n\n# demo-b\n`,
   });
   assert.equal(result.status, 1);
-  assert.match(result.stderr, /缺少可解析的「触发词：…」/);
+  assert.match(result.stderr, /缺少可解析的「触发词：…」或 "Trigger words: …"/);
 });
 
 test('rejects missing cases file and invalid JSON', () => {

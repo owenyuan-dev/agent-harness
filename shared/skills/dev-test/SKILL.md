@@ -1,6 +1,6 @@
 ---
 name: dev-test
-description: "测试与验收统一入口：impact 模式扫描 Git Diff 产出高风险测试重点与回归清单；verify 模式执行本地交互式浏览器验收（Console/Network/双视口）。触发词：测试重点、影响面分析、回归清单、浏览器验收、联调验收、页面走查。"
+description: "测试与验收统一入口：impact 模式扫描 Git Diff 产出高风险测试重点与回归重点；verify 模式执行本地交互式浏览器验收（Console/Network/双视口）。触发词：测试重点、影响面分析、回归重点、浏览器验收、联调验收、页面走查。"
 metadata:
   applicable_flavors: "all"
 ---
@@ -30,7 +30,6 @@ metadata:
 ## `verify` 模式流程
 
 1. 读 `.agents/project/testing-env.md` 与 `.agents/memory/testing-memory.md`，先确认服务健康与测试数据就绪。
-2. 走查主路径 + 至少 1 条异常/空态路径，核验 **Console 0 未捕获报错**、**Network 0 非预期 4xx/5xx**、桌面 `1440x900` + 移动 `390x844` 无布局溢出。
+2. 按 `.agents/skills/testing-qa/references/browser-qa.md` 执行六步验收流与 Console / Network / Viewport 门禁；本 Skill 只定义入口与交付物，不重复门禁阈值。
 3. 遇真实验证码/2FA/风控立即暂停交人工；验收完成后输出通过项、阻断项与建议固化为 L3 自动化用例的路径。
-4. 慢上游、多语言与偶发时序失败按 `.agents/skills/testing-qa/references/browser-qa.md` §3 处理（首败优先、顺序复跑、禁止固定等待抢跑）。
-5. 需要把关键流程验证固化为可重跑资产时，参考 `.agents/templates/verification-plan-template.md`（full 档提供或手动复制）并写入变更单或 `.agents/project/testing-env.md`。
+4. 需要把关键流程验证固化为可重跑资产时，参考 `.agents/templates/verification-plan-template.md`（full 档提供或手动复制）并写入变更单或 `.agents/project/testing-env.md`。

@@ -1,6 +1,6 @@
 ---
 name: python-fastapi-skill
-description: Use when building, refactoring, or reviewing Python 3.11/3.12+ FastAPI services, async database access, LangGraph/MCP AI workflows, or pytest suites. Prevents asyncio event-loop starvation, connection leaks, and LLM/SQL security vulnerabilities.
+description: "Use when building, refactoring, or reviewing Python 3.11/3.12+ FastAPI services, async database access, LangGraph/MCP AI workflows, or pytest suites. Prevents asyncio event-loop starvation, connection leaks, and LLM/SQL security vulnerabilities. Trigger words: FastAPI, Python async, LangGraph, FastMCP, pytest, asyncio."
 metadata:
   applicable_flavors: "backend-python,fullstack"
 ---

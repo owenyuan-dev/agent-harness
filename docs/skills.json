@@ -1,7 +1,7 @@
 [
   {
     "name": "admin-console-craft",
-    "description": "运营后台 / 管理控制台治理：权限键单一来源与失败即拒绝、管理员身份与用户身份隔离、列表分页与载荷裁剪、首屏分包预算、视图接线清单与审计留痕。涉及后台页面、权限模型、RBAC 菜单、后台列表或后台性能优化前必读。触发词：admin、运营后台、管理后台、权限矩阵、RBAC、权限键、后台列表、游标分页、后台首屏、审计日志。",
+    "description": "运营后台 / 管理控制台治理：权限键单一来源与失败即拒绝、管理员身份与用户身份隔离、列表分页与载荷裁剪、首屏分包预算、视图接线清单与审计留痕。涉及后台页面、权限模型、RBAC 菜单、后台列表或后台性能优化前必读。触发词：运营后台、管理后台、权限矩阵、RBAC、权限键、后台列表、游标分页、后台首屏、审计日志。",
     "flavors": "all",
     "kind": "core",
     "container": "Workflows & Domain",
@@ -89,7 +89,7 @@
   },
   {
     "name": "dev-test",
-    "description": "测试与验收统一入口：impact 模式扫描 Git Diff 产出高风险测试重点与回归清单；verify 模式执行本地交互式浏览器验收（Console/Network/双视口）。触发词：测试重点、影响面分析、回归清单、浏览器验收、联调验收、页面走查。",
+    "description": "测试与验收统一入口：impact 模式扫描 Git Diff 产出高风险测试重点与回归重点；verify 模式执行本地交互式浏览器验收（Console/Network/双视口）。触发词：测试重点、影响面分析、回归重点、浏览器验收、联调验收、页面走查。",
     "flavors": "all",
     "kind": "core",
     "container": "Workflows & Domain",
@@ -102,6 +102,14 @@
     "kind": "core",
     "container": "Workflows & Domain",
     "source": "shared/skills/engineering-craft/SKILL.md"
+  },
+  {
+    "name": "enhancement-governance",
+    "description": "可选增强治理统一入口：仅在项目启用 i18n / theme / seo / ai-safety 时读取对应 references，覆盖多语言零硬编码与词典对称、语义主题 Token 与明暗模式、SEO 元数据与爬虫边界、AI Prompt 注入防护与 Token 成本预算。触发词：i18n、多语言、国际化、词典、硬编码文案、主题、暗黑模式、深色模式、Design Token、换肤、SEO、OpenGraph、sitemap、robots、AI 安全、Prompt 注入、RAG 安全、Token 预算、成本控制、结构化输出。",
+    "flavors": "all",
+    "kind": "core",
+    "container": "Workflows & Domain",
+    "source": "shared/skills/enhancement-governance/SKILL.md"
   },
   {
     "name": "git-delivery",
@@ -137,7 +145,7 @@
   },
   {
     "name": "java-springboot-skill",
-    "description": "Use when writing, refactoring, or reviewing Java 17/21 and Spring Boot 3.x microservices, REST controllers, transactional business logic, MyBatis/JPA data access, or WebFlux AI SSE gateways.",
+    "description": "Use when writing, refactoring, or reviewing Java 17/21 and Spring Boot 3.x microservices, REST controllers, transactional business logic, MyBatis/JPA data access, or WebFlux AI SSE gateways. Trigger words: Spring Boot, Spring WebFlux, MyBatis, JPA, Java microservice, Spring 事务.",
     "flavors": "backend-java,fullstack",
     "kind": "flavor",
     "container": "Flavor: backend-java",
@@ -145,7 +153,7 @@
   },
   {
     "name": "nodejs-fastify-nestjs-skill",
-    "description": "Use when developing, refactoring, or reviewing Node.js TypeScript backend services (Fastify, NestJS, Prisma/Drizzle, BullMQ). Enforces event-loop safety, layered architecture, schema validation, transaction boundaries, and graceful shutdown.",
+    "description": "Use when developing, refactoring, or reviewing Node.js TypeScript backend services (Fastify, NestJS, Prisma/Drizzle, BullMQ). Enforces event-loop safety, layered architecture, schema validation, transaction boundaries, and graceful shutdown. Trigger words: Fastify, NestJS, Node.js backend, Node 后端, 事件循环.",
     "flavors": "backend-node,fullstack",
     "kind": "flavor",
     "container": "Flavor: backend-node",
@@ -153,27 +161,19 @@
   },
   {
     "name": "python-fastapi-skill",
-    "description": "Use when building, refactoring, or reviewing Python 3.11/3.12+ FastAPI services, async database access, LangGraph/MCP AI workflows, or pytest suites. Prevents asyncio event-loop starvation, connection leaks, and LLM/SQL security vulnerabilities.",
+    "description": "Use when building, refactoring, or reviewing Python 3.11/3.12+ FastAPI services, async database access, LangGraph/MCP AI workflows, or pytest suites. Prevents asyncio event-loop starvation, connection leaks, and LLM/SQL security vulnerabilities. Trigger words: FastAPI, Python async, LangGraph, FastMCP, pytest, asyncio.",
     "flavors": "backend-python,fullstack",
     "kind": "flavor",
     "container": "Flavor: backend-python",
     "source": "flavors/backend-python/skills/python-fastapi-skill/SKILL.md"
   },
   {
-    "name": "redis-cache-queue-skill",
-    "description": "Use when implementing Redis caching, atomic Lua rate limiters, distributed locks, idempotency deduplication, or Redis-backed async job queues (BullMQ, ARQ, Celery).",
+    "name": "database-skill",
+    "description": "Use when designing or reviewing relational schemas/migrations (PostgreSQL/MySQL/pgvector), Redis caching, Lua rate limits, distributed locks, idempotency, and async job queues (BullMQ/ARQ/Celery). Trigger words: PostgreSQL, MySQL migration, Drizzle migration, Prisma migration, Alembic, Flyway, pgvector, slow SQL, 慢 SQL, Redis, 分布式锁, 幂等去重, 异步队列, BullMQ, ARQ, Celery.",
     "flavors": "database,backend-node,backend-python,backend-java,fullstack",
     "kind": "flavor",
     "container": "Flavor: database",
-    "source": "flavors/database/skills/redis-cache-queue-skill/SKILL.md"
-  },
-  {
-    "name": "relational-sql-migration-skill",
-    "description": "Use when designing PostgreSQL or MySQL schemas, writing Drizzle/Prisma/Alembic/Flyway migrations, optimizing slow SQL queries and composite indexes, implementing money/inventory concurrency locks, or configuring pgvector indexes.",
-    "flavors": "database,backend-node,backend-python,backend-java,fullstack",
-    "kind": "flavor",
-    "container": "Flavor: database",
-    "source": "flavors/database/skills/relational-sql-migration-skill/SKILL.md"
+    "source": "flavors/database/skills/database-skill/SKILL.md"
   },
   {
     "name": "contract-sync-skill",
@@ -184,108 +184,28 @@
     "source": "flavors/fullstack/skills/contract-sync-skill/SKILL.md"
   },
   {
-    "name": "fullstack-auth-security-skill",
-    "description": "Use when implementing authentication (JWT access/refresh rotation, OAuth), RBAC/multi-tenant row isolation, file uploads, URL fetching, or Stripe/WeChat/WeCom payment and messaging webhooks across frontend and backend.",
+    "name": "fullstack-delivery-skill",
+    "description": "Use when delivering fullstack features across database, API and client: contract-first vertical slices, int64 ID safety, trace propagation, JWT/OAuth/RBAC multi-tenant security, file upload/SSRF/webhook hardening, SSE/Generative UI streaming and HITL, and fullstack testing. Trigger words: contract-first, 垂直切片, int64 ID, trace propagation, 全栈功能, JWT, OAuth, 租户隔离, webhook signature, 文件上传安全, SSE 接口, 流式 AI, Generative UI, 任务进度流, 全栈测试, Vitest, Playwright E2E, Drizzle Seed.",
     "flavors": "fullstack,react-nextjs,backend-node,backend-python,backend-java",
     "kind": "flavor",
     "container": "Flavor: fullstack",
-    "source": "flavors/fullstack/skills/fullstack-auth-security-skill/SKILL.md"
+    "source": "flavors/fullstack/skills/fullstack-delivery-skill/SKILL.md"
   },
   {
-    "name": "fullstack-contract-delivery-skill",
-    "description": "Use when building end-to-end fullstack features spanning database, backend APIs (Node/Python/Java), and frontend clients (React/Next.js/Vue/uni-app). Enforces contract-first vertical slice delivery, int64 ID safety, and trace propagation.",
-    "flavors": "fullstack,react-nextjs,backend-node,backend-python,backend-java",
-    "kind": "flavor",
-    "container": "Flavor: fullstack",
-    "source": "flavors/fullstack/skills/fullstack-contract-delivery-skill/SKILL.md"
-  },
-  {
-    "name": "fullstack-streaming-ai-skill",
-    "description": "Use when building fullstack AI chat, Generative UI cards, Server-Sent Events (SSE) endpoints, Nginx reverse-proxy streaming configs, human-in-the-loop (HITL) approval resumes, or real-time async task progress bars.",
-    "flavors": "fullstack,react-nextjs,backend-node,backend-python,backend-java",
-    "kind": "flavor",
-    "container": "Flavor: fullstack",
-    "source": "flavors/fullstack/skills/fullstack-streaming-ai-skill/SKILL.md"
-  },
-  {
-    "name": "fullstack-testing-skill",
-    "description": "TypeScript 全栈 Monorepo（Fastify 5 + Drizzle + Next.js 16 + Vite Admin）自动化测试实战规范：Vitest + app.inject() + Playwright E2E + Playwright MCP + Drizzle 幂等 Seed。触发词：全栈测试、Vitest、Playwright E2E、Drizzle Seed、测试规范。",
-    "flavors": "fullstack",
-    "kind": "flavor",
-    "container": "Flavor: fullstack",
-    "source": "flavors/fullstack/skills/fullstack-testing-skill/SKILL.md"
-  },
-  {
-    "name": "nextjs-app-router-skill",
-    "description": "Use when building or reviewing Next.js 14/15/16 App Router pages, layouts, Server Components, Client boundaries, Server Actions, Route Handlers, Middleware, or SSE AI streaming UI.",
+    "name": "react-nextjs-skill",
+    "description": "Use when building or reviewing React 19 + Next.js App Router apps: RSC/client boundaries, Route Handlers, Middleware, TanStack Query/Zustand/RHF+Zod state, hooks, derived state, and re-renders. Trigger words: Next.js App Router, Server Component, Route Handler, TanStack Query, Zustand, React Hook Form, React component, custom hook, derived state, re-render.",
     "flavors": "react-nextjs,fullstack",
     "kind": "flavor",
     "container": "Flavor: react-nextjs",
-    "source": "flavors/react-nextjs/skills/nextjs-app-router-skill/SKILL.md"
+    "source": "flavors/react-nextjs/skills/react-nextjs-skill/SKILL.md"
   },
   {
-    "name": "react-state-query-skill",
-    "description": "Use when managing server state with TanStack Query (React Query v5), client state with Zustand, or forms with React Hook Form + Zod in React/Next.js applications.",
-    "flavors": "react-nextjs,fullstack",
-    "kind": "flavor",
-    "container": "Flavor: react-nextjs",
-    "source": "flavors/react-nextjs/skills/react-state-query-skill/SKILL.md"
-  },
-  {
-    "name": "react-typescript-skill",
-    "description": "Use when writing, refactoring, or reviewing React 18/19 components, custom hooks, and TypeScript UI logic. Prevents derived-state useEffect bugs, memory leaks, unnecessary re-renders, and unsafe typing.",
-    "flavors": "react-nextjs,fullstack",
-    "kind": "flavor",
-    "container": "Flavor: react-nextjs",
-    "source": "flavors/react-nextjs/skills/react-typescript-skill/SKILL.md"
-  },
-  {
-    "name": "naive-ui-admin-skill",
-    "description": "Use when building, refactoring, or reviewing Vue 3 + Naive UI admin panels, CRUD data tables, permission guards, dynamic routes, or Alova/Axios API request layers.",
+    "name": "vue-admin-skill",
+    "description": "Use when building or reviewing Vue 3.5 + Naive UI admin panels: TypeScript components, composables, Pinia, Router guards, Shadow DOM widgets, data tables, dynamic routes, permission guards, and Alova/Axios request layers. Trigger words: Vue 3, composable, Pinia, Vue Router guard, Naive UI, Vue admin, data table, permission guard, Shadow DOM widget.",
     "flavors": "vue-admin,fullstack",
     "kind": "flavor",
     "container": "Flavor: vue-admin",
-    "source": "flavors/vue-admin/skills/naive-ui-admin-skill/SKILL.md"
-  },
-  {
-    "name": "vue3-typescript-skill",
-    "description": "Use when building, refactoring, or reviewing Vue 3.4/3.5+ TypeScript components, composables, Pinia stores, Vue Router guards, or Shadow DOM embeddable Vue widgets. Prevents reactivity loss, memory leaks, and host-page CSS leakage.",
-    "flavors": "vue-admin,fullstack",
-    "kind": "flavor",
-    "container": "Flavor: vue-admin",
-    "source": "flavors/vue-admin/skills/vue3-typescript-skill/SKILL.md"
-  },
-  {
-    "name": "ai-safety-governance",
-    "description": "AI 应用安全、Prompt 注入防护、结构化输出校验与 Token 成本预算治理规范（仅启用 ai-safety 增强的项目生效）。涉及 LLM 对话、RAG、闪卡/测验生成、Agent 编排或模型网关前必读。触发词：AI 安全、Prompt 注入、Token 预算、成本控制、结构化输出、幻觉、LLM 网关、RAG 安全。",
-    "flavors": "all",
-    "kind": "enhancement",
-    "container": "Enhancement: ai-safety",
-    "source": "enhancements/ai-safety/skills/ai-safety-governance/SKILL.md"
-  },
-  {
-    "name": "i18n-governance",
-    "description": "多语言与国际化文案治理规范（仅启用 i18n 增强的项目生效）。约束前端页面、弹窗、表单提示与共享 UI 组件禁止硬编码可见文案，强制参数化插值、词典键对称测试与多语言布局溢出校验。触发词：i18n、多语言、国际化、语言切换、词典、硬编码文案。",
-    "flavors": "all",
-    "kind": "enhancement",
-    "container": "Enhancement: i18n",
-    "source": "enhancements/i18n/skills/i18n-governance/SKILL.md"
-  },
-  {
-    "name": "seo-governance",
-    "description": "公网 Web 产品 SEO、OpenGraph 社交分享卡片与爬虫协议治理规范（仅启用 seo 增强的项目生效）。约束 metadataBase、robots.ts、sitemap.ts、后台 noindex 与语义化标题层级。触发词：SEO、metadata、OpenGraph、OG、sitemap、robots、爬虫、收录、社交分享。",
-    "flavors": "all",
-    "kind": "enhancement",
-    "container": "Enhancement: seo",
-    "source": "enhancements/seo/skills/seo-governance/SKILL.md"
-  },
-  {
-    "name": "theme-governance",
-    "description": "颜色主题、语义 Design Tokens 与明暗模式治理规范（仅启用 theme 增强的项目生效）。约束 UI 组件与页面严禁硬编码原始黑白灰类或十六进制散色，强制统一消费语义 Token、首屏防闪烁初始化与明暗双模式对比度验收。触发词：主题、暗黑模式、深色模式、浅色模式、Design Token、换肤、颜色变量。",
-    "flavors": "all",
-    "kind": "enhancement",
-    "container": "Enhancement: theme",
-    "source": "enhancements/theme/skills/theme-governance/SKILL.md"
+    "source": "flavors/vue-admin/skills/vue-admin-skill/SKILL.md"
   },
   {
     "name": "dev-github",
@@ -297,7 +217,7 @@
   },
   {
     "name": "dev-jira",
-    "description": "Jira 操作统一入口：task 模式做 WIP 检查、领取任务、工时记录与阻塞暂停；submit 模式做自测报告与提测状态流转。查询走 MCP，状态流转走 CLI，dry-run 先行。触发词：领取任务、我的任务、记工时、任务暂停、转提测、一键提测、提测说明、自测报告。",
+    "description": "Jira 操作统一入口：task 模式做 WIP 检查、领取任务、工时记录与阻塞暂停；submit 模式做自测报告与提测状态流转。查询走 MCP，状态流转走 CLI，dry-run 先行。触发词：Jira、Jira 任务、Jira 工时、Jira 提测、Jira 状态流转。",
     "flavors": "all",
     "kind": "plugin",
     "container": "Plugin: jira",

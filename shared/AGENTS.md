@@ -1,8 +1,9 @@
 # AGENTS.md — AI Engineering Harness (Single Entry Point)
 > **单一事实源**：本文件 + `.agents/` 是项目唯一 AI 工程规范入口（AAIF `AGENTS.md` + `agentskills.io` 一级 Skill）。按需加载对应 Skill，项目专属补丁放 `.agents/overrides/<skill>.md`（零升级冲突）。
 
-## 1. 工作流路由（主入口 5 + 横切/治理 5）
+## 1. 工作流路由
 
+<!-- WORKFLOW_SKILLS_START -->
 | 分类 | Skill 入口 | 场景与职责 |
 | :--- | :--- | :--- |
 | **主入口** | `.agents/skills/dev-discover/SKILL.md` | 需求调研 / 盘问 / 拆解（`product` / `grill` / `breakdown`） |
@@ -15,12 +16,16 @@
 | **横切** | `.agents/skills/dev-orchestrate/SKILL.md` | Tier 0–3 委派协议、多 Agent DAG 与跨模型盲审 |
 | **治理** | `.agents/skills/dev-gate/SKILL.md` | 研发门禁（`dor` / `dod` / `release` / `retro`） |
 | **治理** | `.agents/skills/dev-task/SKILL.md` | 任务系统契约入口（按插件扩展，未装时人工清单） |
+<!-- WORKFLOW_SKILLS_END -->
 
 ## 2. 通用领域能力 Skills（按任务按需读取）
 
+<!-- DOMAIN_SKILLS_START -->
 - **工程与安全**：`.agents/skills/engineering-craft/SKILL.md`、`.agents/skills/stability-security/SKILL.md`
 - **质量与交付**：`.agents/skills/testing-qa/SKILL.md`、`.agents/skills/git-delivery/SKILL.md`、`.agents/skills/memory-governance/SKILL.md`
 - **界面与后台**：`.agents/skills/design-craft/SKILL.md`、`.agents/skills/admin-console-craft/SKILL.md`
+- **可选增强**：`.agents/skills/enhancement-governance/SKILL.md`（仅启用 i18n / theme / seo / ai-safety 时安装，按需读取 references）
+<!-- DOMAIN_SKILLS_END -->
 
 ## 3. 已安装技术栈专项 Skills（由 `init-template` 按实装 Flavor 动态维护）
 

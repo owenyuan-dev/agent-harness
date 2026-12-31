@@ -30,7 +30,7 @@ pnpm check:contract      # 枚举/字典四态 diff（contract-check.manifest.js
 pnpm check:contract -- --scope <side>
 ```
 
-> 可执行脚本：`scripts/contract-sync.mjs`（同步/重放）、`scripts/contract-check.mjs`（四态 diff）。解析 / git 失败 exit 2，漂移 exit 1，不静默跳过。
+> 可执行入口：自包含脚本模式用 `npm run sync:contract` / `npm run check:contract`；pnpm 运行时模式用 `ai-harness contract` / `ai-harness contract-check`（底层实现位于母仓 `shared/scripts/contract-sync.mjs`、`shared/scripts/contract-check.mjs`）。解析 / git 失败 exit 2，漂移 exit 1，不静默跳过。
 
 - 读取走 `git show <ref>:<path>`——**不要求后端工作区检出对应分支**，只需本地仓已 fetch。
 - 锚点看 `MANIFEST.json`（backend ref/commit/branch/commitDate + 逐文件 sha256），回答「对齐哪个后端版本」以它为准。

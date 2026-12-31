@@ -12,7 +12,7 @@ node init-template.mjs /path/to/project --enhancement=i18n,theme,seo,ai-safety -
 
 ## 包含能力
 
-1. **`ai-safety-governance` Skill**（`.agents/skills/ai-safety-governance/SKILL.md`）：
+1. **统一入口 `enhancement-governance` + `references/ai-safety.md`**（`.agents/skills/enhancement-governance/SKILL.md`）：
    - Prompt 注入边界隔离（系统指令与不可信用户输入/抓取文档严格分角色/标签隔离）；
    - 结构化输出 Zod 强制校验 + 解析失败降级策略（禁裸 `JSON.parse` 直接信任）；
    - 单次请求与用户日级 Token / 次数成本预算 + 用量落库 + 服务端统一网关超时与 `AbortSignal` 断连止损；

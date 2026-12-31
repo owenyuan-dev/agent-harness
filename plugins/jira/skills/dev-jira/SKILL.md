@@ -1,6 +1,6 @@
 ---
 name: dev-jira
-description: "Jira 操作统一入口：task 模式做 WIP 检查、领取任务、工时记录与阻塞暂停；submit 模式做自测报告与提测状态流转。查询走 MCP，状态流转走 CLI，dry-run 先行。触发词：领取任务、我的任务、记工时、任务暂停、转提测、一键提测、提测说明、自测报告。"
+description: "Jira 操作统一入口：task 模式做 WIP 检查、领取任务、工时记录与阻塞暂停；submit 模式做自测报告与提测状态流转。查询走 MCP，状态流转走 CLI，dry-run 先行。触发词：Jira、Jira 任务、Jira 工时、Jira 提测、Jira 状态流转。"
 metadata:
   applicable_flavors: "all"
 ---

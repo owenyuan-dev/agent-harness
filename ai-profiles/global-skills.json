@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "templateRoot": "~/projects/ai-template",
+  "strategy": "copy",
+  "targets": ["agents", "claude"],
+  "externalPolicy": {
+    "minimumAgeDays": 7,
+    "verifiedOnly": true
+  },
+  "skills": []
+}

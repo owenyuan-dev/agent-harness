@@ -44,8 +44,7 @@
     "database": {
       "path": "flavors/database",
       "skills": [
-        "redis-cache-queue-skill",
-        "relational-sql-migration-skill"
+        "database-skill"
       ],
       "rules": [
         "database-patterns.mdc"
@@ -64,10 +63,7 @@
       "path": "flavors/fullstack",
       "skills": [
         "contract-sync-skill",
-        "fullstack-auth-security-skill",
-        "fullstack-contract-delivery-skill",
-        "fullstack-streaming-ai-skill",
-        "fullstack-testing-skill"
+        "fullstack-delivery-skill"
       ],
       "rules": [
         "fullstack-patterns.mdc"
@@ -81,9 +77,7 @@
     "react-nextjs": {
       "path": "flavors/react-nextjs",
       "skills": [
-        "nextjs-app-router-skill",
-        "react-state-query-skill",
-        "react-typescript-skill"
+        "react-nextjs-skill"
       ],
       "rules": [
         "react-nextjs-patterns.mdc"
@@ -98,8 +92,7 @@
     "vue-admin": {
       "path": "flavors/vue-admin",
       "skills": [
-        "naive-ui-admin-skill",
-        "vue3-typescript-skill"
+        "vue-admin-skill"
       ],
       "rules": [
         "vue-admin-patterns.mdc"
@@ -114,14 +107,20 @@
     "ai-safety": {
       "path": "enhancements/ai-safety",
       "skills": [
-        "ai-safety-governance"
+        "enhancement-governance"
+      ],
+      "references": [
+        "ai-safety.md"
       ],
       "rules": []
     },
     "i18n": {
       "path": "enhancements/i18n",
       "skills": [
-        "i18n-governance"
+        "enhancement-governance"
+      ],
+      "references": [
+        "i18n.md"
       ],
       "rules": []
     },
@@ -133,14 +132,20 @@
     "seo": {
       "path": "enhancements/seo",
       "skills": [
-        "seo-governance"
+        "enhancement-governance"
+      ],
+      "references": [
+        "seo.md"
       ],
       "rules": []
     },
     "theme": {
       "path": "enhancements/theme",
       "skills": [
-        "theme-governance"
+        "enhancement-governance"
+      ],
+      "references": [
+        "theme.md"
       ],
       "rules": []
     }

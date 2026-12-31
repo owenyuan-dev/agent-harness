@@ -3,7 +3,7 @@
   "coverage": {
     "minPositivePerSkill": 1,
     "minUnexpectedPerSkill": 1,
-    "minCases": 18
+    "minCases": 39
   },
   "cases": [
     {
@@ -109,6 +109,114 @@
       "unexpected": ["dev-test", "dev-bugfix", "dev-review"]
     },
     {
+      "id": "flavor-java-positive",
+      "input": "用 Spring Boot 和 MyBatis 写一个事务接口",
+      "expected": ["java-springboot-skill"],
+      "unexpected": ["nodejs-fastify-nestjs-skill", "python-fastapi-skill"]
+    },
+    {
+      "id": "flavor-node-positive",
+      "input": "用 Fastify 和 Prisma 搭一个 Node.js backend 服务",
+      "expected": ["nodejs-fastify-nestjs-skill"],
+      "unexpected": ["java-springboot-skill", "python-fastapi-skill"]
+    },
+    {
+      "id": "flavor-python-positive",
+      "input": "用 FastAPI 写一个 async 接口并补 pytest",
+      "expected": ["python-fastapi-skill"],
+      "unexpected": ["nodejs-fastify-nestjs-skill", "java-springboot-skill"]
+    },
+    {
+      "id": "flavor-database-redis-positive",
+      "input": "用 Redis 做 Lua rate limit 和分布式锁",
+      "expected": ["database-skill"],
+      "unexpected": ["java-springboot-skill", "nodejs-fastify-nestjs-skill"]
+    },
+    {
+      "id": "flavor-database-sql-positive",
+      "input": "设计 PostgreSQL schema 并写 Drizzle migration",
+      "expected": ["database-skill"],
+      "unexpected": ["java-springboot-skill", "nodejs-fastify-nestjs-skill"]
+    },
+    {
+      "id": "flavor-contract-sync-positive",
+      "input": "接口对接前核对字段和状态码含义",
+      "expected": ["contract-sync-skill"],
+      "unexpected": ["dev-development", "fullstack-delivery-skill"]
+    },
+    {
+      "id": "flavor-fullstack-delivery-positive",
+      "input": "实现 JWT 轮换和租户隔离",
+      "expected": ["fullstack-delivery-skill"],
+      "unexpected": ["stability-security", "admin-console-craft"]
+    },
+    {
+      "id": "flavor-fullstack-streaming-positive",
+      "input": "实现 SSE 流式 AI 和任务进度流",
+      "expected": ["fullstack-delivery-skill"],
+      "unexpected": ["dev-development", "dev-review"]
+    },
+    {
+      "id": "flavor-fullstack-testing-positive",
+      "input": "全栈测试用 Vitest 和 Playwright E2E 怎么写",
+      "expected": ["fullstack-delivery-skill"],
+      "unexpected": ["dev-review", "dev-release"]
+    },
+    {
+      "id": "flavor-react-nextjs-positive",
+      "input": "Next.js App Router 的 Server Component 和 Route Handler",
+      "expected": ["react-nextjs-skill"],
+      "unexpected": ["vue-admin-skill", "dev-review"]
+    },
+    {
+      "id": "flavor-react-state-positive",
+      "input": "用 TanStack Query 和 Zustand 管状态",
+      "expected": ["react-nextjs-skill"],
+      "unexpected": ["vue-admin-skill", "dev-review"]
+    },
+    {
+      "id": "flavor-vue-admin-positive",
+      "input": "用 Naive UI 做 Vue admin 的 data table",
+      "expected": ["vue-admin-skill"],
+      "unexpected": ["react-nextjs-skill", "design-craft"]
+    },
+    {
+      "id": "enhancement-ai-safety-positive",
+      "input": "做 Prompt 注入防护和 Token 预算治理",
+      "expected": ["enhancement-governance"],
+      "unexpected": ["stability-security", "dev-review"]
+    },
+    {
+      "id": "enhancement-i18n-positive",
+      "input": "处理多语言词典和硬编码文案",
+      "expected": ["enhancement-governance"],
+      "unexpected": ["design-craft", "dev-review"]
+    },
+    {
+      "id": "enhancement-seo-positive",
+      "input": "补齐 OpenGraph 和 sitemap 配置",
+      "expected": ["enhancement-governance"],
+      "unexpected": ["react-nextjs-skill", "design-craft"]
+    },
+    {
+      "id": "enhancement-theme-positive",
+      "input": "实现暗黑模式和 Design Token 换肤",
+      "expected": ["enhancement-governance"],
+      "unexpected": ["design-craft", "admin-console-craft"]
+    },
+    {
+      "id": "plugin-github-positive",
+      "input": "查看 GitHub issue 状态并领取 issue",
+      "expected": ["dev-github"],
+      "unexpected": ["dev-task", "dev-jira"]
+    },
+    {
+      "id": "plugin-jira-positive",
+      "input": "在 Jira 里领取 Jira 任务并记 Jira 工时",
+      "expected": ["dev-jira"],
+      "unexpected": ["dev-task", "dev-github"]
+    },
+    {
       "id": "no-skill-weather",
       "input": "今天天气怎么样，顺便推荐一首歌",
       "expected": [],
@@ -144,6 +252,24 @@
         "memory-governance",
         "stability-security",
         "testing-qa"
+      ]
+    },
+    {
+      "id": "no-skill-general",
+      "input": "帮我写一封生日祝福邮件，顺便推荐一部电影",
+      "expected": [],
+      "unexpected": [
+        "java-springboot-skill",
+        "nodejs-fastify-nestjs-skill",
+        "python-fastapi-skill",
+        "database-skill",
+        "contract-sync-skill",
+        "fullstack-delivery-skill",
+        "react-nextjs-skill",
+        "vue-admin-skill",
+        "enhancement-governance",
+        "dev-github",
+        "dev-jira"
       ]
     }
   ]

@@ -12,7 +12,7 @@ node init-template.mjs /path/to/project --enhancement=i18n,theme,seo,ai-safety -
 
 ## 包含能力
 
-1. **`seo-governance` Skill**（`.agents/skills/seo-governance/SKILL.md`）：
+1. **统一入口 `enhancement-governance` + `references/seo.md`**（`.agents/skills/enhancement-governance/SKILL.md`）：
    - 根 `metadataBase`、`title.template`、`description`、OpenGraph & Twitter Card 社交分享元数据；
    - `robots.ts`（显式禁止爬虫抓取 `/api`、`/login`、`/register` 及鉴权工作台路由）与 `sitemap.ts`（公开索引路由清单）；
    - 管理后台 SPA 强制注入 `<meta name="robots" content="noindex, nofollow" />`；

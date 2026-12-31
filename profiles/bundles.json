@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "bundles": {
+    "core": {
+      "skills": [
+        "dev-development",
+        "dev-bugfix",
+        "dev-review",
+        "testing-qa",
+        "stability-security",
+        "engineering-craft"
+      ],
+      "agents": []
+    },
+    "verification": {
+      "skills": [
+        "dev-test",
+        "dev-gate"
+      ],
+      "agents": []
+    },
+    "git-delivery": {
+      "skills": [
+        "git-delivery"
+      ],
+      "agents": []
+    },
+    "discovery": {
+      "skills": [
+        "dev-discover",
+        "dev-refactor",
+        "dev-release",
+        "dev-task",
+        "dev-orchestrate"
+      ],
+      "agents": []
+    },
+    "design": {
+      "skills": [
+        "design-craft",
+        "admin-console-craft"
+      ],
+      "agents": []
+    },
+    "governance": {
+      "skills": [
+        "memory-governance"
+      ],
+      "agents": []
+    },
+    "agents-core": {
+      "skills": [],
+      "agents": [
+        "code-researcher",
+        "diff-reviewer",
+        "test-writer",
+        "qa-verifier"
+      ]
+    },
+    "agents-extra": {
+      "skills": [],
+      "agents": [
+        "planner",
+        "product-researcher",
+        "docs-sync-auditor",
+        "ui-ux-designer"
+      ]
+    }
+  }
+}

@@ -8,6 +8,5 @@ alwaysApply: true
 
 编写或审查 `.vue`、Pinia Store、Vue Router、Naive UI 页面或嵌入式 Widget 时必读：
 
-- `.agents/skills/vue3-typescript-skill/SKILL.md`
-- `.agents/skills/naive-ui-admin-skill/SKILL.md`
+- `.agents/skills/vue-admin-skill/SKILL.md`（`references/vue3-typescript.md`、`references/naive-ui-admin.md`）
 - `.agents/skills/engineering-craft/SKILL.md`

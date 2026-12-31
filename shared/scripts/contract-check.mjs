@@ -97,12 +97,17 @@ function valuesFromConstArray(src, arrayName) {
 function valuesFromObjectKeys(src, objectName) {
   const escaped = objectName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const re = new RegExp(
-    `(?:export\\s+)?const\\s+${escaped}\\s*(?::[^=]+)?=\\s*\\{([\\s\\S]*?)\\n\\};`,
+    `(?:export\\s+)?const\\s+${escaped}\\s*(?::[^=]+)?=\\s*\\{([\\s\\S]*?)\\n\\}(?:\\s+as\\s+const)?(?:\\s+satisfies\\s+[^;]+)?;`,
     'm'
   );
   const m = re.exec(src);
   if (!m) return null;
-  const vals = [...m[1].matchAll(/^\s*['"`]?([A-Za-z0-9_.-]+)['"`]?\s*:/gm)].map(x => x[1]);
+  const body = m[1];
+  const firstProp = /^([ \t]+)['"`]?[A-Za-z0-9_.-]+['"`]?\s*:/m.exec(body);
+  if (!firstProp) return null;
+  const topIndent = firstProp[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const propRe = new RegExp(`^${topIndent}['"\`]?([A-Za-z0-9_.-]+)['"\`]?\\s*:`, 'gm');
+  const vals = [...body.matchAll(propRe)].map(x => x[1]);
   return vals.length ? [...new Set(vals)] : null;
 }
 

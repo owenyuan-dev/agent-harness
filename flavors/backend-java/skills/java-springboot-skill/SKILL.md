@@ -1,6 +1,6 @@
 ---
 name: java-springboot-skill
-description: Use when writing, refactoring, or reviewing Java 17/21 and Spring Boot 3.x microservices, REST controllers, transactional business logic, MyBatis/JPA data access, or WebFlux AI SSE gateways.
+description: "Use when writing, refactoring, or reviewing Java 17/21 and Spring Boot 3.x microservices, REST controllers, transactional business logic, MyBatis/JPA data access, or WebFlux AI SSE gateways. Trigger words: Spring Boot, Spring WebFlux, MyBatis, JPA, Java microservice, Spring 事务."
 metadata:
   applicable_flavors: "backend-java,fullstack"
 ---

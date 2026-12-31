@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+### Changed
+- 合并 `i18n-governance` / `theme-governance` / `seo-governance` / `ai-safety-governance` 为统一入口 `enhancement-governance`，按启用项物化 `references/<topic>.md`（全仓 31 → 28 Skill；标准项目 27 → 23 Skill、描述 4324 → 3859 字符）。
+- 将 `admin-ui-polish` 的通用判断流程与后台走查细则下沉到 `admin-console-craft/references/visual-direction.md`，项目专属资产与验证命令保留在 `.agents/overrides/admin-console-craft.md`，移除重复 Skill。
+- `ai-harness materialize` 同步已启用 Enhancement 的 README；`check-ai-rules` 将 full 档专属模板视为可选路径，消除 standard 项目噪声告警。
+- `change archive --legacy` 支持归档已完成、无 TBD 的旧格式变更单；slug 允许安全版本点号（禁止 `..`）。
+- `materialize` 修复 Skill 文件排序差异导致的重复 `update` 误报，二次物化幂等；`huida` 完成非 pnpm 迁移并归档 14 个历史变更单。
+- `ai-harness mcp` 新增 Codex 项目级受管 `.codex/config.toml` 生成（只写非默认 packs，保留项目自定义 TOML，支持备份/清理）；`context-budget` 同步统计 Codex 项目级 MCP。
+
 ## [0.13.0] - 2026-12-25
 
 ### Added

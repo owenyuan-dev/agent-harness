@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "description": "小项目推荐档：核心工作流 + 验证门禁，不含独立 agents 与模板",
+  "bundles": ["core", "verification"],
+  "agents": [],
+  "templates": []
+}

@@ -19,13 +19,14 @@
  */
 
 import { cpSync, existsSync, readdirSync, statSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const ROOT = join(__dirname, '..', '..');
+const CWD_ARG = process.argv.find(a => a.startsWith('--cwd='))?.slice('--cwd='.length);
+const ROOT = CWD_ARG ? resolve(CWD_ARG) : join(__dirname, '..', '..');
 const MEMORY_SOURCE_DIR = join(ROOT, '.agents', 'memory');
 const CHECK_ONLY = process.argv.includes('--check');
 

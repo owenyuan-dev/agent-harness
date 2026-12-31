@@ -28,17 +28,23 @@ const ROOT = CWD_ARG ? resolve(CWD_ARG) : resolve(join(__dirname, '..', '..'));
 const JSON_OUT = process.argv.includes('--json');
 
 const EXPECTED_CLAUDE_HOOKS = [
-  { event: 'PreToolUse', script: 'scripts/ai-hooks/pre-tool-guard.mjs' },
-  { event: 'UserPromptSubmit', script: 'scripts/ai-hooks/scan-sensitive.mjs' },
-  { event: 'PostToolUse', script: 'scripts/ai-hooks/post-edit-check.mjs' },
-  { event: 'Stop', script: 'scripts/ai-hooks/stop-validate.mjs' },
+  { event: 'PreToolUse', name: 'pre-tool-guard', script: 'scripts/ai-hooks/pre-tool-guard.mjs' },
+  { event: 'UserPromptSubmit', name: 'scan-sensitive', script: 'scripts/ai-hooks/scan-sensitive.mjs' },
+  { event: 'PostToolUse', name: 'post-edit-check', script: 'scripts/ai-hooks/post-edit-check.mjs' },
+  { event: 'Stop', name: 'stop-validate', script: 'scripts/ai-hooks/stop-validate.mjs' },
 ];
 
 const EXPECTED_CODEX_HOOKS = [
-  { event: 'UserPromptSubmit', script: 'scripts/ai-hooks/scan-sensitive.mjs' },
-  { event: 'PostToolUse', script: 'scripts/ai-hooks/post-edit-check.mjs' },
-  { event: 'Stop', script: 'scripts/ai-hooks/stop-validate.mjs' },
+  { event: 'UserPromptSubmit', name: 'scan-sensitive', script: 'scripts/ai-hooks/scan-sensitive.mjs' },
+  { event: 'PostToolUse', name: 'post-edit-check', script: 'scripts/ai-hooks/post-edit-check.mjs' },
+  { event: 'Stop', name: 'stop-validate', script: 'scripts/ai-hooks/stop-validate.mjs' },
 ];
+
+function commandWiresHook(command, req) {
+  if (typeof command !== 'string') return false;
+  if (command.includes(req.script)) return true;
+  return command.includes('ai-harness') && command.includes(`hook ${req.name}`);
+}
 
 function checkNodeVersion() {
   const major = Number(process.versions.node.split('.')[0]);
@@ -189,13 +195,21 @@ function checkHooksWiring(profile) {
 
   const missingHooks = [];
   const missingScripts = [];
+  const runtimeCli = join(ROOT, 'node_modules', 'agent-harness', 'bin', 'ai-harness.mjs');
   for (const req of EXPECTED_CLAUDE_HOOKS) {
     const groups = settings?.hooks?.[req.event];
     const wired = Array.isArray(groups) && groups.some(g =>
-      Array.isArray(g?.hooks) && g.hooks.some(h => typeof h?.command === 'string' && h.command.includes(req.script)),
+      Array.isArray(g?.hooks) && g.hooks.some(h => commandWiresHook(h?.command, req)),
+    );
+    const runtimeWired = Array.isArray(groups) && groups.some(g =>
+      Array.isArray(g?.hooks) && g.hooks.some(h => typeof h?.command === 'string' && h.command.includes('ai-harness')),
+    );
+    const localRuntimeWired = Array.isArray(groups) && groups.some(g =>
+      Array.isArray(g?.hooks) && g.hooks.some(h => typeof h?.command === 'string' && h.command.includes('node_modules/agent-harness')),
     );
     if (!wired) missingHooks.push(req.event);
-    if (!existsSync(join(ROOT, req.script))) missingScripts.push(req.script);
+    if (!runtimeWired && !existsSync(join(ROOT, req.script))) missingScripts.push(req.script);
+    if (localRuntimeWired && !existsSync(runtimeCli)) missingScripts.push('node_modules/agent-harness/bin/ai-harness.mjs');
   }
 
   if (missingScripts.length > 0) {
@@ -244,13 +258,21 @@ function checkCodexHooksWiring(profile) {
   const missingHooks = [];
   const missingScripts = [];
   const badMatchers = [];
+  const runtimeCli = join(ROOT, 'node_modules', 'agent-harness', 'bin', 'ai-harness.mjs');
   for (const req of EXPECTED_CODEX_HOOKS) {
     const groups = events[req.event];
     const wired = Array.isArray(groups) && groups.some(g =>
-      Array.isArray(g?.hooks) && g.hooks.some(h => typeof h?.command === 'string' && h.command.includes(req.script)),
+      Array.isArray(g?.hooks) && g.hooks.some(h => commandWiresHook(h?.command, req)),
+    );
+    const runtimeWired = Array.isArray(groups) && groups.some(g =>
+      Array.isArray(g?.hooks) && g.hooks.some(h => typeof h?.command === 'string' && h.command.includes('ai-harness')),
+    );
+    const localRuntimeWired = Array.isArray(groups) && groups.some(g =>
+      Array.isArray(g?.hooks) && g.hooks.some(h => typeof h?.command === 'string' && h.command.includes('node_modules/agent-harness')),
     );
     if (!wired) missingHooks.push(req.event);
-    if (!existsSync(join(ROOT, req.script))) missingScripts.push(req.script);
+    if (!runtimeWired && !existsSync(join(ROOT, req.script))) missingScripts.push(req.script);
+    if (localRuntimeWired && !existsSync(runtimeCli)) missingScripts.push('node_modules/agent-harness/bin/ai-harness.mjs');
     if (Array.isArray(groups)) {
       for (const group of groups) {
         if (group?.matcher != null && typeof group.matcher !== 'string') badMatchers.push(req.event);
@@ -291,12 +313,21 @@ function checkProjectFacts() {
   return { id: 'project-facts', status: 'pass', detail: '项目事实源已就位（硬门禁模式）' };
 }
 
-function runSubCheck(id, relScript, args = [], label = relScript) {
+function runSubCheck(id, relScript, args = [], label = relScript, cliCommand = null) {
   const abs = join(ROOT, relScript);
-  if (!existsSync(abs)) {
+  const cliPath = join(ROOT, 'node_modules', 'agent-harness', 'bin', 'ai-harness.mjs');
+  let command;
+  let commandArgs;
+  if (existsSync(abs)) {
+    command = process.execPath;
+    commandArgs = [abs, ...args];
+  } else if (cliCommand && existsSync(cliPath)) {
+    command = process.execPath;
+    commandArgs = [cliPath, cliCommand, ...args, `--cwd=${ROOT}`];
+  } else {
     return { id, status: 'warn', detail: `脚本不存在：${relScript}` };
   }
-  const r = spawnSync(process.execPath, [abs, ...args], { cwd: ROOT, encoding: 'utf-8' });
+  const r = spawnSync(command, commandArgs, { cwd: ROOT, encoding: 'utf-8' });
   const summaryLine = (r.stdout + '\n' + r.stderr)
     .split(/\r?\n/)
     .map(l => l.trim())
@@ -324,10 +355,11 @@ function main() {
   checks.push(checkHooksWiring(profile));
   checks.push(checkCodexHooksWiring(profile));
   checks.push(checkProjectFacts());
-  checks.push(runSubCheck('sync-adapters', 'scripts/ai-hooks/sync-adapters.mjs', [], 'Adapter 一致性'));
-  checks.push(runSubCheck('check-rules', 'scripts/check-ai-rules.mjs', [], '规则防漂移'));
-  if (existsSync(join(ROOT, 'scripts', 'contract-sync.mjs'))) {
-    checks.push(runSubCheck('contract-sync', 'scripts/contract-sync.mjs', ['--check'], '契约同步'));
+  checks.push(runSubCheck('sync-adapters', 'scripts/ai-hooks/sync-adapters.mjs', [], 'Adapter 一致性', 'sync-adapters'));
+  checks.push(runSubCheck('check-rules', 'scripts/check-ai-rules.mjs', [], '规则防漂移', 'check-rules'));
+  const cliPath = join(ROOT, 'node_modules', 'agent-harness', 'bin', 'ai-harness.mjs');
+  if (existsSync(join(ROOT, 'scripts', 'contract-sync.mjs')) || existsSync(cliPath)) {
+    checks.push(runSubCheck('contract-sync', 'scripts/contract-sync.mjs', ['--check'], '契约同步', 'contract'));
   }
 
   const fails = checks.filter(c => c.status === 'fail').length;

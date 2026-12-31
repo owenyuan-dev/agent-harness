@@ -27,6 +27,8 @@ AGENTS.md                 ≤50 lines, always loaded, routing + five hard rules
 ```
 
 All skills live directly under `.agents/skills/<name>/SKILL.md`. Long material belongs in a flat `references/` folder, loaded only when needed.
+The four governance enhancements (`i18n`, `theme`, `seo`, `ai-safety`) share one `enhancement-governance` entry and materialize only the enabled `references/<topic>.md` files.
+`ai-harness mcp` writes only non-default packs to project `.mcp.json` (Claude Code) and a managed `.codex/config.toml` (Codex), leaving the global `core` pack untouched.
 
 ## 3. Three-layer loading budget
 
@@ -66,6 +68,17 @@ Prompt
 - obsolete managed files removed upstream are pruned automatically when unmodified locally (customized files are kept with a warning);
 - `.claude/settings.json` is merged without duplicating user hooks;
 - `ai:status` reports `clean / modified / missing / pending-merge`.
+
+## 7. Profile selection
+
+`--profile` controls how much of the harness is copied into a project; `standard` is the default. Small projects should start with `minimal` instead of carrying the full orchestration, release, task, and template surface. Move to `standard` when independent `diff-reviewer` and standard templates are needed; choose `full` when `dev-orchestrate`, discovery/release workflows, complete templates, and contract-sync scripts are required. Measured with `fullstack-react-node`: `minimal` 13 skills / 70 files, `standard` 17 skills / 4 agents / 6 templates / 93 files, `full` 22 skills / 8 agents / 11 templates / 119 files.
+
+## 8. Machine config and pnpm runtime
+
+- `ai-profiles/` is the machine-level config source, deployed to `~/.config/ai-profiles/` by `npm run profiles:deploy` with a whitelist that preserves keys and backups.
+- Migrated pnpm projects consume `bin/ai-harness.mjs` through the `agent-harness` dependency for hooks, adapters, doctor, change, context, and materialize instead of copying generic scripts. `init-template` still generates a self-contained scripts mode by default; `ai-harness migrate-runtime` helps migrate it.
+- `profiles/` defines profiles, bundles, and context budgets; `ai-harness materialize --prune` materializes only selected skills/agents while preserving project-private skills.
+- Do not install same-name `dev-*` skills globally (Claude Code uses Personal > Project precedence); materialize reusable skills per project from the library and lockfile.
 
 ## See also
 

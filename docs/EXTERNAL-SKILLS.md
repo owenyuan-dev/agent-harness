@@ -2,6 +2,8 @@
 
 > 母仓 Skill 有三种对外复用方式：本机全局软链、项目内安装、独立分发。按「是否随仓库版本化」「是否跨机器」选择。
 
+> 机器级 provider / MCP / 全局 AGENTS / 全局 Skill 清单源在本仓 `ai-profiles/`，用 `npm run profiles:deploy` 白名单同步到 `~/.config/ai-profiles/`（保留密钥与备份）；本页主要说明 Skill 复用。
+
 ---
 
 ## 三种复用路径
@@ -17,6 +19,8 @@
 ## 前置说明
 
 全局软链脚本默认安装 `dev-orchestrate`，以软链指向母仓源目录，落位到三个全局目录：
+
+> 注意：Claude Code 同名优先级是 Personal > Project。若业务项目本身也提供 `dev-*`，请改用独立命名或项目内 `ai-harness materialize` 物化，避免全局同名覆盖项目版本。
 
 - `~/.agents/skills/`
 - `~/.claude/skills/`
@@ -111,6 +115,37 @@
 
 - 全局软链使**母仓更新即时影响所有项目**；多人共用机器请谨慎，必要时改用 `--copy` 锁定版本。
 - Windows 创建目录软链受限：脚本会**自动从目录软链（dir symlink）降级到 junction**；若降级仍失败，会提示改用 `--copy`（复制安装）。
+
+## 外部 Skill 来源治理（锁定与审计）
+
+`install-global-skills.mjs` 只处理母仓本地 `shared/skills` 源。引入外部仓库或 `npx skills` 来源时，在 `~/.config/ai-profiles/global-skills.json` 中登记对象条目，由 `ai-sync skills plan/check/apply/audit` 统一治理：
+
+```json
+{
+  "externalPolicy": { "minimumAgeDays": 7, "verifiedOnly": true },
+  "skills": [
+    {
+      "name": "external-demo",
+      "source": "github:owner/repo",
+      "ref": "<40-char or 64-char commit SHA>",
+      "path": "skills/external-demo",
+      "cachePath": "~/.cache/ai-profiles/external-skills/external-demo",
+      "commitDate": "2026-12-01T00:00:00Z",
+      "computedHash": "<64-char sha256>",
+      "verified": true,
+      "signature": "gpg:<fingerprint> or sigstore/rekor proof"
+    }
+  ]
+}
+```
+
+- **锁定**：`ref` 必须是完整 commit SHA；`computedHash` 对缓存目录按相对路径排序后逐文件哈希 `path + \0 + bytes + \0`（排除 `.git`，拒绝符号链接）。
+- **策略**：`minimumAgeDays`（默认 7 天）限制 commit 年龄；`verifiedOnly`（默认 true）要求 `verified=true` 且 `signature` 非空。
+- **安装**：外部目录先由人工或 `npx skills` 固定到 `cachePath`，`ai-sync skills apply` 再以 `--source=<cachePath>` 安装；`check` 对 `copied` 目标做 stale 比对。
+- **审计**：`ai-sync skills audit` 输出 commit / hash / 年龄 / verified / signature / 安装状态，任一策略失败或安装漂移时 exit 1。
+- **边界**：不自动信任 skills.sh 热榜、不自动更新外部 Skill；更新时先改 `ref` / `commitDate` / `computedHash` 并重新审计。
+
+完整字段与示例见本仓 `ai-profiles/README.md`「外部 Skill 来源治理」。
 
 ## 验证
 

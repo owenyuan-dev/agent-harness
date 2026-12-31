@@ -32,6 +32,18 @@ The agent will:
 
 The full, copy-paste prompt with inputs and guardrails is in [AI-SETUP.md](./AI-SETUP.md). A step-by-step agent walkthrough is in [QUICKSTART.md](./QUICKSTART.md).
 
+## Profile selection (smallest profile that fits)
+
+Measured with `fullstack-react-node` (other presets vary with the number of flavor skills):
+
+| Profile | Recommended for | Footprint | Includes |
+| :--- | :--- | :--- | :--- |
+| `minimal` | **Small projects (recommended)**: solo, single service, prototype, low-risk repo | 13 skills / 70 files | 8 core shared skills + consolidated flavor skills + 2 project fact files + 1 memory file; no agents, templates, or orchestration/release/task workflows |
+| `standard` (default) | Small-to-medium teams, multi-module repos, independent review/test/gate needs | 17 skills / 4 agents / 6 templates / 93 files | 12 core/verification/design/governance shared skills + flavor skills, 4 core agents, 6 templates, full hooks and checks |
+| `full` | Large, high-risk, long-lived cross-stack projects | 22 skills / 119 files | `standard` + ADR/glossary/verification/retro/E2E templates + contract-sync scripts |
+
+Rule of thumb: start with `--profile=minimal` when unsure or working on a small project; choose `standard` when you need `diff-reviewer`, `dev-orchestrate`, or the standard templates; choose `full` only when complete templates and contract-sync assets are actually needed.
+
 ### No clone needed
 
 Most users do not need to download this repository. Paste this shorter prompt instead:
@@ -39,6 +51,13 @@ Most users do not need to download this repository. Paste this shorter prompt in
 > You are setting up agent-harness from `https://github.com/owenyuan-dev/agent-harness` in this repository. Do not ask me to clone or run commands. Fetch the repository into a temporary directory, read `AI-SETUP.md` from it, and follow it with preset `<preset>`, profile `<profile>`, and tools `<tools>`. Verify the generated project and report the result.
 
 The agent clones the harness into a temporary directory, runs the one-click setup, verifies it, and fills the project facts. You only review the result.
+
+## Machine config & pnpm runtime
+
+- `ai-profiles/` is the machine-level source for providers, MCP packs, global AGENTS, and the global Skill allowlist. Run `npm run profiles:deploy` from the repo root to sync it to `~/.config/ai-profiles/` while preserving `keys.env`, backups, and generated files.
+- `bin/ai-harness.mjs` is the runtime CLI consumed by migrated pnpm projects via the `agent-harness` dependency (hooks, adapters, doctor, change, context, materialize, mcp), so those projects no longer copy generic scripts. `init-template` still generates a self-contained scripts mode by default; `ai-harness migrate-runtime` helps migrate it. `ai-harness mcp` writes only non-default MCP packs to the project `.mcp.json` (Claude Code) and managed `.codex/config.toml` (Codex); DSH / ZCode still use global packs (switch at machine level with `ai-sync --mcp-packs=core,ui`).
+- `profiles/` defines `minimal` / `standard` / `full`, bundles, and context budgets. `ai-harness context` reports exposure; `ai-harness materialize --prune` materializes the selected skills/agents.
+- Do not install `dev-*` skills globally with the same names: Claude Code gives Personal > Project precedence. Reusable skills are materialized per project from the library and lockfile.
 
 ## Architecture
 
@@ -54,7 +73,10 @@ AGENTS.md                 Single authoritative entry point
   stack-skills.md         Rendered list of installed flavor skill paths
   templates/              Engineering document templates
 flavors/                  Stack-specific skill packs
-enhancements/             Optional i18n / theme / seo / ai-safety packs
+enhancements/             Optional i18n / theme / seo / ai-safety packs (shared enhancement-governance skill + references)
+profiles/                 Assembly presets, bundles, and context budgets
+ai-profiles/              Machine-level config source (providers / MCP / global AGENTS / global skill list)
+bin/ai-harness.mjs        Unified runtime CLI entry for pnpm projects
 scripts/                  Zero-dependency hooks, adapters, and checks
 tests/                    node:test suite
 ```

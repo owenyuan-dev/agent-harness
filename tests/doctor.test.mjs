@@ -158,3 +158,26 @@ test('minimal profile passes check-ai-rules cleanly after removing .agents/.scaf
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('standard profile treats full-only templates as optional in check-ai-rules', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-standard-rules-'));
+  try {
+    execFileSync(
+      process.execPath,
+      [INIT_SCRIPT, dir, '--preset=frontend-web', '--profile=standard', '--yes', '--setup'],
+      { cwd: ROOT, stdio: 'pipe' },
+    );
+    fs.writeFileSync(path.join(dir, '.agents', 'project', 'overview.md'), '# Standard Project\n');
+    fs.writeFileSync(path.join(dir, '.agents', 'project', 'conventions.md'), '# Conventions\n');
+
+    const rulesCheck = spawnSync(
+      process.execPath,
+      [path.join(dir, 'scripts', 'check-ai-rules.mjs'), `--cwd=${dir}`],
+      { cwd: dir, encoding: 'utf-8' },
+    );
+    assert.equal(rulesCheck.status, 0, `standard check-ai-rules failed: ${rulesCheck.stderr}\n${rulesCheck.stdout}`);
+    assert.doesNotMatch(rulesCheck.stderr, /adr-template\.md|glossary-template\.md|verification-plan-template\.md/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "description": "完整档：全部 bundles、全部 agents 与全部模板",
+  "bundles": [
+    "core",
+    "verification",
+    "git-delivery",
+    "discovery",
+    "design",
+    "governance"
+  ],
+  "agents": [
+    "code-researcher",
+    "diff-reviewer",
+    "test-writer",
+    "qa-verifier",
+    "planner",
+    "product-researcher",
+    "docs-sync-auditor",
+    "ui-ux-designer"
+  ],
+  "templates": ["all"]
+}

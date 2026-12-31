@@ -14,7 +14,8 @@ test('extensions.json is in sync with flavors, enhancements, and plugins', () =>
 
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'extensions.json'), 'utf-8'));
   assert.equal(manifest.schemaVersion, 1);
-  assert.ok(manifest.flavors['react-nextjs'].skills.includes('nextjs-app-router-skill'));
-  assert.ok(manifest.enhancements.i18n.skills.includes('i18n-governance'));
+  assert.ok(manifest.flavors['react-nextjs'].skills.includes('react-nextjs-skill'));
+  assert.ok(manifest.enhancements.i18n.skills.includes('enhancement-governance'));
+  assert.ok(manifest.enhancements.i18n.references.includes('i18n.md'));
   assert.ok(manifest.plugins.jira.skills.length > 0);
 });

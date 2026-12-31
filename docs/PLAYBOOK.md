@@ -96,7 +96,7 @@ node /path/to/agent-harness/init-template.mjs /path/to/your-project --upgrade --
 - 如果你曾修改过某个托管 Skill，升级不会覆盖它，而是生成同目录的 `<file>.template-new`；比对合并后删除 `.template-new` 即可。
 - 升级后运行：
   - Node 根仓：`npm run check`
-  - 非 Node 根仓（Python / Java）：`node scripts/ai-hooks/sync-adapters.mjs && node scripts/check-ai-rules.mjs`
+  - 非 Node 根仓（Python / Java）：`node scripts/ai-hooks/sync-adapters.mjs && node scripts/check-ai-rules.mjs`；pnpm 运行时项目用 `ai-harness sync-adapters && ai-harness check-rules`
 
 ---
 

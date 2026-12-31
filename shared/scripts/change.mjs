@@ -12,7 +12,7 @@
  *   node scripts/change.mjs status [<slug>] [--json]
  *   node scripts/change.mjs advance <slug> --to=<stage> [--note=<text>] [--evidence=<text>] [--force]
  *   node scripts/change.mjs validate [<slug>|--all] [--json]
- *   node scripts/change.mjs archive <slug>
+ *   node scripts/change.mjs archive <slug> [--legacy]
  *   node scripts/change.mjs list [--json]
  */
 import fs from 'node:fs';
@@ -37,6 +37,7 @@ const POSITIONAL = RAW_ARGS.slice(1).filter(a => !a.startsWith('--'));
 const SLUG = POSITIONAL[0];
 const FULL = RAW_ARGS.includes('--full');
 const FORCE = RAW_ARGS.includes('--force');
+const LEGACY = RAW_ARGS.includes('--legacy');
 
 function getFlagValue(name) {
   const prefix = `--${name}=`;
@@ -44,7 +45,8 @@ function getFlagValue(name) {
   return found ? found.slice(prefix.length) : null;
 }
 
-const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,63}$/;
+const SLUG_RE = /^[a-z0-9][a-z0-9.-]{0,63}$/;
+const isValidSlug = (slug) => typeof slug === 'string' && SLUG_RE.test(slug) && !slug.includes('..');
 const STAGES = ['discover', 'dor', 'implement', 'verify', 'review', 'dod', 'archived'];
 const ACTIVE_STAGES = new Set(STAGES.slice(0, -1));
 const VALID_RISKS = new Set(['normal', 'high']);
@@ -196,8 +198,24 @@ function validateOne(slug, { requireChecked = false, actionLabel = '归档' } = 
   return issues;
 }
 
+function validateLegacyArchive(slug) {
+  const dir = path.join(CHANGES_DIR, slug);
+  const issues = [];
+  if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return [`变更目录不存在: .agents/changes/${slug}`];
+  const proposal = readIfExists(path.join(dir, 'proposal.md'));
+  const tasks = readIfExists(path.join(dir, 'tasks.md'));
+  if (!proposal) issues.push('缺少 proposal.md');
+  if (!tasks) issues.push('缺少 tasks.md');
+  if (tasks && !/^\s*-\s+\[[xX]\]/m.test(tasks)) issues.push('tasks.md 至少需要一条已完成任务');
+  if (tasks && /^\s*-\s+\[ \]/m.test(tasks)) issues.push('仍有未完成任务，不能归档');
+  if (/\bTBD\b|\bTODO\b/.test(`${proposal}\n${tasks}`)) issues.push('仍存在 TBD/TODO 占位符');
+  const state = readState(dir, slug);
+  if (state?._invalid) issues.push('state.json JSON 解析失败');
+  return issues;
+}
+
 function cmdNew() {
-  if (!SLUG || !SLUG_RE.test(SLUG)) fail('用法: change new <slug>（小写字母/数字/连字符，最长 64）');
+  if (!SLUG || !isValidSlug(SLUG)) fail('用法: change new <slug>（小写字母/数字/连字符/点，最长 64，且不能含 ..）');
   const rawRisk = getFlagValue('risk');
   const risk = rawRisk === null ? 'normal' : rawRisk;
   if (!VALID_RISKS.has(risk)) fail(`无效的 --risk 参数: ${risk || '(空)'}（可选: normal, high）`);
@@ -290,7 +308,7 @@ function buildStatusRecord(slug) {
 function cmdStatus() {
   const targets = SLUG ? [SLUG] : activeSlugs();
   const slugDir = SLUG ? path.join(CHANGES_DIR, SLUG) : '';
-  if (SLUG && (!SLUG_RE.test(SLUG) || !fs.existsSync(slugDir) || !fs.statSync(slugDir).isDirectory())) {
+  if (SLUG && (!isValidSlug(SLUG) || !fs.existsSync(slugDir) || !fs.statSync(slugDir).isDirectory())) {
     fail(`变更目录不存在或 slug 非法: ${SLUG}`);
   }
   const rows = targets.map(buildStatusRecord);
@@ -314,7 +332,7 @@ function cmdStatus() {
 }
 
 function cmdAdvance() {
-  if (!SLUG || !SLUG_RE.test(SLUG)) fail('用法: change advance <slug> --to=<stage> [--note=<text>] [--evidence=<text>] [--force]');
+  if (!SLUG || !isValidSlug(SLUG)) fail('用法: change advance <slug> --to=<stage> [--note=<text>] [--evidence=<text>] [--force]');
   const targetStage = getFlagValue('to');
   if (!targetStage || !ACTIVE_STAGES.has(targetStage)) {
     fail(`无效的 --to 阶段: ${targetStage || '(空)'}（可选: ${[...ACTIVE_STAGES].join(', ')}；归档请用 change archive）`);
@@ -371,7 +389,7 @@ function cmdAdvance() {
 function cmdValidate() {
   const all = RAW_ARGS.includes('--all') || !SLUG;
   const targets = all ? activeSlugs() : [SLUG];
-  if (!all && (!SLUG || !SLUG_RE.test(SLUG))) fail('用法: change validate <slug> | --all');
+  if (!all && (!SLUG || !isValidSlug(SLUG))) fail('用法: change validate <slug> | --all');
   if (targets.length === 0) {
     if (JSON_OUT) console.log(JSON.stringify({ ok: true, changes: [] }, null, 2));
     else console.log('✓ 无进行中的变更单');
@@ -407,8 +425,10 @@ function updateArchiveIndex(date, slug) {
 }
 
 function cmdArchive() {
-  if (!SLUG || !SLUG_RE.test(SLUG)) fail('用法: change archive <slug>');
-  const issues = validateOne(SLUG, { requireChecked: true, actionLabel: '归档' });
+  if (!SLUG || !isValidSlug(SLUG)) fail('用法: change archive <slug> [--legacy]');
+  const issues = LEGACY
+    ? validateLegacyArchive(SLUG)
+    : validateOne(SLUG, { requireChecked: true, actionLabel: '归档' });
   if (issues.length > 0) {
     if (JSON_OUT) {
       console.log(JSON.stringify({ ok: false, slug: SLUG, issues }, null, 2));
@@ -486,7 +506,7 @@ switch (COMMAND) {
   change status [<slug>] [--json]
   change advance <slug> --to=<discover|dor|implement|verify|review|dod> [--note=...] [--evidence=...] [--force]
   change validate [<slug>|--all] [--json]
-  change archive <slug>
+  change archive <slug> [--legacy]
   change list [--json]`);
     process.exit(COMMAND ? 2 : 0);
 }

@@ -19,8 +19,8 @@
 
 - 业务表结构与领域算法、真实密钥/域名/租户名。
 - 认证切片、配额、队列、LLM 网关、SSE 等实现代码——这些以模式与验收清单沉淀在：
-  - `flavors/fullstack/skills/fullstack-auth-security-skill/references/api-client-patterns.md`
-  - `flavors/fullstack/skills/fullstack-streaming-ai-skill/references/llm-gateway-patterns.md`
+  - `flavors/fullstack/skills/fullstack-delivery-skill/references/api-client-patterns.md`
+  - `flavors/fullstack/skills/fullstack-delivery-skill/references/llm-gateway-patterns.md`
   - `flavors/backend-node/skills/nodejs-fastify-nestjs-skill/references/production-hardening.md`
   - `shared/skills/stability-security/references/ssrf-and-sse-safety.md`
 

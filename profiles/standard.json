@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "description": "默认档：核心工作流 + 验证 + Git/设计/治理，含核心 4 agents；发现/编排/发布与扩展 agents 放 full",
+  "bundles": [
+    "core",
+    "verification",
+    "git-delivery",
+    "design",
+    "governance"
+  ],
+  "agents": [
+    "code-researcher",
+    "diff-reviewer",
+    "test-writer",
+    "qa-verifier"
+  ],
+  "templates": [
+    "README.md",
+    "development-plan-template.md",
+    "pr-template.md",
+    "test-plan-template.md",
+    "env-example-template.md",
+    "local-dev-and-deploy-template.md"
+  ]
+}

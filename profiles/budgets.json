@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "profiles": {
+    "minimal": {
+      "maxSkills": 14,
+      "maxAgents": 0,
+      "maxSkillDescriptionChars": 3200
+    },
+    "standard": {
+      "maxSkills": 24,
+      "maxAgents": 8,
+      "maxSkillDescriptionChars": 4200
+    },
+    "full": {
+      "maxSkills": 32,
+      "maxAgents": 8,
+      "maxSkillDescriptionChars": 5200
+    }
+  },
+  "global": {
+    "maxAgentsMdLines": 40,
+    "maxProjectAgentsMdLines": 50,
+    "maxActiveChanges": 3,
+    "maxMcpServers": 5
+  }
+}

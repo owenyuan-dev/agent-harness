@@ -97,6 +97,28 @@ test('change resolves the project root when copied into a generated project', ()
   }
 });
 
+test('change archive --legacy archives completed legacy changes without modern sections', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-change-legacy-'));
+  try {
+    const changeDir = path.join(dir, '.agents', 'changes', 'old-completed.v2.1');
+    fs.mkdirSync(changeDir, { recursive: true });
+    fs.writeFileSync(path.join(changeDir, 'proposal.md'), '# old-completed.v2.1\n\nLegacy proposal.\n');
+    fs.writeFileSync(path.join(changeDir, 'tasks.md'), '# old-completed.v2.1\n\n- [x] done\n');
+
+    const strict = runChange(dir, ['archive', 'old-completed.v2.1']);
+    assert.equal(strict.status, 2, 'legacy archive must still require --legacy');
+
+    const archived = runChange(dir, ['archive', 'old-completed.v2.1', '--legacy']);
+    assert.equal(archived.status, 0, archived.stderr);
+    const archivedDir = fs.readdirSync(path.join(dir, '.agents', 'changes', 'archive'))
+      .find((name) => name.endsWith('_old-completed.v2.1'));
+    assert.ok(archivedDir);
+    assert.ok(fs.existsSync(path.join(dir, '.agents', 'changes', 'archive', archivedDir, 'proposal.md')));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('change --full scaffolds and validates design.md plus specs delta', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-harness-change-full-'));
   try {

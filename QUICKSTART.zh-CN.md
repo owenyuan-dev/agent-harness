@@ -20,9 +20,15 @@
 ## AI 可能追问的信息
 
 - Preset：`frontend-web`、`backend-node`、`backend-python`、`backend-java`、`fullstack-react-node` 等。
-- Profile：`minimal`、`standard`、`full`。
+- Profile：`minimal`（**小项目推荐**，8 个核心共享 Skill，不含 agents/templates）、`standard`（默认，中小团队与多模块）、`full`（大型/高风险，追加完整模板与契约同步脚本）。
 - Tools：`claude`、`codex`、`cursor`、`copilot`、`codebuddy`、`trae`、`opencode`、`gemini`、`cline`、`windsurf`、`zed` 的任意组合。
 - 无法从仓库推断的高风险模块与真实测试命令。
+
+## 档位怎么选
+
+- 不确定或小型项目：优先 `--profile=minimal`，后续升级可随时切换档位。
+- 需要独立 `diff-reviewer`、`dev-orchestrate`、标准工程模板：选 `standard`。
+- 需要 ADR/术语表/验证计划/E2E 模板与契约同步脚本：选 `full`。
 
 ## 成功标准
 

@@ -10,7 +10,7 @@ Fill these before sending:
 | :--- | :--- | :--- |
 | `PROJECT_PATH` | `.` | Repository to install into |
 | `PRESET` | `auto` | `frontend-web`, `backend-node`, `backend-python`, `backend-java`, `fullstack-react-node`, or `auto` |
-| `PROFILE` | `standard` | `minimal`, `standard`, or `full` |
+| `PROFILE` | `standard` | `minimal` (recommended for small projects), `standard` (default for small-to-medium teams), or `full` (large/high-risk) |
 | `TOOLS` | `claude` | Comma-separated: `claude`, `codex`, `cursor`, `copilot`, `codebuddy`, `trae`, `opencode`, `gemini`, `cline`, `windsurf`, `zed` |
 | `ENHANCEMENTS` | empty | `i18n`, `theme`, `seo`, `ai-safety`, `multi-project-config` |
 | `PLUGINS` | empty | `jira`, `github-issues` |
@@ -54,6 +54,7 @@ Operating rules:
 Steps:
 1. Inspect the repository: languages, package managers, entry points, test commands, and high-risk modules.
 2. Resolve PRESET. If it is "auto", choose the closest preset from the repository and explain the choice.
+   Resolve PROFILE: use `minimal` for small or uncertain projects; use `standard` when independent review/test/gate assets and standard templates are needed; use `full` only when complete templates and contract-sync assets are actually required. Explain the choice in the final report.
 3. Clone the template to a temporary directory and run the one-click setup against PROJECT_PATH:
    - Use scripts/one-click-setup.mjs with --target, --preset, --profile, --tools, and optional --enhancement/--plugin.
    - Do not run the installer without --yes; the one-click script already supplies it.

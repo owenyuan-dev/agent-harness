@@ -15,7 +15,7 @@ test('cursor and copilot receive skills, subagents, and pass drift checks', () =
   try {
     const init = spawnSync(
       process.execPath,
-      [INIT_SCRIPT, dir, '--preset=frontend-web', '--tools=cursor,copilot', '--yes', '--setup'],
+      [INIT_SCRIPT, dir, '--preset=frontend-web', '--profile=full', '--tools=cursor,copilot', '--yes', '--setup'],
       { cwd: ROOT, encoding: 'utf-8' },
     );
     assert.equal(init.status, 0, `init failed: ${init.stderr}\n${init.stdout}`);
@@ -51,7 +51,7 @@ test('opencode, gemini, and cline receive skills; opencode receives subagents', 
   try {
     const init = spawnSync(
       process.execPath,
-      [INIT_SCRIPT, dir, '--preset=frontend-web', '--tools=opencode,gemini,cline', '--yes', '--setup'],
+      [INIT_SCRIPT, dir, '--preset=frontend-web', '--profile=full', '--tools=opencode,gemini,cline', '--yes', '--setup'],
       { cwd: ROOT, encoding: 'utf-8' },
     );
     assert.equal(init.status, 0, `init failed: ${init.stderr}\n${init.stdout}`);
@@ -108,7 +108,7 @@ test('codex compiles .codex/agents/*.toml safely while dsh and antigravity stay 
   try {
     const init = spawnSync(
       process.execPath,
-      [INIT_SCRIPT, dir, '--preset=frontend-web', '--tools=codex,dsh,antigravity', '--yes', '--setup'],
+      [INIT_SCRIPT, dir, '--preset=frontend-web', '--profile=full', '--tools=codex,dsh,antigravity', '--yes', '--setup'],
       { cwd: ROOT, encoding: 'utf-8' },
     );
     assert.equal(init.status, 0, `init failed: ${init.stderr}\n${init.stdout}`);

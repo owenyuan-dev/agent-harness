@@ -11,9 +11,9 @@ node init-template.mjs /path/to/project --upgrade --enhancement=i18n,theme --set
 ```
 
 安装后会自动完成三件事：
-1. 将一级平铺 Skill 写入 `.agents/skills/theme-governance/SKILL.md` 并登记到根 `AGENTS.md`；
+1. 将统一入口 `.agents/skills/enhancement-governance/SKILL.md` 与 `references/theme.md` 写入项目，并在 `.agents/stack-skills.md` 登记；
 2. 在 `.agents/stack-profile.json` 写入 `"enhancements": [..., "theme"]` 与 `"theme": { "enabled": true, "strict": false }`；
-3. 自动激活 `scripts/ai-hooks/post-edit-check.mjs` 中的硬编码色值扫描规则（未启用本增强的项目零触发）。
+3. 自动激活 `post-edit-check` 中的硬编码色值扫描规则（自包含脚本模式为 `scripts/ai-hooks/post-edit-check.mjs`，pnpm 运行时模式为 `ai-harness hook post-edit-check`；未启用本增强的项目零触发）。
 
 ## 2. 开关配置（`.agents/stack-profile.json`）
 

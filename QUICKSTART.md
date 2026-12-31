@@ -20,9 +20,15 @@
 ## Inputs the agent may ask for
 
 - Preset: `frontend-web`, `backend-node`, `backend-python`, `backend-java`, `fullstack-react-node`, and others.
-- Profile: `minimal`, `standard`, or `full`.
+- Profile: `minimal` (**recommended for small projects**: 8 core shared skills, no agents/templates), `standard` (default: small-to-medium teams and multi-module repos), or `full` (large/high-risk: complete templates and contract-sync scripts).
 - Tools: any combination of `claude`, `codex`, `cursor`, `copilot`, `codebuddy`, `trae`, `opencode`, `gemini`, `cline`, `windsurf`, `zed`.
 - High-risk modules and real test commands that cannot be inferred from the repository.
+
+## Choosing a profile
+
+- Unsure or small project: start with `--profile=minimal`; you can upgrade to another profile later.
+- Need independent `diff-reviewer`, `dev-orchestrate`, or the standard templates: choose `standard`.
+- Need ADR/glossary/verification/E2E templates and contract-sync scripts: choose `full`.
 
 ## Success criteria
 

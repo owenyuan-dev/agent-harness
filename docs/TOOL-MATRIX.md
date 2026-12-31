@@ -34,6 +34,11 @@
 
 门禁脚本只有一份：`pre-tool-guard.mjs`、`scan-sensitive.mjs`、`post-edit-check.mjs`（Hook 模式单文件增量扫描）、`stop-validate.mjs`。其他工具通过 `--git-hooks` 写入 `.githooks/pre-commit`，或在 CI 运行 `npm run ai:verify -- --all`，获得相同的硬拦截能力。
 
+## 运行时模式
+
+- **自包含脚本模式**（`init-template` 默认）：使用 `node scripts/...` 或 `npm run` 别名。
+- **pnpm 运行时模式**（已迁移项目）：依赖 `agent-harness`，使用 `ai-harness setup-adapters` / `ai-harness sync-adapters` / `ai-harness hook <name>`；Hook 配置指向 `node_modules/agent-harness/bin/ai-harness.mjs`。
+
 ## 验证方式
 
 ```bash

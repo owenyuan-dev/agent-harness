@@ -18,6 +18,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)));
 const SELF = fileURLToPath(import.meta.url);
+// 上游模型元数据内嵌 prompt 文本，JSON 转义 \n 会被 Windows 盘符正则误判为本地路径。
+const SKIP_FILES = new Set(['ai-profiles/model-catalog.json']);
 
 const TEXT_EXT = new Set([
   '.md', '.mdc', '.mdx', '.txt', '.json', '.yml', '.yaml',
@@ -93,6 +95,7 @@ const findings = [];
 
 for (const file of files) {
   if (resolve(file) === resolve(SELF)) continue; // 跳过脚本自身（含违规关键词样本）
+  if (SKIP_FILES.has(relative(ROOT, file).replace(/\\/g, '/'))) continue;
   const content = readFileSync(file, 'utf-8');
   const lines = content.split(/\r?\n/);
   for (const rule of RULES) {

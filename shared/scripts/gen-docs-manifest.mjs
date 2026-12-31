@@ -4,7 +4,7 @@
  *
  * 收集两类高信噪比资产：
  *   1) 校准后的核心中英文 Markdown 文档（复用 site/scripts/docs-routes.mjs 映射站内 canonical sourceUrl）
- *   2) docs/skills.json 中的 38 个一级 AAIF Skill（合并 SKILL.md 摘要生成高检索命中率技能卡片）
+ *   2) docs/skills.json 中的全部一级 AAIF Skill（合并 SKILL.md 摘要生成高检索命中率技能卡片）
  *
  * 自动排除历史噪音（CHANGELOG / ROADMAP / GOOD-FIRST-ISSUES / MIGRATION）。
  *

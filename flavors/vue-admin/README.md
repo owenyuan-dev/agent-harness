@@ -6,8 +6,7 @@
 
 | Skill | 覆盖重点 |
 | :--- | :--- |
-| `vue3-typescript-skill` | `<script setup lang="ts">`、响应式陷阱、Pinia 状态分层、Shadow DOM 样式隔离挂件 |
-| `naive-ui-admin-skill` | Naive UI 表格/弹窗/表单契约、权限指令/路由守卫、Alova/Axios 请求收敛层 |
+| `vue-admin-skill` | Vue 3.5 + Naive UI 唯一常驻入口；按任务读取 `references/` 下的 Vue-TS 与中后台请求层细则 |
 
 ## 安装
 

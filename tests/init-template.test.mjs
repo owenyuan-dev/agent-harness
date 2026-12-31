@@ -45,9 +45,9 @@ test('profiles: minimal < standard < full and AGENTS.md renders exact flavor ski
       assert.match(agentsMd, /\.agents\/stack-skills\.md/);
       assert.ok(agentsMd.split(/\r?\n/).length <= 50, `AGENTS.md must be <=50 lines, got ${agentsMd.split(/\r?\n/).length}`);
       const stackSkills = fs.readFileSync(path.join(dirs[profile], '.agents', 'stack-skills.md'), 'utf-8');
-      assert.match(stackSkills, /\.agents\/skills\/nextjs-app-router-skill\/SKILL\.md/);
+      assert.match(stackSkills, /\.agents\/skills\/react-nextjs-skill\/SKILL\.md/);
       assert.match(stackSkills, /\.agents\/skills\/nodejs-fastify-nestjs-skill\/SKILL\.md/);
-      assert.match(stackSkills, /\.agents\/skills\/relational-sql-migration-skill\/SKILL\.md/);
+      assert.match(stackSkills, /\.agents\/skills\/database-skill\/SKILL\.md/);
       assert.doesNotMatch(agentsMd, /<[A-Z_]+>/, 'AGENTS.md must not contain placeholder tokens');
 
       // verify minimal omits agents/ and templates/
@@ -84,6 +84,34 @@ test('--version and --list-enhancements expose discoverable CLI metadata', () =>
   assert.equal(enhancements.status, 0, enhancements.stderr);
   for (const name of ['multi-project-config', 'i18n', 'theme', 'seo', 'ai-safety']) {
     assert.ok(enhancements.stdout.includes(name), `missing enhancement: ${name}`);
+  }
+});
+
+test('enhancement packages share one enhancement-governance skill with only enabled references', () => {
+  const dir = makeTmpDir('enhancement-merge');
+  const plain = makeTmpDir('enhancement-plain');
+  try {
+    const res = runInit(dir, ['--preset=frontend-web', '--profile=standard', '--enhancement=i18n,theme', '--yes']);
+    assert.equal(res.status, 0, `${res.stderr}\n${res.stdout}`);
+    const skillDir = path.join(dir, '.agents', 'skills', 'enhancement-governance');
+    assert.ok(fs.existsSync(path.join(skillDir, 'SKILL.md')));
+    assert.ok(fs.existsSync(path.join(skillDir, 'references', 'i18n.md')));
+    assert.ok(fs.existsSync(path.join(skillDir, 'references', 'theme.md')));
+    assert.equal(fs.existsSync(path.join(skillDir, 'references', 'seo.md')), false);
+    assert.equal(fs.existsSync(path.join(skillDir, 'references', 'ai-safety.md')), false);
+    for (const legacy of ['i18n-governance', 'theme-governance', 'seo-governance', 'ai-safety-governance']) {
+      assert.equal(fs.existsSync(path.join(dir, '.agents', 'skills', legacy)), false, `${legacy} must not be installed`);
+    }
+    const stackSkills = fs.readFileSync(path.join(dir, '.agents', 'stack-skills.md'), 'utf-8');
+    assert.match(stackSkills, /enhancement-governance/);
+    assert.match(stackSkills, /references：i18n\.md、theme\.md/);
+
+    const plainRes = runInit(plain, ['--preset=frontend-web', '--profile=standard', '--yes']);
+    assert.equal(plainRes.status, 0, `${plainRes.stderr}\n${plainRes.stdout}`);
+    assert.equal(fs.existsSync(path.join(plain, '.agents', 'skills', 'enhancement-governance')), false);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(plain, { recursive: true, force: true });
   }
 });
 
@@ -127,18 +155,22 @@ test('--hooks creates and losslessly merges .claude/settings.json without duplic
   }
 });
 
-test('dev-orchestrate skill ships with standard profile and stays out of minimal', () => {
+test('dev-orchestrate skill ships with full profile and stays out of minimal/standard', () => {
   const minimal = makeTmpDir('orchestrate-minimal');
   const standard = makeTmpDir('orchestrate-standard');
+  const full = makeTmpDir('orchestrate-full');
   try {
     const minimalRes = runInit(minimal, ['--preset=frontend-web', '--profile=minimal', '--yes']);
     const standardRes = runInit(standard, ['--preset=frontend-web', '--profile=standard', '--yes']);
+    const fullRes = runInit(full, ['--preset=frontend-web', '--profile=full', '--yes']);
     assert.equal(minimalRes.status, 0, minimalRes.stderr);
     assert.equal(standardRes.status, 0, standardRes.stderr);
+    assert.equal(fullRes.status, 0, fullRes.stderr);
 
     assert.equal(fs.existsSync(path.join(minimal, '.agents', 'skills', 'dev-orchestrate')), false);
+    assert.equal(fs.existsSync(path.join(standard, '.agents', 'skills', 'dev-orchestrate')), false);
 
-    const skillDir = path.join(standard, '.agents', 'skills', 'dev-orchestrate');
+    const skillDir = path.join(full, '.agents', 'skills', 'dev-orchestrate');
     assert.equal(fs.existsSync(path.join(skillDir, 'SKILL.md')), true);
     assert.equal(fs.existsSync(path.join(skillDir, 'references', 'subagent-protocol.md')), true);
     assert.equal(fs.existsSync(path.join(skillDir, 'references', 'orca-commands.md')), true);
@@ -153,6 +185,7 @@ test('dev-orchestrate skill ships with standard profile and stays out of minimal
   } finally {
     fs.rmSync(minimal, { recursive: true, force: true });
     fs.rmSync(standard, { recursive: true, force: true });
+    fs.rmSync(full, { recursive: true, force: true });
   }
 });
 
@@ -259,8 +292,7 @@ test('non-Node root (pyproject.toml) renders direct node commands in AGENTS.md a
     assert.match(agentsMd, /node scripts\/ai-hooks\/setup-adapters\.mjs/);
     assert.match(agentsMd, /\.agents\/stack-skills\.md/);
     const stackSkills = fs.readFileSync(path.join(dir, '.agents', 'stack-skills.md'), 'utf-8');
-    assert.match(stackSkills, /\.agents\/skills\/vue3-typescript-skill\/SKILL\.md/);
-    assert.match(stackSkills, /\.agents\/skills\/naive-ui-admin-skill\/SKILL\.md/);
+    assert.match(stackSkills, /\.agents\/skills\/vue-admin-skill\/SKILL\.md/);
     assert.match(stackSkills, /\.agents\/skills\/python-fastapi-skill\/SKILL\.md/);
     assert.match(stackSkills, /\.agents\/skills\/java-springboot-skill\/SKILL\.md/);
   } finally {
@@ -288,8 +320,8 @@ test('--tools=cursor,copilot generates entry adapters and mirrors skills without
     assert.equal(fs.existsSync(cursorEntry), true);
     assert.equal(fs.existsSync(cursorFlavorRule), true);
     assert.equal(fs.existsSync(copilotEntry), true);
-    assert.match(fs.readFileSync(cursorEntry, 'utf-8'), /nextjs-app-router-skill\/SKILL\.md/);
-    assert.match(fs.readFileSync(copilotEntry, 'utf-8'), /nextjs-app-router-skill\/SKILL\.md/);
+    assert.match(fs.readFileSync(cursorEntry, 'utf-8'), /react-nextjs-skill\/SKILL\.md/);
+    assert.match(fs.readFileSync(copilotEntry, 'utf-8'), /react-nextjs-skill\/SKILL\.md/);
 
     // sync-adapters verifies both cursor and copilot entries cleanly
     execFileSync(process.execPath, ['scripts/ai-hooks/sync-adapters.mjs'], { cwd: dir, stdio: 'pipe' });

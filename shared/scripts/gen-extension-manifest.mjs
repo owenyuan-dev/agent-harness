@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
+import { getEnhancementSkill } from '../lib/enhancements.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -59,10 +60,17 @@ for (const kind of KINDS) {
     const base = path.join(ROOT, kind.dir, name);
     const skills = listDirs(path.join(base, 'skills'))
       .filter(s => fs.existsSync(path.join(base, 'skills', s, 'SKILL.md')));
+    if (kind.key === 'enhancements') {
+      const mapped = getEnhancementSkill(name);
+      if (mapped && !skills.includes(mapped.skill)) skills.push(mapped.skill);
+      skills.sort();
+    }
+    const references = listFiles(path.join(base, 'references'), /\.md$/i);
     const rules = listFiles(path.join(base, 'rules'), /\.(md|mdc)$/i);
     const entry = {
       path: `${kind.dir}/${name}`,
       skills,
+      ...(references.length > 0 ? { references } : {}),
       rules,
     };
     if (kind.key === 'flavors') {

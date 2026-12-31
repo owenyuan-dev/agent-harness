@@ -13,12 +13,12 @@ test('skill catalog is generated from frontmatter and covers all containers', ()
   assert.equal(res.status, 0, `${res.stdout}\n${res.stderr}`);
 
   const catalog = fs.readFileSync(path.join(ROOT, 'docs', 'CATALOG.md'), 'utf-8');
-  for (const name of ['dev-development', 'nextjs-app-router-skill', 'i18n-governance', 'dev-jira']) {
+  for (const name of ['dev-development', 'react-nextjs-skill', 'enhancement-governance', 'dev-jira']) {
     assert.ok(catalog.includes(`| ${name} |`), `catalog missing ${name}`);
   }
 
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'skills.json'), 'utf-8'));
-  assert.equal(data.length, 38);
+  assert.equal(data.length, 28);
   assert.ok(data.every(s => s.name && s.description && s.kind && s.container && s.source));
   assert.ok(data.some(s => s.name === 'dev-development' && s.kind === 'core'));
 

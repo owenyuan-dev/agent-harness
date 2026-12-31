@@ -1,6 +1,6 @@
 # 可选：AskSlot 文档站 AI 问答与知识库同步
 
-`site/` VitePress 文档站默认不硬编码任何线上部署地址或密钥；按需通过构建期环境变量挂载 **AskSlot `<askslot-widget>`** 浮窗，并由脚本将本仓 Markdown 文档与 38 个 Skill 增量同步至 AskSlot 知识库。
+`site/` VitePress 文档站默认不硬编码任何线上部署地址或密钥；按需通过构建期环境变量挂载 **AskSlot `<askslot-widget>`** 浮窗，并由脚本将本仓 Markdown 文档与 28 个 Skill 增量同步至 AskSlot 知识库。
 
 ## 1. 构建期启用文档站挂件
 
@@ -20,7 +20,7 @@ npm run docs:build
 ## 2. 生成文档知识库清单并增量同步至 AskSlot
 
 ```bash
-# 1) 生成高信噪比文档 + 38 Skill 摘要清单（排除历史 CHANGELOG / ROADMAP 噪音）
+# 1) 生成高信噪比文档 + 28 Skill 摘要清单（排除历史 CHANGELOG / ROADMAP 噪音）
 node shared/scripts/gen-docs-manifest.mjs \
   --site-base https://harness.owenyuan.dev \
   --out /tmp/ai-template-kb-manifest.json
