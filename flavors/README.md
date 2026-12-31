@@ -9,7 +9,7 @@
 | **前端 · React** | [`react-nextjs/`](./react-nextjs/) | React 19 + Next.js 16 App Router | `react-nextjs-skill`（references 拆分 App Router / 状态表单 / React-TS） |
 | **前端 · Vue 中后台** | [`vue-admin/`](./vue-admin/) | Vue 3.5 + Naive UI + Pinia + Shadow DOM 挂件 | `vue-admin-skill`（references 拆分 Vue-TS / Naive UI） |
 | **后端 · Node** | [`backend-node/`](./backend-node/) | Node.js ≥20 (Fastify 5 / NestJS + Drizzle/Prisma + BullMQ) | `nodejs-fastify-nestjs-skill` |
-| **后端 · Python** | [`backend-python/`](./backend-python/) | Python FastAPI + Hybrid RAG + FastMCP + LangGraph | `python-fastapi-skill` / `python-rag-agent-skill` |
+| **后端 · Python** | [`backend-python/`](./backend-python/) | Python FastAPI + Hybrid RAG + FastMCP + LangGraph | `python-fastapi-skill`（references 拆分 AI RAG / MCP / Eval） |
 | **后端 · Java** | [`backend-java/`](./backend-java/) | Spring Boot 3 / WebFlux 企业后端 | `java-springboot-skill` |
 | **数据与队列** | [`database/`](./database/) | PostgreSQL / MySQL / pgvector + Redis | `database-skill`（references 拆分关系型迁移 / Redis 队列） |
 | **全栈协同** | [`fullstack/`](./fullstack/) | 跨前后端 Monorepo 或全栈联调交付 | `contract-sync-skill` / `fullstack-delivery-skill`（references 拆分契约/安全/流式/测试） |
