@@ -275,7 +275,7 @@
 - [x] 交互式 Catalog（`docs/catalog.html`）与 `docs/skills.json`。
 - [x] 文档站统一导航页 `docs/docs.html` 与站内链测试（历史；v0.13.0 已迁移至 `site/` VitePress，旧 HTML 退役）。
 - [x] 文档站全站搜索（分类筛选 + 相关度/标题/路径/章节排序）与页内锚点导航。
-- [x] Pages 启用与 `ENABLE_PAGES` 设置指南（`docs/PAGES-SETUP.md`）。
+- [x] Pages 启用与 `ENABLE_PAGES` 设置指南（`docs/operations/PAGES-SETUP.md`）。
 - [x] 仓库管理员已启用 Pages；`pages.yml` 首次部署成功，首页/Docs/Catalog/Search 均返回 200。
 - [x] 默认文档英文化（README/QUICKSTART），中文保留 `.zh-CN.md`。
 - [x] AI-first 接入：`AI-SETUP` 提示词与 `one-click-setup.mjs`；87 项单测。

@@ -1,18 +1,15 @@
 # Launch Kit
 
-> Distribution assets for `agent-harness` v0.12.1. Copy the GitHub metadata, upload the social preview, then publish one of the posts below.
+> Distribution assets for `agent-harness` v0.13.0. Copy the GitHub metadata, upload the social preview, then publish one of the posts below.
 
 中文版：[LAUNCH.zh-CN.md](./LAUNCH.zh-CN.md)
 
-Published long post:
-
-- English: https://harness.owenyuan.dev/blog.html
-- Chinese: https://harness.owenyuan.dev/blog.zh-CN.html
+Long-form launch post (copy below):
 
 ## 1. GitHub repository description
 
 ```text
-Multi-stack AI engineering harness: one small AGENTS.md, flat agent skills, deterministic hard gates, and AI-first setup for 11 coding agents.
+Multi-stack AI engineering harness: one small AGENTS.md, flat agent skills, deterministic hard gates, and AI-first setup for 13 coding agents.
 ```
 
 ## 2. GitHub topics
@@ -26,17 +23,17 @@ claude-code
 codex
 cursor
 github-copilot
+codebuddy
+trae
 opencode
 gemini-cli
 cline
 windsurf
 zed
-developer-tools
+deepseek-harness
+antigravity
 harness
-prompt-engineering
-spec-driven-development
 nodejs
-typescript
 llm
 ```
 
@@ -48,7 +45,7 @@ Upload `assets/social-preview.jpg` (1280×640, JPEG is the most reliable format)
 
 **Repository → Settings → General → Social preview → Edit → Upload an image**
 
-If GitHub rejects the JPEG, try `assets/social-preview.png` (1280×640). The source SVG is `assets/social-preview.svg`; docs-site copies are in `docs/assets/`.
+If GitHub rejects the JPEG, try `assets/social-preview.png` (1280×640). The source SVG is `assets/social-preview.svg`; `docs/assets/` keeps mirrored copies for compatibility and `site/scripts/sync-src.mjs` publishes the assets to the docs site.
 
 ## 4. Launch post (long form)
 
@@ -68,7 +65,7 @@ Most teams already have strong models. What still fails in practice is the engin
 
 - **One small entry point** — a ≤50-line `AGENTS.md` plus flat skills loaded on demand.
 - **Deterministic gates** — hooks block plaintext secrets, hand-edited generated files, unexamined destructive DDL, and contract drift with `exit 2`.
-- **One source, 11 agents** — Claude Code, Codex, Cursor, GitHub Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline, Windsurf, and Zed.
+- **One source, 13 agents** — Claude Code, Codex, Cursor, GitHub Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline, Windsurf, Zed, DeepSeek Harness, and Antigravity.
 - **28 skills** — ten orthogonal `dev-*` workflows, seven domain packs, one unified enhancement governance entry, stack-specific packs, and plugins.
 - **AI-first install** — no command checklist. Give your agent one prompt; it fetches the template, installs, verifies, and fills the project facts.
 - **Zero runtime dependencies** — Node 20+ built-ins only.
@@ -103,9 +100,8 @@ The full prompt is at:
 
 - Repository: https://github.com/owenyuan-dev/agent-harness
 - Docs: https://harness.owenyuan.dev/
-- Skill catalog: https://harness.owenyuan.dev/catalog.html
-- Search: https://harness.owenyuan.dev/search.html
-- Latest release: https://github.com/owenyuan-dev/agent-harness/releases/tag/v0.12.1
+- Skill catalog: https://harness.owenyuan.dev/catalog
+- Latest release: https://github.com/owenyuan-dev/agent-harness/releases/tag/v0.13.0
 
 ## 5. Short posts
 
@@ -116,9 +112,9 @@ Your coding agent doesn't need a bigger prompt. It needs a harness.
 
 agent-harness:
 · one ≤50-line AGENTS.md
-· 31 flat agent skills
+· 28 flat agent skills
 · deterministic hard gates
-· 11 agents, zero runtime deps
+· 13 agents, zero runtime deps
 
 No clone needed — give your agent one prompt:
 https://harness.owenyuan.dev/
@@ -131,7 +127,7 @@ Most AI coding failures are not model failures. They are harness failures: conte
 
 agent-harness is a multi-stack AI engineering harness built around one small AGENTS.md, flat on-demand skills, and deterministic hard gates.
 
-It supports 11 coding agents, ships 28 skills, and stays zero-dependency on Node 20+.
+It supports 13 coding agents, ships 28 skills, and stays zero-dependency on Node 20+.
 
 The part I care about most: installation is AI-first. You give your agent one prompt, it fetches the harness, verifies the project, and fills the project facts. No command checklist.
 
@@ -142,13 +138,13 @@ Repo: https://github.com/owenyuan-dev/agent-harness
 ### Hacker News
 
 ```text
-Show HN: agent-harness – an AI engineering harness for 11 coding agents
+Show HN: agent-harness – an AI engineering harness for 13 coding agents
 
 I kept seeing the same failure mode: strong models, weak environment. Huge always-on prompts, stale paths, warnings that get ignored, and no memory between sessions.
 
-agent-harness is my attempt to make the environment deterministic: a tiny AGENTS.md, flat skills loaded on demand, hard gates that exit 2, and one source that derives entries for Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, Cline, Windsurf, Zed, and others.
+agent-harness is my attempt to make the environment deterministic: a tiny AGENTS.md, flat skills loaded on demand, hard gates that exit 2, and one source that derives entries for Claude Code, Codex, Cursor, GitHub Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline, Windsurf, Zed, DeepSeek Harness, and Antigravity.
 
-Zero runtime dependencies; Node 20+ only. 89 tests. The installer is AI-first: give your agent one prompt and it does the setup and verification.
+Zero runtime dependencies; Node 20+ only. 170 tests. The installer is AI-first: give your agent one prompt and it does the setup and verification.
 
 https://github.com/owenyuan-dev/agent-harness
 ```

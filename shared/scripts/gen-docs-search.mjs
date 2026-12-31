@@ -23,7 +23,7 @@ function categoryFor(file) {
   if (file.endsWith('.html') || file.startsWith('site/')) return 'site';
   if (/^(README|QUICKSTART|AI-SETUP)(\.(en|zh-CN))?\.md$/.test(file)) return 'start';
   if (/^(CONTRIBUTING|CODE_OF_CONDUCT|SECURITY|CHANGELOG|AGENTS)\.md$/.test(file)) return 'community';
-  if (/^docs\/(GOOD-FIRST-ISSUES|CHECKLIST|EXTENDING|EXTERNAL-SKILLS|MIGRATION-2026|ROADMAP-2027Q1|PAGES-SETUP|ASSISTANT|LAUNCH|HARNESS-REFACTOR-PROPOSAL)(\.(en|zh-CN))?\.md$/.test(file)) return 'operations';
+  if (/^docs\/(GOOD-FIRST-ISSUES|CHECKLIST|EXTENDING|EXTERNAL-SKILLS|ROADMAP-2027Q1|LAUNCH)(\.(en|zh-CN))?\.md$/.test(file)) return 'operations';
   if (file === 'TEAM_USAGE.md') return 'operations';
   if (/^docs\/(ARCHITECTURE|PLAYBOOK|TOOL-MATRIX|CATALOG)(\.(en|zh-CN))?\.md$/.test(file)) return 'concepts';
   return 'other';
@@ -110,7 +110,7 @@ entries.push({
   category: 'site',
   anchor: '',
   url: 'https://harness.owenyuan.dev/catalog',
-  text: 'search all 31 skills by name description flavor container',
+  text: 'search all 28 skills by name description flavor container',
 });
 entries.push({
   title: 'Agent Harness 中文文档站',
@@ -119,7 +119,7 @@ entries.push({
   category: 'site',
   anchor: '',
   url: 'https://harness.owenyuan.dev/zh/',
-  text: '多技术栈 AI 工程底座 quickstart 快速开始 13 工具 31 Skill 文档',
+  text: '多技术栈 AI 工程底座 quickstart 快速开始 13 工具 28 Skill 文档',
 });
 entries.push({
   title: 'Skill 目录（中文）',
@@ -128,7 +128,7 @@ entries.push({
   category: 'site',
   anchor: '',
   url: 'https://harness.owenyuan.dev/zh/catalog',
-  text: '按名称 描述 Flavor 搜索全部 31 个 Skills',
+  text: '按名称 描述 Flavor 搜索全部 28 个 Skills',
 });
 
 const rendered = JSON.stringify(entries, null, 2) + '\n';

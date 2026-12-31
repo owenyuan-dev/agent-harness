@@ -17,7 +17,7 @@
 
 ## 交给 AI 完成
 
-把下面这句发给 Claude Code / Codex / Cursor / Copilot / OpenCode / Gemini CLI / Cline：
+把下面这句发给任意受支持的编码 Agent（Claude Code / Codex / Cursor / GitHub Copilot / CodeBuddy / Trae / OpenCode / Gemini CLI / Cline / Windsurf / Zed / DeepSeek Harness / Antigravity）：
 
 > 读取 `AI-SETUP.zh-CN.md`，在当前仓库接入 agent-harness。使用 preset `<preset>`、profile `<profile>`、tools `<tools>`。执行一键安装、验证生成结果、填写四份项目事实文件、删除脚手架标记，并汇报结果。不要让我手动执行命令。
 
@@ -102,8 +102,6 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 | `database` | PostgreSQL / MySQL / pgvector、Drizzle / Prisma 迁移、Redis Lua 与队列 |
 | `fullstack` | 契约同步、双 Token 鉴权、SSE 流式 AI（AI SDK / LangGraph）、全栈测试 |
 
-旧版 `uni-app`、`admin-naive`、`vue-base` 及历史归档保留在 Git 标签 `archive/v1-legacy`，找回方式见 [docs/MIGRATION-2026.md](./docs/MIGRATION-2026.md)。
-
 ## 可选增强包（Enhancements）
 
 | Enhancement | 定位与能力 |
@@ -135,13 +133,13 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 
 ## 文档导航
 
+- [AI-SETUP.zh-CN.md](./AI-SETUP.zh-CN.md) — 交给 AI 的完整安装提示词与验收标准
 - [QUICKSTART.zh-CN.md](./QUICKSTART.zh-CN.md) — 快速接入与装配参数速查
 - [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) — Harness 架构原理、AAIF 渐进披露与确定性 Hooks 闭环
-- [docs/PLAYBOOK.md](./docs/PLAYBOOK.md) — 6 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级 / 多 Agent 编排）
+- [docs/PLAYBOOK.md](./docs/PLAYBOOK.md) — 6 个端到端实战剧本（新功能 / BugFix / 重构 / 高风险迁移 / 发版复盘 / 多 Agent 编排）
 - [docs/TOOL-MATRIX.md](./docs/TOOL-MATRIX.md) — 13 个工具适配器与内置 Hooks 能力矩阵（自动生成）
 - [docs/CATALOG.md](./docs/CATALOG.md) — 自动生成的 28 个 Skill 目录
-- [docs/PAGES-SETUP.md](./docs/PAGES-SETUP.md) — `site/` VitePress 双语文档站构建与托管指南
-- [docs/ASSISTANT.md](./docs/ASSISTANT.md) — AskSlot 文档站 AI 问答挂件与知识库增量同步指南
+- [examples/README.md](./examples/README.md) — 30 秒 Demo 与多场景示例
 - [docs/ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md) — 当前状态、后续计划与历史归档入口
 - [docs/GOOD-FIRST-ISSUES.md](./docs/GOOD-FIRST-ISSUES.md) — 可认领的新手任务
 - [docs/LAUNCH.zh-CN.md](./docs/LAUNCH.zh-CN.md) — GitHub description/topics、社交预览图与中文发布帖
@@ -149,7 +147,6 @@ tests/                    Node 20+ 原生 node:test 零依赖单测套件
 - [docs/EXTENDING.md](./docs/EXTENDING.md) — 项目内无冲突定制（`.agents/overrides/`）与母仓 Flavor / Plugin 扩展指南
 - [TEAM_USAGE.md](./TEAM_USAGE.md) — 团队研发日常协作手册
 - [docs/CHECKLIST.md](./docs/CHECKLIST.md) — 接入检查与项目事实源清单
-- [docs/MIGRATION-2026.md](./docs/MIGRATION-2026.md) — 旧版模板升级与 `archive/v1-legacy` 归档找回指南
 - [flavors/README.md](./flavors/README.md) — 7 个 Flavor 矩阵与组合配方
 - [enhancements/README.md](./enhancements/README.md) — 5 大可选增强包说明与启用条件
 - [starters/fullstack-saas/README.md](./starters/fullstack-saas/README.md) — 可选 Monorepo Starter 蓝图

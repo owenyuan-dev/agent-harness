@@ -1,4 +1,4 @@
-# 迁移到 2026 AAIF 正交架构（v0.3.0）
+# 迁移到 2026 AAIF 正交架构（v0.3.0 起，当前 v0.13.0）
 
 > 适用：从旧版四层结构（`CLAUDE.md`、`rules/` + `workflows/` + `core/` + 16 个 `dev-*`、`docs/archive/`）升级，或需要从历史归档找回旧技术栈（`uni-app` / `admin-naive` / `vue-base`）。
 
@@ -7,9 +7,9 @@
 | 旧版（v0.2 及以前） | 新版（v0.3 · 2026 AAIF 架构） |
 | :--- | :--- |
 | 四层套娃：`rules/` + `workflows/` + `core/` + `dev-*` | **双层正交**：精简 `AGENTS.md`（动态渲染实装栈路径）+ 一级平铺 `.agents/skills/<name>/SKILL.md` |
-| 13 个 `core/` 藏在二级目录 + 4 层嵌套 `references/` | 6 个一级领域 Skill（`engineering-craft` / `stability-security` / `testing-qa` / `design-craft` / `git-delivery` / `memory-governance`）+ 单层扁平 `references/` |
-| 16 个 `dev-*` 命令（多阶段门禁分散） | **9 个正交 `dev-*` 命令**（4 个阶段门禁合并为 `dev-gate`；评审合并为 `dev-review`；调研与拆解合并为 `dev-discover`） |
-| 11 份 `project/` + 18 份 `templates/` + 4 空 `plans/` | 4 份高维护率 `project/` + 精简 `templates/` + 轻量 `.agents/changes/` |
+| 13 个 `core/` 藏在二级目录 + 4 层嵌套 `references/` | 8 个共享非 `dev-*` Skill（7 个领域包 + `enhancement-governance`）+ 单层扁平 `references/` |
+| 16 个 `dev-*` 命令（多阶段门禁分散） | **10 个正交 `dev-*` 命令**（4 个阶段门禁合并为 `dev-gate`；评审合并为 `dev-review`；调研与拆解合并为 `dev-discover`；新增 `dev-orchestrate`） |
+| 11 份 `project/` + 18 份 `templates/` + 4 空 `plans/` | 4 份核心 `project/` + 1 份可选 `agent-routing.md` + 精简 `templates/` + 轻量 `.agents/changes/` |
 | 无条件铺满 `.claude/` + `.codebuddy/` + `.trae/` | 按需装配 `--profile=minimal|standard|full` 与按需 `--tools`（默认仅 `claude`） |
 | Hooks 全员 `exit 0` 且需手工接线 | `post-edit-check` / `scan-sensitive` 分级硬阻断（`exit 2`）+ 默认无损合并 `.claude/settings.json` |
 | `docs/archive/` 滞留主分支（138 文件） | 打标保留在 Git 标签 `archive/v1-legacy`，`main` 分支保持轻盈 |

@@ -2,6 +2,8 @@
 import DefaultTheme from 'vitepress/theme';
 import { useData } from 'vitepress';
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import HeroTerminal from './HeroTerminal.vue';
+import HomeShowcase from './HomeShowcase.vue';
 
 const { Layout } = DefaultTheme;
 const { isDark, lang } = useData();
@@ -89,6 +91,13 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <Layout />
+  <Layout>
+    <template #home-hero-image>
+      <HeroTerminal />
+    </template>
+    <template #home-features-after>
+      <HomeShowcase />
+    </template>
+  </Layout>
   <div v-if="baseUrl && appSlug" ref="hostRef" data-askslot-docs-host="" />
 </template>

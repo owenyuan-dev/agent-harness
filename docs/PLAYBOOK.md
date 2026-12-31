@@ -1,36 +1,38 @@
 # 日常实战剧本（Playbook / Cookbook）
 
-> 6 个可直接照抄的端到端工作流剧本，覆盖从立项开发、线上排错、高风险迁移、提测发版、无损升级到多 Agent 并行编排。
+> 6 个可直接照抄的端到端工作流剧本，覆盖新功能、BugFix、重构、高风险数据库迁移、提测发版与多 Agent 编排。每个剧本都给出适用场景、输入、执行步骤与完成判据。
 
----
+## 使用方式
+
+1. 选择最接近的剧本。
+2. 把“输入”与“执行”中的提示词交给 Agent。
+3. 以“完成判据”验收，不只看 Agent 的总结。
 
 ## 剧本 1：中大型新功能（契约先行 → 实现 → 独立审查 → 沉淀）
 
-适用：改动超过 3 个文件、跨前后端或涉及核心业务逻辑。
+**适用**：改动超过 3 个文件、跨前后端，或涉及核心业务逻辑。
 
-1. **澄清与拆解（可选）**
-   ```text
-   请使用 dev-discover（grill 模式），盘问并对齐“订阅套餐升级与配额切换”的边界与验收标准，澄清后在 .agents/changes/plan-upgrade/ 落盘 proposal.md 和 tasks.md。
-   ```
-2. **垂直切片实现**
-   ```text
-   已确认 .agents/changes/plan-upgrade/proposal.md，请使用 dev-development 按 tasks.md 推进实现，严格遵守契约先行并补充自动化测试。
-   ```
-3. **独立上下文审查（反自评偏差）**
-   ```text
-   请使用 dev-review（self 模式），委派 diff-reviewer 独立审查当前工作区改动，重点核查权限越权、并发幂等与测试缺口。
-   ```
-4. **运行态交互验收（含前端页面时）**
-   ```text
-   请使用 dev-test（verify 模式），核验主路径、错误态、Console/Network 零报错以及桌面/移动双视口布局。
-   ```
-5. **收尾复利**：确认 AI 输出完整交付五项，把非平凡踩坑记录追加到 `.agents/memory/MEMORY.md`。
+**输入**：
 
----
+```text
+请使用 dev-discover（grill 模式），盘问并对齐“订阅套餐升级与配额切换”的边界与验收标准，澄清后在 .agents/changes/plan-upgrade/ 落盘 proposal.md 和 tasks.md。
+```
+
+**执行**：
+
+1. 用 `dev-discover` 澄清目标、边界、验收标准与高风险点；中大改动先落 `.agents/changes/<slug>/`。
+2. 用 `dev-development` 按 `tasks.md` 推进垂直切片，先写契约与测试，再实现后端、前端与集成。
+3. 用 `dev-review`（self 模式）委派独立 `diff-reviewer` 审查，重点核查权限越权、并发幂等与测试缺口。
+4. 涉及页面时用 `dev-test`（verify 模式）检查主路径、错误态、Console/Network 与双视口布局。
+5. 把非平凡踩坑记录追加到 `.agents/memory/MEMORY.md`。
+
+**完成判据**：`tasks.md` 验收项全部有证据；`[CRITICAL]` 清零；相关测试、Lint 与构建通过；交付五项完整。
 
 ## 剧本 2：Bug 定位与最小安全修复（先复现、禁猜修）
 
-适用：接口报错、页面异常、数据不一致或线上回归。
+**适用**：接口报错、页面异常、数据不一致或线上回归。
+
+**输入**：
 
 ```text
 请使用 dev-bugfix 修复以下问题：
@@ -42,69 +44,70 @@
   3. 跑通回归测试并把并发踩坑记入 .agents/memory/MEMORY.md。
 ```
 
-**预期节奏**：写红测 → 定位无锁先查后改根因 → 加唯一约束/原子更新 → 复现测试转绿 → 跑受影响模块全量测试。
+**执行**：写红测 → 定位根因 → 最小修复 → 复现测试转绿 → 跑受影响模块回归。
 
----
+**完成判据**：有稳定复现测试；修复针对根因；回归测试通过；未夹带无关重构。
 
-## 剧本 3：高风险数据库迁移与破坏性 DDL 豁免
+## 剧本 3：行为不变重构与性能优化
 
-适用：需要修改线上大表结构、删除废弃列或调整索引。
+**适用**：解耦、降复杂度、清理技术债、迁移改造或性能优化。
 
-1. **遵循 Expand-Contract 零停机三步法**：先新增列与双写 → 回填迁移 → 下一版本再删旧列。
-2. **遇到 `post-edit-check` 硬阻断（`exit 2`）时**：
-   - 脚本检测到迁移 SQL 含 `DROP TABLE` / `DROP COLUMN` / `TRUNCATE TABLE` 且无豁免注释时，会自动阻断。
-   - **禁止**随手删掉 Hook 或加 `--no-verify`！
-   - 经人工评审确认旧实例已全部下线、回滚预案就绪后，在该 SQL 语句同行的末尾或前一行显式添加豁免注释：
-     ```sql
-     -- allow-destructive (经人工评审：v2.4 已下线旧列读取，备份已验证)
-     ALTER TABLE legacy_orders DROP COLUMN deprecated_memo;
-     ```
-   - 交付报告中必须显式标注 **`High Risk`** 并附回滚 SQL。
+**输入**：
 
----
-
-## 剧本 4：提测、发版与迭代复盘闭环
-
-1. **提测前准入（DoD）**：
-   ```text
-   请使用 dev-gate（dod 模式）+ dev-test（impact 模式），基于当前分支 diff 输出提测准入判定（Go / Hold）与分层回归重点清单。
-   ```
-2. **发版上线**：
-   ```text
-   请使用 dev-release 执行发版检查（含 dev-gate release 门禁、生产构建验证、Release Notes 与回滚预案）。
-   ```
-3. **月度复盘与 ROI 评估**：
-   ```bash
-   npm run ai:roi   # 汇总一次通过率、交付周期与 Hook 硬拦截率
-   ```
-   将高频触发的告警下沉为静态 Lint 或 Hook 规则，再配合 `dev-gate retro` 完成无指责复盘。
-
----
-
-## 剧本 5：已有项目无损升级与处理冲突
-
-当 `agent-harness` 母仓发布新版本（如新增 Hook、优化 Skill）时：
-
-```bash
-# 常规无损升级（保留 project / memory / changes / plugins / 自定义 .claude/settings.json）
-node /path/to/agent-harness/init-template.mjs /path/to/your-project --upgrade --yes --setup
-
-# 从旧版四层架构升级并自动清理废弃目录与旧扁平 Skill
-node /path/to/agent-harness/init-template.mjs /path/to/your-project --upgrade --prune-legacy --yes --setup
+```text
+请使用 dev-refactor 重构订单状态计算模块。先锁定现有测试与性能基线，小步演进，不改变外部行为，不夹带新需求；完成后用 dev-review 自审并对比前后指标。
 ```
 
-- 如果你曾修改过某个托管 Skill，升级不会覆盖它，而是生成同目录的 `<file>.template-new`；比对合并后删除 `.template-new` 即可。
-- 升级后运行：
-  - Node 根仓：`npm run check`
-  - 非 Node 根仓（Python / Java）：`node scripts/ai-hooks/sync-adapters.mjs && node scripts/check-ai-rules.mjs`；pnpm 运行时项目用 `ai-harness sync-adapters && ai-harness check-rules`
+**执行**：
 
----
+1. 锁定基线：相关测试、类型检查、Lint 与可量化性能指标。
+2. 用 `dev-refactor` 拆分小步；每步保持测试全绿。
+3. 用 `dev-review` 检查行为漂移、隐藏耦合与过度设计。
+4. 涉及性能时记录前后对比数据；涉及页面时追加 `dev-test` 验收。
+
+**完成判据**：外部行为不变；基线测试全绿；性能或复杂度指标有前后对比；未混入新需求。
+
+## 剧本 4：高风险数据库迁移与破坏性 DDL 豁免
+
+**适用**：修改线上大表结构、删除废弃列或调整索引。
+
+**执行**：
+
+1. 采用 Expand-Contract 零停机三步法：先新增列与双写 → 回填迁移 → 下一版本再删旧列。
+2. 遇到 `post-edit-check` 硬阻断（`exit 2`）时，**禁止**删除 Hook 或使用 `--no-verify`。
+3. 经人工评审确认旧实例已下线、备份与回滚预案就绪后，在 SQL 同行末尾或前一行添加豁免注释：
+
+```sql
+-- allow-destructive (经人工评审：v2.4 已下线旧列读取，备份已验证)
+ALTER TABLE legacy_orders DROP COLUMN deprecated_memo;
+```
+
+**完成判据**：迁移与回滚 SQL 均已评审；备份验证完成；交付报告显式标注 `High Risk`；相关门禁通过。
+
+## 剧本 5：提测、发版与复盘闭环
+
+**适用**：迭代提测、正式发版、月度复盘与常规无损升级。
+
+**执行**：
+
+1. 提测前用 `dev-gate`（dod 模式）+ `dev-test`（impact 模式）输出 Go / Hold 与分层回归重点。
+2. 用 `dev-release` 串联发版门禁、生产构建验证、Release Notes 与回滚预案。
+3. 用 `npm run ai:roi` 汇总一次通过率、交付周期与 Hook 硬拦截率，再用 `dev-gate retro` 做无指责复盘。
+4. 常规无损升级执行：
+
+```bash
+node /path/to/agent-harness/init-template.mjs /path/to/your-project --upgrade --yes --setup
+```
+
+升级不会覆盖项目事实、记忆、变更单与自定义配置；若托管文件被本地修改，会生成 `<file>.template-new`，比对合并后删除即可。
+
+**完成判据**：提测/发版门禁通过；回滚预案明确；升级后 `npm run check` 全绿；复盘行动项有负责人。
 
 ## 剧本 6：多 Agent 委派与并行编排（Tier 2 盲审 / Tier 3 DAG）
 
-### 场景 A（Tier 2 轻量跨模型盲审，高频推荐）
+**适用**：需要异构模型盲审、跨引擎调研，或可拆分为多个文件不重叠的并行任务。
 
-在主会话（如 Antigravity）完成开发与单测后，将 `Spec + git diff` 派发给异构 Agent（如 Codex / DSH）做只读盲审，绝不传入开发过程对话：
+**Tier 2：单任务跨模型盲审（高频推荐）**
 
 ```text
 请使用 dev-orchestrate（Tier 2 单任务委派）与 dev-review（pr 盲审模式）：
@@ -112,14 +115,11 @@ node /path/to/agent-harness/init-template.mjs /path/to/your-project --upgrade --
 输出分级缺陷清单，[CRITICAL] 必须清零。
 ```
 
-### 场景 B（Tier 3 完整任务 DAG 并行开发）
+**Tier 3：任务 DAG 并行开发**
 
-1. 主控用 `npm run ai:change:new <slug> -- --full` + `dev-discover`（`breakdown`）把需求拆成 `.agents/changes/<slug>/tasks.md` 与 `task-specs/`。
-2. 过 `dev-gate`（`dor`）后按 `.agents/project/agent-routing.md` 分批派发 worker（同批 ≤4）：调研只读共享，开发各开独立 worktree，测试与盲审用独立会话或异构模型。
+1. 用 `npm run ai:change:new <slug> -- --full` + `dev-discover`（breakdown）拆出 `tasks.md` 与 `task-specs/`。
+2. 过 `dev-gate`（dor）后按 `agent-routing.md` 分批派发 worker（同批 ≤4）：调研只读共享，开发各开独立 worktree，测试与盲审用独立会话或异构模型。
 3. worker 回报后主控核对真实证据；缺证据即返工，`[CRITICAL]` 未清零不合入。
-4. 全部通过后由 `dev-gate`（`dod`）出具 `acceptance.md` 并执行 `npm run ai:change:archive <slug>`，再进入 `dev-release`。
+4. 全部通过后由 `dev-gate`（dod）出具 `acceptance.md`，执行 `npm run ai:change:archive <slug>`，再进入 `dev-release`。
 
-```text
-请使用 dev-orchestrate：按 .agents/changes/<slug>/tasks.md 派发任务，改代码的 worker 使用独立 worktree，
-完成后逐条核对 AC 证据并输出 acceptance.md。
-```
+**完成判据**：每条 AC 有可验证证据；`acceptance.md` 完整；变更单已归档；未通过独立复核的改动不合入。

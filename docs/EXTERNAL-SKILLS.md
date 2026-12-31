@@ -158,5 +158,4 @@
 ## 相关文档
 
 - 项目内定制与母仓扩展：[EXTENDING.md](./EXTENDING.md)
-- 旧版升级与归档找回：[MIGRATION-2026.md](./MIGRATION-2026.md)
-- 3 步快速接入：[../QUICKSTART.md](../QUICKSTART.md)
+- AI-first 快速接入：[../QUICKSTART.md](../QUICKSTART.md)

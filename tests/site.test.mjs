@@ -20,6 +20,9 @@ test('site/ VitePress docs sources exist and cover both English and Chinese loca
   assert.ok(fs.existsSync(path.join(SITE, '.vitepress', 'config.mts')));
   assert.ok(fs.existsSync(path.join(SITE, '.vitepress', 'theme', 'Layout.vue')));
   assert.ok(fs.existsSync(path.join(SITE, '.vitepress', 'theme', 'SkillCatalog.vue')));
+  assert.ok(fs.existsSync(path.join(SITE, '.vitepress', 'theme', 'custom.css')));
+  assert.ok(fs.existsSync(path.join(SITE, '.vitepress', 'theme', 'HeroTerminal.vue')));
+  assert.ok(fs.existsSync(path.join(SITE, '.vitepress', 'theme', 'HomeShowcase.vue')));
 
   let enCount = 0;
   let zhCount = 0;
@@ -33,6 +36,46 @@ test('site/ VitePress docs sources exist and cover both English and Chinese loca
   }
   assert.ok(enCount >= 8, 'expected at least 8 English doc routes');
   assert.ok(zhCount >= 10, 'expected at least 10 Chinese doc routes');
+});
+
+test('VitePress theme includes branded assets and localised Skill catalog data', () => {
+  const theme = fs.readFileSync(path.join(SITE, '.vitepress', 'theme', 'index.ts'), 'utf-8');
+  assert.match(theme, /custom\.css/);
+
+  const config = fs.readFileSync(path.join(SITE, '.vitepress', 'config.mts'), 'utf-8');
+  assert.match(config, /logo:\s*'\/logo\.svg'/);
+  assert.match(config, /rel:\s*'icon'/);
+  assert.match(config, /favicon\.svg/);
+  assert.match(config, /og:description/);
+
+  const sync = fs.readFileSync(path.join(SITE, 'scripts', 'sync-src.mjs'), 'utf-8');
+  assert.match(sync, /SKILL_EN_SUMMARIES/);
+  assert.match(sync, /descriptionEn/);
+  assert.match(sync, /logo\.svg/);
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets', 'logo.svg')));
+});
+
+test('public docs routes exclude maintainer and historical pages and include examples and starter', () => {
+  const sources = new Set(DOC_ROUTES.map(entry => entry.src));
+  const routes = new Set(DOC_ROUTES.map(entry => entry.route));
+  for (const removed of [
+    'docs/ASSISTANT.md',
+    'docs/PAGES-SETUP.md',
+    'docs/MIGRATION-2026.md',
+  ]) {
+    assert.ok(!sources.has(removed), `public site should not include ${removed}`);
+  }
+  for (const removedRoute of ['/zh/assistant', '/zh/pages-setup', '/zh/migration-2026']) {
+    assert.ok(!routes.has(removedRoute), `public site should not include ${removedRoute}`);
+  }
+  assert.ok(routes.has('/examples'));
+  assert.ok(routes.has('/starter-fullstack-saas'));
+
+  const config = fs.readFileSync(path.join(SITE, '.vitepress', 'config.mts'), 'utf-8');
+  assert.doesNotMatch(config, /AskSlot|pages-setup|migration-2026/);
+
+  const sync = fs.readFileSync(path.join(SITE, 'scripts', 'sync-src.mjs'), 'utf-8');
+  assert.doesNotMatch(sync, /AskSlot/);
 });
 
 test('VitePress config keeps AskSlot assistant opt-in via env vars with no hardcoded keys', () => {

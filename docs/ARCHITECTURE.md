@@ -89,7 +89,6 @@
   - **保护你的自定义**：若你修改过某个托管 Skill，升级不会覆盖，而是生成 `<file>.template-new` 供人工合并（更推荐把项目专属条款放进 `.agents/overrides/<skill>.md` 实现零冲突）；
   - **自动清理废弃托管文件**：基于旧 manifest 与新 manifest 差集，自动移除上游已删除且本地未修改的孤儿托管文件（若本地已改过则安全保留并提示）；
   - **无损合并 `.claude/settings.json`**：保留你原有的 `model`、`permissions` 与自定义 Hook，不重复追加；
-  - **平滑去旧**：从旧版四层架构升级时加 `--prune-legacy`，自动清掉废弃目录与旧扁平 Skill。
 
 ### 3. 装配档位（最小够用）
 
@@ -108,7 +107,7 @@
 
 ## 五、相关延伸阅读
 
-- [QUICKSTART.md](../QUICKSTART.md) — 3 步快速接入与常用参数速查
-- [PLAYBOOK.md](./PLAYBOOK.md) — 5 个日常高频端到端实战剧本
+- [QUICKSTART.md](../QUICKSTART.md) — AI-first 快速接入与常用参数速查
+- [PLAYBOOK.md](./PLAYBOOK.md) — 6 个日常高频端到端实战剧本
 - [EXTENDING.md](./EXTENDING.md) — 在项目内定制私有 Skill 或向母仓贡献新 Flavor / Plugin
 - [TOOL-MATRIX.md](./TOOL-MATRIX.md) — 各工具入口、Skills 落点与硬门禁能力矩阵

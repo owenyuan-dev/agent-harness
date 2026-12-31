@@ -4,6 +4,8 @@
 > 文档站入口：`site/`（独立 VitePress 双语静态站，不污染根仓零运行时依赖）  
 > 线上地址：`https://harness.owenyuan.dev/`
 
+> `site/src/` 与 `site/.vitepress/dist/` 均为生成目录（已 gitignore）；请修改根目录 Markdown 或 `site/scripts/sync-src.mjs`，不要直接编辑 `site/src/`。
+
 ## 1. 本地预览与构建
 
 ```bash

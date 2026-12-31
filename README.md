@@ -17,7 +17,7 @@ agent-harness packages four deterministic answers:
 
 ## Start with your agent
 
-Paste this into any supported coding agent (Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, Cline, Windsurf, Zed, DeepSeek Harness, Antigravity, etc.):
+Paste this into any supported coding agent (Claude Code, Codex, Cursor, GitHub Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline, Windsurf, Zed, DeepSeek Harness, or Antigravity):
 
 > Read `AI-SETUP.md` and set up agent-harness in this repository. Use preset `<preset>`, profile `<profile>`, and tools `<tools>`. Run the one-click setup, verify the generated project, fill the four project fact files, remove the scaffold marker, and report the result. Do not ask me to run commands.
 
@@ -82,6 +82,8 @@ tests/                    node:test suite
 ```
 
 Start with [AI-SETUP.md](./AI-SETUP.md) and [QUICKSTART.md](./QUICKSTART.md), then read [Architecture](./docs/ARCHITECTURE.en.md), [Tool matrix](./docs/TOOL-MATRIX.en.md), and [Playbook](./docs/PLAYBOOK.en.md). The current plan and history index are in [ROADMAP-2027Q1.md](./docs/ROADMAP-2027Q1.md) (Chinese).
+
+Examples and starter: [30-second demo](./examples/README.en.md), [Full-Stack SaaS Starter](./starters/fullstack-saas/README.en.md).
 
 Operational guides: [Onboarding checklist](./docs/CHECKLIST.en.md), [Extending](./docs/EXTENDING.en.md), [Global reuse](./docs/EXTERNAL-SKILLS.en.md).
 

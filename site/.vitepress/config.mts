@@ -11,10 +11,16 @@ export default defineConfig({
   lastUpdated: true,
   ignoreDeadLinks: [/^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?(?:\/|$)/],
   head: [
+    ['link', { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }],
+    ['meta', { name: 'theme-color', content: '#0b1220' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:title', content: 'Agent Harness — Multi-Stack AI Engineering Harness' }],
+    ['meta', { property: 'og:description', content: 'One compact AGENTS.md, 28 flat AAIF skills, deterministic hard gates, and 13 coding-agent adapters with zero runtime dependencies.' }],
+    ['meta', { property: 'og:url', content: `${SITE_URL}/` }],
     ['meta', { property: 'og:image', content: `${SITE_URL}/social-preview.png` }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:title', content: 'Agent Harness — Multi-Stack AI Engineering Harness' }],
+    ['meta', { name: 'twitter:description', content: 'One compact AGENTS.md, 28 flat AAIF skills, deterministic hard gates, and 13 coding-agent adapters.' }],
     ['meta', { name: 'twitter:image', content: `${SITE_URL}/social-preview.png` }],
   ],
   locales: {
@@ -22,6 +28,8 @@ export default defineConfig({
       label: 'English',
       lang: 'en',
       themeConfig: {
+        lastUpdated: { text: 'Last updated', formatOptions: { dateStyle: 'medium' } },
+        outline: { level: [2, 3] },
         nav: [
           { text: 'AI Setup', link: '/ai-setup' },
           { text: 'Quickstart', link: '/quickstart' },
@@ -36,6 +44,8 @@ export default defineConfig({
               { text: 'AI-First Setup', link: '/ai-setup' },
               { text: 'Quickstart', link: '/quickstart' },
               { text: 'Onboarding Checklist', link: '/checklist' },
+              { text: 'Examples & 30s Demo', link: '/examples' },
+              { text: 'Full-Stack SaaS Starter', link: '/starter-fullstack-saas' },
             ],
           },
           {
@@ -95,29 +105,32 @@ export default defineConfig({
             ],
           },
           {
-            text: '团队协作与部署',
+            text: '团队协作与扩展',
             items: [
               { text: '团队日常协作手册', link: '/zh/team-usage' },
               { text: '定制、Overlay 与扩展', link: '/zh/extending' },
               { text: '全局复用与外部 Skill', link: '/zh/external-skills' },
-              { text: 'AskSlot 问答与知识库同步', link: '/zh/assistant' },
-              { text: '文档站构建与托管', link: '/zh/pages-setup' },
-              { text: '2026 迁移指南', link: '/zh/migration-2026' },
             ],
           },
         ],
         outline: { level: [2, 3], label: '本页目录' },
         docFooter: { prev: '上一篇', next: '下一篇' },
-        lastUpdated: { text: '最后更新' },
+        lastUpdated: { text: '最后更新', formatOptions: { dateStyle: 'medium' } },
+        darkModeSwitchLabel: '外观',
+        sidebarMenuLabel: '菜单',
+        returnToTopLabel: '回到顶部',
+        langMenuLabel: '切换语言',
       },
     },
   },
   themeConfig: {
+    logo: '/logo.svg',
+    siteTitle: 'Agent Harness',
     search: { provider: 'local' },
     socialLinks: [{ icon: 'github', link: 'https://github.com/owenyuan-dev/agent-harness' }],
     footer: {
       message: 'Released under the MIT License · Contact: hello@owenyuan.dev',
-      copyright: 'Agent Harness · Docs Q&A powered by AskSlot',
+      copyright: 'Agent Harness · Built with VitePress',
     },
   },
 });

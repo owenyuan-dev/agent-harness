@@ -1,6 +1,6 @@
 /**
  * Single source of truth for mapping repository Markdown files to VitePress routes
- * and AskSlot KB canonical source URLs.
+ * and knowledge-base canonical source URLs.
  *
  * Used by both `site/scripts/sync-src.mjs` and `shared/scripts/gen-docs-manifest.mjs`.
  */
@@ -8,6 +8,8 @@ export const DOC_ROUTES = [
   // English docs (root locale: /)
   { src: 'AI-SETUP.md', dest: 'ai-setup.md', route: '/ai-setup', lang: 'en', category: 'start' },
   { src: 'QUICKSTART.md', dest: 'quickstart.md', route: '/quickstart', lang: 'en', category: 'start' },
+  { src: 'examples/README.en.md', dest: 'examples.md', route: '/examples', lang: 'en', category: 'start' },
+  { src: 'starters/fullstack-saas/README.en.md', dest: 'starter-fullstack-saas.md', route: '/starter-fullstack-saas', lang: 'en', category: 'start' },
   { src: 'docs/ARCHITECTURE.en.md', dest: 'architecture.md', route: '/architecture', lang: 'en', category: 'concepts' },
   { src: 'docs/TOOL-MATRIX.en.md', dest: 'tool-matrix.md', route: '/tool-matrix', lang: 'en', category: 'concepts' },
   { src: 'docs/PLAYBOOK.en.md', dest: 'playbook.md', route: '/playbook', lang: 'en', category: 'concepts' },
@@ -28,9 +30,6 @@ export const DOC_ROUTES = [
   { src: 'docs/EXTENDING.md', dest: 'zh/extending.md', route: '/zh/extending', lang: 'zh-CN', category: 'operations' },
   { src: 'docs/EXTERNAL-SKILLS.md', dest: 'zh/external-skills.md', route: '/zh/external-skills', lang: 'zh-CN', category: 'operations' },
   { src: 'TEAM_USAGE.md', dest: 'zh/team-usage.md', route: '/zh/team-usage', lang: 'zh-CN', category: 'operations' },
-  { src: 'docs/ASSISTANT.md', dest: 'zh/assistant.md', route: '/zh/assistant', lang: 'zh-CN', category: 'operations' },
-  { src: 'docs/PAGES-SETUP.md', dest: 'zh/pages-setup.md', route: '/zh/pages-setup', lang: 'zh-CN', category: 'operations' },
-  { src: 'docs/MIGRATION-2026.md', dest: 'zh/migration-2026.md', route: '/zh/migration-2026', lang: 'zh-CN', category: 'operations', kbExclude: true },
   { src: 'flavors/README.md', dest: 'zh/flavors.md', route: '/zh/flavors', lang: 'zh-CN', category: 'concepts' },
   { src: 'enhancements/README.md', dest: 'zh/enhancements.md', route: '/zh/enhancements', lang: 'zh-CN', category: 'concepts' },
   { src: 'examples/README.md', dest: 'zh/examples.md', route: '/zh/examples', lang: 'zh-CN', category: 'start' },

@@ -2,7 +2,7 @@
 
 > 日期：2026-12-31
 > 状态：执行中（阶段 1-5 已落地：ai-profiles 合仓、profiles/context/materialize/ai-harness CLI、Flavor 合并、larvacean/askslot/MonoOps 迁移、MCP core/packs 分级）
-> 关联：[ROADMAP-2027Q1.md](./ROADMAP-2027Q1.md)
+> 关联：[ROADMAP-2027Q1.md](../ROADMAP-2027Q1.md)
 
 ## 1. 摘要
 
@@ -208,9 +208,9 @@ Claude Code 为 Personal > Project，**不要把 `dev-*` 同名 Skill 直接装�
 
 已完成：
 
-- `ai-profiles/` 合仓并新增 `scripts/deploy-ai-profiles.mjs` 白名单部署与备份；`~/.config/ai-profiles` 已从新源仓部署并通过 55 项测试。
+- `ai-profiles/` 合仓并新增 `../../scripts/deploy-ai-profiles.mjs` 白名单部署与备份；`~/.config/ai-profiles` 已从新源仓部署并通过 55 项测试。
 - 新增 `profiles/bundles.json`、`profiles/{minimal,standard,full,budgets}.json`，以及 `bin/ai-harness.mjs` 统一 CLI（Hooks / adapters / doctor / change / context / materialize / migrate-runtime）。
-- 新增 `scripts/context-budget.mjs`、`scripts/materialize-skills.mjs`、`scripts/migrate-runtime.mjs`；物化器支持 bundle 选择、托管资产裁剪、备份、manifest 哈希更新与 `stack-skills.md` 刷新。
+- 新增 `../../scripts/context-budget.mjs`、`../../scripts/materialize-skills.mjs`、`../../scripts/migrate-runtime.mjs`；物化器支持 bundle 选择、托管资产裁剪、备份、manifest 哈希更新与 `stack-skills.md` 刷新。
 - Flavor 合并完成：15 → 8，旧细粒度正文迁入 `references/`；Enhancement 合并完成：4 个 Skill → `enhancement-governance` + 4 个按需 references（全仓 38 → 28 Skill）；触发用例更新为 39 条且 0 告警。
 - `larvacean`、`askslot`、`MonoOps` 已完成 pnpm `file:` 依赖接入与迁移：移除 26 个通用脚本副本；Agent 均 8→4；`ai:doctor` 通过，manifest 无缺失项；`askslot` / `MonoOps` 已移除 `.spec-workflow` 双轨目录。
 - `huida` 已完成非 pnpm 自包含脚本迁移：保留 `standard + discovery` 24 Skill / 4 Agent，`AGENTS.md` 压回 50 行，`check:rules` 零告警；14 个已完成旧格式变更单通过 `change archive --legacy` 归档，活跃变更清零。

@@ -24,7 +24,16 @@
     "category": "start",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.md",
-    "text": "Copy the prompt below into Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, or Cline. You do not run commands; the agent does."
+    "text": "Give the prompt below to any supported coding agent: Claude Code, Codex, Cursor, GitHub Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline, Windsurf, Zed, DeepSeek Harness, or Antigravity. You do not run commands; the agent does."
+  },
+  {
+    "title": "AI Setup Prompt",
+    "section": "How to use it",
+    "path": "AI-SETUP.md",
+    "category": "start",
+    "anchor": "how-to-use-it",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.md#how-to-use-it",
+    "text": "Repository already local : copy the full setup prompt below. No local checkout : use the no clone prompt and let the agent fetch the template temporarily. Just want the quick path : start with QUICKSTART.md."
   },
   {
     "title": "AI Setup Prompt",
@@ -33,16 +42,25 @@
     "category": "start",
     "anchor": "inputs",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.md#inputs",
-    "text": "Fill these before sending: Input Default Notes : : : PROJECT PATH . Repository to install into PRESET auto frontend web, backend node, backend python, backend java, fullstack react node, or auto PROFILE standard minimal (recommended for small projects), standard (default for small to medium teams), or full (large/high risk) TOOLS claude Comma separated: claude, codex, cursor, copilot, codebuddy, trae, opencode, gemini, cline, windsurf, zed ENHANCEMENTS empty i18n, theme, seo, ai safety, multi project config PLUGINS empty jira, github issues"
+    "text": "Fill these before sending: Input Default Notes : : : PROJECT PATH . Repository to install into PRESET auto frontend web, backend node, backend python, backend java, fullstack react node, or auto PROFILE standard minimal (recommended for small projects), standard (default for small to medium teams), or full (large/high risk) TOOLS claude Comma separated: claude, codex, cursor, copilot, codebuddy, trae, opencode, gemini, cline, windsurf, zed, dsh (DeepSeek Harness), antigravity (Antigravity) ENHANCEMENTS empty i18n, theme, seo, ai safety, multi project config PLUGINS empty jira, github issues"
   },
   {
     "title": "AI Setup Prompt",
-    "section": "Prompt",
+    "section": "No-clone prompt (recommended)",
     "path": "AI-SETUP.md",
     "category": "start",
-    "anchor": "prompt",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.md#prompt",
-    "text": "No local clone (recommended for most users) If you do not have this repository locally, copy this prompt instead of the longer one below: Agents that support URL reading can fetch the raw prompt directly: https://raw.githubusercontent.com/owenyuan dev/agent harness/main/AI SETUP.md"
+    "anchor": "no-clone-prompt-recommended",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.md#no-clone-prompt-recommended",
+    "text": "If you do not have this repository locally, copy this shorter prompt: Agents that support URL reading can fetch the raw prompt directly: https://raw.githubusercontent.com/owenyuan dev/agent harness/main/AI SETUP.md"
+  },
+  {
+    "title": "AI Setup Prompt",
+    "section": "Full setup prompt",
+    "path": "AI-SETUP.md",
+    "category": "start",
+    "anchor": "full-setup-prompt",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.md#full-setup-prompt",
+    "text": ""
   },
   {
     "title": "AI Setup Prompt",
@@ -51,7 +69,16 @@
     "category": "start",
     "anchor": "what-success-looks-like",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.md#what-success-looks-like",
-    "text": "ai:doctor, check, and ai:verify pass. .agents/project/ describes the real repository. .agents/.scaffold is removed. The agent reports the five delivery sections with real command output."
+    "text": "ai:doctor, check, and ai:verify pass. .agents/project/ describes the real repository without invented commands or paths. .agents/.scaffold is removed. The report contains all five delivery sections with real command output."
+  },
+  {
+    "title": "AI Setup Prompt",
+    "section": "Failure handling",
+    "path": "AI-SETUP.md",
+    "category": "start",
+    "anchor": "failure-handling",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.md#failure-handling",
+    "text": "Same issue fails twice: stop and report the blocker, attempted fixes, and the human decision needed. Preset or profile cannot be inferred: explain the reasoning and choose the smallest fitting option; ask first if still uncertain. Warnings remain: explain each one and list unresolved items under Risks & Compatibility."
   },
   {
     "title": "AI Setup Prompt",
@@ -60,7 +87,7 @@
     "category": "start",
     "anchor": "related",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.md#related",
-    "text": "QUICKSTART.md README.md 中文版提示词"
+    "text": "QUICKSTART.md — quick decisions and configuration choices docs/CHECKLIST.en.md — post install verification checklist README.md — project overview 中文版提示词"
   },
   {
     "title": "AI 安装提示词",
@@ -69,25 +96,43 @@
     "category": "start",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.zh-CN.md",
-    "text": "把下面的提示词复制给 Claude Code、Codex、Cursor、Copilot、OpenCode、Gemini CLI 或 Cline。不需要你手动执行命令。"
+    "text": "把下面提示词交给任意受支持的编码 Agent：Claude Code、Codex、Cursor、GitHub Copilot、CodeBuddy、Trae、OpenCode、Gemini CLI、Cline、Windsurf、Zed、DeepSeek Harness、Antigravity。你不需要手动执行命令。"
   },
   {
     "title": "AI 安装提示词",
-    "section": "输入",
+    "section": "使用方式",
     "path": "AI-SETUP.zh-CN.md",
     "category": "start",
-    "anchor": "输入",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.zh-CN.md#输入",
-    "text": "发送前填写： 输入 默认值 说明 : : : PROJECT PATH . 要接入的仓库 PRESET auto frontend web、backend node、backend python、backend java、fullstack react node 或 auto PROFILE standard minimal（小项目推荐）、standard（中小团队/多模块默认）、full（大型/高风险） TOOLS claude 逗号分隔：claude、codex、cursor、copilot、codebuddy、trae、opencode、gemini、cline、windsurf、zed ENHANCEMENTS 空 i18n、theme、seo、ai safety、multi project config PLUGINS 空 jira、github issues"
+    "anchor": "使用方式",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.zh-CN.md#使用方式",
+    "text": "本地已有仓库 ：复制下方“完整安装提示词”。 本地没有仓库 ：复制“免克隆提示词”，由 Agent 临时拉取模板并执行。 只想快速了解流程 ：先看 QUICKSTART.zh CN.md。"
   },
   {
     "title": "AI 安装提示词",
-    "section": "提示词",
+    "section": "输入参数",
     "path": "AI-SETUP.zh-CN.md",
     "category": "start",
-    "anchor": "提示词",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.zh-CN.md#提示词",
-    "text": "未下载本仓库（大多数用户） 如果本地没有本仓库，复制这段短提示词： 支持读取 URL 的 agent 可以直接读取： https://raw.githubusercontent.com/owenyuan dev/agent harness/main/AI SETUP.zh CN.md"
+    "anchor": "输入参数",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.zh-CN.md#输入参数",
+    "text": "发送前填写： 输入 默认值 说明 : : : PROJECT PATH . 要接入的仓库 PRESET auto frontend web、backend node、backend python、backend java、fullstack react node 或 auto PROFILE standard minimal（小项目推荐）、standard（中小团队/多模块默认）、full（大型/高风险） TOOLS claude 逗号分隔：claude、codex、cursor、copilot、codebuddy、trae、opencode、gemini、cline、windsurf、zed、dsh（DeepSeek Harness）、antigravity（Antigravity） ENHANCEMENTS 空 i18n、theme、seo、ai safety、multi project config PLUGINS 空 jira、github issues"
+  },
+  {
+    "title": "AI 安装提示词",
+    "section": "免克隆提示词（推荐）",
+    "path": "AI-SETUP.zh-CN.md",
+    "category": "start",
+    "anchor": "免克隆提示词（推荐）",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.zh-CN.md#免克隆提示词（推荐）",
+    "text": "本地没有本仓库时，复制这段短提示词： 支持读取 URL 的 Agent 可以直接读取： https://raw.githubusercontent.com/owenyuan dev/agent harness/main/AI SETUP.zh CN.md"
+  },
+  {
+    "title": "AI 安装提示词",
+    "section": "完整安装提示词",
+    "path": "AI-SETUP.zh-CN.md",
+    "category": "start",
+    "anchor": "完整安装提示词",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.zh-CN.md#完整安装提示词",
+    "text": ""
   },
   {
     "title": "AI 安装提示词",
@@ -96,7 +141,16 @@
     "category": "start",
     "anchor": "成功标准",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.zh-CN.md#成功标准",
-    "text": "ai:doctor、check、ai:verify 通过。 .agents/project/ 描述真实仓库。 .agents/.scaffold 已删除。 汇报包含完整五项与真实命令输出。"
+    "text": "ai:doctor、check、ai:verify 通过。 .agents/project/ 描述真实仓库，未编造命令或路径。 .agents/.scaffold 已删除。 汇报包含完整五项与真实命令输出。"
+  },
+  {
+    "title": "AI 安装提示词",
+    "section": "失败处理",
+    "path": "AI-SETUP.zh-CN.md",
+    "category": "start",
+    "anchor": "失败处理",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.zh-CN.md#失败处理",
+    "text": "同一个问题连续验证失败两次：停止并汇报阻塞原因、已尝试操作与所需人工决策。 无法确定 preset 或 profile：说明依据并选择最小够用方案；仍不确定时先询问。 验证出现警告：必须解释原因；未修复项写入 Risks & Compatibility。"
   },
   {
     "title": "AI 安装提示词",
@@ -105,7 +159,7 @@
     "category": "start",
     "anchor": "相关",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/AI-SETUP.zh-CN.md#相关",
-    "text": "QUICKSTART.zh CN.md README.zh CN.md English prompt"
+    "text": "QUICKSTART.zh CN.md — 快速决策与配置选择 docs/CHECKLIST.md — 安装后逐项验收 README.zh CN.md — 项目概览 English prompt"
   },
   {
     "title": "Changelog",
@@ -442,57 +496,57 @@
   },
   {
     "title": "Quickstart for AI Agents",
+    "section": "Understand it in 30 seconds",
+    "path": "QUICKSTART.md",
+    "category": "start",
+    "anchor": "understand-it-in-30-seconds",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.md#understand-it-in-30-seconds",
+    "text": "Agent Harness is an AI engineering harness for multi stack repositories: a compact root AGENTS.md with stack and domain skills loaded on demand; flat .agents/skills/ with 13 coding agent adapters; deterministic hooks and ai:verify for secrets, generated file edits, destructive DDL, and contract drift; Node 20+ built ins only, with zero runtime dependencies."
+  },
+  {
+    "title": "Quickstart for AI Agents",
+    "section": "Choose the configuration",
+    "path": "QUICKSTART.md",
+    "category": "start",
+    "anchor": "choose-the-configuration",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.md#choose-the-configuration",
+    "text": "Input Recommended choice Notes : : : PROFILE minimal for small or uncertain projects; standard for small to medium teams; full for large/high risk minimal has no standalone agents/templates; full adds complete templates and contract sync assets TOOLS Default claude Combine claude, codex, cursor, copilot, codebuddy, trae, opencode, gemini, cline, windsurf, zed, dsh, antigravity PRESET auto when unsure Common values: frontend web, backend node, backend python, backend java, fullstack react node ENHANCEMENTS Empty by default Optional: i18n, theme, seo, ai safety, multi project config PLUGINS Empty by default Optional: jira, github issues"
+  },
+  {
+    "title": "Quickstart for AI Agents",
     "section": "Copy this prompt",
     "path": "QUICKSTART.md",
     "category": "start",
     "anchor": "copy-this-prompt",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.md#copy-this-prompt",
-    "text": "Read AI SETUP.md and set up agent harness in this repository. Use preset , profile , and tools . Run the one click setup, verify the generated project, fill the four project fact files, remove .agents/.scaffold, and report the result. Do not ask me to run commands."
+    "text": "Use AI SETUP.md when you need full inputs, execution guardrails, and failure handling."
   },
   {
     "title": "Quickstart for AI Agents",
-    "section": "What the agent will do",
+    "section": "Verify after installation",
     "path": "QUICKSTART.md",
     "category": "start",
-    "anchor": "what-the-agent-will-do",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.md#what-the-agent-will-do",
-    "text": "1. Inspect the repository and detect the stack. 2. Confirm the preset, profile, tool list, and optional enhancements. 3. Run the one click setup from the template repository. 4. Run ai:doctor, check, and ai:verify; fix environment issues. 5. Fill .agents/project/overview.md, conventions.md, testing env.md, and task system.md. 6. Import legacy rules if present. 7. Remove .agents/.scaffold to switch rules from warning mode to hard mode. 8. Report Summary, Changed Files, Risks, Tests, and Human Review Focus."
+    "anchor": "verify-after-installation",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.md#verify-after-installation",
+    "text": "npm run ai:doctor passes; warnings are explained. npm run check is green. npm run ai:verify passes. .agents/project/ describes the real repository without invented commands. .agents/.scaffold is removed. The final report contains Summary, Changed Files, Risks & Compatibility, Tests & Validation, and Human Review Focus. See docs/CHECKLIST.en.md for the full checklist."
   },
   {
     "title": "Quickstart for AI Agents",
-    "section": "Inputs the agent may ask for",
+    "section": "Common questions",
     "path": "QUICKSTART.md",
     "category": "start",
-    "anchor": "inputs-the-agent-may-ask-for",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.md#inputs-the-agent-may-ask-for",
-    "text": "Preset: frontend web, backend node, backend python, backend java, fullstack react node, and others. Profile: minimal ( recommended for small projects : 8 core shared skills, no agents/templates), standard (default: small to medium teams and multi module repos), or full (large/high risk: complete templates and contract sync scripts). Tools: any combination of claude, codex, cursor, copilot, codebuddy, trae, opencode, gemini, cline, windsurf, zed. High risk modules and real test commands that cannot be inferred from the repository."
+    "anchor": "common-questions",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.md#common-questions",
+    "text": "Should a small project use full? No. Start with minimal or standard and upgrade later if needed. The repository already has legacy rules? Ask the agent to run ai:import and review the result. Need more tool adapters? Pass a comma separated tools list or rerun npm run ai:setup adapters. How do I upgrade an existing project? Run init template.mjs upgrade yes setup; project facts, memory, changes, and custom settings are preserved. What if verification fails? Stop after two failures on the same issue and report the blocker plus the decision needed from a human."
   },
   {
     "title": "Quickstart for AI Agents",
-    "section": "Choosing a profile",
+    "section": "Next steps",
     "path": "QUICKSTART.md",
     "category": "start",
-    "anchor": "choosing-a-profile",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.md#choosing-a-profile",
-    "text": "Unsure or small project: start with profile=minimal; you can upgrade to another profile later. Need independent diff reviewer, dev orchestrate, or the standard templates: choose standard. Need ADR/glossary/verification/E2E templates and contract sync scripts: choose full."
-  },
-  {
-    "title": "Quickstart for AI Agents",
-    "section": "Success criteria",
-    "path": "QUICKSTART.md",
-    "category": "start",
-    "anchor": "success-criteria",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.md#success-criteria",
-    "text": "ai:doctor passes; warnings are explained. check is green. ai:verify passes. .agents/project/ describes the real repository. .agents/.scaffold is removed. The final report contains all five delivery sections."
-  },
-  {
-    "title": "Quickstart for AI Agents",
-    "section": "Related",
-    "path": "QUICKSTART.md",
-    "category": "start",
-    "anchor": "related",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.md#related",
-    "text": "AI SETUP.md — full prompt with guardrails and placeholders README.md — overview Architecture Tool matrix Playbook 中文快速开始"
+    "anchor": "next-steps",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.md#next-steps",
+    "text": "AI SETUP.md — full setup prompt docs/CHECKLIST.en.md — onboarding checklist docs/PLAYBOOK.en.md — six everyday scenarios examples/README.en.md — 30 second demo docs/ARCHITECTURE.en.md — architecture and design 中文快速开始"
   },
   {
     "title": "AI 快速开始",
@@ -505,57 +559,57 @@
   },
   {
     "title": "AI 快速开始",
-    "section": "直接复制这段提示词",
+    "section": "30 秒理解",
     "path": "QUICKSTART.zh-CN.md",
     "category": "start",
-    "anchor": "直接复制这段提示词",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.zh-CN.md#直接复制这段提示词",
-    "text": "读取 AI SETUP.zh CN.md，在当前仓库接入 agent harness。使用 preset 、profile 、tools 。执行一键安装、验证生成结果、填写四份项目事实文件、删除 .agents/.scaffold，并汇报结果。不要让我手动执行命令。"
+    "anchor": "30-秒理解",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.zh-CN.md#30-秒理解",
+    "text": "Agent Harness 是一套面向多技术栈仓库的 AI 工程底座： 根 AGENTS.md 保持精简，技术栈与领域能力按需加载； 一级平铺 .agents/skills/，兼容 13 个编码 Agent； 确定性 Hooks 与 ai:verify 拦截密钥、手改生成物、未豁免破坏性 DDL 与契约漂移； 仅依赖 Node 20+ 内置模块，零运行时依赖。"
   },
   {
     "title": "AI 快速开始",
-    "section": "AI 会做什么",
+    "section": "选择配置",
     "path": "QUICKSTART.zh-CN.md",
     "category": "start",
-    "anchor": "ai-会做什么",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.zh-CN.md#ai-会做什么",
-    "text": "1. 检查仓库并识别技术栈。 2. 确认 preset、profile、工具清单与可选增强包。 3. 从模板仓执行一键安装。 4. 运行 ai:doctor、check、ai:verify 并修复环境问题。 5. 填写 .agents/project/overview.md、conventions.md、testing env.md、task system.md。 6. 导入既有规则（如果存在）。 7. 删除 .agents/.scaffold，切换到硬门禁。 8. 输出 Summary / Changed Files / Risks / Tests / Human Review Focus。"
+    "anchor": "选择配置",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.zh-CN.md#选择配置",
+    "text": "配置 推荐选择 说明 : : : PROFILE 小项目或不确定时用 minimal；中小团队/多模块用 standard；大型/高风险用 full minimal 不含独立 agents 与 templates；full 追加完整模板与契约同步资产 TOOLS 默认 claude 可组合：claude、codex、cursor、copilot、codebuddy、trae、opencode、gemini、cline、windsurf、zed、dsh、antigravity PRESET 不确定时用 auto 常用值：frontend web、backend node、backend python、backend java、fullstack react node ENHANCEMENTS 默认空 按需启用 i18n、theme、seo、ai safety、multi project config PLUGINS 默认空 按需启用 jira、github issues"
   },
   {
     "title": "AI 快速开始",
-    "section": "AI 可能追问的信息",
+    "section": "直接复制提示词",
     "path": "QUICKSTART.zh-CN.md",
     "category": "start",
-    "anchor": "ai-可能追问的信息",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.zh-CN.md#ai-可能追问的信息",
-    "text": "Preset：frontend web、backend node、backend python、backend java、fullstack react node 等。 Profile：minimal（ 小项目推荐 ，8 个核心共享 Skill，不含 agents/templates）、standard（默认，中小团队与多模块）、full（大型/高风险，追加完整模板与契约同步脚本）。 Tools：claude、codex、cursor、copilot、codebuddy、trae、opencode、gemini、cline、windsurf、zed 的任意组合。 无法从仓库推断的高风险模块与真实测试命令。"
+    "anchor": "直接复制提示词",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.zh-CN.md#直接复制提示词",
+    "text": "需要完整输入参数、执行边界与失败处理时，使用 AI SETUP.zh CN.md。"
   },
   {
     "title": "AI 快速开始",
-    "section": "档位怎么选",
+    "section": "安装后验收",
     "path": "QUICKSTART.zh-CN.md",
     "category": "start",
-    "anchor": "档位怎么选",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.zh-CN.md#档位怎么选",
-    "text": "不确定或小型项目：优先 profile=minimal，后续升级可随时切换档位。 需要独立 diff reviewer、dev orchestrate、标准工程模板：选 standard。 需要 ADR/术语表/验证计划/E2E 模板与契约同步脚本：选 full。"
+    "anchor": "安装后验收",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.zh-CN.md#安装后验收",
+    "text": "npm run ai:doctor 通过，警告有明确解释。 npm run check 全绿。 npm run ai:verify 通过。 .agents/project/ 描述真实仓库，未编造命令。 .agents/.scaffold 已删除。 最终报告包含 Summary / Changed Files / Risks & Compatibility / Tests & Validation / Human Review Focus。 逐项检查见 docs/CHECKLIST.md。"
   },
   {
     "title": "AI 快速开始",
-    "section": "成功标准",
+    "section": "常见问题",
     "path": "QUICKSTART.zh-CN.md",
     "category": "start",
-    "anchor": "成功标准",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.zh-CN.md#成功标准",
-    "text": "ai:doctor 通过；警告有解释。 check 全绿。 ai:verify 通过。 .agents/project/ 描述真实仓库。 .agents/.scaffold 已删除。 最终报告包含完整五项。"
+    "anchor": "常见问题",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.zh-CN.md#常见问题",
+    "text": "小项目要不要装 full？ 不需要。先用 minimal 或 standard，需要时再升级。 仓库已有旧规则文件？ 让 Agent 运行 ai:import 并审阅导入结果。 需要多个工具入口？ 在 tools 中传入逗号分隔的工具清单，或后续重跑 npm run ai:setup adapters。 已有项目如何升级？ 使用 init template.mjs upgrade yes setup，保留项目事实、记忆、变更单与自定义配置。 验证失败怎么办？ 同一问题连续失败两次即停止，汇报阻塞原因与需要人工决策的事项。"
   },
   {
     "title": "AI 快速开始",
-    "section": "相关",
+    "section": "下一步",
     "path": "QUICKSTART.zh-CN.md",
     "category": "start",
-    "anchor": "相关",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.zh-CN.md#相关",
-    "text": "AI SETUP.zh CN.md — 带占位符和边界的完整提示词 README.zh CN.md — 项目概览 架构说明 工具矩阵 实战剧本 English quickstart"
+    "anchor": "下一步",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/QUICKSTART.zh-CN.md#下一步",
+    "text": "AI SETUP.zh CN.md — 完整安装提示词 docs/CHECKLIST.md — 接入检查清单 docs/PLAYBOOK.md — 6 个日常实战剧本 examples/README.md — 30 秒 Demo docs/ARCHITECTURE.md — 架构与设计原理 English quickstart"
   },
   {
     "title": "Agent Harness — Multi-Stack AI Engineering Harness",
@@ -582,7 +636,7 @@
     "category": "start",
     "anchor": "start-with-your-agent",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/README.md#start-with-your-agent",
-    "text": "Paste this into any supported coding agent (Claude Code, Codex, Cursor, Copilot, OpenCode, Gemini CLI, Cline, Windsurf, Zed, DeepSeek Harness, Antigravity, etc.): Read AI SETUP.md and set up agent harness in this repository. Use preset , profile , and tools . Run the one click setup, verify the generated project, fill the four project fact files, remove the scaffold marker, and report the result. Do not ask me to run commands. The agent will: 1. Detect or confirm the stack preset and tool list. 2. Run the one click setup and install the harness. 3. Run ai:doctor, check, and ai:verify, fixing environment issues. 4. Fill .agents/project/ by reading the repository. 5. Remove .agents/.scaffold to switch rules from warning mode to hard mode. 6. Report Summary, Changed Files, Risks, Tests, and Human Review Focus. The full, copy paste prompt with inputs and guardrails is in AI SETUP.md. A step by step agent walkthrough is in QUICKSTART.md."
+    "text": "Paste this into any supported coding agent (Claude Code, Codex, Cursor, GitHub Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline, Windsurf, Zed, DeepSeek Harness, or Antigravity): Read AI SETUP.md and set up agent harness in this repository. Use preset , profile , and tools . Run the one click setup, verify the generated project, fill the four project fact files, remove the scaffold marker, and report the result. Do not ask me to run commands. The agent will: 1. Detect or confirm the stack preset and tool list. 2. Run the one click setup and install the harness. 3. Run ai:doctor, check, and ai:verify, fixing environment issues. 4. Fill .agents/project/ by reading the repository. 5. Remove .agents/.scaffold to switch rules from warning mode to hard mode. 6. Report Summary, Changed Files, Risks, Tests, and Human Review Focus. The full, copy paste prompt with inputs and guardrails is in AI SETUP.md. A step by step agent walkthrough is in QUICKSTART.md."
   },
   {
     "title": "Agent Harness — Multi-Stack AI Engineering Harness",
@@ -609,7 +663,7 @@
     "category": "start",
     "anchor": "architecture",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/README.md#architecture",
-    "text": "Start with AI SETUP.md and QUICKSTART.md, then read Architecture, Tool matrix, and Playbook. The current plan and history index are in ROADMAP 2027Q1.md (Chinese). Operational guides: Onboarding checklist, Extending, Global reuse. Distribution kit: docs/LAUNCH.md — GitHub description/topics, social preview, and launch posts."
+    "text": "Start with AI SETUP.md and QUICKSTART.md, then read Architecture, Tool matrix, and Playbook. The current plan and history index are in ROADMAP 2027Q1.md (Chinese). Examples and starter: 30 second demo, Full Stack SaaS Starter. Operational guides: Onboarding checklist, Extending, Global reuse. Distribution kit: docs/LAUNCH.md — GitHub description/topics, social preview, and launch posts."
   },
   {
     "title": "Agent Harness — Multi-Stack AI Engineering Harness",
@@ -672,7 +726,7 @@
     "category": "start",
     "anchor": "交给-ai-完成",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/README.zh-CN.md#交给-ai-完成",
-    "text": "把下面这句发给 Claude Code / Codex / Cursor / Copilot / OpenCode / Gemini CLI / Cline： 读取 AI SETUP.zh CN.md，在当前仓库接入 agent harness。使用 preset 、profile 、tools 。执行一键安装、验证生成结果、填写四份项目事实文件、删除脚手架标记，并汇报结果。不要让我手动执行命令。 AI 会完成： 1. 识别或确认技术栈 preset 与工具清单。 2. 执行一键安装并派生各工具入口。 3. 运行 ai:doctor、check、ai:verify，修复环境问题。 4. 阅读仓库并填写 .agents/project/。 5. 删除 .agents/.scaffold，切换到硬门禁。 6. 输出 Summary / Changed Files / Risks / Tests / Human Review Focus。 完整提示词见 AI SETUP.zh CN.md，分步说明见 QUICKSTART.zh CN.md。"
+    "text": "把下面这句发给任意受支持的编码 Agent（Claude Code / Codex / Cursor / GitHub Copilot / CodeBuddy / Trae / OpenCode / Gemini CLI / Cline / Windsurf / Zed / DeepSeek Harness / Antigravity）： 读取 AI SETUP.zh CN.md，在当前仓库接入 agent harness。使用 preset 、profile 、tools 。执行一键安装、验证生成结果、填写四份项目事实文件、删除脚手架标记，并汇报结果。不要让我手动执行命令。 AI 会完成： 1. 识别或确认技术栈 preset 与工具清单。 2. 执行一键安装并派生各工具入口。 3. 运行 ai:doctor、check、ai:verify，修复环境问题。 4. 阅读仓库并填写 .agents/project/。 5. 删除 .agents/.scaffold，切换到硬门禁。 6. 输出 Summary / Changed Files / Risks / Tests / Human Review Focus。 完整提示词见 AI SETUP.zh CN.md，分步说明见 QUICKSTART.zh CN.md。"
   },
   {
     "title": "Agent Harness — Multi-Stack AI Engineering Harness",
@@ -717,7 +771,7 @@
     "category": "start",
     "anchor": "内置-flavor",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/README.zh-CN.md#内置-flavor",
-    "text": "Flavor 覆盖 : : react nextjs React 19 / Next.js 16 App Router、Vite SPA 边界、TanStack Query、Zustand、严格 TS vue admin Vue 3.5 / Naive UI 中后台、Pinia、Alova、Shadow DOM 可嵌入挂件 backend node Fastify 5 / NestJS、Drizzle / Prisma、BullMQ、Stripe Webhook 幂等 backend python FastAPI、Hybrid RAG、FastMCP、LangGraph HITL 与 Eval backend java Spring Boot 3 / WebFlux 企业后端 database PostgreSQL / MySQL / pgvector、Drizzle / Prisma 迁移、Redis Lua 与队列 fullstack 契约同步、双 Token 鉴权、SSE 流式 AI（AI SDK / LangGraph）、全栈测试 旧版 uni app、admin naive、vue base 及历史归档保留在 Git 标签 archive/v1 legacy，找回方式见 docs/MIGRATION 2026.md。"
+    "text": "Flavor 覆盖 : : react nextjs React 19 / Next.js 16 App Router、Vite SPA 边界、TanStack Query、Zustand、严格 TS vue admin Vue 3.5 / Naive UI 中后台、Pinia、Alova、Shadow DOM 可嵌入挂件 backend node Fastify 5 / NestJS、Drizzle / Prisma、BullMQ、Stripe Webhook 幂等 backend python FastAPI、Hybrid RAG、FastMCP、LangGraph HITL 与 Eval backend java Spring Boot 3 / WebFlux 企业后端 database PostgreSQL / MySQL / pgvector、Drizzle / Prisma 迁移、Redis Lua 与队列 fullstack 契约同步、双 Token 鉴权、SSE 流式 AI（AI SDK / LangGraph）、全栈测试"
   },
   {
     "title": "Agent Harness — Multi-Stack AI Engineering Harness",
@@ -744,7 +798,7 @@
     "category": "start",
     "anchor": "文档导航",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/README.zh-CN.md#文档导航",
-    "text": "QUICKSTART.zh CN.md — 快速接入与装配参数速查 docs/ARCHITECTURE.md — Harness 架构原理、AAIF 渐进披露与确定性 Hooks 闭环 docs/PLAYBOOK.md — 6 个端到端实战剧本（新功能 / BugFix / 高风险迁移 / 发版 / 无损升级 / 多 Agent 编排） docs/TOOL MATRIX.md — 13 个工具适配器与内置 Hooks 能力矩阵（自动生成） docs/CATALOG.md — 自动生成的 28 个 Skill 目录 docs/PAGES SETUP.md — site/ VitePress 双语文档站构建与托管指南 docs/ASSISTANT.md — AskSlot 文档站 AI 问答挂件与知识库增量同步指南 docs/ROADMAP 2027Q1.md — 当前状态、后续计划与历史归档入口 docs/GOOD FIRST ISSUES.md — 可认领的新手任务 docs/LAUNCH.zh CN.md — GitHub description/topics、社交预览图与中文发布帖 QUICKSTART.md / Architecture / Tool matrix / Playbook — 英文核心文档 docs/EXTENDING.md — 项目内无冲突定制（.agents/overrides/）与母仓 Flavor / Plugin 扩展指南 TEAM USAGE.md — 团队研发日常协作手册 docs/CHECKLIST.md — 接入检查与项目事实源清单 docs/MIGRATION 2026.md — 旧版模板升级与 archive/v1 legacy 归档找回指南 flavors/README.md — 7 个 Flavor 矩阵与组合配方 enhancements/README.md — 5 大可选增强包说明与启用条件 starters/fullstack saas/README.md — 可选 Monorepo Starter 蓝图 CONTRIBUTING.md / SECURITY.md / CHANGELOG.md"
+    "text": "AI SETUP.zh CN.md — 交给 AI 的完整安装提示词与验收标准 QUICKSTART.zh CN.md — 快速接入与装配参数速查 docs/ARCHITECTURE.md — Harness 架构原理、AAIF 渐进披露与确定性 Hooks 闭环 docs/PLAYBOOK.md — 6 个端到端实战剧本（新功能 / BugFix / 重构 / 高风险迁移 / 发版复盘 / 多 Agent 编排） docs/TOOL MATRIX.md — 13 个工具适配器与内置 Hooks 能力矩阵（自动生成） docs/CATALOG.md — 自动生成的 28 个 Skill 目录 examples/README.md — 30 秒 Demo 与多场景示例 docs/ROADMAP 2027Q1.md — 当前状态、后续计划与历史归档入口 docs/GOOD FIRST ISSUES.md — 可认领的新手任务 docs/LAUNCH.zh CN.md — GitHub description/topics、社交预览图与中文发布帖 QUICKSTART.md / Architecture / Tool matrix / Playbook — 英文核心文档 docs/EXTENDING.md — 项目内无冲突定制（.agents/overrides/）与母仓 Flavor / Plugin 扩展指南 TEAM USAGE.md — 团队研发日常协作手册 docs/CHECKLIST.md — 接入检查与项目事实源清单 flavors/README.md — 7 个 Flavor 矩阵与组合配方 enhancements/README.md — 5 大可选增强包说明与启用条件 starters/fullstack saas/README.md — 可选 Monorepo Starter 蓝图 CONTRIBUTING.md / SECURITY.md / CHANGELOG.md"
   },
   {
     "title": "Agent Harness — Multi-Stack AI Engineering Harness",
@@ -1014,7 +1068,7 @@
     "category": "concepts",
     "anchor": "四单源多端派生与无损升级机制",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ARCHITECTURE.md#四单源多端派生与无损升级机制",
-    "text": "1. 单源多端（ADAPTER REGISTRY） .agents/ 是唯一可编辑事实源。 setup adapters.mjs 按 .agents/stack profile.json 中的 tools 按需派生入口： claude / codebuddy / trae：增量同步一级 Skills 与 Subagents，自动清理已移除的旧技能； codex：原生直读 AGENTS.md + .agents/skills/，并由 .agents/agents/ .md 确定性派生 .codex/agents/ .toml（带 sandbox mode 权限与托管标记，不覆盖手写代理）； cursor：生成薄路由入口 .cursor/rules/ai harness.mdc（alwaysApply: true），并镜像 .cursor/skills/ 与 .cursor/agents/； copilot：生成带托管标记的 .github/copilot instructions.md，并镜像 .github/skills/ 与 .github/agents/（存在手写入口时仅跳过入口覆盖）。 opencode / gemini / cline / windsurf：原生读取 AGENTS.md，分别镜像 .opencode/skills + .opencode/agents、.gemini/skills、.cline/skills、.windsurf/skills； zed / dsh / antigravity：原生读取 AGENTS.md 与 .agents/skills/，无需复制（dsh 与 antigravity 运行时子代理直接复用 .agents/agents/ .md）。 2. 无损升级（.template manifest.json） 每次初始化或升级都会记录托管文件的 SHA 256 指纹。 再次运行 upgrade 时： 永不覆盖 项目自有资产：.agents/project/、.agents/memory/、.agents/changes/、.agents/overrides/； 保护你的自定义 ：若你修改过某个托管 Skill，升级不会覆盖，而是生成 .template new 供人工合并（更推荐把项目专属条款放进 .agents/overrides/ .md 实现零冲突）； 自动清理废弃托管文件 ：基于旧 manifest 与新 manifest 差集，自动移除上游已删除且本地未修改的孤儿托管文件（若本地已改过则安全保留并提示）； 无损合并 .claude/settings.json ：保留你原有的 model、permissions 与自定义 Hook，不重复追加； 平滑去旧 ：从旧版四层架构升级时加 prune legacy，"
+    "text": "1. 单源多端（ADAPTER REGISTRY） .agents/ 是唯一可编辑事实源。 setup adapters.mjs 按 .agents/stack profile.json 中的 tools 按需派生入口： claude / codebuddy / trae：增量同步一级 Skills 与 Subagents，自动清理已移除的旧技能； codex：原生直读 AGENTS.md + .agents/skills/，并由 .agents/agents/ .md 确定性派生 .codex/agents/ .toml（带 sandbox mode 权限与托管标记，不覆盖手写代理）； cursor：生成薄路由入口 .cursor/rules/ai harness.mdc（alwaysApply: true），并镜像 .cursor/skills/ 与 .cursor/agents/； copilot：生成带托管标记的 .github/copilot instructions.md，并镜像 .github/skills/ 与 .github/agents/（存在手写入口时仅跳过入口覆盖）。 opencode / gemini / cline / windsurf：原生读取 AGENTS.md，分别镜像 .opencode/skills + .opencode/agents、.gemini/skills、.cline/skills、.windsurf/skills； zed / dsh / antigravity：原生读取 AGENTS.md 与 .agents/skills/，无需复制（dsh 与 antigravity 运行时子代理直接复用 .agents/agents/ .md）。 2. 无损升级（.template manifest.json） 每次初始化或升级都会记录托管文件的 SHA 256 指纹。 再次运行 upgrade 时： 永不覆盖 项目自有资产：.agents/project/、.agents/memory/、.agents/changes/、.agents/overrides/； 保护你的自定义 ：若你修改过某个托管 Skill，升级不会覆盖，而是生成 .template new 供人工合并（更推荐把项目专属条款放进 .agents/overrides/ .md 实现零冲突）； 自动清理废弃托管文件 ：基于旧 manifest 与新 manifest 差集，自动移除上游已删除且本地未修改的孤儿托管文件（若本地已改过则安全保留并提示）； 无损合并 .claude/settings.json ：保留你原有的 model、permissions 与自定义 Hook，不重复追加； 3. 装配档位（最小够用） profile 控制复制到目标仓库"
   },
   {
     "title": "架构与设计原理（Harness Architecture）",
@@ -1023,34 +1077,7 @@
     "category": "concepts",
     "anchor": "五相关延伸阅读",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ARCHITECTURE.md#五相关延伸阅读",
-    "text": "QUICKSTART.md — 3 步快速接入与常用参数速查 PLAYBOOK.md — 5 个日常高频端到端实战剧本 EXTENDING.md — 在项目内定制私有 Skill 或向母仓贡献新 Flavor / Plugin TOOL MATRIX.md — 各工具入口、Skills 落点与硬门禁能力矩阵"
-  },
-  {
-    "title": "可选：AskSlot 文档站 AI 问答与知识库同步",
-    "section": "Overview",
-    "path": "docs/ASSISTANT.md",
-    "category": "operations",
-    "anchor": "",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ASSISTANT.md",
-    "text": "site/ VitePress 文档站默认不硬编码任何线上部署地址或密钥；按需通过构建期环境变量挂载 AskSlot 浮窗，并由脚本将本仓 Markdown 文档与 28 个 Skill 增量同步至 AskSlot 知识库。"
-  },
-  {
-    "title": "可选：AskSlot 文档站 AI 问答与知识库同步",
-    "section": "1. 构建期启用文档站挂件",
-    "path": "docs/ASSISTANT.md",
-    "category": "operations",
-    "anchor": "1-构建期启用文档站挂件",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ASSISTANT.md#1-构建期启用文档站挂件",
-    "text": "在 site/ 构建时注入以下环境变量（留空则静默不加载外部脚本）： VITE ASKSLOT WIDGET KEY 仅使用公开 Widget Key，禁止填入管理员密钥或私有 Token。 AskSlot ai template docs 应用需将 https://harness.owenyuan.dev 加入 allowedOrigins，并开启 uiConfig.showSources = true 使引用角标直达站内 heading 锚点。"
-  },
-  {
-    "title": "可选：AskSlot 文档站 AI 问答与知识库同步",
-    "section": "2. 生成文档知识库清单并增量同步至 AskSlot",
-    "path": "docs/ASSISTANT.md",
-    "category": "operations",
-    "anchor": "2-生成文档知识库清单并增量同步至-askslot",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ASSISTANT.md#2-生成文档知识库清单并增量同步至-askslot",
-    "text": ""
+    "text": "QUICKSTART.md — AI first 快速接入与常用参数速查 PLAYBOOK.md — 6 个日常高频端到端实战剧本 EXTENDING.md — 在项目内定制私有 Skill 或向母仓贡献新 Flavor / Plugin TOOL MATRIX.md — 各工具入口、Skills 落点与硬门禁能力矩阵"
   },
   {
     "title": "Skill Catalog",
@@ -1167,43 +1194,52 @@
     "category": "operations",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.en.md",
-    "text": "Run this after generating a project, then delete .agents/.scaffold."
+    "text": "After generating a project, run the minimum checklist first; expand the four sections below when you need a full audit."
   },
   {
     "title": "Onboarding Checklist",
-    "section": "1. Fill the four project fact files",
+    "section": "Minimum checklist",
     "path": "docs/CHECKLIST.en.md",
     "category": "operations",
-    "anchor": "1-fill-the-four-project-fact-files",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.en.md#1-fill-the-four-project-fact-files",
-    "text": "[ ] .agents/project/overview.md — positioning, layout, core flows, high risk modules. [ ] .agents/project/conventions.md — real build/lint/type check/test commands, generated files, coding conventions. [ ] .agents/project/testing env.md — local ports, test accounts, env vars, browser QA entry. [ ] .agents/project/task system.md — task provider and status mapping (default none). [ ] .agents/project/agent routing.md — optional multi agent role routing and backend mapping (skipped in minimal profile; fill when using cross model blind review or Orca / headless CLI orchestration). With profile=full, run npm run scan:project (or ai harness scan) to draft the structure and scripts."
+    "anchor": "minimum-checklist",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.en.md#minimum-checklist",
+    "text": "[ ] .agents/project/ describes the real repository without invented commands or paths. [ ] .agents/stack profile.json matches the actual profile, tools, flavors, plugins, and enhancements. [ ] Hooks and adapter checks pass for the enabled tools. [ ] npm run check and npm run ai:verify pass. [ ] .agents/.scaffold is removed. [ ] Run one dev development or dev review task and confirm it returns the five part delivery summary."
   },
   {
     "title": "Onboarding Checklist",
-    "section": "2. Confirm stack and tool profile",
+    "section": "1. Fill the project facts (`.agents/project/`)",
     "path": "docs/CHECKLIST.en.md",
     "category": "operations",
-    "anchor": "2-confirm-stack-and-tool-profile",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.en.md#2-confirm-stack-and-tool-profile",
-    "text": "[ ] .agents/stack skills.md lists the exact .agents/skills/ /SKILL.md paths for installed flavors, with no placeholders. [ ] .agents/stack profile.json matches the actual profile, tools, flavors, plugins, and enhancements. [ ] For pnpm runtime projects, ai harness context confirms skill/agent descriptions, active changes, and MCP exposure are within budget; self contained projects can review .agents/skills count and description length manually. [ ] If multi project config is enabled, choose the env matrix or config/projects/ / layout and document project names, domains, and build commands."
+    "anchor": "1-fill-the-project-facts-agentsproject",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.en.md#1-fill-the-project-facts-agentsproject",
+    "text": "[ ] overview.md — positioning, layout, core flows, and high risk modules (required) [ ] conventions.md — real build/lint/type check/test commands, generated files, and coding conventions (required) [ ] testing env.md — local ports, test accounts, env vars, and browser QA entry (recommended; optional in minimal) [ ] task system.md — task provider and status mapping (default none; fill after installing a plugin) [ ] agent routing.md — multi agent role routing and backend mapping (optional; fill for cross model review or parallel orchestration) With profile=full, run npm run scan:project (or ai harness scan) to draft the structure and scripts, then review the result manually."
   },
   {
     "title": "Onboarding Checklist",
-    "section": "3. Confirm hard gates",
+    "section": "2. Confirm stack and assembly",
     "path": "docs/CHECKLIST.en.md",
     "category": "operations",
-    "anchor": "3-confirm-hard-gates",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.en.md#3-confirm-hard-gates",
-    "text": "[ ] .claude/settings.json contains the four hooks: PreToolUse → pre tool guard.mjs, UserPromptSubmit → scan sensitive.mjs, PostToolUse → post edit check.mjs, Stop → stop validate.mjs (and .codex/hooks.json has the 3 stage hooks when tools=codex is enabled). [ ] If git hooks was used, run git config core.hooksPath .githooks. [ ] If contract sync is enabled, configure scripts/contract sync.manifest.json and run npm run check:contract:sync."
+    "anchor": "2-confirm-stack-and-assembly",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.en.md#2-confirm-stack-and-assembly",
+    "text": "[ ] .agents/stack skills.md lists exact .agents/skills/ /SKILL.md paths for the installed flavors, with no placeholders. [ ] .agents/stack profile.json matches the actual profile, tools, flavors, plugins, and enhancements. [ ] For pnpm runtime projects, ai harness context confirms skill/agent descriptions, active changes, and MCP exposure are within budget; self contained projects can review .agents/skills count and description length manually. [ ] If multi project config is enabled, choose the env matrix or config/projects/ / layout and document project domains and build commands."
   },
   {
     "title": "Onboarding Checklist",
-    "section": "4. Derive tools and switch to hard mode",
+    "section": "3. Confirm hard gates and tool entries",
     "path": "docs/CHECKLIST.en.md",
     "category": "operations",
-    "anchor": "4-derive-tools-and-switch-to-hard-mode",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.en.md#4-derive-tools-and-switch-to-hard-mode",
-    "text": "[ ] Delete .agents/.scaffold; check:rules then switches from warning mode to hard mode. [ ] Run npm run check again and confirm it is green. [ ] Run one dev development or dev review task and confirm the agent reads AGENTS.md and .agents/project/ and returns the five part delivery summary."
+    "anchor": "3-confirm-hard-gates-and-tool-entries",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.en.md#3-confirm-hard-gates-and-tool-entries",
+    "text": "[ ] .claude/settings.json contains the four hooks: PreToolUse → pre tool guard.mjs, UserPromptSubmit → scan sensitive.mjs, PostToolUse → post edit check.mjs, Stop → stop validate.mjs. [ ] When Codex is enabled ( tools=codex), verify the three stage hooks in .codex/hooks.json. [ ] If git hooks was used, run git config core.hooksPath .githooks. [ ] If contract sync is enabled, configure scripts/contract sync.manifest.json and run npm run check:contract:sync. [ ] Run npm run ai:setup adapters to derive or refresh local tool entries from stack profile.json."
+  },
+  {
+    "title": "Onboarding Checklist",
+    "section": "4. Switch to hard mode and run the first task",
+    "path": "docs/CHECKLIST.en.md",
+    "category": "operations",
+    "anchor": "4-switch-to-hard-mode-and-run-the-first-task",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.en.md#4-switch-to-hard-mode-and-run-the-first-task",
+    "text": "[ ] Delete .agents/.scaffold; npm run check:rules then switches from warning mode to hard mode. [ ] Run npm run check again and confirm it is green. [ ] Run one dev development or dev review task and confirm the agent reads AGENTS.md and .agents/project/ and returns the five part delivery summary (Summary / Changed Files / Risks & Compatibility / Tests & Validation / Human Review Focus)."
   },
   {
     "title": "Onboarding Checklist",
@@ -1212,7 +1248,7 @@
     "category": "operations",
     "anchor": "related",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.en.md#related",
-    "text": "Quickstart Architecture 中文清单"
+    "text": "QUICKSTART.md — quickstart AI SETUP.md — full setup prompt PLAYBOOK.en.md — six everyday scenarios TOOL MATRIX.en.md — tool capability matrix EXTENDING.en.md — project customization and extensions"
   },
   {
     "title": "接入检查清单（CHECKLIST）",
@@ -1221,52 +1257,61 @@
     "category": "operations",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.md",
-    "text": "初始化目标仓库后，按本清单依次完成项目事实填写、门禁启用与自检验证。"
+    "text": "初始化目标仓库后，先按“最小可用清单”快速验收；需要完整核对时，再按四阶段逐项展开。"
   },
   {
     "title": "接入检查清单（CHECKLIST）",
-    "section": "一、填写 4 份核心项目事实（`.agents/project/`）",
+    "section": "最小可用清单",
     "path": "docs/CHECKLIST.md",
     "category": "operations",
-    "anchor": "一填写-4-份核心项目事实（agentsproject）",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.md#一填写-4-份核心项目事实（agentsproject）",
-    "text": "初始化写入的 .agents/project/ 是精简骨架，决定了 AI 是否真正理解你的仓库边界、命令与高风险链路： [ ] .agents/project/overview.md — 项目定位、目录布局、核心业务链路与高风险模块（★★★ 必填） [ ] .agents/project/conventions.md — 构建 / Lint / 类型检查 / 测试真实命令、生成物禁手改清单、核心编码约定（★★★ 必填） [ ] .agents/project/testing env.md — 本地启动端口、测试账号、关键环境变量与浏览器验收入口（★★ 推荐，minimal 档可跳过） [ ] .agents/project/task system.md — 任务系统 Provider 与状态映射（默认 provider: none；安装 plugin=jira 或 plugin=github issues 后按实际填写） [ ] .agents/project/agent routing.md — 多 Agent 路由与编排后端映射（★ 可选，minimal 档跳过；需要跨模型盲审或 Orca / CLI 编排时填写） 若使用了 profile=full，可先运行 npm run scan:project（或 ai harness scan）自动扫描目录结构与脚本清单辅助填写。"
+    "anchor": "最小可用清单",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.md#最小可用清单",
+    "text": "[ ] .agents/project/ 已按真实仓库填写，未编造命令或路径。 [ ] .agents/stack profile.json 与实际的 profile、tools、flavors、plugins 一致。 [ ] 已启用工具的 Hooks 与 Adapter 校验通过。 [ ] npm run check 与 npm run ai:verify 通过。 [ ] .agents/.scaffold 已删除。 [ ] 试跑一次 dev development 或 dev review，输出完整交付五项。"
   },
   {
     "title": "接入检查清单（CHECKLIST）",
-    "section": "二、确认已装技术栈与动态路由",
+    "section": "1. 填写项目事实（`.agents/project/`）",
     "path": "docs/CHECKLIST.md",
     "category": "operations",
-    "anchor": "二确认已装技术栈与动态路由",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.md#二确认已装技术栈与动态路由",
-    "text": "[ ] 检查 .agents/stack skills.md，确认所选 Flavors 对应的 .agents/skills/ /SKILL.md 路径齐全且无占位符残留。 [ ] 检查 .agents/stack profile.json 中的 profile、tools、flavors、plugins 与实际项目一致。 [ ] 已接入 pnpm 运行时的项目运行 ai harness context，确认 Skill/Agent 描述、活跃 changes 与 MCP 暴露面在预算内；自包含脚本模式人工核对 .agents/skills 数量与 description 长度。 [ ] 若安装了可选增强包 multi project config（多品牌/多租户构建期配置）： [ ] 选定实施模式（env 双维度矩阵 或 config/projects/ / 目录化） [ ] 登记 及每项目域名 / 构建命令矩阵到 .agents/project/conventions.md"
+    "anchor": "1-填写项目事实（agentsproject）",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.md#1-填写项目事实（agentsproject）",
+    "text": "[ ] overview.md — 项目定位、目录布局、核心业务链路与高风险模块（必填） [ ] conventions.md — 构建 / Lint / 类型检查 / 测试真实命令、生成物禁手改清单、核心编码约定（必填） [ ] testing env.md — 本地启动端口、测试账号、关键环境变量与浏览器验收入口（推荐；minimal 可跳过） [ ] task system.md — 任务系统 Provider 与状态映射（默认 provider: none；安装插件后按实际填写） [ ] agent routing.md — 多 Agent 路由与编排后端映射（可选；需要跨模型盲审或并行编排时填写） 若使用 profile=full，可先运行 npm run scan:project（或 ai harness scan）辅助扫描目录结构与脚本清单，再人工核对。"
   },
   {
     "title": "接入检查清单（CHECKLIST）",
-    "section": "三、确认确定性硬门禁已生效",
+    "section": "2. 确认技术栈与装配",
     "path": "docs/CHECKLIST.md",
     "category": "operations",
-    "anchor": "三确认确定性硬门禁已生效",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.md#三确认确定性硬门禁已生效",
-    "text": "[ ] 检查 .claude/settings.json 已无损接入 4 条 Hooks（PreToolUse → pre tool guard.mjs、UserPromptSubmit → scan sensitive.mjs、PostToolUse → post edit check.mjs、Stop → stop validate.mjs）；若启用了 Codex（ tools=codex），同时检查 .codex/hooks.json 的 3 阶段内置 Hooks。 [ ] 若使用 Git 提交前拦截（初始化传 git hooks），执行： [ ] 若启用前后端契约同步，按项目实际配置 scripts/contract sync.manifest.json 并运行 npm run check:contract:sync。"
+    "anchor": "2-确认技术栈与装配",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.md#2-确认技术栈与装配",
+    "text": "[ ] .agents/stack skills.md 列出所选 Flavors 对应的 .agents/skills/ /SKILL.md 精确路径，无占位符残留。 [ ] .agents/stack profile.json 中的 profile、tools、flavors、plugins、enhancements 与实际项目一致。 [ ] 已接入 pnpm 运行时的项目运行 ai harness context，确认 Skill / Agent 描述、活跃 changes 与 MCP 暴露面在预算内；自包含脚本模式人工核对 .agents/skills 数量与 description 长度。 [ ] 若启用 multi project config：选定 env 双维度矩阵或 config/projects/ / 目录化模式，并登记项目域名与构建命令。"
   },
   {
     "title": "接入检查清单（CHECKLIST）",
-    "section": "四、派生工具入口与转硬门禁",
+    "section": "3. 确认硬门禁与工具入口",
     "path": "docs/CHECKLIST.md",
     "category": "operations",
-    "anchor": "四派生工具入口与转硬门禁",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.md#四派生工具入口与转硬门禁",
-    "text": "[ ] 删除 .agents/.scaffold（删除后 npm run check:rules 从脚手架 warning 模式转为硬门禁）。 [ ] 再次运行 npm run check，确认全绿。 [ ] 试跑一次 dev development 或 dev review，确认 AI 能正确读取 AGENTS.md 与 .agents/project/，且输出完整交付五项（Summary / Changed Files / Risks & Compatibility / Tests & Validation / Human Review Focus）。"
+    "anchor": "3-确认硬门禁与工具入口",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.md#3-确认硬门禁与工具入口",
+    "text": "[ ] .claude/settings.json 已无损接入 4 条 Hooks：PreToolUse → pre tool guard.mjs、UserPromptSubmit → scan sensitive.mjs、PostToolUse → post edit check.mjs、Stop → stop validate.mjs。 [ ] 若启用 Codex（ tools=codex），检查 .codex/hooks.json 的 3 阶段 Hooks。 [ ] 若使用 Git 提交前拦截（初始化传 git hooks），执行 git config core.hooksPath .githooks。 [ ] 若启用契约同步，配置 scripts/contract sync.manifest.json 并运行 npm run check:contract:sync。 [ ] 运行 npm run ai:setup adapters，按 stack profile.json 派生或刷新本地工具入口。"
   },
   {
     "title": "接入检查清单（CHECKLIST）",
-    "section": "附：历史归档技术栈说明",
+    "section": "4. 转硬门禁与首次任务",
     "path": "docs/CHECKLIST.md",
     "category": "operations",
-    "anchor": "附历史归档技术栈说明",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.md#附历史归档技术栈说明",
-    "text": "旧版 uni app、admin naive、vue base 等归档栈保存在母仓 Git 标签 archive/v1 legacy，找回步骤见 MIGRATION 2026.md。"
+    "anchor": "4-转硬门禁与首次任务",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.md#4-转硬门禁与首次任务",
+    "text": "[ ] 删除 .agents/.scaffold；npm run check:rules 从脚手架 warning 模式转为硬门禁。 [ ] 再次运行 npm run check，确认全绿。 [ ] 试跑一次 dev development 或 dev review，确认 AI 读取 AGENTS.md 与 .agents/project/，并输出完整交付五项（Summary / Changed Files / Risks & Compatibility / Tests & Validation / Human Review Focus）。"
+  },
+  {
+    "title": "接入检查清单（CHECKLIST）",
+    "section": "相关",
+    "path": "docs/CHECKLIST.md",
+    "category": "operations",
+    "anchor": "相关",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/CHECKLIST.md#相关",
+    "text": "QUICKSTART.zh CN.md — 快速开始 AI SETUP.zh CN.md — 完整安装提示词 PLAYBOOK.md — 6 个日常实战剧本 TOOL MATRIX.md — 工具能力矩阵 EXTENDING.md — 项目内定制与扩展"
   },
   {
     "title": "Extending agent-harness",
@@ -1563,7 +1608,7 @@
     "category": "operations",
     "anchor": "相关文档",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/EXTERNAL-SKILLS.md#相关文档",
-    "text": "项目内定制与母仓扩展：EXTENDING.md 旧版升级与归档找回：MIGRATION 2026.md 3 步快速接入：../QUICKSTART.md"
+    "text": "项目内定制与母仓扩展：EXTENDING.md AI first 快速接入：../QUICKSTART.md"
   },
   {
     "title": "Good First Issues",
@@ -1593,112 +1638,13 @@
     "text": "Generated project changes should also run the smoke command for the affected preset and tools."
   },
   {
-    "title": "Harness 重构分析与方案（B / C 路线）",
-    "section": "Overview",
-    "path": "docs/HARNESS-REFACTOR-PROPOSAL.md",
-    "category": "operations",
-    "anchor": "",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/HARNESS-REFACTOR-PROPOSAL.md",
-    "text": "日期：2026 12 31 状态：执行中（阶段 1 5 已落地：ai profiles 合仓、profiles/context/materialize/ai harness CLI、Flavor 合并、larvacean/askslot/MonoOps 迁移、MCP core/packs 分级） 关联：ROADMAP 2027Q1.md"
-  },
-  {
-    "title": "Harness 重构分析与方案（B / C 路线）",
-    "section": "1. 摘要",
-    "path": "docs/HARNESS-REFACTOR-PROPOSAL.md",
-    "category": "operations",
-    "anchor": "1-摘要",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/HARNESS-REFACTOR-PROPOSAL.md#1-摘要",
-    "text": "当前 Harness 的问题不是单个 SKILL.md 太长，而是 常驻暴露面与工程重复面偏大 ： 原先 6 个全局 MCP Server 会向每个会话注入工具定义，通常远大于 Skill 描述的开销；现已降为全局 core 3 个 + 项目按需 packs； 单个标准项目装载 28–33 个 Skill、8 个 Agent，Skill 描述约 1.3–1.5k tokens； 每个项目重复复制 26 个通用脚本（约 144–173KB）与完整的 .claude/skills 镜像； 全局 AGENTS.md 与项目 AGENTS.md 存在规则重复； 历史 changes / memory 资产缺少归档边界，部分项目已经明显膨胀。 建议路线：B+（三平面重构为主体，按 C ready 边界设计）。 先解决全局/项目分层、Skill 精简、MCP 分级和通用运行时复用；当资产稳定后，再把同一套边界包装成固定版本包或插件，进入 C 路线，而不是现在直接跳到纯包/插件分发。"
-  },
-  {
-    "title": "Harness 重构分析与方案（B / C 路线）",
-    "section": "2. 上一轮分析存档",
-    "path": "docs/HARNESS-REFACTOR-PROPOSAL.md",
-    "category": "operations",
-    "anchor": "2-上一轮分析存档",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/HARNESS-REFACTOR-PROPOSAL.md#2-上一轮分析存档",
-    "text": "2.1 当前装配量化（基于三个实际项目） 三个项目均使用 standard 档位，覆盖 pnpm 全栈 Monorepo 与 Vue + Python + Java 混合仓： 项目类型 Skill 数 Agent 通用脚本复制 项目脚本 .agents/changes Memory : : : : : : : 项目 A：全栈 Monorepo 32 8 26 个 / ~168KB 42 80 文件 / 4.5k 行 28 文件 / 602 行 项目 B：全栈 Monorepo 33 8 26 个 / ~173KB 39 219 文件 / 32k 行 23 文件 / 508 行 项目 C：Vue + Python + Java 28 8 28 个 / ~144KB 12 39 文件 / 1.6k 行 6 文件 / 172 行 补充观察： 项目 B 存在项目自定义 Skill admin ui polish，与通用设计/后台 Skill 有职责重叠。 项目 C 仍有 4 个母仓专用生成脚本，且缺少新版的 admin console craft，说明生成项目需要统一的 prune/doctor 清理能力。 项目 A 同时存在 .spec workflow/ 与 .agents/changes/，属于双 Spec 事实源。 三个项目的 .claude/skills 都是 .agents/skills 的全量副本，磁盘占用约 350–420KB/仓。 2.2 当前母仓量化 母仓原有 38 个一级 Skill（Flavor 合并前：shared 17、flavor 15、enhancement 4、plugin 2）；Flavor 合并后为 31 个（flavor 8）。 合并前 38 个 SKILL.md 正文规模可控（标准项目 28 个正文合计约 1256 行，全仓 references 合计约 857 行）， 正文不是主要矛盾 。 标准项目 Skill 描述总字符约 4.1–4.8k（约 1.3–1.5k tokens）；Agent 描述约 1.7k 字符。 通用运行时脚本约 26 个文件；合并前 MINIMAL SKILLS 包含 8 个 shared Skill，叠加 Flavor 后 minimal 为 19 个 Skill；Flavor 合并后 minimal 为 13 个 Skill。 2.3 外部资料共识 来源 结论 对本项目的启示 : : : Vercel: AGENTS.md outperforms skills 8KB 压缩文档索引放 AGENTS.md 达 100%；Skill 默认 53%，显式触发后 79% 框架/API 的静态知识做短索引与按需检索；Skill 专注垂直工作流 HumanLayer: Writing a good CLAU"
-  },
-  {
-    "title": "Harness 重构分析与方案（B / C 路线）",
-    "section": "3. 路线选择：B 还是 C",
-    "path": "docs/HARNESS-REFACTOR-PROPOSAL.md",
-    "category": "operations",
-    "anchor": "3-路线选择b-还是-c",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/HARNESS-REFACTOR-PROPOSAL.md#3-路线选择b-还是-c",
-    "text": "路线 内容 优点 代价 适用条件 : : : : : B 三平面重构 ai profiles / Harness Library / Project 三层边界；项目按 bundle 物化 Skill；通用运行时 bundle 化 直接解决重复、上下文膨胀与升级漂移；风险可控 需要设计 profile/bundle 与一次项目迁移 当前阶段最匹配 C 包/插件分发 将 Harness 作为固定版本包或 Claude/Codex 插件分发，配合 skills lock/audit 多机器、多团队分发最佳；版本可锁 需要打包发布、跨工具插件适配、离线/CI 与供应链治理 多机/团队分发成为主诉求后 推荐结论：B 为主体，C 作为后续分发层。 具体做法： 1. 先用 B 完成边界、预算、Skill 合并和运行时复用； 2. 从第一天按 C ready 设计接口：ai harness CLI / runtime 包边界、harness.lock.json 版本锁定、Skill/Agent/MCP bundle 声明、外部 Skill 审计； 3. B 稳定后，再用 C 把同一套 runtime/packs 发布为 npm 包或插件，不需要再拆架构。 只有当“跨机器一键安装、自动跟随版本、由 Marketplace/Plugin 分发”成为首要目标时，才建议跳过 B 直接做 C；当前以三个业务仓为主要服务对象，B 的收益更确定。"
-  },
-  {
-    "title": "Harness 重构分析与方案（B / C 路线）",
-    "section": "4. 目标架构：单仓 + 三平面",
-    "path": "docs/HARNESS-REFACTOR-PROPOSAL.md",
-    "category": "operations",
-    "anchor": "4-目标架构单仓-+-三平面",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/HARNESS-REFACTOR-PROPOSAL.md#4-目标架构单仓-+-三平面",
-    "text": "4.1 仓库与部署边界 将现有机器配置副本收口到本仓根目录 ai profiles/，与 shared/、flavors/、profiles/ 同仓维护； ~/.config/ai profiles/ 仍作为部署后的运行态目录，由仓库中的部署命令生成/更新； 外部文档仓只保留指向本仓的说明，不再保存第二份可编辑副本； ai profiles/ 保持 Python 标准库独立可运行，不与 Node 运行时强耦合；共享 JSON Schema，由 CI 双端契约测试保证一致。 4.2 三平面职责 平面 位置 负责 不负责 : : : : Machine Plane ai profiles/ → ~/.config/ai profiles/ providers、keys、MCP registry、全局 AGENTS、全局 Skill 清单与审计、四端同步/备份 项目事实、项目脚本、项目变更单 Harness Library shared/、flavors/、profiles/、runtime/、scripts/ 可复用 Skill/Agent/模板、bundle 定义、通用 Hooks/Adapters/校验器、生成与迁移工具 业务逻辑、项目专有检查 Project Plane 各业务仓 AGENTS.md + .agents/ + 项目 scripts/ 项目事实、选中 Skill/overrides、项目脚本、活跃 changes、项目记忆、版本锁 通用运行时脚本副本、全局 provider/MCP 配置 4.3 建议仓库布局"
-  },
-  {
-    "title": "Harness 重构分析与方案（B / C 路线）",
-    "section": "5. 上下文与 Skill 预算",
-    "path": "docs/HARNESS-REFACTOR-PROPOSAL.md",
-    "category": "operations",
-    "anchor": "5-上下文与-skill-预算",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/HARNESS-REFACTOR-PROPOSAL.md#5-上下文与-skill-预算",
-    "text": "维度 当前 建议目标 : : : 全局直接安装 Skill 0 保持 0–4 个，仅放跨项目稳定且不需项目覆盖的工具型 Skill 单项目 Skill 总数 28–33 minimal 8–14 / standard 12–18 / full 16–22 单项目 Agent 数 8 minimal 0 / standard 4 / full 8 全局 MCP Server 6（已降为 core 3） core 2–3 个；项目按需追加 1–2 个 全局 + 项目 AGENTS.md 61 + 48–51 行 全局 ≤35 行，项目 ≤40–50 行，去重 Skill 描述总字符 4.1–4.8k ≤2.5–3k（约 ≤1k tokens） 通用运行时脚本 26–28 个 / 144–173KB 1–3 个 bundle 或 1 个固定版本包 活跃 Changes 4–14 个 ≤2–3 个；历史归档压缩 Memory 23–28 个文件 MEMORY.md 索引 ≤100 行 + 按需主题文件 这些预算应落实为 ai harness doctor context 与 check:skills 的可选检查项，超限时输出 warning，必要时可 fail。"
-  },
-  {
-    "title": "Harness 重构分析与方案（B / C 路线）",
-    "section": "6. 精简方案",
-    "path": "docs/HARNESS-REFACTOR-PROPOSAL.md",
-    "category": "operations",
-    "anchor": "6-精简方案",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/HARNESS-REFACTOR-PROPOSAL.md#6-精简方案",
-    "text": "6.1 合并 Flavor / Enhancement Skill react nextjs 3 → 1 个 + references（App Router / Query State / React TS）； vue admin 2 → 1 个 + references； database 2 → 1 个 + references； fullstack 5 → 2 个（contract sync + fullstack delivery），其余下沉 references； i18n / theme / seo / ai safety 4 → 1 个 enhancement governance + 4 个按需 references。 原则：一个技术栈只保留一个常驻描述，细节通过 references/ 按需加载。 6.2 Bundle 化装配 core：dev development、dev bugfix、dev review、testing qa、stability security、engineering craft delivery：dev test、dev gate、git delivery discovery：dev discover、dev refactor、dev release、dev task、dev orchestrate stack：合并后的 Flavor Skill enhancements：按项目启用 Profile 只做预设：minimal 取 core + 最小 stack；standard 取 core + delivery + stack + 4 个核心 Agent；full 再追加 discovery、全部 Agent 与完整模板。 6.3 Agent 裁剪 核心 4 个：code researcher、diff reviewer、test writer、qa verifier。 可选 4 个：planner、product researcher、docs sync auditor、ui ux designer，放入 full 或按需包。 6.4 MCP 分级 已落地 ：mcp.json 内定义 defaultPacks / packs / servers；全局默认 core = Context7 + open websearch + mcp deepwiki。 ui pack：Playwright；spec pack：spec workflow（与 .agents/changes 二选一，避免双 Spec 事实源）；code pack：Serena。 项目在 .agents/stack profile.json 写 mcpPacks（如 [\"ui\"]），ai harness mcp 只把非 defaultPacks 的"
-  },
-  {
-    "title": "Harness 重构分析与方案（B / C 路线）",
-    "section": "7. 迁移路线",
-    "path": "docs/HARNESS-REFACTOR-PROPOSAL.md",
-    "category": "operations",
-    "anchor": "7-迁移路线",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/HARNESS-REFACTOR-PROPOSAL.md#7-迁移路线",
-    "text": "阶段 目标 交付物 验收 : : : : 0 基线与存档 固化分析与基线数据 本文件、内部详细分析、三项目基线报告 数据与仓库一致 1 收口 ai profiles 迁入 ai template/ai profiles/，~/.config 由部署命令更新 目录迁移、部署脚本、引用更新、契约测试 sync.py check、test sync.py、npm run check 全绿 2 装配与预算 定义 profiles/bundles、上下文预算检查、dry run 迁移 profiles/、check:context、迁移差异报告 三项目 dry run 可读、无破坏性差异 3 Skill/Agent 合并 合并 Flavor/Enhancement、裁剪 Agent、补触发用例 精简 Skill/Agent、更新 CATALOG/搜索索引 check:skills、触发用例、链接/中性门禁全绿 4 运行时 bundle 通用脚本 bundle 化；保留项目专有脚本 1–3 个运行时入口、项目迁移脚本 Hooks 实跑、ai:verify、ai:doctor 通过 5 MCP 分级（已完成） 拆分 core/packs；项目按需启用 mcp.json packs、ai harness mcp、项目 .mcp.json + .codex/config.toml、预算统计 全局仅 core 3 个；项目只补非默认 packs；sync.py check 通过 6 业务仓迁移 按「项目 A → B → C」顺序迁移并清理历史 三个项目的 dry run/apply 记录 每项目上下文预算达标、核心命令全绿 7 可选 C 打包 npm/插件分发 固定版本包、锁文件、发布流程 跨机器可复现安装 迁移顺序建议先迁移一个全栈 Monorepo（项目 A），验证整套流程后再迁项目 B 与混合栈项目 C；每个项目迁移前先备份 .agents/ 与 .claude/，先 dry run，再 apply。"
-  },
-  {
-    "title": "Harness 重构分析与方案（B / C 路线）",
-    "section": "8. 风险与应对",
-    "path": "docs/HARNESS-REFACTOR-PROPOSAL.md",
-    "category": "operations",
-    "anchor": "8-风险与应对",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/HARNESS-REFACTOR-PROPOSAL.md#8-风险与应对",
-    "text": "全局同名覆盖 ：全局不装 dev ；项目物化 + overrides；skills check 提示 dev 冲突。 Hooks 延迟/离线 ：运行时 bundle 本地执行，Hooks 不依赖网络；不使用每次 npx 拉取。 混合语言仓 ：ai profiles/ 保持 Python 标准库独立；共享 JSON Schema + 双端测试，避免 Node/Python 漂移。 迁移数据损坏 ：部署与项目升级均先备份；保留 keys.env、备份目录与用户自定义；支持回滚。 上下文预算反弹 ：把 Skill/Agent/MCP 数量与描述长度纳入检查；新增 Skill 必须合并或删除旧项。 双 Spec 体系 ：项目内 .spec workflow 与 .agents/changes 明确二选一，不同时启用。"
-  },
-  {
-    "title": "Harness 重构分析与方案（B / C 路线）",
-    "section": "9. 已确认决策",
-    "path": "docs/HARNESS-REFACTOR-PROPOSAL.md",
-    "category": "operations",
-    "anchor": "9-已确认决策",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/HARNESS-REFACTOR-PROPOSAL.md#9-已确认决策",
-    "text": "1. 采用 B+（B 为主体、C ready 边界） 作为目标路线。 2. pnpm 业务项目统一使用 R2 file: 依赖 复用运行时；非 pnpm 混合仓再单独评估。 3. spec workflow 保留为可选 spec pack；项目默认使用 .agents/changes，不启用双 Spec 事实源。 4. 迁移顺序：larvacean（模板项目）→ askslot → MonoOps → huida（待迁移）。"
-  },
-  {
-    "title": "Harness 重构分析与方案（B / C 路线）",
-    "section": "10. 当前落地进度（2026-12-31）",
-    "path": "docs/HARNESS-REFACTOR-PROPOSAL.md",
-    "category": "operations",
-    "anchor": "10-当前落地进度（2026-12-31）",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/HARNESS-REFACTOR-PROPOSAL.md#10-当前落地进度（2026-12-31）",
-    "text": "已完成： ai profiles/ 合仓并新增 scripts/deploy ai profiles.mjs 白名单部署与备份；~/.config/ai profiles 已从新源仓部署并通过 55 项测试。 新增 profiles/bundles.json、profiles/{minimal,standard,full,budgets}.json，以及 bin/ai harness.mjs 统一 CLI（Hooks / adapters / doctor / change / context / materialize / migrate runtime）。 新增 scripts/context budget.mjs、scripts/materialize skills.mjs、scripts/migrate runtime.mjs；物化器支持 bundle 选择、托管资产裁剪、备份、manifest 哈希更新与 stack skills.md 刷新。 Flavor 合并完成：15 → 8，旧细粒度正文迁入 references/；Enhancement 合并完成：4 个 Skill → enhancement governance + 4 个按需 references（全仓 38 → 28 Skill）；触发用例更新为 39 条且 0 告警。 larvacean、askslot、MonoOps 已完成 pnpm file: 依赖接入与迁移：移除 26 个通用脚本副本；Agent 均 8→4；ai:doctor 通过，manifest 无缺失项；askslot / MonoOps 已移除 .spec workflow 双轨目录。 huida 已完成非 pnpm 自包含脚本迁移：保留 standard + discovery 24 Skill / 4 Agent，AGENTS.md 压回 50 行，check:rules 零告警；14 个已完成旧格式变更单通过 change archive legacy 归档，活跃变更清零。 admin ui polish 的通用判断流程与后台专项走查已下沉到 admin console craft/references/visual direction.md，项目专属资产与验证命令保留在 .agents/overrides/admin console craft.md，重复 Skill 已移除。 MCP core/packs 分级完成：全局默认仅同步 core 3 个（context7 / open websearch / mcp deepwiki）；ui / spec / code 按需启用；项目 mcpPacks 由 ai harness mcp 生成增量 .mcp.json（Claude）与受管 .codex/con"
-  },
-  {
     "title": "Launch Kit",
     "section": "Overview",
     "path": "docs/LAUNCH.md",
     "category": "operations",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.md",
-    "text": "Distribution assets for agent harness v0.12.1. Copy the GitHub metadata, upload the social preview, then publish one of the posts below. 中文版：LAUNCH.zh CN.md Published long post: English: https://harness.owenyuan.dev/blog.html Chinese: https://harness.owenyuan.dev/blog.zh CN.html"
+    "text": "Distribution assets for agent harness v0.13.0. Copy the GitHub metadata, upload the social preview, then publish one of the posts below. 中文版：LAUNCH.zh CN.md Long form launch post (copy below):"
   },
   {
     "title": "Launch Kit",
@@ -1725,7 +1671,7 @@
     "category": "operations",
     "anchor": "3-social-preview",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.md#3-social-preview",
-    "text": "Upload assets/social preview.jpg (1280×640, JPEG is the most reliable format) in: Repository → Settings → General → Social preview → Edit → Upload an image If GitHub rejects the JPEG, try assets/social preview.png (1280×640). The source SVG is assets/social preview.svg; docs site copies are in docs/assets/."
+    "text": "Upload assets/social preview.jpg (1280×640, JPEG is the most reliable format) in: Repository → Settings → General → Social preview → Edit → Upload an image If GitHub rejects the JPEG, try assets/social preview.png (1280×640). The source SVG is assets/social preview.svg; docs/assets/ keeps mirrored copies for compatibility and site/scripts/sync src.mjs publishes the assets to the docs site."
   },
   {
     "title": "Launch Kit",
@@ -1743,7 +1689,7 @@
     "category": "operations",
     "anchor": "what-it-gives-you",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.md#what-it-gives-you",
-    "text": "One small entry point — a ≤50 line AGENTS.md plus flat skills loaded on demand. Deterministic gates — hooks block plaintext secrets, hand edited generated files, unexamined destructive DDL, and contract drift with exit 2. One source, 11 agents — Claude Code, Codex, Cursor, GitHub Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline, Windsurf, and Zed. 28 skills — ten orthogonal dev workflows, seven domain packs, one unified enhancement governance entry, stack specific packs, and plugins. AI first install — no command checklist. Give your agent one prompt; it fetches the template, installs, verifies, and fills the project facts. Zero runtime dependencies — Node 20+ built ins only."
+    "text": "One small entry point — a ≤50 line AGENTS.md plus flat skills loaded on demand. Deterministic gates — hooks block plaintext secrets, hand edited generated files, unexamined destructive DDL, and contract drift with exit 2. One source, 13 agents — Claude Code, Codex, Cursor, GitHub Copilot, CodeBuddy, Trae, OpenCode, Gemini CLI, Cline, Windsurf, Zed, DeepSeek Harness, and Antigravity. 28 skills — ten orthogonal dev workflows, seven domain packs, one unified enhancement governance entry, stack specific packs, and plugins. AI first install — no command checklist. Give your agent one prompt; it fetches the template, installs, verifies, and fills the project facts. Zero runtime dependencies — Node 20+ built ins only."
   },
   {
     "title": "Launch Kit",
@@ -1770,7 +1716,7 @@
     "category": "operations",
     "anchor": "links",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.md#links",
-    "text": "Repository: https://github.com/owenyuan dev/agent harness Docs: https://harness.owenyuan.dev/ Skill catalog: https://harness.owenyuan.dev/catalog.html Search: https://harness.owenyuan.dev/search.html Latest release: https://github.com/owenyuan dev/agent harness/releases/tag/v0.12.1"
+    "text": "Repository: https://github.com/owenyuan dev/agent harness Docs: https://harness.owenyuan.dev/ Skill catalog: https://harness.owenyuan.dev/catalog Latest release: https://github.com/owenyuan dev/agent harness/releases/tag/v0.13.0"
   },
   {
     "title": "Launch Kit",
@@ -1797,7 +1743,7 @@
     "category": "operations",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md",
-    "text": "Agent Harness v0.12.1 的分发资产。先设置 GitHub 元数据与社交预览，再发布帖子。 English version: LAUNCH.md 已发布长文： 英文：https://harness.owenyuan.dev/blog.html 中文：https://harness.owenyuan.dev/blog.zh CN.html"
+    "text": "Agent Harness v0.13.0 的分发资产。先设置 GitHub 元数据与社交预览，再发布帖子。 English version: LAUNCH.md 长文发布稿（见下方）："
   },
   {
     "title": "发布资料（中文）",
@@ -1824,7 +1770,7 @@
     "category": "operations",
     "anchor": "3-社交预览",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#3-社交预览",
-    "text": "上传 assets/social preview.jpg（1280×640）： Repository → Settings → General → Social preview → Edit → Upload an image 如果 GitHub 仍拒绝 JPEG，再试 assets/social preview.png。源文件是 assets/social preview.svg。"
+    "text": "上传 assets/social preview.jpg（1280×640）： Repository → Settings → General → Social preview → Edit → Upload an image 如果 GitHub 仍拒绝 JPEG，再试 assets/social preview.png。源文件是 assets/social preview.svg；docs/assets/ 保留兼容镜像，site/scripts/sync src.mjs 会把资源发布到文档站。"
   },
   {
     "title": "发布资料（中文）",
@@ -1842,7 +1788,7 @@
     "category": "operations",
     "anchor": "它提供什么",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#它提供什么",
-    "text": "一个很小的入口 ：≤50 行 AGENTS.md，Skills 按需加载。 确定性硬门禁 ：明文密钥、手改生成物、未豁免破坏性 DDL、契约漂移直接 exit 2。 一份源，11 个 Agent ：Claude Code、Codex、Cursor、GitHub Copilot、CodeBuddy、Trae、OpenCode、Gemini CLI、Cline、Windsurf、Zed。 28 个 Skill ：10 个正交 dev 工作流、7 个领域包、统一增强治理入口、技术栈包与插件。 AI first 安装 ：不列命令清单。把一段提示词交给 AI，它自己拉取、安装、验证并填写项目事实。 零运行时依赖 ：只用 Node 20+ 内置模块。"
+    "text": "一个很小的入口 ：≤50 行 AGENTS.md，Skills 按需加载。 确定性硬门禁 ：明文密钥、手改生成物、未豁免破坏性 DDL、契约漂移直接 exit 2。 一份源，13 个 Agent ：Claude Code、Codex、Cursor、GitHub Copilot、CodeBuddy、Trae、OpenCode、Gemini CLI、Cline、Windsurf、Zed、DeepSeek Harness、Antigravity。 28 个 Skill ：10 个正交 dev 工作流、7 个领域包、统一增强治理入口、技术栈包与插件。 AI first 安装 ：不列命令清单。把一段提示词交给 AI，它自己拉取、安装、验证并填写项目事实。 零运行时依赖 ：只用 Node 20+ 内置模块。"
   },
   {
     "title": "发布资料（中文）",
@@ -1869,7 +1815,7 @@
     "category": "operations",
     "anchor": "链接",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/LAUNCH.zh-CN.md#链接",
-    "text": "仓库：https://github.com/owenyuan dev/agent harness 文档：https://harness.owenyuan.dev/index.zh CN.html Skill 目录：https://harness.owenyuan.dev/catalog.zh CN.html 搜索：https://harness.owenyuan.dev/search.zh CN.html Release：https://github.com/owenyuan dev/agent harness/releases/tag/v0.12.1"
+    "text": "仓库：https://github.com/owenyuan dev/agent harness 文档：https://harness.owenyuan.dev/zh/ Skill 目录：https://harness.owenyuan.dev/zh/catalog Release：https://github.com/owenyuan dev/agent harness/releases/tag/v0.13.0"
   },
   {
     "title": "发布资料（中文）",
@@ -1890,157 +1836,76 @@
     "text": "[x] GitHub description [x] GitHub topics [x] 社交预览 [ ] 发布长文 [ ] 发布短帖 [ ] 分享到 2–3 个社区 [ ] 邀请 3–5 个真实项目试点 [ ] 收集 Issue 并打 pilot / adapter / docs / good first issue 标签"
   },
   {
-    "title": "迁移到 2026 AAIF 正交架构（v0.3.0）",
-    "section": "Overview",
-    "path": "docs/MIGRATION-2026.md",
-    "category": "operations",
-    "anchor": "",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/MIGRATION-2026.md",
-    "text": "适用：从旧版四层结构（CLAUDE.md、rules/ + workflows/ + core/ + 16 个 dev 、docs/archive/）升级，或需要从历史归档找回旧技术栈（uni app / admin naive / vue base）。"
-  },
-  {
-    "title": "迁移到 2026 AAIF 正交架构（v0.3.0）",
-    "section": "一、核心架构变化",
-    "path": "docs/MIGRATION-2026.md",
-    "category": "operations",
-    "anchor": "一核心架构变化",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/MIGRATION-2026.md#一核心架构变化",
-    "text": "旧版（v0.2 及以前） 新版（v0.3 · 2026 AAIF 架构） : : 四层套娃：rules/ + workflows/ + core/ + dev 双层正交 ：精简 AGENTS.md（动态渲染实装栈路径）+ 一级平铺 .agents/skills/ /SKILL.md 13 个 core/ 藏在二级目录 + 4 层嵌套 references/ 6 个一级领域 Skill（engineering craft / stability security / testing qa / design craft / git delivery / memory governance）+ 单层扁平 references/ 16 个 dev 命令（多阶段门禁分散） 9 个正交 dev 命令 （4 个阶段门禁合并为 dev gate；评审合并为 dev review；调研与拆解合并为 dev discover） 11 份 project/ + 18 份 templates/ + 4 空 plans/ 4 份高维护率 project/ + 精简 templates/ + 轻量 .agents/changes/ 无条件铺满 .claude/ + .codebuddy/ + .trae/ 按需装配 profile=minimal standard full 与按需 tools（默认仅 claude） Hooks 全员 exit 0 且需手工接线 post edit check / scan sensitive 分级硬阻断（exit 2）+ 默认无损合并 .claude/settings.json docs/archive/ 滞留主分支（138 文件） 打标保留在 Git 标签 archive/v1 legacy，main 分支保持轻盈"
-  },
-  {
-    "title": "迁移到 2026 AAIF 正交架构（v0.3.0）",
-    "section": "二、已有项目升级步骤",
-    "path": "docs/MIGRATION-2026.md",
-    "category": "operations",
-    "anchor": "二已有项目升级步骤",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/MIGRATION-2026.md#二已有项目升级步骤",
-    "text": "1. 备份并切升级分支 2. 运行无损升级 升级脚本行为： 按 .agents/.template manifest.json 保护自定义文件：被改过的托管文件生成 .template new 供人工合并，不直接覆盖。 保留 .agents/project/、.agents/memory/、.agents/changes/ 与已装 profile / tools / plugins。 无损合并 .claude/settings.json 的 Hooks（保留你原有的 model / permissions 与自定义 Hook）。 动态渲染根 AGENTS.md 的已装 Flavor Skill 精确路径。 3. 清理旧目录残留（按需） 升级写入新一级结构后，可将旧版废弃目录整理迁移并删除： 将旧 .agents/project/ 中仍有效的项目事实合并到新的 4 份文件（overview.md、conventions.md、testing env.md、task system.md）。 若未装 Jira 插件，删除不再使用的旧 .agents/workflows/、.agents/rules/、.agents/hooks/、.agents/skills/core/。 重新运行 npm run ai:setup adapters（会自动清理 .claude/skills/ 等派生目录中已下线的旧命令）与 npm run check。"
-  },
-  {
-    "title": "迁移到 2026 AAIF 正交架构（v0.3.0）",
-    "section": "三、从 `archive/v1-legacy` 找回旧技术栈与归档文档",
-    "path": "docs/MIGRATION-2026.md",
-    "category": "operations",
-    "anchor": "三从-archivev1-legacy-找回旧技术栈与归档文档",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/MIGRATION-2026.md#三从-archivev1-legacy-找回旧技术栈与归档文档",
-    "text": "历史归档（uni app、admin naive、vue base、enhancements/ 旧增强包、旧 Jira 团队手册与 2026 早期审计稿）已完整保存在母仓 Git 标签 archive/v1 legacy 中，零丢失："
-  },
-  {
-    "title": "迁移到 2026 AAIF 正交架构（v0.3.0）",
-    "section": "四、常见问题",
-    "path": "docs/MIGRATION-2026.md",
-    "category": "operations",
-    "anchor": "四常见问题",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/MIGRATION-2026.md#四常见问题",
-    "text": "Q：为什么默认只生成 .claude/ 而不生成 .codebuddy/ / .trae/？ 减少无关目录污染。需要多工具协作时按需传 tools=...，工具清单会持久化在 .agents/stack profile.json 中供 ai:setup adapters 复用。 Q：post edit check 突然 exit 2 阻断怎么处理？ 仅在命中 4 类确定性红线（明文密钥、手改生成物、未豁免破坏性 DDL、严格契约漂移）时硬阻断。确认安全的破坏性 SQL 可在该行或前一行加 allow destructive 豁免；排障阶段可加 warn only。 Q：check:rules 报项目路径不存在？ 新项目保留 .agents/.scaffold 期间仅告警不阻断；填完 .agents/project/ 后删除 .agents/.scaffold 即转硬门禁。"
-  },
-  {
-    "title": "文档站部署指南（VitePress + 静态托管）",
-    "section": "Overview",
-    "path": "docs/PAGES-SETUP.md",
-    "category": "operations",
-    "anchor": "",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PAGES-SETUP.md",
-    "text": "仓库：owenyuan dev/agent harness 文档站入口：site/（独立 VitePress 双语静态站，不污染根仓零运行时依赖） 线上地址：https://harness.owenyuan.dev/"
-  },
-  {
-    "title": "文档站部署指南（VitePress + 静态托管）",
-    "section": "1. 本地预览与构建",
-    "path": "docs/PAGES-SETUP.md",
-    "category": "operations",
-    "anchor": "1-本地预览与构建",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PAGES-SETUP.md#1-本地预览与构建",
-    "text": ""
-  },
-  {
-    "title": "文档站部署指南（VitePress + 静态托管）",
-    "section": "2. 启用 AskSlot 文档问答挂件（可选）",
-    "path": "docs/PAGES-SETUP.md",
-    "category": "operations",
-    "anchor": "2-启用-askslot-文档问答挂件（可选）",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PAGES-SETUP.md#2-启用-askslot-文档问答挂件（可选）",
-    "text": "文档站源码默认不硬编码任何线上密钥或部署地址；构建时通过环境变量按需启用： 详情见 ASSISTANT.md。"
-  },
-  {
-    "title": "文档站部署指南（VitePress + 静态托管）",
-    "section": "3. 部署方式",
-    "path": "docs/PAGES-SETUP.md",
-    "category": "operations",
-    "anchor": "3-部署方式",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PAGES-SETUP.md#3-部署方式",
-    "text": "方式 A：自有服务器静态托管（推荐） 将 site/.vitepress/dist/ 同步至服务器静态目录并由边缘反代（如 Caddy / Nginx）以 file server 托管即可，零额外容器与运行时内存占用。 方式 B：GitHub Pages（Actions 构建） 1. 在仓库 Settings → Pages → Build and deployment → Source 选择 GitHub Actions 。 2. 在 Settings → Secrets and variables → Actions → Variables 设置 ENABLE PAGES=true（按需配置 VITE ASKSLOT BASE URL / VITE ASKSLOT APP / VITE ASKSLOT WIDGET KEY）。 3. 推送文档改动或手动触发 .github/workflows/pages.yml（构建 site/.vitepress/dist 并发布）。 拥有仓库管理员权限且已登录 gh 时，也可以通过 CLI 启用："
-  },
-  {
     "title": "Playbook",
     "section": "Overview",
     "path": "docs/PLAYBOOK.en.md",
     "category": "concepts",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md",
-    "text": "Six end to end scenarios for everyday work."
+    "text": "Six copy ready end to end scenarios covering features, bug fixes, refactoring, high risk database migrations, QA/release/retro, and multi agent orchestration. Each scenario defines when to use it, the inputs, the execution steps, and the completion criteria."
   },
   {
     "title": "Playbook",
-    "section": "1. New feature or vertical slice",
+    "section": "How to use this playbook",
     "path": "docs/PLAYBOOK.en.md",
     "category": "concepts",
-    "anchor": "1-new-feature-or-vertical-slice",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#1-new-feature-or-vertical-slice",
-    "text": "1. Read AGENTS.md, .agents/project/overview.md, conventions.md, and MEMORY.md. 2. If the change touches more than three files, crosses modules, or is high risk, run npm run ai:change:new (add full for design and specs). 3. Write the schema and shared contract first, then server implementation, tests, client integration, and regression. 4. Run the narrowest useful test first, then type check, lint, and the broader suite. 5. Self review with dev review; clear every [CRITICAL]. 6. Record non trivial lessons in .agents/memory/MEMORY.md."
+    "anchor": "how-to-use-this-playbook",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#how-to-use-this-playbook",
+    "text": "1. Pick the closest scenario. 2. Send the input and execution prompt to your agent. 3. Accept the result only when every completion criterion has evidence."
   },
   {
     "title": "Playbook",
-    "section": "2. Bug fix",
+    "section": "1. Medium/large feature (contract first → implement → review → retain lessons)",
     "path": "docs/PLAYBOOK.en.md",
     "category": "concepts",
-    "anchor": "2-bug-fix",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#2-bug-fix",
-    "text": "1. Reproduce the bug with a failing test or a deterministic command. 2. Locate the root cause before editing. 3. Apply the smallest fix that addresses the cause. 4. Add a regression test and run it. 5. Update memory if the bug reveals a reusable trap."
+    "anchor": "1-mediumlarge-feature-contract-first-→-implement-→-review-→-retain-lessons",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#1-mediumlarge-feature-contract-first-→-implement-→-review-→-retain-lessons",
+    "text": "Use when : the change touches more than three files, crosses modules, or affects core business logic. Input : Execution : 1. Clarify goals, boundaries, acceptance criteria, and high risk areas with dev discover; create .agents/changes/ / for medium/large changes. 2. Use dev development to deliver vertical slices from tasks.md, starting with contracts and tests. 3. Use dev review (self mode) with an independent diff reviewer, focusing on authorization, idempotency, and test gaps. 4. For UI changes, run dev test (verify mode) across main paths, error states, console/network, and dual viewports. 5. Append non trivial lessons to .agents/memory/MEMORY.md. Completion criteria : every task has evidence; all [CRITICAL] findings are cleared; relevant tests, lint, and build pass; the five part delivery report is complete."
   },
   {
     "title": "Playbook",
-    "section": "3. Behavior-preserving refactor",
+    "section": "2. Bug fix (reproduce first, never guess-fix)",
     "path": "docs/PLAYBOOK.en.md",
     "category": "concepts",
-    "anchor": "3-behavior-preserving-refactor",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#3-behavior-preserving-refactor",
-    "text": "1. Lock a baseline: tests, type checks, and measurable behavior. 2. Refactor in small steps with a green suite after each step. 3. Compare before/after metrics where relevant. 4. Avoid mixing behavior changes with structural changes. 5. If the refactor grows beyond the original scope, create a change spec and stop."
+    "anchor": "2-bug-fix-reproduce-first-never-guess-fix",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#2-bug-fix-reproduce-first-never-guess-fix",
+    "text": "Use when : an API errors, a page misbehaves, data is inconsistent, or a regression reaches production. Input : Execution : failing test → root cause analysis → smallest safe fix → reproduction test green → affected regression suite. Completion criteria : deterministic reproduction exists; the fix addresses the root cause; regression tests pass; no unrelated refactoring is included."
   },
   {
     "title": "Playbook",
-    "section": "4. Review and release",
+    "section": "3. Behavior-preserving refactor and performance work",
     "path": "docs/PLAYBOOK.en.md",
     "category": "concepts",
-    "anchor": "4-review-and-release",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#4-review-and-release",
-    "text": "1. Review with dev review in self or pr mode. 2. Run dev gate for DoR / DoD / release / retro as appropriate. 3. Run npm run check, npm run ai:verify all, and the relevant test suites. 4. For releases, use dev release: gate, build smoke, merge, tag, rollback plan. 5. Archive the change with npm run ai:change:archive ."
+    "anchor": "3-behavior-preserving-refactor-and-performance-work",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#3-behavior-preserving-refactor-and-performance-work",
+    "text": "Use when : decoupling, reducing complexity, paying down technical debt, migrating internals, or optimizing performance. Input : Execution : 1. Lock a baseline: relevant tests, type checks, lint, and measurable performance metrics. 2. Use dev refactor in small increments; keep the suite green after each step. 3. Use dev review to check behavior drift, hidden coupling, and over engineering. 4. Record before/after metrics when optimizing performance; add dev test for UI changes. Completion criteria : external behavior is unchanged; baseline tests pass; performance or complexity has before/after evidence; no new requirements were mixed in."
   },
   {
     "title": "Playbook",
-    "section": "5. High-risk migrations & lossless upgrades",
+    "section": "4. High-risk database migration and destructive DDL exemption",
     "path": "docs/PLAYBOOK.en.md",
     "category": "concepts",
-    "anchor": "5-high-risk-migrations-&-lossless-upgrades",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#5-high-risk-migrations-&-lossless-upgrades",
-    "text": "1. Destructive DDL exemption : When post edit check.mjs blocks DROP TABLE / DROP COLUMN / TRUNCATE with exit 2, never bypass hooks; after review and backup verification, add allow destructive ( ) directly on or above the SQL statement. 2. Lossless harness upgrade : Run node /path/to/agent harness/init template.mjs /path/to/project upgrade yes setup (or npm run ai:update). Manifest v2 automatically cleans orphaned managed files while keeping .agents/project/, .agents/memory/, .agents/changes/, and .agents/overrides/ intact."
+    "anchor": "4-high-risk-database-migration-and-destructive-ddl-exemption",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#4-high-risk-database-migration-and-destructive-ddl-exemption",
+    "text": "Use when : changing large production tables, dropping obsolete columns, or adjusting indexes. Execution : 1. Follow the Expand Contract zero downtime path: add columns and dual write → backfill → drop old columns in a later release. 2. When post edit check blocks with exit 2, never remove the hook or use no verify. 3. After human review confirms old readers are retired and backup/rollback are ready, add the exemption comment on or above the SQL statement: Completion criteria : migration and rollback SQL are reviewed; backup is verified; the report explicitly marks High Risk; relevant gates pass."
   },
   {
     "title": "Playbook",
-    "section": "6. Multi-agent delegation and orchestration",
+    "section": "5. QA, release, and retrospective loop",
     "path": "docs/PLAYBOOK.en.md",
     "category": "concepts",
-    "anchor": "6-multi-agent-delegation-and-orchestration",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#6-multi-agent-delegation-and-orchestration",
-    "text": "Tier 2 (single task cross agent delegation) : Keep coding in your main session and dispatch blind code reviews (Spec + git diff only, no chat transcript), deep read only research, or isolated QA to another agent (e.g., Codex or DSH via Orca or headless CLI) using .agents/project/agent routing.md. Tier 3 (parallel DAG orchestration) : Use dev orchestrate with .agents/changes/ / when work splits into 3+ file disjoint slices or needs separate worktrees. The controller owns the DAG, contracts, integration, and final evidence (acceptance.md); workers own isolated contexts."
+    "anchor": "5-qa-release-and-retrospective-loop",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#5-qa-release-and-retrospective-loop",
+    "text": "Use when : preparing a release, running a retrospective, or performing a normal lossless upgrade. Execution : 1. Before QA, run dev gate (dod) + dev test (impact) to produce a Go/Hold decision and layered regression focus. 2. Use dev release for release gates, production build smoke, release notes, and rollback planning. 3. Run npm run ai:roi to review pass rate, delivery cycle, and hook block rate, then use dev gate retro for a blameless retrospective. 4. For a normal lossless upgrade, run: Project facts, memory, changes, and custom settings are preserved. If a managed file was edited locally, the updater writes .template new for manual merge. Completion criteria : QA/release gates pass; rollback plan is explicit; npm run check is green after upgrade; retrospective actions have owners."
   },
   {
     "title": "Playbook",
-    "section": "Related",
+    "section": "6. Multi-agent delegation and parallel orchestration (Tier 2 blind review / Tier 3 DAG)",
     "path": "docs/PLAYBOOK.en.md",
     "category": "concepts",
-    "anchor": "related",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#related",
-    "text": "Quickstart Architecture Tool matrix 中文实战剧本"
+    "anchor": "6-multi-agent-delegation-and-parallel-orchestration-tier-2-blind-review-tier-3-dag",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.en.md#6-multi-agent-delegation-and-parallel-orchestration-tier-2-blind-review-tier-3-dag",
+    "text": "Use when : you need cross model blind review, cross engine research, or parallel work with file disjoint slices. Tier 2: single task cross model blind review (recommended) Tier 3: parallel task DAG 1. Use npm run ai:change:new full + dev discover (breakdown) to create tasks.md and task specs/. 2. Pass dev gate (dor), then dispatch workers through agent routing.md in batches of at most four: shared read only research, isolated worktrees for implementation, and separate sessions or heterogeneous models for tests and review. 3. The controller verifies real evidence from every worker; missing evidence means rework, and unresolved [CRITICAL] findings block integration. 4. After all checks pass, dev gate (dod) produces acceptance.md, then run npm run ai:change:archive and enter dev release. Completion criteria : every acceptance criterion has verifiable evidence; acceptance.md is complete; the change is archived; unreviewed work is not merged."
   },
   {
     "title": "日常实战剧本（Playbook / Cookbook）",
@@ -2049,7 +1914,16 @@
     "category": "concepts",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.md",
-    "text": "6 个可直接照抄的端到端工作流剧本，覆盖从立项开发、线上排错、高风险迁移、提测发版、无损升级到多 Agent 并行编排。"
+    "text": "6 个可直接照抄的端到端工作流剧本，覆盖新功能、BugFix、重构、高风险数据库迁移、提测发版与多 Agent 编排。每个剧本都给出适用场景、输入、执行步骤与完成判据。"
+  },
+  {
+    "title": "日常实战剧本（Playbook / Cookbook）",
+    "section": "使用方式",
+    "path": "docs/PLAYBOOK.md",
+    "category": "concepts",
+    "anchor": "使用方式",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.md#使用方式",
+    "text": "1. 选择最接近的剧本。 2. 把“输入”与“执行”中的提示词交给 Agent。 3. 以“完成判据”验收，不只看 Agent 的总结。"
   },
   {
     "title": "日常实战剧本（Playbook / Cookbook）",
@@ -2058,7 +1932,7 @@
     "category": "concepts",
     "anchor": "剧本-1中大型新功能（契约先行-→-实现-→-独立审查-→-沉淀）",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.md#剧本-1中大型新功能（契约先行-→-实现-→-独立审查-→-沉淀）",
-    "text": "适用：改动超过 3 个文件、跨前后端或涉及核心业务逻辑。 1. 澄清与拆解（可选） 2. 垂直切片实现 3. 独立上下文审查（反自评偏差） 4. 运行态交互验收（含前端页面时） 5. 收尾复利 ：确认 AI 输出完整交付五项，把非平凡踩坑记录追加到 .agents/memory/MEMORY.md。"
+    "text": "适用 ：改动超过 3 个文件、跨前后端，或涉及核心业务逻辑。 输入 ： 执行 ： 1. 用 dev discover 澄清目标、边界、验收标准与高风险点；中大改动先落 .agents/changes/ /。 2. 用 dev development 按 tasks.md 推进垂直切片，先写契约与测试，再实现后端、前端与集成。 3. 用 dev review（self 模式）委派独立 diff reviewer 审查，重点核查权限越权、并发幂等与测试缺口。 4. 涉及页面时用 dev test（verify 模式）检查主路径、错误态、Console/Network 与双视口布局。 5. 把非平凡踩坑记录追加到 .agents/memory/MEMORY.md。 完成判据 ：tasks.md 验收项全部有证据；[CRITICAL] 清零；相关测试、Lint 与构建通过；交付五项完整。"
   },
   {
     "title": "日常实战剧本（Playbook / Cookbook）",
@@ -2067,34 +1941,34 @@
     "category": "concepts",
     "anchor": "剧本-2bug-定位与最小安全修复（先复现禁猜修）",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.md#剧本-2bug-定位与最小安全修复（先复现禁猜修）",
-    "text": "适用：接口报错、页面异常、数据不一致或线上回归。 预期节奏 ：写红测 → 定位无锁先查后改根因 → 加唯一约束/原子更新 → 复现测试转绿 → 跑受影响模块全量测试。"
+    "text": "适用 ：接口报错、页面异常、数据不一致或线上回归。 输入 ： 执行 ：写红测 → 定位根因 → 最小修复 → 复现测试转绿 → 跑受影响模块回归。 完成判据 ：有稳定复现测试；修复针对根因；回归测试通过；未夹带无关重构。"
   },
   {
     "title": "日常实战剧本（Playbook / Cookbook）",
-    "section": "剧本 3：高风险数据库迁移与破坏性 DDL 豁免",
+    "section": "剧本 3：行为不变重构与性能优化",
     "path": "docs/PLAYBOOK.md",
     "category": "concepts",
-    "anchor": "剧本-3高风险数据库迁移与破坏性-ddl-豁免",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.md#剧本-3高风险数据库迁移与破坏性-ddl-豁免",
-    "text": "适用：需要修改线上大表结构、删除废弃列或调整索引。 1. 遵循 Expand Contract 零停机三步法 ：先新增列与双写 → 回填迁移 → 下一版本再删旧列。 2. 遇到 post edit check 硬阻断（exit 2）时 ： 脚本检测到迁移 SQL 含 DROP TABLE / DROP COLUMN / TRUNCATE TABLE 且无豁免注释时，会自动阻断。 禁止 随手删掉 Hook 或加 no verify！ 经人工评审确认旧实例已全部下线、回滚预案就绪后，在该 SQL 语句同行的末尾或前一行显式添加豁免注释： 交付报告中必须显式标注 High Risk 并附回滚 SQL。"
+    "anchor": "剧本-3行为不变重构与性能优化",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.md#剧本-3行为不变重构与性能优化",
+    "text": "适用 ：解耦、降复杂度、清理技术债、迁移改造或性能优化。 输入 ： 执行 ： 1. 锁定基线：相关测试、类型检查、Lint 与可量化性能指标。 2. 用 dev refactor 拆分小步；每步保持测试全绿。 3. 用 dev review 检查行为漂移、隐藏耦合与过度设计。 4. 涉及性能时记录前后对比数据；涉及页面时追加 dev test 验收。 完成判据 ：外部行为不变；基线测试全绿；性能或复杂度指标有前后对比；未混入新需求。"
   },
   {
     "title": "日常实战剧本（Playbook / Cookbook）",
-    "section": "剧本 4：提测、发版与迭代复盘闭环",
+    "section": "剧本 4：高风险数据库迁移与破坏性 DDL 豁免",
     "path": "docs/PLAYBOOK.md",
     "category": "concepts",
-    "anchor": "剧本-4提测发版与迭代复盘闭环",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.md#剧本-4提测发版与迭代复盘闭环",
-    "text": "1. 提测前准入（DoD） ： 2. 发版上线 ： 3. 月度复盘与 ROI 评估 ： 将高频触发的告警下沉为静态 Lint 或 Hook 规则，再配合 dev gate retro 完成无指责复盘。"
+    "anchor": "剧本-4高风险数据库迁移与破坏性-ddl-豁免",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.md#剧本-4高风险数据库迁移与破坏性-ddl-豁免",
+    "text": "适用 ：修改线上大表结构、删除废弃列或调整索引。 执行 ： 1. 采用 Expand Contract 零停机三步法：先新增列与双写 → 回填迁移 → 下一版本再删旧列。 2. 遇到 post edit check 硬阻断（exit 2）时， 禁止 删除 Hook 或使用 no verify。 3. 经人工评审确认旧实例已下线、备份与回滚预案就绪后，在 SQL 同行末尾或前一行添加豁免注释： 完成判据 ：迁移与回滚 SQL 均已评审；备份验证完成；交付报告显式标注 High Risk；相关门禁通过。"
   },
   {
     "title": "日常实战剧本（Playbook / Cookbook）",
-    "section": "剧本 5：已有项目无损升级与处理冲突",
+    "section": "剧本 5：提测、发版与复盘闭环",
     "path": "docs/PLAYBOOK.md",
     "category": "concepts",
-    "anchor": "剧本-5已有项目无损升级与处理冲突",
-    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.md#剧本-5已有项目无损升级与处理冲突",
-    "text": "当 agent harness 母仓发布新版本（如新增 Hook、优化 Skill）时： 如果你曾修改过某个托管 Skill，升级不会覆盖它，而是生成同目录的 .template new；比对合并后删除 .template new 即可。 升级后运行： Node 根仓：npm run check 非 Node 根仓（Python / Java）：node scripts/ai hooks/sync adapters.mjs && node scripts/check ai rules.mjs；pnpm 运行时项目用 ai harness sync adapters && ai harness check rules"
+    "anchor": "剧本-5提测发版与复盘闭环",
+    "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.md#剧本-5提测发版与复盘闭环",
+    "text": "适用 ：迭代提测、正式发版、月度复盘与常规无损升级。 执行 ： 1. 提测前用 dev gate（dod 模式）+ dev test（impact 模式）输出 Go / Hold 与分层回归重点。 2. 用 dev release 串联发版门禁、生产构建验证、Release Notes 与回滚预案。 3. 用 npm run ai:roi 汇总一次通过率、交付周期与 Hook 硬拦截率，再用 dev gate retro 做无指责复盘。 4. 常规无损升级执行： 升级不会覆盖项目事实、记忆、变更单与自定义配置；若托管文件被本地修改，会生成 .template new，比对合并后删除即可。 完成判据 ：提测/发版门禁通过；回滚预案明确；升级后 npm run check 全绿；复盘行动项有负责人。"
   },
   {
     "title": "日常实战剧本（Playbook / Cookbook）",
@@ -2103,55 +1977,55 @@
     "category": "concepts",
     "anchor": "剧本-6多-agent-委派与并行编排（tier-2-盲审-tier-3-dag）",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/PLAYBOOK.md#剧本-6多-agent-委派与并行编排（tier-2-盲审-tier-3-dag）",
-    "text": "场景 A（Tier 2 轻量跨模型盲审，高频推荐） 在主会话（如 Antigravity）完成开发与单测后，将 Spec + git diff 派发给异构 Agent（如 Codex / DSH）做只读盲审，绝不传入开发过程对话： 场景 B（Tier 3 完整任务 DAG 并行开发） 1. 主控用 npm run ai:change:new full + dev discover（breakdown）把需求拆成 .agents/changes/ /tasks.md 与 task specs/。 2. 过 dev gate（dor）后按 .agents/project/agent routing.md 分批派发 worker（同批 ≤4）：调研只读共享，开发各开独立 worktree，测试与盲审用独立会话或异构模型。 3. worker 回报后主控核对真实证据；缺证据即返工，[CRITICAL] 未清零不合入。 4. 全部通过后由 dev gate（dod）出具 acceptance.md 并执行 npm run ai:change:archive ，再进入 dev release。"
+    "text": "适用 ：需要异构模型盲审、跨引擎调研，或可拆分为多个文件不重叠的并行任务。 Tier 2：单任务跨模型盲审（高频推荐） Tier 3：任务 DAG 并行开发 1. 用 npm run ai:change:new full + dev discover（breakdown）拆出 tasks.md 与 task specs/。 2. 过 dev gate（dor）后按 agent routing.md 分批派发 worker（同批 ≤4）：调研只读共享，开发各开独立 worktree，测试与盲审用独立会话或异构模型。 3. worker 回报后主控核对真实证据；缺证据即返工，[CRITICAL] 未清零不合入。 4. 全部通过后由 dev gate（dod）出具 acceptance.md，执行 npm run ai:change:archive ，再进入 dev release。 完成判据 ：每条 AC 有可验证证据；acceptance.md 完整；变更单已归档；未通过独立复核的改动不合入。"
   },
   {
-    "title": "agent-harness 当前状态与后续计划（2027 Q1）",
+    "title": "agent-harness 路线图（2027 Q1）",
     "section": "Overview",
     "path": "docs/ROADMAP-2027Q1.md",
     "category": "operations",
     "anchor": "",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ROADMAP-2027Q1.md",
-    "text": "更新日期：2026 12 31 当前基线：v0.13.0；28 个 Skill / 13 个适配器 / 168 项零依赖单测；双语文档站位于 site/ VitePress。 历史排期与完成记录（Q1–Q3 原始计划）：见 archive/ROADMAP 2026 Q1 Q3.md。"
+    "text": "更新日期：2026 12 31 当前基线：v0.13.0；28 个 Skill / 13 个适配器 / 170 项零依赖单测；双语文档站位于 site/ VitePress。 历史排期与完成记录见 archive/ROADMAP 2026 Q1 Q3.md。"
   },
   {
-    "title": "agent-harness 当前状态与后续计划（2027 Q1）",
+    "title": "agent-harness 路线图（2027 Q1）",
     "section": "1. 当前状态",
     "path": "docs/ROADMAP-2027Q1.md",
     "category": "operations",
     "anchor": "1-当前状态",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ROADMAP-2027Q1.md#1-当前状态",
-    "text": "工程底座 ：AGENTS.md + .agents/ 单一事实源、AAIF 一级平铺 Skill、12 项确定性 check、4 阶段 Hooks、changes 状态机、Skill Overlay、Manifest v2 无损升级与 ROI 统计；新增 profiles/（bundle/预算）、动态 AGENTS.md 路由、ai harness context/materialize 与 pnpm 运行时 CLI。 多工具适配 ：13 个工具入口（Claude / Codex / Cursor / Copilot / CodeBuddy / Trae / OpenCode / Gemini CLI / Cline / Windsurf / Zed / dsh / Antigravity）；Gemini CLI 已改为生成 GEMINI.md 薄路由入口。 参考吸收 ：完成 pstack、potato skills、mattpocock skills 的精简吸收，覆盖证据化审查、盘问 frontier、测试 seam、工程原则、Skill 校验负测与文档写作原则。 Skill 质量 ：check skill spec 校验一级平铺、扁平 references、frontmatter、重复名、applicable flavors 真实 Flavor、description 触发词提示与正文完整性；check:skills 同时运行离线触发用例校验，覆盖 shared / Flavor / Enhancement / Plugin Skill 的正向、unexpected 与无技能场景，并告警跨 Skill 触发词重叠。 全局配置生态 ：ai profiles 已合仓到 ai template/ai profiles/ 并通过 npm run profiles:deploy 部署；支持四端 provider/MCP/AGENTS 同步、global skills.json 清单与 ai sync skills plan/check/apply/audit、写前备份/恢复、copied 内容 drift 检测、dev 冲突提示，以及外部 Skill 的 commit/hash、最小年龄与签名验证策略。 B+ 重构进度 ：Flavor 15 → 8，4 个 Enhancement Skill 合并为 enhancement governance + 按需 references（全仓 38 → 28 Skill）；standard 缩为 17 Skill / 4 Agent / 6 templates；larvacean、askslot、MonoOps 已完成 pnpm 运行时迁移与 Enhancement 合并，admin ui polish 规则下沉 admin"
+    "text": "工程底座 ：AGENTS.md + .agents/ 单一事实源、AAIF 一级平铺 Skill、12 项确定性门禁、4 阶段 Hooks、changes 状态机、Skill Overlay、Manifest v2 无损升级与 ROI 统计；提供 profiles/（bundle / 预算）、动态 AGENTS.md 路由、ai harness context/materialize 与 pnpm 运行时 CLI。 多工具适配 ：13 个工具入口（Claude Code、Codex、Cursor、GitHub Copilot、CodeBuddy、Trae、OpenCode、Gemini CLI、Cline、Windsurf、Zed、DeepSeek Harness、Antigravity）；Gemini CLI 使用 GEMINI.md 薄路由入口。 Skill 质量 ：check skill spec 校验一级平铺、扁平 references、frontmatter、重复名、applicable flavors、description 触发词与正文完整性；check:skills 运行离线触发用例并告警跨 Skill 触发词重叠。 全局配置与运行时 ：ai profiles/ 管理 provider、MCP packs、全局 AGENTS 与全局 Skill 清单；ai sync 支持写前备份、恢复、copied 内容 drift 检测、外部 Skill 的 commit/hash 与策略审计；ai harness mcp 按项目生成增量 MCP 配置。 文档与发布 ：VitePress 双语文档站、Skill 交互目录、确定性链接/目录/搜索门禁、社交预览与发布资产。"
   },
   {
-    "title": "agent-harness 当前状态与后续计划（2027 Q1）",
+    "title": "agent-harness 路线图（2027 Q1）",
     "section": "2. 已完成里程碑（摘要）",
     "path": "docs/ROADMAP-2027Q1.md",
     "category": "operations",
     "anchor": "2-已完成里程碑（摘要）",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ROADMAP-2027Q1.md#2-已完成里程碑（摘要）",
-    "text": "版本 主题 关键交付 : : : v0.4.0 ~ v0.7.0 发布工程与多工具 Release/校验和、迁移与锁文件、9 个适配器、changes v2、英文文档与示例 v0.8 ~ v0.10 扩展与分发 list tools / no ci、第三方 extension、Skill Catalog、Pages 安全开关 v0.11 ~ v0.13 文档站与硬化 VitePress 双语文档站、AskSlot 可选问答、变更单状态机、Skill Overlay、Manifest v2 孤儿清理、增量 Hooks 2026 12 30 参考吸收与质量 证据化审查/原则/TDD seam、Skill 校验负测、Gemini GEMINI.md 路由、Flavor/触发词校验、全局 Skills 与备份能力 2026 12 31 B+ 重构第一阶段 ai profiles 合仓与部署器、profiles/bundles/上下文预算、ai harness 运行时 CLI、Flavor 合并 15→8、三项目 pnpm 迁移、MCP core/packs 分级"
+    "text": "版本 主题 关键交付 : : : v0.4.0 ~ v0.7.0 发布工程与多工具 Release / 校验和、迁移与锁文件、9 个适配器、changes v2、英文文档与示例 v0.8 ~ v0.10 扩展与分发 list tools / no ci、第三方 extension、Skill Catalog、Pages 安全开关 v0.11 ~ v0.13 文档站与硬化 VitePress 双语文档站、变更单状态机、Skill Overlay、Manifest v2 孤儿清理、增量 Hooks 2026 12 30 参考吸收与质量 证据化审查 / 原则 / TDD seam、Skill 校验负测、Flavor / 触发词校验、全局 Skills 与备份能力 2026 12 31 装配体系升级 ai profiles 合仓与部署器、profiles / bundles / 上下文预算、ai harness 运行时 CLI、Flavor 合并、MCP core/packs 分级"
   },
   {
-    "title": "agent-harness 当前状态与后续计划（2027 Q1）",
+    "title": "agent-harness 路线图（2027 Q1）",
     "section": "3. 后续候选（按价值排序）",
     "path": "docs/ROADMAP-2027Q1.md",
     "category": "operations",
     "anchor": "3-后续候选（按价值排序）",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ROADMAP-2027Q1.md#3-后续候选（按价值排序）",
-    "text": "1. Skill 质量评测 ：离线触发用例校验已覆盖全部容器并告警触发词重叠（check:skills）；下一步可扩充正反例规模与离线质量报告；真实模型 bench 只作为显式 opt in，不进入默认 CI。 2. 外部 Skill 来源治理 ：已落地 global skills.json 外部条目 schema、commit + content hash 锁定、minimumAgeDays / verifiedOnly / 签名校验与 ai sync skills audit；后续只需按真实来源补充抓取/缓存自动化。 3. 模板增强 ：已提供可选 ADR、领域术语表与可重跑验证计划模板（仅 full 档装配，standard 保持核心 6 份）。 4. 装配策略复核 ：README / QUICKSTART / AI SETUP / ARCHITECTURE 已将 minimal 明确为小项目推荐档，并记录三档实测规模；已完成 Enhancement Skill 合并与 admin ui polish 去重，后续新增能力优先下沉 references / 项目 override，而不是继续增加常驻 Skill。 5. 适配器按需扩展 ：只根据真实使用反馈增加工具目标，不追求覆盖数量。 6. B / C 重构方案 ：见 HARNESS REFACTOR PROPOSAL.md（B 为主体、按 C ready 边界设计；含 ai profiles 合仓、上下文预算、Skill/Agent/MCP 精简与三项目迁移路线）。"
+    "text": "1. Skill 质量评测 ：扩充正反例规模与离线质量报告；真实模型 bench 仅作为显式 opt in，不进入默认 CI。 2. 外部 Skill 来源治理 ：在现有 commit / content hash / 年龄 / 签名校验基础上补充抓取与缓存自动化。 3. 模板增强 ：维护可选 ADR、领域术语表与可重跑验证计划模板；standard 保持核心 6 份。 4. 装配策略复核 ：新增能力优先下沉 references 或项目 override，避免常驻 Skill 与上下文继续膨胀。 5. 适配器按需扩展 ：只根据真实使用反馈增加工具目标，不追求覆盖数量。 6. 文档体验 ：持续优化双语内容一致性、移动端阅读与 Skill 目录检索。"
   },
   {
-    "title": "agent-harness 当前状态与后续计划（2027 Q1）",
+    "title": "agent-harness 路线图（2027 Q1）",
     "section": "4. 发布门禁",
     "path": "docs/ROADMAP-2027Q1.md",
     "category": "operations",
     "anchor": "4-发布门禁",
     "url": "https://github.com/owenyuan-dev/agent-harness/blob/main/docs/ROADMAP-2027Q1.md#4-发布门禁",
-    "text": "npm run check（12 项确定性门禁）全绿。 npm test（当前 162 项零依赖单测）全绿。 node init template.mjs /tmp/agent harness smoke profile=standard tools=codex dry run yes 通过。 git diff check 通过；文档/生成物（CATALOG、TOOL MATRIX、search index）无漂移。 不新增运行时依赖；升级保留 .agents/project、.agents/memory、.agents/changes、overrides 与插件工作流。"
+    "text": "npm run check（12 项确定性门禁）全绿。 npm test（当前 170 项零依赖单测）全绿。 node init template.mjs /tmp/agent harness smoke profile=standard tools=codex dry run yes 通过。 git diff check 通过；文档/生成物（CATALOG、TOOL MATRIX、search index）无漂移。 不新增运行时依赖；升级保留 .agents/project、.agents/memory、.agents/changes、overrides 与插件工作流。"
   },
   {
-    "title": "agent-harness 当前状态与后续计划（2027 Q1）",
+    "title": "agent-harness 路线图（2027 Q1）",
     "section": "5. 明确暂缓",
     "path": "docs/ROADMAP-2027Q1.md",
     "category": "operations",
@@ -2283,7 +2157,7 @@
     "category": "site",
     "anchor": "",
     "url": "https://harness.owenyuan.dev/catalog",
-    "text": "search all 31 skills by name description flavor container"
+    "text": "search all 28 skills by name description flavor container"
   },
   {
     "title": "Agent Harness 中文文档站",
@@ -2292,7 +2166,7 @@
     "category": "site",
     "anchor": "",
     "url": "https://harness.owenyuan.dev/zh/",
-    "text": "多技术栈 AI 工程底座 quickstart 快速开始 13 工具 31 Skill 文档"
+    "text": "多技术栈 AI 工程底座 quickstart 快速开始 13 工具 28 Skill 文档"
   },
   {
     "title": "Skill 目录（中文）",
@@ -2301,6 +2175,6 @@
     "category": "site",
     "anchor": "",
     "url": "https://harness.owenyuan.dev/zh/catalog",
-    "text": "按名称 描述 Flavor 搜索全部 31 个 Skills"
+    "text": "按名称 描述 Flavor 搜索全部 28 个 Skills"
   }
 ]

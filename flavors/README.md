@@ -14,8 +14,6 @@
 | **数据与队列** | [`database/`](./database/) | PostgreSQL / MySQL / pgvector + Redis | `database-skill`（references 拆分关系型迁移 / Redis 队列） |
 | **全栈协同** | [`fullstack/`](./fullstack/) | 跨前后端 Monorepo 或全栈联调交付 | `contract-sync-skill` / `fullstack-delivery-skill`（references 拆分契约/安全/流式/测试） |
 
-旧版 `uni-app`、`admin-naive`、`vue-base` 已归档至 Git 标签 `archive/v1-legacy`，需要时按 [docs/MIGRATION-2026.md](../docs/MIGRATION-2026.md) 检出接入。
-
 ---
 
 ## 版本基线（2026.12）

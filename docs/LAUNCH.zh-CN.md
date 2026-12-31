@@ -1,18 +1,15 @@
 # 发布资料（中文）
 
-> `Agent Harness v0.12.1` 的分发资产。先设置 GitHub 元数据与社交预览，再发布帖子。
+> `Agent Harness v0.13.0` 的分发资产。先设置 GitHub 元数据与社交预览，再发布帖子。
 
 English version: [LAUNCH.md](./LAUNCH.md)
 
-已发布长文：
-
-- 英文：https://harness.owenyuan.dev/blog.html
-- 中文：https://harness.owenyuan.dev/blog.zh-CN.html
+长文发布稿（见下方）：
 
 ## 1. GitHub 仓库描述
 
 ```text
-Multi-stack AI engineering harness: one small AGENTS.md, flat agent skills, deterministic hard gates, and AI-first setup for 11 coding agents.
+Multi-stack AI engineering harness: one small AGENTS.md, flat agent skills, deterministic hard gates, and AI-first setup for 13 coding agents.
 ```
 
 ## 2. GitHub Topics
@@ -26,17 +23,17 @@ claude-code
 codex
 cursor
 github-copilot
+codebuddy
+trae
 opencode
 gemini-cli
 cline
 windsurf
 zed
-developer-tools
+deepseek-harness
+antigravity
 harness
-prompt-engineering
-spec-driven-development
 nodejs
-typescript
 llm
 ```
 
@@ -46,7 +43,7 @@ llm
 
 **Repository → Settings → General → Social preview → Edit → Upload an image**
 
-如果 GitHub 仍拒绝 JPEG，再试 `assets/social-preview.png`。源文件是 `assets/social-preview.svg`。
+如果 GitHub 仍拒绝 JPEG，再试 `assets/social-preview.png`。源文件是 `assets/social-preview.svg`；`docs/assets/` 保留兼容镜像，`site/scripts/sync-src.mjs` 会把资源发布到文档站。
 
 ## 4. 发布帖（长文）
 
@@ -66,7 +63,7 @@ llm
 
 - **一个很小的入口**：≤50 行 `AGENTS.md`，Skills 按需加载。
 - **确定性硬门禁**：明文密钥、手改生成物、未豁免破坏性 DDL、契约漂移直接 `exit 2`。
-- **一份源，11 个 Agent**：Claude Code、Codex、Cursor、GitHub Copilot、CodeBuddy、Trae、OpenCode、Gemini CLI、Cline、Windsurf、Zed。
+- **一份源，13 个 Agent**：Claude Code、Codex、Cursor、GitHub Copilot、CodeBuddy、Trae、OpenCode、Gemini CLI、Cline、Windsurf、Zed、DeepSeek Harness、Antigravity。
 - **28 个 Skill**：10 个正交 `dev-*` 工作流、7 个领域包、统一增强治理入口、技术栈包与插件。
 - **AI-first 安装**：不列命令清单。把一段提示词交给 AI，它自己拉取、安装、验证并填写项目事实。
 - **零运行时依赖**：只用 Node 20+ 内置模块。
@@ -100,10 +97,9 @@ AGENTS.md                 唯一权威入口
 ## 链接
 
 - 仓库：https://github.com/owenyuan-dev/agent-harness
-- 文档：https://harness.owenyuan.dev/index.zh-CN.html
-- Skill 目录：https://harness.owenyuan.dev/catalog.zh-CN.html
-- 搜索：https://harness.owenyuan.dev/search.zh-CN.html
-- Release：https://github.com/owenyuan-dev/agent-harness/releases/tag/v0.12.1
+- 文档：https://harness.owenyuan.dev/zh/
+- Skill 目录：https://harness.owenyuan.dev/zh/catalog
+- Release：https://github.com/owenyuan-dev/agent-harness/releases/tag/v0.13.0
 
 ## 5. 短帖
 
@@ -116,11 +112,11 @@ Agent Harness：
 · ≤50 行 AGENTS.md
 · 28 个一级平铺 Skills
 · 确定性硬门禁
-· 支持 11 个编程 Agent
+· 支持 13 个编程 Agent
 · 零运行时依赖
 
 不用下载仓库，把一段提示词交给 AI，它自己完成安装和验证。
-https://harness.owenyuan.dev/index.zh-CN.html
+https://harness.owenyuan.dev/zh/
 ```
 
 ### 掘金 / V2EX / 少数派
@@ -130,12 +126,12 @@ https://harness.owenyuan.dev/index.zh-CN.html
 
 模型已经够强，但上下文稀释、规则漂移、软提醒失效、自评偏差仍然是日常问题。
 
-Agent Harness 用一份精简 AGENTS.md、一级平铺 Skills 和确定性硬门禁解决这些问题，支持 11 个工具、28 个 Skill，零运行时依赖。
+Agent Harness 用一份精简 AGENTS.md、一级平铺 Skills 和确定性硬门禁解决这些问题，支持 13 个工具、28 个 Skill，零运行时依赖。
 
 最特别的是安装方式：不用记命令，把一段提示词交给 AI，它自己拉取仓库、安装、验证并填写项目事实。
 
 仓库：https://github.com/owenyuan-dev/agent-harness
-文档：https://harness.owenyuan.dev/index.zh-CN.html
+文档：https://harness.owenyuan.dev/zh/
 ```
 
 ## 6. 发布清单

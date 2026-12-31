@@ -1,50 +1,58 @@
 # AI 快速开始
 
-> 不需要手动执行命令。把本页或 `AI-SETUP.zh-CN.md` 发给你的 AI 编程助手。
+> 不需要手动执行命令。把本页或 [AI-SETUP.zh-CN.md](./AI-SETUP.zh-CN.md) 发给你的 AI 编程助手。
 
-## 直接复制这段提示词
+## 30 秒理解
 
-> 读取 `AI-SETUP.zh-CN.md`，在当前仓库接入 agent-harness。使用 preset `<preset>`、profile `<profile>`、tools `<tools>`。执行一键安装、验证生成结果、填写四份项目事实文件、删除 `.agents/.scaffold`，并汇报结果。不要让我手动执行命令。
+Agent Harness 是一套面向多技术栈仓库的 AI 工程底座：
 
-## AI 会做什么
+- 根 `AGENTS.md` 保持精简，技术栈与领域能力按需加载；
+- 一级平铺 `.agents/skills/`，兼容 13 个编码 Agent；
+- 确定性 Hooks 与 `ai:verify` 拦截密钥、手改生成物、未豁免破坏性 DDL 与契约漂移；
+- 仅依赖 Node 20+ 内置模块，零运行时依赖。
 
-1. 检查仓库并识别技术栈。
-2. 确认 preset、profile、工具清单与可选增强包。
-3. 从模板仓执行一键安装。
-4. 运行 `ai:doctor`、`check`、`ai:verify` 并修复环境问题。
-5. 填写 `.agents/project/overview.md`、`conventions.md`、`testing-env.md`、`task-system.md`。
-6. 导入既有规则（如果存在）。
-7. 删除 `.agents/.scaffold`，切换到硬门禁。
-8. 输出 Summary / Changed Files / Risks / Tests / Human Review Focus。
+## 选择配置
 
-## AI 可能追问的信息
+| 配置 | 推荐选择 | 说明 |
+| :--- | :--- | :--- |
+| `PROFILE` | 小项目或不确定时用 `minimal`；中小团队/多模块用 `standard`；大型/高风险用 `full` | `minimal` 不含独立 agents 与 templates；`full` 追加完整模板与契约同步资产 |
+| `TOOLS` | 默认 `claude` | 可组合：`claude`、`codex`、`cursor`、`copilot`、`codebuddy`、`trae`、`opencode`、`gemini`、`cline`、`windsurf`、`zed`、`dsh`、`antigravity` |
+| `PRESET` | 不确定时用 `auto` | 常用值：`frontend-web`、`backend-node`、`backend-python`、`backend-java`、`fullstack-react-node` |
+| `ENHANCEMENTS` | 默认空 | 按需启用 `i18n`、`theme`、`seo`、`ai-safety`、`multi-project-config` |
+| `PLUGINS` | 默认空 | 按需启用 `jira`、`github-issues` |
 
-- Preset：`frontend-web`、`backend-node`、`backend-python`、`backend-java`、`fullstack-react-node` 等。
-- Profile：`minimal`（**小项目推荐**，8 个核心共享 Skill，不含 agents/templates）、`standard`（默认，中小团队与多模块）、`full`（大型/高风险，追加完整模板与契约同步脚本）。
-- Tools：`claude`、`codex`、`cursor`、`copilot`、`codebuddy`、`trae`、`opencode`、`gemini`、`cline`、`windsurf`、`zed` 的任意组合。
-- 无法从仓库推断的高风险模块与真实测试命令。
+## 直接复制提示词
 
-## 档位怎么选
+```text
+读取 AI-SETUP.zh-CN.md，在当前仓库接入 agent-harness。使用 preset auto、profile minimal、tools claude,codex。执行一键安装、验证生成结果、填写四份核心项目事实、删除 .agents/.scaffold，并汇报结果。不要让我手动执行命令。
+```
 
-- 不确定或小型项目：优先 `--profile=minimal`，后续升级可随时切换档位。
-- 需要独立 `diff-reviewer`、`dev-orchestrate`、标准工程模板：选 `standard`。
-- 需要 ADR/术语表/验证计划/E2E 模板与契约同步脚本：选 `full`。
+需要完整输入参数、执行边界与失败处理时，使用 [AI-SETUP.zh-CN.md](./AI-SETUP.zh-CN.md)。
 
-## 成功标准
+## 安装后验收
 
-- `ai:doctor` 通过；警告有解释。
-- `check` 全绿。
-- `ai:verify` 通过。
-- `.agents/project/` 描述真实仓库。
+- `npm run ai:doctor` 通过，警告有明确解释。
+- `npm run check` 全绿。
+- `npm run ai:verify` 通过。
+- `.agents/project/` 描述真实仓库，未编造命令。
 - `.agents/.scaffold` 已删除。
-- 最终报告包含完整五项。
+- 最终报告包含 Summary / Changed Files / Risks & Compatibility / Tests & Validation / Human Review Focus。
 
-## 相关
+逐项检查见 [docs/CHECKLIST.md](./docs/CHECKLIST.md)。
 
-- [AI-SETUP.zh-CN.md](./AI-SETUP.zh-CN.md) — 带占位符和边界的完整提示词
-- [README.zh-CN.md](./README.zh-CN.md) — 项目概览
-- [架构说明](./docs/ARCHITECTURE.md)
-- [工具矩阵](./docs/TOOL-MATRIX.md)
-- [实战剧本](./docs/PLAYBOOK.md)
+## 常见问题
+
+- **小项目要不要装 `full`？** 不需要。先用 `minimal` 或 `standard`，需要时再升级。
+- **仓库已有旧规则文件？** 让 Agent 运行 `ai:import` 并审阅导入结果。
+- **需要多个工具入口？** 在 `--tools` 中传入逗号分隔的工具清单，或后续重跑 `npm run ai:setup-adapters`。
+- **已有项目如何升级？** 使用 `init-template.mjs <repo> --upgrade --yes --setup`，保留项目事实、记忆、变更单与自定义配置。
+- **验证失败怎么办？** 同一问题连续失败两次即停止，汇报阻塞原因与需要人工决策的事项。
+
+## 下一步
+
+- [AI-SETUP.zh-CN.md](./AI-SETUP.zh-CN.md) — 完整安装提示词
+- [docs/CHECKLIST.md](./docs/CHECKLIST.md) — 接入检查清单
+- [docs/PLAYBOOK.md](./docs/PLAYBOOK.md) — 6 个日常实战剧本
+- [examples/README.md](./examples/README.md) — 30 秒 Demo
+- [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) — 架构与设计原理
 - [English quickstart](./QUICKSTART.md)
-
